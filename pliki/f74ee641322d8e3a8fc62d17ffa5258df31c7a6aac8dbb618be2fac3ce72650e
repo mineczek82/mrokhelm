@@ -2,7 +2,7 @@
 const NPC_K = .27, TOWN_K = .31; // skala rysunku (1 jednostka modelu ≈ 0,65 px świata)
 function loadNpcArt(sc) { for (const k in NPC_ART) { const A = NPC_ART[k]; if (A.n > 1) sc.load.spritesheet('npc_' + k, A.src, {frameWidth: A.w, frameHeight: A.h}); else sc.load.image('npc_' + k, A.src); } }
 function makeNpcArt(sc) {
-  for (const [k, fps] of [['wed', 9], ['han', 9], ['kow', 13]]) if (sc.textures.exists('npc_' + k) && !sc.anims.exists('npc_' + k)) sc.anims.create({key: 'npc_' + k, frames: sc.anims.generateFrameNumbers('npc_' + k, {start: 0, end: NPC_ART[k].n - 1}), frameRate: fps, repeat: -1});
+  for (const [k, fps] of [['wed', 9], ['han', 9], ['kow', 13], ['mistrz', 7], ['trybuna', 9]]) if (sc.textures.exists('npc_' + k) && !sc.anims.exists('npc_' + k)) sc.anims.create({key: 'npc_' + k, frames: sc.anims.generateFrameNumbers('npc_' + k, {start: 0, end: NPC_ART[k].n - 1}), frameRate: fps, repeat: -1});
   if (sc.textures.exists('shop_rug')) return;
   cv(sc, 'shop_rug', 520, 330, c => { // dywan kupca: frędzle, bordiura, medalion
     c.translate(260, 165); const W = 470, H = 270; c.strokeStyle = '#d8b45a'; c.lineWidth = 3; for (let y = -H / 2 + 8; y < H / 2; y += 9) for (const s of [-1, 1]) { c.beginPath(); c.moveTo(s * W / 2, y); c.quadraticCurveTo(s * (W / 2 + 10), y + 2, s * (W / 2 + 18), y + (y % 2 ? 4 : -2)); c.stroke(); }

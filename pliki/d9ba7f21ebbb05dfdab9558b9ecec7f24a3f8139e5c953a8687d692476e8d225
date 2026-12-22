@@ -1,14 +1,16 @@
 // ===== Zwoje portalu, animowany portal, Przystań kupców (sala z kupcem i kowalem) i powrót w to samo miejsce lochu =====
 function generateTown() {
-  const W = 34, H = 26, grid = new Uint8Array(W * H), at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? 0 : grid[y * W + x], set = (x, y, v) => { if (x > 0 && y > 0 && x < W - 1 && y < H - 1) grid[y * W + x] = v; };
+  const W = 34, H = 47, grid = new Uint8Array(W * H), at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? 0 : grid[y * W + x], set = (x, y, v) => { if (x > 0 && y > 0 && x < W - 1 && y < H - 1) grid[y * W + x] = v; };
   const rect = (x, y, w, h) => { for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) set(xx, yy, 1); return {x, y, w, h, cx: x + (w >> 1), cy: y + (h >> 1)}; };
   const hall = rect(6, 8, 22, 12), north = rect(14, 3, 6, 5);
-  const rooms = [hall, north];
-  const torches = [[8, 7], [11, 7], [23, 7], [26, 7], [15, 2], [18, 2], [3, 10], [30, 10]].filter(([x, y]) => !at(x, y) && at(x, y + 1)).map(([x, y]) => ({x, y}));
+  // arena: korytarz na południe i sala o zaokrąglonych rogach
+  rect(15, 20, 4, 4); for (let y = 23; y < 45; y++) for (let x = 5; x < 29; x++) if (Math.pow(Math.abs(x + .5 - 17) / 11, 3.2) + Math.pow(Math.abs(y + .5 - 34) / 10.6, 3.2) < 1) set(x, y, 1);
+  const rooms = [hall, north, {x: 8, y: 25, w: 18, h: 18, cx: 17, cy: 34}];
+  const torches = [[8, 7], [11, 7], [23, 7], [26, 7], [15, 2], [18, 2], [3, 10], [30, 10], [14, 22], [19, 22], [8, 24], [25, 24]].filter(([x, y]) => !at(x, y) && at(x, y + 1)).map(([x, y]) => ({x, y}));
   const banners = [[9, 7], [13, 7], [21, 7], [25, 7], [4, 10], [29, 10]].filter(([x, y]) => !at(x, y) && at(x, y + 1)).map(([x, y], i) => ({x, y, col: i % 3}));
-  const carpets = [{x: 16, y: 4, w: 2, h: 15}, {x: 7, y: 13, w: 20, h: 2}];
+  const carpets = [{x: 16, y: 4, w: 2, h: 21}, {x: 7, y: 13, w: 20, h: 2}];
   const pillars = [{x: 7, y: 11}, {x: 26, y: 11}, {x: 9, y: 17}, {x: 24, y: 17}];
-  const braziers = [{x: 12, y: 17}, {x: 21, y: 17}, {x: 14, y: 9}, {x: 19, y: 9}];
+  const braziers = [{x: 12, y: 17}, {x: 21, y: 17}, {x: 14, y: 9}, {x: 19, y: 9}, {x: 7, y: 32}, {x: 26, y: 32}, {x: 9, y: 41}, {x: 24, y: 41}];
   const crystals = [{x: 14, y: 4, col: 1}, {x: 19, y: 4, col: 1}];
   const props = [{x: 6, y: 8, kind: 'web', flip: false}, {x: 27, y: 8, kind: 'web', flip: true}, {x: 7, y: 18, kind: 'moss', rot: 1, s: 1}, {x: 26, y: 18, kind: 'moss', rot: 2, s: 1}, {x: 11, y: 15, kind: 'crack', rot: .5, s: .8}];
   return {town: true, shop: null, shrine: null, spikes: [], bossKind: null, W, H, grid, at, rooms, start: {x: 17, y: 16}, stairs: {x: 17, y: 18}, stairsRoom: hall, torches, props, chests: [], spawns: [], pillars, carpets, banners, braziers, crystals, theme: 0, isBoss: false, floor: 0, seed: 1,
@@ -103,7 +105,7 @@ Object.assign(GameScene.prototype, {
     for (const n of this.townNpcs) { const d = dist(p.x, p.y, n.x, n.y); n.gl.setAlpha(.14 + .05 * Math.sin(this.time.now / 400) + (d < 90 ? .16 : 0)); if (d < 90) near = n; }
     if (this.statueGl) this.statueGl.setAlpha(.35 + .12 * Math.sin(this.time.now / 700));
     this.updateTownNpcs(dt, this.time.now);
-    if (near) { this.prompt.setText(near.tab === 'smith' ? '[E] Kowal — ulepsz przedmioty' : near.tab === 'stash' ? `[E] Twoja skrzynia (${STASH().items.length}/${STASH().size})` : '[E] Kupiec — kup i sprzedaj').setPosition(near.x, near.y - (near.tab === 'smith' ? 212 : near.tab === 'stash' ? 146 : 190)).setVisible(true); if (inp.use) this.events.emit('townshop', near.tab); }
+    if (near) { this.prompt.setText(near.hint ? near.hint() : near.tab === 'smith' ? '[E] Kowal — ulepsz przedmioty' : near.tab === 'stash' ? `[E] Twoja skrzynia (${STASH().items.length}/${STASH().size})` : '[E] Kupiec — kup i sprzedaj').setPosition(near.x, near.y - (near.ph ? near.ph : near.tab === 'smith' ? 212 : near.tab === 'stash' ? 146 : 190)).setVisible(true); if (inp.use) { if (near.use) near.use(); else this.events.emit('townshop', near.tab); } }
     else if (this.backPortal && dist(p.x, p.y, this.backPortal.x, this.backPortal.y) < 120) this.prompt.setText('Wejdź w portal, by wrócić do lochu').setPosition(this.backPortal.x, this.backPortal.y - 150).setVisible(true);
   },
 });

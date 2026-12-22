@@ -30,6 +30,7 @@
 <script src="src/audio4.js"></script>
 <script src="src/audio5.js"></script>
 <script src="src/audio6.js"></script>
+<script src="src/audio7.js"></script>
 <script src="src/sound.js"></script>
 <script src="src/gfx.js"></script>
 <script src="src/tex.js"></script>
@@ -74,6 +75,7 @@
 <script src="src/runsave.js"></script>
 <script src="src/town.js"></script>
 <script src="src/npc_art.js"></script>
+<script src="src/arena_art.js"></script>
 <script src="src/npc.js"></script>
 <script src="src/seals.js"></script>
 <script src="src/fx2.js"></script>
@@ -121,6 +123,8 @@
 <script src="src/menu_art.js"></script>
 <script src="src/menu2.js"></script>
 <script src="src/lobby.js"></script>
+<script src="src/duel.js"></script>
+<script src="src/guard.js"></script>
 <script src="src/update.js"></script>
 <script src="src/title.js"></script>
 <script src="src/main.js"></script>

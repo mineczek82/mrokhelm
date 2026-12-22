@@ -1,6 +1,6 @@
 // ===== Odłamki i kamienie: zbędne rzeczy → odłamki → coraz lepsze kamienie → ulepszanie. Broń +7 zaczyna świecić, na +10 budzi się w niej moc =====
 const STONES = [{n: 'Kamień Iskry', f: 'zwykłych', cost: 4}, {n: 'Kamień Mocy', f: 'magicznych', cost: 9}, {n: 'Kamień Krwi', f: 'rzadkich', cost: 20}, {n: 'Kamień Gwiazd', f: 'epickich', cost: 42}, {n: 'Kamień Otchłani', f: 'legendarnych', cost: 85}]; // cost: ile odłamków
-const MAT = () => { const D = SAVE.data; if (!D.mat || !Array.isArray(D.mat.st)) D.mat = {sh: 0, st: [0, 0, 0, 0, 0]}; return D.mat; };
+const MAT = () => { const D = SAVE.data; if (!D.mat || !Array.isArray(D.mat.st)) D.mat = {sh: 0, st: [0, 0, 0, 0, 0]}; if (typeof GUARD !== 'undefined') { GUARD.own(D.mat, ['sh']); GUARD.own(D.mat.st, ['0', '1', '2', '3', '4']); } return D.mat; };
 const shardsOf = it => Math.max(1, Math.round((it.wb ? 160 : [1, 3, 8, 22, 60][it.rar]) * (1 + (it.ilvl || 1) / 30) + .4 * (it.sp || 0))); // wraca też 40% odłamków włożonych w ulepszanie
 const stoneTier = it => Math.min(4, it.rar || 0), stoneNeed = it => { const u = it.upg || 0; return (u < 5 ? 1 : u < 8 ? 2 : 3) * (it.wb ? 2 : 1); };
 const odl = n => numPl(n) + ' ' + (n === 1 ? 'odłamek' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 > 20) ? 'odłamki' : 'odłamków');
