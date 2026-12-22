@@ -1,0 +1,44 @@
+// ===== Własny kursor z Blendera: ostrze, pancerna rękawica nad przyciskami, celownik w walce + iskry przy kliknięciu =====
+// Rozmiar rośnie razem z oknem gry. Chromium gubi kursory większe niż 32 px, gdy wystają poza okno, więc przy krawędziach rysuje je obrazek w DOM.
+const CUR_CSS = {arrow: `url(${CURSORS.cur_arrow}) 2 2, default`, hand: `url(${CURSORS.cur_hand}) 11 1, pointer`, aim: `url(${CURSORS.cur_aim}) 20 20, crosshair`};
+const CUR_SIZES = {sredni: ['Średni', 38], duzy: ['Duży', 50], wielki: ['Bardzo duży', 66]}, CUR_FALL = {arrow: 'default', hand: 'pointer', aim: 'crosshair'}, CUR_IMG = {}, CUR_BOX = {};
+let CUR_MODE = 'arrow', CUR_NOW = 'arrow', CUR_OV = null, CUR_XY = null;
+const curCanvas = () => { const g = window.GAME; return g && g.canvas; };
+function curApply(k) { CUR_NOW = k; const c = curCanvas(); if (c) c.style.cursor = CUR_CSS[k]; curOverlay(); }
+{ const IM = Phaser.Input.InputManager.prototype, sc = IM.setCursor;
+  IM.setCursor = function (o) { if (o && (o.cursor === 'pointer' || o.cursor === true)) { this.canvas.style.cursor = CUR_CSS.hand; CUR_NOW = 'hand'; curOverlay(); return; } return sc.call(this, o); };
+  IM.resetCursor = function (o, force) { if (this.canvas) { this.canvas.style.cursor = CUR_CSS[CUR_MODE]; CUR_NOW = CUR_MODE; curOverlay(); } }; }
+function setCursorMode(m) { if (CUR_MODE === m) return; CUR_MODE = m; const g = window.GAME; if (g && g.input) g.input.setDefaultCursor(CUR_CSS[m]); if (CUR_NOW !== 'hand') curApply(m); else curApply('hand'); }
+// przygotowanie obrazków w rozmiarze dopasowanym do okna i gęstości ekranu
+function curBuild() {
+  const dpr = window.devicePixelRatio || 1, base = (CUR_SIZES[OPT.cursor] || CUR_SIZES.duzy)[1] * Phaser.Math.Clamp(Math.min(innerWidth / 1280, innerHeight / 720), .8, 1.9);
+  for (const k in CURSOR3D) { const D = CURSOR3D[k], im = CUR_IMG[k]; if (!im || !im.complete || !im.naturalWidth) continue;
+    const s = Math.min(126, base * (k === 'aim' ? 1.12 : k === 'hand' ? 1.08 : 1)) / D.h, w = Math.max(8, Math.round(D.w * s)), h = Math.max(8, Math.round(D.h * s)), pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+    let src = im, sw = im.naturalWidth, sh = im.naturalHeight; while (sw > pw * 2) { const t = document.createElement('canvas'); t.width = sw = Math.round(sw / 2); t.height = sh = Math.round(sh / 2); const g = t.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, sw, sh); src = t; }
+    const c = document.createElement('canvas'); c.width = pw; c.height = ph; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, pw, ph);
+    const url = c.toDataURL(), hx = Math.round(D.hx * w), hy = Math.round(D.hy * h); CUR_BOX[k] = {w, h, hx, hy, url};
+    CUR_CSS[k] = dpr === 1 ? `url(${url}) ${hx} ${hy}, ${CUR_FALL[k]}` : `image-set(url(${url}) ${dpr}x) ${hx} ${hy}, ${CUR_FALL[k]}`; }
+  const g = window.GAME; if (g && g.input) g.input.setDefaultCursor(CUR_CSS[CUR_MODE]); document.body.style.cursor = CUR_CSS.arrow; curApply(CUR_NOW);
+}
+// kursor przy krawędzi okna
+function curOverlay() {
+  if (!CUR_OV) return; const B = CUR_BOX[CUR_NOW], p = CUR_XY; let on = false;
+  if (B && p) { const x = p[0] - B.hx, y = p[1] - B.hy; on = x < 1 || y < 1 || x + B.w > innerWidth - 1 || y + B.h > innerHeight - 1;
+    if (on) { if (CUR_OV._k !== B.url) { CUR_OV.src = CUR_OV._k = B.url; CUR_OV.style.width = B.w + 'px'; CUR_OV.style.height = B.h + 'px'; } CUR_OV.style.transform = `translate(${x}px,${y}px)`; } }
+  if (CUR_OV._on !== on) { CUR_OV._on = on; CUR_OV.style.display = on ? 'block' : 'none'; document.body.classList.toggle('curov', on); }
+}
+function initCursor(game) {
+  game.input.setDefaultCursor(CUR_CSS.arrow); game.canvas.style.cursor = CUR_CSS.arrow; document.body.style.cursor = CUR_CSS.arrow;
+  const st = document.createElement('style'); st.textContent = `.curov, .curov *{cursor:none !important} #curov{position:fixed;left:0;top:0;pointer-events:none;z-index:100;display:none;max-width:none}
+    .lspark{position:fixed;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;z-index:99;
+    background:radial-gradient(circle,rgba(255,250,220,.95) 0,rgba(255,200,90,.6) 30%,rgba(255,160,40,0) 70%);animation:lsp .38s ease-out forwards;mix-blend-mode:screen}
+    .lspark.r{background:none;border:2px solid rgba(255,214,120,.9);box-shadow:0 0 10px rgba(255,190,80,.8);animation:lsr .42s ease-out forwards}
+    @keyframes lsp{from{transform:scale(.2);opacity:1}to{transform:scale(1.1);opacity:0}} @keyframes lsr{from{transform:scale(.15);opacity:1}to{transform:scale(1.4);opacity:0}}`;
+  document.head.appendChild(st);
+  CUR_OV = document.createElement('img'); CUR_OV.id = 'curov'; CUR_OV.alt = ''; document.body.appendChild(CUR_OV);
+  for (const k in CURSOR3D) { const im = CUR_IMG[k] = new Image(); im.onload = curBuild; im.src = CURSOR3D[k].src; }
+  let rt = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(curBuild, 120); });
+  window.addEventListener('pointermove', e => { CUR_XY = [e.clientX, e.clientY]; curOverlay(); }, true);
+  document.documentElement.addEventListener('mouseleave', () => { CUR_XY = null; curOverlay(); });
+  window.addEventListener('pointerdown', e => { if (CUR_MODE === 'aim') return; for (const cl of ['lspark', 'lspark r']) { const d = document.createElement('div'); d.className = cl; d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 460); } }, true);
+}

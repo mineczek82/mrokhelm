@@ -1,0 +1,35 @@
+// ===== Narzędzia wspólne =====
+const T = 48;               // rozmiar kafelka w pikselach
+const VIEW_W = 1280, VIEW_H = 720;
+
+// losowość z ziarnem, żeby piętro dało się odtworzyć
+function makeRng(seed) {
+  let s = seed >>> 0 || 1;
+  const r = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+  r.int = (a, b) => a + Math.floor(r() * (b - a + 1));
+  r.pick = arr => arr[Math.floor(r() * arr.length)];
+  r.chance = p => r() < p;
+  return r;
+}
+const RND = makeRng(Date.now() & 0xffffffff);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const dist = (ax, ay, bx, by) => Math.hypot(bx - ax, by - ay);
+const angDiff = (a, b) => { let d = b - a; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; };
+
+// zapis między sesjami (złoto w skarbcu, rekordy)
+const SAVE = {
+  data: { gold: 0, best: 0, runs: 0, sound: true, unlocked: {} },
+  load() { try { Object.assign(this.data, SAVEBOX.load()); } catch (e) {} },
+  save() { try { SAVEBOX.save(this.data); } catch (e) {} },
+};
+SAVE.load();
+
+// kolor jako liczba → css
+const css = n => '#' + n.toString(16).padStart(6, '0');
+function shade(hex, k) { // rozjaśnij (k>0) lub przyciemnij (k<0) kolor '#rrggbb'
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const f = c => clamp(Math.round(k > 0 ? c + (255 - c) * k : c * (1 + k)), 0, 255);
+  return '#' + ((f(r) << 16) | (f(g) << 8) | f(b)).toString(16).padStart(6, '0');
+}
+const rnd = v => { const k = Math.sin(v * 127.1) * 43758.5453; return k - Math.floor(k); };

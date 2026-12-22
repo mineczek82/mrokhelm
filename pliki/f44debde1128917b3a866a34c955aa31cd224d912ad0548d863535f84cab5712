@@ -1,0 +1,57 @@
+// ===== Wspólna gra: połączenie. Gospodarz ma kod, goście łączą się prosto z jego komputerem (WebRTC); serwer pośredniczy tylko w znalezieniu się =====
+const COOP_VER = 3, COOP_MAX = 4, COOP_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const coopCode = () => Array.from({length: 5}, () => COOP_ABC[Math.floor(Math.random() * COOP_ABC.length)]).join('');
+const peerIdOf = code => 'lochy-otchlani-v' + COOP_VER + '-' + code.toLowerCase();
+const PEER_ERR = {'peer-unavailable': 'Nie ma gry o takim kodzie. Sprawdź kod i czy gospodarz ma otwartą grę.', 'network': 'Brak połączenia z internetem albo z serwerem łączącym graczy.', 'server-error': 'Serwer łączący graczy nie odpowiada. Spróbuj za chwilę.', 'socket-error': 'Przerwane połączenie z serwerem łączącym graczy.', 'socket-closed': 'Przerwane połączenie z serwerem łączącym graczy.', 'browser-incompatible': 'To urządzenie nie obsługuje połączeń między graczami.', 'webrtc': 'Nie udało się połączyć bezpośrednio (router albo zapora blokuje połączenie).'};
+class NetLink { // jedno połączenie: wysyłanie obiektów i wykrywanie zerwania
+  constructor(c) { this.c = c; this.last = performance.now(); this.open = true; c.on('data', d => { this.last = performance.now(); let m; try { m = JSON.parse(typeof d === 'string' ? d : new TextDecoder().decode(d)); } catch (e) { return; } if (this.onmsg) this.onmsg(m); }); const end = () => this.end(); c.on('close', end); c.on('error', end); c.on('iceStateChanged', s => { if (s === 'failed' || s === 'closed') end(); }); }
+  send(s) { if (!this.open) return; try { this.c.send(s); } catch (e) {} }
+  end() { if (!this.open) return; this.open = false; try { this.c.close(); } catch (e) {} if (this.onend) this.onend(); }
+}
+const NetT = {
+  peer: null,
+  opts() { const o = window.__coopPeer || {}; return Object.assign({debug: 0}, o); }, // adresy serwerów dokłada turn.js
+  host(code, cb) { // cb: open(), conn(link), err(tekst, kod)
+    const P = this.peer = new Peer(peerIdOf(code), this.opts()); let ok = false;
+    P.on('open', () => { ok = true; cb.open(); }); P.on('connection', c => c.on('open', () => cb.conn(new NetLink(c))));
+    P.on('disconnected', () => { if (this.peer === P && !P.destroyed) setTimeout(() => { try { if (this.peer === P && !P.destroyed) P.reconnect(); } catch (e) {} }, 2000); });
+    P.on('error', e => { if (e.type === 'unavailable-id') { P.destroy(); cb.err('zajęty', 'dup'); } else if (!ok) { P.destroy(); cb.err(PEER_ERR[e.type] || 'Nie udało się założyć gry (' + e.type + ').'); } }); },
+  join(code, cb) { const P = this.peer = new Peer(this.opts()); let done = false; const fail = t => { if (done) return; done = true; clearTimeout(tm); try { P.destroy(); } catch (e) {} cb.err(t); }, tm = setTimeout(() => fail('Nie udało się połączyć. Sprawdź kod i czy macie tę samą wersję gry. Jeśli to się zgadza, obaj kliknijcie „Sprawdź połączenie”.'), 32000);
+    P.on('open', () => { const c = P.connect(peerIdOf(code), {reliable: true, serialization: 'raw'}); c.on('open', () => { if (done) return; done = true; clearTimeout(tm); cb.conn(new NetLink(c)); }); });
+    P.on('error', e => fail(PEER_ERR[e.type] || 'Nie udało się połączyć (' + e.type + ').')); },
+  close() { const P = this.peer; this.peer = null; if (P) try { P.destroy(); } catch (e) {} },
+};
+// ---------- sesja ----------
+const NET = {
+  on: false, host: false, guest: false, state: 'off', code: '', pid: 0, seq: 0, P: new Map(), links: new Map(), link: null, q: [], ctx: null, sc: null, err: '', nid: 0, an: new Map(), anR: [], assist: false, dot: false, rx: false,
+  me() { const cls = this.cls || CUR_CLS; return {pid: this.pid, name: ((SAVE.data.names || {})[cls] || SAVE.data.heroName || CLASSES[cls].name).slice(0, 16), cls, lvl: clsSave(cls).lvl || 1}; },
+  changed() { if (this.onChange) this.onChange(); },
+  open(tries = 0) { if (this.state !== 'off') return; this.err = ''; this.state = 'opening'; this.code = coopCode(); this.changed();
+    NetT.host(this.code, {open: () => { this.on = this.host = true; this.guest = false; this.pid = 0; this.state = 'host'; this.P = new Map(); this.links = new Map(); this.P.set(0, this.me()); this.beat(); this.changed(); const G = this.game(); if (G) coopAttach(G); },
+      conn: l => this.accept(l), err: (t, k) => { this.state = 'off'; if (k === 'dup' && tries < 4) return this.open(tries + 1); this.err = t; this.changed(); }}); },
+  join(code) { if (this.state !== 'off') return; code = code.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (code.length < 4) { this.err = 'Wpisz cały kod od gospodarza.'; this.changed(); return; } this.err = ''; this.code = code; this.state = 'joining'; this.cls = (window.GAME && GAME.scene.getScene('Menu') && GAME.scene.isActive('Menu') && GAME.scene.getScene('Menu').sel) || CUR_CLS; this.changed();
+    NetT.join(code, {conn: l => { this.link = l; l.onmsg = m => this.fromHost(m); l.onend = () => this.lost(); l.send(JSON.stringify({t: 'hello', v: COOP_VER, gv: GEN_V, me: this.me()})); this.beat(); }, err: t => { this.state = 'off'; this.err = t; this.changed(); }}); },
+  accept(l) { let pid = 0; l.onmsg = m => { if (!pid) { if (m.t !== 'hello') return; if (m.v !== COOP_VER || m.gv !== GEN_V) { l.send(JSON.stringify({t: 'no', why: 'Macie różne wersje gry. Włączcie grę od nowa i w menu kliknijcie „Uruchom nową wersję”.'})); setTimeout(() => l.end(), 600); return; } if (this.P.size >= COOP_MAX) { l.send(JSON.stringify({t: 'no', why: 'Drużyna jest już pełna (4 graczy).'})); setTimeout(() => l.end(), 600); return; }
+        pid = ++this.seq; l.pid = pid; this.links.set(pid, l); this.P.set(pid, {...m.me, pid}); l.send(JSON.stringify({t: 'hi', pid, P: [...this.P.values()].map(slimInfo)})); this.all({t: 'P', P: [...this.P.values()].map(slimInfo)}, pid); SFX.play('holy', .1, {vol: .6}); this.say(m.me.name + ' dołącza do drużyny'); this.changed(); coopWelcome(pid); return; }
+      coopFromGuest(pid, m); };
+    l.onend = () => { if (!pid) return; const i = this.P.get(pid); this.links.delete(pid); this.P.delete(pid); this.all({t: 'bye', pid}); if (i) this.say(i.name + ' wychodzi z gry'); coopGone(pid); this.changed(); }; },
+  fromHost(m) { if (m.t === 'hi') { this.on = this.guest = true; this.host = false; this.pid = m.pid; this.state = 'guest'; this.P = new Map(m.P.map(i => [i.pid, i])); SFX.play('holy', .1, {vol: .6}); this.changed(); return; }
+    if (m.t === 'no') { this.err = m.why; this.quit(true); return; } if (!this.on) return; if (m.t === 'P') { for (const i of m.P) this.P.set(i.pid, {...(this.P.get(i.pid) || {}), ...i}); this.changed(); return; }
+    if (m.t === 'bye') { const i = this.P.get(m.pid); this.P.delete(m.pid); if (i) this.say(i.name + ' wychodzi z gry'); coopGone(m.pid); this.changed(); return; } coopFromHost(m); },
+  lost() { if (!this.on && this.state !== 'joining') return; const was = this.on; this.err = was ? 'Połączenie z gospodarzem zostało przerwane.' : (this.err || 'Połączenie zostało przerwane.'); this.quit(true); if (was) coopHostLost(); },
+  quit(quiet) { const g = this.guest; if (this.on && !quiet) { if (this.host) this.all({t: 'end'}); } for (const l of this.links.values()) { l.onend = null; setTimeout(() => l.end(), 300); } if (this.link) { this.link.onend = null; this.link.end(); } const P = NetT.peer; setTimeout(() => { if (NetT.peer === P) NetT.close(); else if (P) try { P.destroy(); } catch (e) {} }, 350); NetT.peer = this.host ? P : null; if (!this.host) try { P && P.destroy(); } catch (e) {}
+    this.on = this.host = this.guest = false; this.state = 'off'; this.link = null; this.links = new Map(); this.P = new Map(); this.q = []; this.ctx = null; this.away = false; clearInterval(this.hb); if (!quiet) { this.err = ''; if (g) coopHostLost(true); else coopSolo(); } this.changed(); },
+  beat() { clearInterval(this.hb); this.hbT = performance.now(); this.hb = setInterval(() => { const now = performance.now(), s = '{"t":"."}', lag = now - this.hbT - 2000; this.hbT = now; if (lag > 1500) for (const l of [this.link, ...this.links.values()]) if (l) l.last += lag; /* sami się zacięliśmy (wczytywanie piętra), to nie wina łącza */ if (this.link) { this.link.send(s); if (now - this.link.last > (this.tmo || 35000)) this.link.end(); } for (const l of [...this.links.values()]) { l.send(s); if (now - l.last > (this.tmo || 35000)) l.end(); } }, 2000); },
+  all(m, not) { const s = JSON.stringify(m); for (const [p, l] of this.links) if (p !== not) l.send(s); },
+  to(pid, m) { const l = this.links.get(pid); if (l) l.send(JSON.stringify(m)); },
+  up(m) { if (this.link) this.link.send(JSON.stringify(m)); }, // gość → gospodarz
+  push(...e) { if (this.on && !this.rx) this.q.push(e); }, // zdarzenie do paczki wysyłanej 30 razy na sekundę
+  flush() { if (!this.q.length) return; const q = this.q; this.q = []; if (this.host) this.all({t: 'b', q}); else this.up({t: 'b', q}); },
+  game() { const G = window.GAME && GAME.scene.getScene('Game'); return G && G.sys.isActive() && G.player ? G : null; },
+  say(s) { const G = this.game(); if (G) G.events.emit('coopsay', s); },
+  // ---- konteksty: kto „jest bohaterem”, gdy liczy się dany kawałek gry
+  run(ctx, fn) { const sc = this.sc; if (!sc) return fn(); const o = this.ctx, pl = sc.player, fl = sc.flow, tv = sc._tv, hs = sc.hitStop, n1 = sc.shots ? sc.shots.length : 0, a1 = sc.shots, n2 = sc.pools ? sc.pools.length : 0, a2 = sc.pools, n3 = sc.allies ? sc.allies.length : 0, a3 = sc.allies; this.ctx = ctx; const g = ctx && ctx.tgt; if (g) { sc.player = g; sc._tv = g.rp ? g : null; if (g.rp && g.flow) sc.flow = g.flow; }
+    try { return fn(); } finally { this.ctx = o; sc.player = pl; sc._tv = tv; if (g && g.rp) sc.flow = fl; if (ctx && ctx.k === 'g') sc.hitStop = hs; if (ctx) coopTag(sc, ctx, a1, n1, a2, n2, a3, n3); } },
+  local(fn) { const sc = this.sc, o = this.ctx, pl = sc.player, fl = sc.flow, tv = sc._tv, ns = sc.shots.length, np = sc.pools.length; this.ctx = null; sc.player = this.hero || pl; sc._tv = null; if (this.hero && this.hero.flow0) sc.flow = this.hero.flow0; try { return fn(); } finally { this.ctx = o; sc.player = pl; sc._tv = tv; sc.flow = fl; if (o) { for (let i = ns; i < sc.shots.length; i++) sc.shots[i]._w = 1; for (let i = np; i < sc.pools.length; i++) sc.pools[i]._w = 1; } } },
+};
+const slimInfo = i => ({pid: i.pid, name: i.name, cls: i.cls, lvl: i.lvl});

@@ -1,0 +1,129 @@
+// ===== Nowe postacie: szkielet 3D rzutowany na 3 kierunki (przód, tył, profil), warstwy sortowane głębią, obrys =====
+const CHR = {FW: 144, FH: 144, GY: 128, K: .6, ANIMS: [['idle', 4], ['walk', 8], ['atk', 6]], DIRS: ['down', 'up', 'side']};
+const HANIM = [['idle', 8], ['walk', 16], ['atk', 12]]; // bohaterowie z Blendera: dwa razy więcej klatek, płynniejszy ruch
+const animRates = D => D && D.anims === HANIM ? {idle: 9, walk: 25, atk: 32} : {idle: 5, walk: 12, atk: 16}, menuAnims = D => D.anims === HANIM ? [['down', 'idle', 8], ['down', 'atk', 12], ['side', 'idle', 8], ['up', 'idle', 8]] : [['down', 'idle', 4], ['down', 'atk', 6], ['side', 'idle', 4], ['up', 'idle', 4]];
+const atkFrames = cls => CH_ART[cls] && CH_ART[cls].anims === HANIM ? 12 : 6;
+const CB = {hipH: 40, shH: 69, headY: 85, headR: 13.5, hw: 7.5, sw: 12.5, ua: 15, fa: 14, th: 20.5, sh: 19.5};
+const OUTC = '#170c16';
+// ---------- rysowanie ----------
+const G2 = {
+  E(c, x, y, rx, ry, f, rot = 0) { c.beginPath(); c.ellipse(x, y, Math.max(.1, Math.abs(rx)), Math.max(.1, Math.abs(ry)), rot, 0, 7); if (f) { c.fillStyle = f; c.fill(); } },
+  P(c, pts, f) { c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); if (f) { c.fillStyle = f; c.fill(); } },
+  Q(c, pts, f) { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) { const [x, y, cx, cy] = pts[i]; if (cx !== undefined) c.quadraticCurveTo(cx, cy, x, y); else c.lineTo(x, y); } c.closePath(); if (f) { c.fillStyle = f; c.fill(); } },
+  L(c, x0, y0, x1, y1, st) { const g = c.createLinearGradient(x0, y0, x1, y1); st.forEach(([o, k]) => g.addColorStop(o, k)); return g; },
+  R(c, x, y, r0, r1, st, fx, fy) { const g = c.createRadialGradient(fx ?? x, fy ?? y, r0, x, y, r1); st.forEach(([o, k]) => g.addColorStop(o, k)); return g; },
+  ln(c, pts, col, w, cap = 'round') { c.strokeStyle = col; c.lineWidth = w; c.lineCap = cap; c.lineJoin = 'round'; c.beginPath(); pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); },
+  cap(c, a, b, w1, w2) { const an = Math.atan2(b[1] - a[1], b[0] - a[0]), n = an + Math.PI / 2; c.beginPath(); c.moveTo(a[0] + Math.cos(n) * w1, a[1] + Math.sin(n) * w1); c.lineTo(b[0] + Math.cos(n) * w2, b[1] + Math.sin(n) * w2); c.arc(b[0], b[1], w2, n, n + Math.PI, true); c.lineTo(a[0] - Math.cos(n) * w1, a[1] - Math.sin(n) * w1); c.arc(a[0], a[1], w1, n + Math.PI, n, true); c.closePath(); },
+  limb(c, a, b, w1, w2, lite, base, dark) { // kończyna z cieniowaniem w poprzek (światło z lewej góry)
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; let nx = -dy / l, ny = dx / l; if (nx * -.7 + ny * -.7 < 0) { nx = -nx; ny = -ny; }
+    const w = Math.max(w1, w2), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    G2.cap(c, a, b, w1, w2); c.fillStyle = G2.L(c, mx + nx * w, my + ny * w, mx - nx * w, my - ny * w, [[0, lite], [.4, base], [1, dark]]); c.fill();
+  },
+  mix(a, b, k) { return a + (b - a) * k; }, lerp2(a, b, k) { return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; },
+  shine(c, x, y, r, a = .55) { G2.E(c, x, y, r, r * .7, `rgba(255,255,255,${a})`, -.5); },
+};
+// ---------- pozy (w 3D: sw = wymach w przód, lat = odwiedzenie na bok, el = zgięcie łokcia) ----------
+const HOLD = {
+  axe: {R: [.35, .2, 1.0], L: [.12, .16, .35], w: [2.75, .12], hand: 0},
+  sword: {R: [.28, .2, .8], L: [.5, .06, 1.35], w: [2.95, .1], hand: 0},
+  dagger: {R: [.3, .22, .9], L: [.3, .22, .9], w: [1.0, .15], w2: [1.0, .15], hand: 0},
+  bow: {R: [.06, .16, .3], L: [.25, .16, .25], w: [Math.PI, 0], hand: 1},
+  flask: {R: [.45, .22, 1.35], L: [.1, .16, .4], w: [2.8, 0], hand: 0},
+  staff: {R: [.38, .28, 1.05], L: [.15, .16, .5], w: [Math.PI, 0], hand: 0},
+  mob: {R: [.3, .22, .8], L: [.15, .16, .5], w: [2.4, .2], hand: 0},
+};
+const ATK = { // 6 klatek: [R sw, lat, el], [L sw, lat, el], [w a, w l], lean, krok, efekt
+  axe: [[[1.6, .5, 1.3], null, [3.3, .45], -.05, 0, 0], [[2.75, .45, 1.0], null, [3.95, .3], -.13, 0, 0], [[2.0, .1, .3], null, [2.4, .1], .05, .2, 1], [[1.1, -.25, .1], null, [1.2, -.35], .23, .45, 2], [[.5, -.4, .2], null, [.5, -.55], .18, .4, 1], [[.4, .05, .7], null, [1.9, .1], .05, .15, 0]],
+  sword: [[[1.5, .45, 1.2], null, [3.3, .4], -.04, 0, 0], [[2.7, .45, .9], null, [3.9, .3], -.12, 0, 0], [[2.0, .1, .3], null, [2.4, .1], .05, .2, 1], [[1.15, -.25, .1], null, [1.25, -.35], .22, .45, 2], [[.55, -.4, .2], null, [.55, -.55], .17, .4, 1], [[.4, .05, .7], null, [2.0, .1], .05, .15, 0]],
+  dagger: [[[.8, .25, 1.6], [.3, .22, .9], [1.3, .1], -.03, 0, 0], [[1.45, .05, .15], [.25, .22, .9], [1.5, 0], .15, .3, 2], [[1.5, 0, .05], [.3, .2, 1.1], [1.55, 0], .18, .35, 1], [[1.0, .15, .8], [1.4, .02, .2], [1.2, .1], .16, .3, 2], [[.6, .2, .9], [1.5, 0, .05], [1.0, .15], .14, .25, 1], [[.35, .22, .9], [.6, .2, .9], [1.0, .15], .03, .05, 0]],
+  bow: [[[1.2, .15, .3], [1.2, .04, .1], [Math.PI, 0], 0, 0, 0], [[1.45, .05, .4], [1.5, 0, 0], [Math.PI, 0], 0, 0, 0], [[1.35, .1, 1.7], [1.52, 0, 0], [Math.PI, 0], -.02, 0, .6], [[1.25, .14, 2.35], [1.52, 0, 0], [Math.PI, 0], -.04, 0, 1], [[1.05, .3, 1.3], [1.5, 0, 0], [Math.PI, 0], .04, 0, -1], [[.4, .2, .5], [.6, .1, .2], [Math.PI, 0], 0, 0, 0]],
+  flask: [[[1.5, .3, 1.6], null, [2.8, 0], -.03, 0, 0], [[2.6, .28, 1.4], null, [3.0, 0], -.12, 0, 0], [[2.0, .15, .7], null, [2.4, 0], 0, .15, 1], [[1.3, 0, .2], null, [1.6, 0], .2, .35, -1], [[.9, -.1, .2], null, [1.2, 0], .15, .3, -1], [[.5, .2, 1.1], null, [2.6, 0], .03, .1, 0]],
+  staff: [[[.9, .28, .9], [.5, .2, 1.0], [2.6, 0], -.03, 0, 0], [[2.0, .25, .6], [.7, .2, .9], [3.0, 0], -.1, 0, .5], [[1.8, .1, .2], [1.0, .1, .6], [2.2, 0], .02, .15, 1], [[1.5, 0, .05], [1.4, 0, .2], [1.65, 0], .16, .35, 1.6], [[1.3, .1, .3], [1.1, .1, .4], [1.9, 0], .12, .3, .8], [[.6, .25, .9], [.3, .16, .5], [2.9, 0], .03, .1, 0]],
+  mob: [[[1.6, .45, 1.2], null, [3.2, .4], -.04, 0, 0], [[2.6, .4, .9], null, [3.8, .3], -.1, 0, 0], [[2.6, .4, .9], null, [3.8, .3], -.12, 0, 0], [[1.15, -.2, .1], null, [1.25, -.3], .22, .45, 2], [[.55, -.35, .2], null, [.55, -.5], .16, .4, 1], [[.35, .1, .7], null, [2.2, .2], .04, .1, 0]],
+};
+function chPose(type, anim, i, n) {
+  const H = HOLD[type] || HOLD.mob, P = {bob: 0, lean: 0, legs: [[0, .05], [0, .05]], R: [...H.R], L: [...H.L], w: [...H.w], w2: H.w2 ? [...H.w2] : null, cape: 0, blink: false, fx: 0, draw: 0, anim, i, n, type};
+  const ph = i / n * Math.PI * 2;
+  if (anim === 'idle') { const b = Math.sin(ph); P.bob = -b * .7; P.R[0] += b * .03; P.L[0] -= b * .03; P.cape = b * .5; P.blink = i === 2; P.breath = b; }
+  if (anim === 'walk') { const s = Math.sin(ph), cs = Math.cos(ph);
+    P.legs = [[s * .55, .12 + .85 * Math.max(0, cs)], [-s * .55, .12 + .85 * Math.max(0, -cs)]]; P.bob = -(1 - Math.abs(s)) * 1.6 + .6; P.lean = .06;
+    const free = .42, held = .14; if (H.hand === 0) { P.R[0] += -s * held; P.L[0] += s * free; } else { P.R[0] += -s * free; P.L[0] += s * held; } P.cape = -1.2 + Math.sin(ph * 2) * .4; P.step = ph; }
+  if (anim === 'atk') { const F = (ATK[type] || ATK.mob)[i]; P.R = [...F[0]]; if (F[1]) P.L = [...F[1]]; P.w = [...F[2]]; P.lean = F[3]; P.legs = [[F[4], .1 + F[4] * .2], [-F[4] * .6, .2 + F[4] * .3]]; P.fx = F[5]; P.cape = -F[3] * 4;
+    if (type === 'dagger') { P.w2 = [F[1] ? (i >= 3 && i <= 4 ? 1.5 : 1.0) : 1.0, .1]; P.fx = F[5]; } if (type === 'bow') { P.draw = F[5] > 0 ? F[5] : 0; P.release = F[5] < 0; P.fx = 0; } if (type === 'flask') { P.thrown = F[5] < 0; P.fx = 0; } if (type === 'staff') { P.glow = F[5]; P.fx = 0; } }
+  return P;
+}
+// ---------- rzutowanie ----------
+function chProj(v, p) { const [r, y, f] = p; if (v === 'side') return [f - r * .1, y, r]; if (v === 'down') return [-r, y + f * .35, f]; return [r, y - f * .35, -f]; }
+function chDir(sw, lat, s) { return [Math.sin(lat) * s, Math.cos(sw) * Math.cos(lat), Math.sin(sw) * Math.cos(lat)]; }
+const v3 = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
+function chJoints(P, v, D) {
+  const B = Object.assign({}, CB, D.dims || {}), J = {v, B, P}, la = P.lean, by = P.bob;
+  const hipY = -B.hipH + by, top = [0, hipY - Math.cos(la) * (B.shH - B.hipH), Math.sin(la) * (B.shH - B.hipH)];
+  const pr = p => { const q = chProj(v, p); return q; };
+  J.hip3 = [[B.hw, hipY, 0], [-B.hw, hipY, 0]]; J.sh3 = [[B.sw, top[1], top[2]], [-B.sw, top[1], top[2]]];
+  J.hip = J.hip3.map(pr); J.sh = J.sh3.map(pr); J.top = pr([0, top[1], top[2]]); J.pelvis = pr([0, hipY, 0]);
+  J.chest = pr([0, G2.mix(hipY, top[1], .55), top[2] * .55]); J.neck = pr([0, top[1] - 3, top[2] * 1.05]);
+  const hy = hipY - Math.cos(la) * (B.headY - B.hipH), hf = Math.sin(la) * (B.headY - B.hipH) * 1.05;
+  J.head = pr([0, hy, hf]); J.head3 = [0, hy, hf];
+  J.leg = [0, 1].map(i => { const s = i ? -1 : 1, [sw, kn] = P.legs[i], h = J.hip3[i], k = v3(h, chDir(sw, .04, s), B.th), a = v3(k, chDir(sw - kn, .02, s), B.sh); return {h: pr(h), k: pr(k), a: pr(a), z: pr(a)[2], sw, kn, a3: a}; });
+  J.arm = [0, 1].map(i => { const s = i ? -1 : 1, A = i ? P.L : P.R, sh = J.sh3[i], e = v3(sh, chDir(A[0] + la * .5, A[1], s), B.ua), fd = chDir(A[0] + A[2] + la * .5, A[1], s), h = v3(e, fd, B.fa);
+    return {s: pr(sh), e: pr(e), h: pr(h), z: pr(h)[2], h3: h, fd}; });
+  const wd = (w, s) => chDir(w[0], w[1], s);
+  J.wdir = wd(P.w, 1); J.wdir2 = P.w2 ? wd(P.w2, -1) : null;
+  return J;
+}
+// broń: rysowana w lokalnym układzie (uchwyt w 0,0, ostrze wzdłuż +x), skrócona perspektywą
+function chWeapon(c, J, hand, dir3, draw) {
+  const h3 = J.arm[hand].h3, tip = chProj(J.v, v3(h3, dir3, 10)), base = J.arm[hand].h, dx = tip[0] - base[0], dy = tip[1] - base[1], k = Math.hypot(dx, dy) / 10;
+  c.save(); c.translate(base[0], base[1]); c.rotate(Math.atan2(dy, dx)); c.scale(Math.max(.18, k), 1); draw(c, k); c.restore();
+  return {z: (chProj(J.v, v3(h3, dir3, 14))[2])};
+}
+function chFrame(c, D, v, P) {
+  const J = chJoints(P, v, D), it = [];
+  const armZ = i => v === 'side' ? (i ? -1.3 : 1.3) + J.arm[i].z / 14 : .25 + J.arm[i].z / 9;
+  for (const i of [0, 1]) it.push({p: 'leg', z: v === 'side' ? (i ? -1.6 : -.5) : -1 + J.leg[i].z / 20, f: () => D.leg(c, v, J.leg[i], i, P, J)});
+  it.push({p: 'torso', z: 0, f: () => D.torso(c, v, J, P)}); if (D.hero && GEAR && GEAR.eq.amulet !== undefined && v !== 'up') it.push({p: 'post', z: .02, f: () => gearAmulet(c, v, J, GEAR.eq.amulet)});
+  it.push({p: 'head', z: v === 'up' ? 1.6 : 1.5, f: () => D.head(c, v, J, P)});
+  if (D.cape) it.push({p: 'cape', z: v === 'down' ? -3 : v === 'up' ? 1.0 : -2.2, f: () => D.cape(c, v, J, P)});
+  for (const i of [0, 1]) it.push({p: 'arm', z: armZ(i), f: () => D.arm(c, v, J.arm[i], i, P, J)});
+  const hand = (HOLD[D.type] || HOLD.mob).hand;
+  if (D.weapon && !P.thrown) { const wz = armZ(hand) + (chProj(v, v3(J.arm[hand].h3, J.wdir, 12))[2] - J.arm[hand].z) / 14 - .02; it.push({p: 'weapon', z: Math.min(wz, armZ(hand) - .01) + (v === 'down' && J.wdir[2] > .3 ? .02 : 0), f: () => D.weapon(c, v, J, P, hand, J.wdir)}); }
+  if (D.weapon2 && J.wdir2) it.push({p: 'weapon', z: armZ(1) - .01, f: () => D.weapon2(c, v, J, P, 1, J.wdir2)});
+  if (D.extras) { const n0 = it.length; GEAR_PART = 'extras'; c.save(); D.extras(c, v, J, P, it, armZ); c.restore(); for (let q = n0; q < it.length; q++) it[q].p = it[q].p || 'extras'; }
+  it.sort((a, b) => a.z - b.z); for (const x of it) { GEAR_PART = x.p || 'post'; c.save(); x.f(); c.restore(); }
+  GEAR_PART = 'post'; if (D.post) D.post(c, v, J, P); GEAR_PART = null;
+  J.wp = chProj(v, v3(J.arm[hand].h3, J.wdir, 17)); return J;
+}
+// ---------- wypalanie arkuszy ----------
+function chBakeFrame(D, v, P, scale = 1) {
+  const S = 2 * scale, W = CHR.FW * S, H = CHR.FH * S, big = chBakeFrame.c ||= document.createElement('canvas'), out = chBakeFrame.o ||= document.createElement('canvas');
+  big.width = out.width = W; big.height = out.height = H;
+  const c = big.getContext('2d'); c.clearRect(0, 0, W, H); c.save(); c.scale(S, S); c.translate(CHR.FW / 2, CHR.GY); c.lineJoin = c.lineCap = 'round'; gearCtx(c); chBakeFrame.J = chFrame(c, D, v, P); c.restore();
+  // cieniowanie bryły i obrys
+  c.save(); c.globalCompositeOperation = 'source-atop'; c.fillStyle = G2.L(c, W * .25, H * .15, W * .8, H * .95, [[0, 'rgba(255,244,225,.13)'], [.5, 'rgba(0,0,0,0)'], [1, 'rgba(25,5,35,.24)']]); c.fillRect(0, 0, W, H); c.restore();
+  const o = out.getContext('2d'); o.clearRect(0, 0, W, H); const rr = 1.25 * S;
+  for (let a = 0; a < 8; a++) o.drawImage(big, Math.cos(a * Math.PI / 4) * rr, Math.sin(a * Math.PI / 4) * rr);
+  o.globalCompositeOperation = 'source-in'; o.fillStyle = D.outline || OUTC; o.fillRect(0, 0, W, H); o.globalCompositeOperation = 'source-over'; o.drawImage(big, 0, 0);
+  return out;
+}
+function chSheet(scene, key, D, list, scale = 1) { // list: [[dir, anim, n]] — przy ponownym wypalaniu rysuje w tę samą teksturę
+  const fw = CHR.FW * scale, fh = CHR.FH * scale, total = list.reduce((s, x) => s + x[2], 0), cols = Math.min(total, Math.floor(4096 / fw)), rows = Math.ceil(total / cols);
+  let t = scene.textures.exists(key) ? scene.textures.get(key) : null; const reuse = !!(t && t.getContext && t.width === cols * fw && t.height === rows * fh);
+  if (!reuse) { if (t) scene.textures.remove(key); t = scene.textures.createCanvas(key, cols * fw, rows * fh); }
+  const c = t.getContext(); if (reuse) c.clearRect(0, 0, t.width, t.height); c.imageSmoothingQuality = 'high'; const idx = {}, wp = CH_WPOS[key] = []; let k = 0;
+  for (const [dir, anim, n] of list) { idx[anim + '_' + dir] = [k, k + n - 1];
+    for (let i = 0; i < n; i++, k++) { const P = chPose(D.type, anim, i, n); P.dir = dir; const fr = chBakeFrame(D, dir, P, scale), x = (k % cols) * fw, y = Math.floor(k / cols) * fh; c.drawImage(fr, 0, 0, fr.width, fr.height, x, y, fw, fh); if (!reuse) t.add(k, 0, x, y, fw, fh); const J = chBakeFrame.J; wp[k] = J && J.wp ? [J.wp[0], J.wp[1]] : [0, -40]; } }
+  t.refresh(); return idx;
+}
+const CH_ART = {}, CH_IDX = {}, CH_WPOS = {}; // rysunki klas i potworów (chars_art.js), indeksy klatek
+function chFace(a) { const c = Math.cos(a), s = Math.sin(a); return Math.abs(c) > .62 ? {d: 'side', flip: c < 0} : {d: s > 0 ? 'down' : 'up', flip: false}; }
+function makeChars(scene) {
+  for (const [id, D] of Object.entries(CH_ART)) { if (D.lazy) continue; const rates = animRates(D);
+    const list = []; for (const dir of CHR.DIRS) for (const [a, n] of (D.anims || CHR.ANIMS)) list.push([dir, a, n]);
+    GEAR = D.hero && typeof gearOf === 'function' ? {cls: id, eq: gearOf(id)} : null; const idx = chSheet(scene, 'ch_' + id, D, list); CH_IDX[id] = idx;
+    for (const [key, [a, b]] of Object.entries(idx)) { const ak = id + '_' + key; if (scene.anims.exists(ak)) scene.anims.remove(ak); scene.anims.create({key: ak, frames: scene.anims.generateFrameNumbers('ch_' + id, {start: a, end: b}), frameRate: rates[key.split('_')[0]] || 10, repeat: key.startsWith('atk') ? 0 : -1}); }
+    if (D.hero) { const m = chSheet(scene, 'chM_' + id, D, menuAnims(D), 2);
+      for (const [key, [a, b]] of Object.entries(m)) { const ak = id + '_M' + key; if (scene.anims.exists(ak)) scene.anims.remove(ak); scene.anims.create({key: ak, frames: scene.anims.generateFrameNumbers('chM_' + id, {start: a, end: b}), frameRate: rates[key.split('_')[0]] || 10, repeat: key.startsWith('atk') ? 0 : -1}); } }
+    GEAR = null;
+  }
+}

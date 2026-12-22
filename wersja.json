@@ -1,0 +1,564 @@
+{
+"v": 37,
+"shell": 2,
+"opis": "Gra sama pobiera nowe wersje.",
+"files": {
+"fonts/cinzel-decorative-latin-900-normal.woff2": [
+"30318b42fd7fdb8436bdf2e4a10c90e8064f911e303a481196c1772a381c53e0",
+14568
+],
+"fonts/cinzel-decorative-latin-ext-900-normal.woff2": [
+"6ab3c105161fbae7bc7db01e1861e2a330a96d12ec4d1e1959f0aaddf3db0e52",
+8064
+],
+"fonts/cinzel-latin-700-normal.woff2": [
+"8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263",
+15184
+],
+"fonts/cinzel-latin-900-normal.woff2": [
+"87128561fd042f0283e7b852af5d074154779eff37b9ad8600b331ad0ce4a6b7",
+14804
+],
+"fonts/cinzel-latin-ext-700-normal.woff2": [
+"55b110958b9b614a410cf607c12b1ff2990fa3e5bd0bfacf17e5fd7dce681562",
+8256
+],
+"fonts/cinzel-latin-ext-900-normal.woff2": [
+"96cdb80df96f798e6708ac565112de97adb3b187d94cad8938073f1e249642e0",
+8056
+],
+"index.html": [
+"37f3e107602ac5c38df13fed3215a84613197f48e56bb1b9f019d724b393f011",
+6443
+],
+"lib/peerjs.min.js": [
+"ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
+92865
+],
+"lib/phaser.min.js": [
+"e92ddef111ba42e92d316979c732311757093688ea1810591cb7aa2858eba7a7",
+1196122
+],
+"lib/three.min.js": [
+"5ed5ceb8994bed1e9aa5f43fecef321a01f418680df68fb93aaf679b95569060",
+752427
+],
+"src/art.js": [
+"ad44fe6ed8289791b69e07f620314dd717520bbf43ff3c32a9749fb6d5c1a22a",
+30388
+],
+"src/art2.js": [
+"77ed287067d95b5e61ba49cd35b174bbbd16ec64a80f69a6d93c22581c0db745",
+26984
+],
+"src/art3.js": [
+"c0e5f923304972b86a69411c41aecd85f6a2762537aa8eff743fae8dce1471ce",
+12304
+],
+"src/art4.js": [
+"6a6dd3c1df5c5a496873543b2b26d98dc93929974acf55d0c1b70c6531b629c7",
+5715
+],
+"src/arts.js": [
+"847b3f84f7a369d1cb97c133003bd533de9dd56b255c303ef6430fb7bc149f19",
+21383
+],
+"src/audio.js": [
+"ec9db862b9aaa9f5d64c59e133c9628845d40d10eef865a4f3301061813e7044",
+787835
+],
+"src/audio2.js": [
+"0e333171270d5c5ab30b8903a49d5e333fcd93f5152044301c4f5d0942e2193d",
+136699
+],
+"src/audio3.js": [
+"bbd19ad91faa66dd1d3d7be7bf9eaf8f90fd3f0b6ec597fc1bcdc929608e641b",
+314449
+],
+"src/audio4.js": [
+"7a5ddfcf77c427cc6d87f95dcbc650bcfeb26fe7bdb709d3be54d49a43219377",
+270865
+],
+"src/audio5.js": [
+"549e388dd58673e9f7db7a31f9ddb9399d7ab003a002081af9e5aecfc0579987",
+468870
+],
+"src/audio6.js": [
+"c353f0f0fc545ef76ad487918343ac6c0bfa5506000258f6dc09f40ba1ba1f7c",
+870618
+],
+"src/back.js": [
+"ad0d63e5dbbad7a79588e0d0e72d23047b9698c8cba117319e14477374fd0767",
+5949
+],
+"src/balance.js": [
+"cebd091f22d19840d0d376c181cc76afbcbf2ab5f3a579629ab710af30a36c60",
+2953
+],
+"src/biome_art.js": [
+"ea2aa02e4ff72c39685ebf99902243d57e6f40ac00acd70a494e5ce830d2039f",
+277517
+],
+"src/biome_items_art.js": [
+"c1c0a59b787beec21fb9efa006f5c54cd2aac0dec04c0f611662caa30f004ad9",
+2945313
+],
+"src/biomes.js": [
+"a41b3633b2de47837380ef8ddeecc77548feb339df405e18a9b36165cb5d4d8c",
+24664
+],
+"src/biomes2.js": [
+"a2e6beea5704b434fd530d0664e3f84f446602177e541317d29c581037a3b6fe",
+35088
+],
+"src/bosses3.js": [
+"bda3680880118b62054d688aa3edf77d7f8c3699daddb09058e9152ba15408e3",
+22491
+],
+"src/buffs.js": [
+"8ebd592414bdb4001322cbc54ae5c093476dad6218f428dde3b69dde3d2f7917",
+8852
+],
+"src/cards.js": [
+"53514531a8a7ecb82011ec51c9d23008a5b8d3726a6bf09fb4934723c50dc117",
+9727
+],
+"src/cards_art.js": [
+"c59c1e393fda6d6cdb79a7c4687c356d069f9e721a3c865cc688a5a0d9bedeb8",
+242637
+],
+"src/chars.js": [
+"d23e247243147bde702c81d96597047fedbe74dfcd166c7cf717a5cdab3f5a29",
+15310
+],
+"src/chars_art.js": [
+"f5539c08e9fa613c32935887eec1f88af5f80b69368ad6f46eb192945bf44c20",
+47896
+],
+"src/chars_mobs.js": [
+"dfaa85e4a8a8b4e10cfbb1b3a0f2f05daa957f139c4271604e7262daba8724f5",
+13854
+],
+"src/classtree.js": [
+"b94f0b7ad1f07ccaf1bfe26c8b7e6fe0790caabe8d3088eff767f21a5bcc1661",
+16560
+],
+"src/coop.js": [
+"863bff32583b2e1f687fe16177c5a47914aa9ebc8473c1b428361ec90a97665a",
+47798
+],
+"src/coop_ui.js": [
+"25529af213f8dbcc0b00741a50bec2d8cf5ac584c3be3db54647989570cca9c2",
+14983
+],
+"src/craft.js": [
+"39e7e34ad9615ba4e5c548fe535dbdda538b39143acaa1f68144e0529e3c6b7b",
+13617
+],
+"src/craft_art.js": [
+"99faa866ed28202b73cc198e3bae54cf9bdb2bcaac8bf4d4d001763474006a61",
+39427
+],
+"src/cursor.js": [
+"e37b1011036bec6a074a5df52e98bfde0a0792bfb7a09c1a1d5e37b223fe3ffe",
+5518
+],
+"src/cursor_art.js": [
+"dff3572a281d7687d42fe523e066b0402431dab6f51ccdc48e0b1156c600cce6",
+134075
+],
+"src/data.js": [
+"b897ed304258ba237a3f9fc0d8b0193ef33c7b7c9ae3f3adf5486be90c2b5707",
+6996
+],
+"src/dropit.js": [
+"9b873bab8b4d6dde5f2d610ccec8a21d9509a14020a92f798408107e2a897e9a",
+4539
+],
+"src/dungeon.js": [
+"9fd85dc0577519c7bdce71166a12a1eaf22e1977eb940d65652a362c8acbe37c",
+14330
+],
+"src/economy.js": [
+"ddf1d1aef3e9124cc8016c7e6750e41dbfa7c45da7420f12414b555633ffc5df",
+8395
+],
+"src/entities.js": [
+"1202ada0b06e35497b3b39679ed7000591711045ad00ecde95f982e8ece848ee",
+47511
+],
+"src/features.js": [
+"479285bc3e060cef2ed07fc9666d980c5969b0dfe9ef74324730199ad3b43449",
+20120
+],
+"src/feel.js": [
+"fa87790507e4238e3c5df2c8a4018ae718c0478f78ab31e45770ede5e147c6c0",
+3732
+],
+"src/fx2.js": [
+"b1cce6f9f174b345d719243dfc2dbabccfe87deca2387d6b0ca880bb44287b83",
+14466
+],
+"src/game.js": [
+"f7f5dc59fc2712b63874ccf42030bfa99b2b4946daa2b2534f2a8f48502d9892",
+45005
+],
+"src/gear.js": [
+"f448639ef2024f41493561a4f4d3a47772045fc1d79b05b56d17cae16b02554d",
+8001
+],
+"src/gfx.js": [
+"1921096755e69ecbdaad785a8a2c884a3b5e09629ea66bfe5a7fbc04824e08fa",
+5913
+],
+"src/healer.js": [
+"7dbe426c58268c598f66ce4d0f22be355911ad0a634b93a20fb5473b031e7bdf",
+11318
+],
+"src/hero3d.js": [
+"41b6355fc53e8e0eccc5096ef05ce1a5aaa3902043fba7680d0b860c06376b04",
+7417
+],
+"src/hero3d_glb.js": [
+"255b5532510c1b6fe3b07f49423adb3907299c47874b13c26518ea53d3e7e0db",
+26098213
+],
+"src/hud2.js": [
+"bb2044e0a2c43fceeb63580c4bc616bb05ed102d9ed0d1406e7f0c7d1f7e2a7e",
+10819
+],
+"src/intro.js": [
+"18d99dc8ffe93ed7188800f926f21ff453a9d2765f2055501e2c0d4698a08a5e",
+3130
+],
+"src/inv_art.js": [
+"604b9a4b97f98dce76ebc5d679e159b4fbf9090c8f984a08ea742030a2d8168a",
+1097303
+],
+"src/invui.js": [
+"1414ffbed5a8ef9a14102ce99378fbd0317d4967692153bb3be711944cafcd42",
+36952
+],
+"src/items.js": [
+"f469e0e65355268ba5171b89ace8f85a95a7ff9274292b0b18cca9c270b42f2a",
+15706
+],
+"src/items_art.js": [
+"bba253e786f96977f421376eb1fb4654c4202a406836c1d325689eea244eec16",
+766784
+],
+"src/items_biome.js": [
+"0b070944c83da0f6e4681477f9a07e8f39cd8ba0e6f84424ce8105515cbf35d2",
+15673
+],
+"src/items_biome2.js": [
+"6a103e686e294b2925c2ba6477885ca2f382be43202f9405c99623e04fe8fdc0",
+10926
+],
+"src/items_biome3.js": [
+"f074059d0cc4d6f30b6947853728f36d4c0dd97688b3055390dad32a75af88be",
+13850
+],
+"src/items_fx.js": [
+"fefa7df44cbd7e0cf8cefbce4d8c8eb0e4b8ce9adb7c72a2820e160c639a7da0",
+9404
+],
+"src/landquest.js": [
+"8a554b94c8a369f9a07303844bb1886b338cdb0b4f2f01366c69cc6b9b1a0a09",
+14730
+],
+"src/lands3.js": [
+"42425e1c10412c9cd7b7ad01f24d92b8ea4c42f3fb9e79ffe223d898c12f94c3",
+42232
+],
+"src/leg_style.js": [
+"8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
+1377
+],
+"src/level.js": [
+"b2a34059141390e6acd8898042f6598f53f624d4514a22456efcd4ff81ef9a04",
+23101
+],
+"src/lobby.js": [
+"b23334f854293360b28709282663ab527223c4c0ebf6b3b81ae3fd840a616a21",
+28622
+],
+"src/main.js": [
+"be9d1b1f629d2a8baad918ff573e98255d796ca0580dd9d4f4ce76e2ae7347ea",
+2420
+],
+"src/menu.js": [
+"f5325a45fd95ff0ba03e66294442ba6da6223ffcf55e03df7a0ece5d04b3b16b",
+36446
+],
+"src/menu2.js": [
+"e527dd2dc400f52e2c974647330777dce0f398f02a8c283bdd6e13328d5787a6",
+25300
+],
+"src/menu_art.js": [
+"3e0b23e2eb648d0d3800ef2568b23b893a2eb1ee41c78b8eb0da6b6ae1228f65",
+467175
+],
+"src/mob_art.js": [
+"c36678f76ed0501aeb7febd926df2681c425ef27fc537a7996097b419d964c00",
+21916457
+],
+"src/mobs3d.js": [
+"de9c29bf717307b5b5c42ee1b80c22a8f9d78c57bbf1274442263fd05293ca97",
+27151
+],
+"src/monsters.js": [
+"ff74f5634997b496eb39a6e0082ff31a05ea64a61d93b626634bee38bcae21e8",
+37340
+],
+"src/music/mus_boss.js": [
+"5d8879a10bfb1b02107fc42b319d2f25ea388e1c755b6ae9ed4c2a3f77011720",
+802191
+],
+"src/music/mus_boss2.js": [
+"20316cb794ddabc1adef2112b081d1a1ec5d11b617058e41dc3048d8e7e39682",
+845612
+],
+"src/music/mus_death.js": [
+"02790d218b888c95593389ffa5d767124df998d2587485c19cd0223972a3874c",
+347880
+],
+"src/music/mus_l0.js": [
+"9d771f30f1dbb31189880e3a75379f6daaf7c465e42e1f68cf6f34e8dd83747d",
+1311437
+],
+"src/music/mus_l1.js": [
+"1e62dfba2e9998d4b37e40d2d136feb3a2ca52775afef3e361c732087a133c83",
+1196169
+],
+"src/music/mus_l10.js": [
+"332e9bc86e16ff09b04370b9c354db897d6130c4ff4904ea6926bf060fe26f2a",
+1041342
+],
+"src/music/mus_l11.js": [
+"ffa3e94f8cdf8a86635b8b96b8cbad43a7b34af9acf6fe3a1516950cce2372c3",
+1009602
+],
+"src/music/mus_l12.js": [
+"b9274f0305e38ea1eb2e727e8d5e81856fb2fa2224df379c72190e6e2fe48e27",
+702646
+],
+"src/music/mus_l13.js": [
+"70db2a61d89748b86b1590205de7b58e635c5143fb39a74f8c4d47ba254fbd5b",
+1135806
+],
+"src/music/mus_l14.js": [
+"dc69164cd6d69e089c1d74859d1cf65b3041013c37eb50fcb1239725c58e90af",
+1052406
+],
+"src/music/mus_l15.js": [
+"198ba55de0910274ae2344331cfa3b3f2257d34c84d8194938e3f65adaa4f92c",
+784186
+],
+"src/music/mus_l16.js": [
+"bc2b1151785cc267e699d17270a8d98e0287b62a74a66d90cbec5d5e32af8157",
+1108430
+],
+"src/music/mus_l17.js": [
+"246f2175378e001c51f03112e93e3a2891dc408afe0b3b342a14df84a39a646f",
+1162990
+],
+"src/music/mus_l2.js": [
+"aa37b25418fef99c2e21068d91ba71c58b03c761f41da31c469531ef5075b61a",
+1135013
+],
+"src/music/mus_l3.js": [
+"5290739b0698a014d7321e4151b16178d0a024a3d2e4cc5e1d56eeb2d3b0c92d",
+1016481
+],
+"src/music/mus_l4.js": [
+"00a800fc34076c212e55f106d8193b0e56c1e6ebb3eec619cf9871099dca98c5",
+1072133
+],
+"src/music/mus_l5.js": [
+"ffd6063e88613731041f7749ba1747e016bd60be8d4bc6a8e3f18b093928bcbb",
+1101997
+],
+"src/music/mus_l6.js": [
+"ccb07a482fc045dab6b56ec5011cda51842880924a68dde93500b7eaf3171d49",
+1126045
+],
+"src/music/mus_l7.js": [
+"f248a2c74a21a65dd1b8d8e6a0b7bbb31f7b8c8b00809f5eff49b07c7e249b7f",
+1120905
+],
+"src/music/mus_l8.js": [
+"eaa2e1cb2b46b22172dde6c192b58aab0154b9a2739ed6356534fe81e9a5219f",
+1013365
+],
+"src/music/mus_l9.js": [
+"af2c43cce58b8f4555516847c43bccf4e2d9ccf92028b6a03f96a1d502c8f6ff",
+1090093
+],
+"src/music/mus_menu.js": [
+"d14fe5bd7c71c256c4ad136b0b3624b519b1c97f7e079be591914cad200e657e",
+1128587
+],
+"src/music/mus_town.js": [
+"686b3888bededb3b840ab434212503b4298ad28a3b722e51214341d48631205f",
+917223
+],
+"src/music/mus_wb.js": [
+"f23503bd8b281248642d6f825819e0576166d054e984839942ae9b3e3dc6780e",
+1406453
+],
+"src/net.js": [
+"f44debde1128917b3a866a34c955aa31cd224d912ad0548d863535f84cab5712",
+10428
+],
+"src/npc.js": [
+"fdbfe4264c3bb04b0ae1966a2292dcf558c2b9c0c3c2c130fe55b730f0814b15",
+6976
+],
+"src/npc_art.js": [
+"74bef9057d2878b6f16a9a23a2f991be382772fd4aa675866a70cbd35b18d37c",
+799807
+],
+"src/options.js": [
+"a2a7fb5aa3fccc65c2fc8ecd8a6a005bf6202f5f03804048ec3c8b29896ceb47",
+13162
+],
+"src/prop_art.js": [
+"88741755300d567e6d110c490e0e51fecc55c7e670354f27b7293492477a9196",
+517749
+],
+"src/quest_art.js": [
+"5fb169c014a964d5c8640f3be6f3809b165bdc3a8f78374a2663f0a69d28916c",
+296551
+],
+"src/quests.js": [
+"29132fa371af8f6635c6117d57b324967e225324c52f262762d04b46b0118a47",
+4212
+],
+"src/quests2.js": [
+"26daa603c191d8e00a7161c2dfc090dfd0aa546aa3f0575a6b378dbaaef84cc8",
+15103
+],
+"src/r3dgl.js": [
+"94c0880bcd4a9966e03f0c09499472c5b0224e89278dd52735a952f813a5cb74",
+14840
+],
+"src/relicbar.js": [
+"5312285ee8603797d6540dd6d3d9a080d23308eca8debd270859e2f009f5f828",
+5266
+],
+"src/report.js": [
+"340c595cf337f1cb13e99c3575a8befed340cbad3b9da2d79f00694e510f567e",
+8979
+],
+"src/runsave.js": [
+"4cdb236e0ab3004466e32c5df173f08b4837cbe308a38497078e26b9ae4214a3",
+5178
+],
+"src/seal.js": [
+"181c6e392db609882f57c735d5318d0a9463130c4472d7083c919771630fc6d6",
+6143
+],
+"src/seals.js": [
+"6b15c39ab24dbdc253e9b5a07ddc4394a51434bb10b7e5067e675b8d7791f9e2",
+32944
+],
+"src/sound.js": [
+"f8d8c5756e56d4bf4e190c4bcd047b260d0f725512621dcc131f20cadda11372",
+7078
+],
+"src/team.js": [
+"d4a8c96c11282c4d4840b021109f09296a280de864d2b1a3ce6689743c831c31",
+25397
+],
+"src/tex.js": [
+"66c08ce2b261c69373af686a1fab1bda1b017fd1a825b8e6636968d580e8a0e0",
+25012
+],
+"src/title.js": [
+"99ae261f7c3aa5575740164b6d948a8a3c40e4ea65b05b4c8e5246913222c5c4",
+7280
+],
+"src/title_art.js": [
+"284ae4ce3b691c81bd4aac914a5698151beac892a9a0f5f31680df3e7add2850",
+454091
+],
+"src/town.js": [
+"63199d59b3024d7102ed0a59b77252a5173e6732eecf46e99097515cc55b56c7",
+15382
+],
+"src/trap_art.js": [
+"de340cf0ef8b0728fc38bc87e58fee42fe64d90ef70cda4737208d076fd0f35a",
+151194
+],
+"src/traps.js": [
+"d39f4916c21a53dc4d1e8ba799695c2c096860f552a5db2582c43a568ed86d77",
+18309
+],
+"src/tree.js": [
+"548d4d12cc8ecace8539191962852157597241d2d3ee50b3be9df58677a7c6b5",
+13526
+],
+"src/tree2.js": [
+"32bc3fe734de0383dc47456ef4c78699ff805fcf25275106461316a20dab3a0a",
+36545
+],
+"src/tree3.js": [
+"674496fa2b9b452d3c7b557cce87998d296453055c346a05bd8b59d96c5d3916",
+37604
+],
+"src/tree3_art.js": [
+"4c1fbc4a47fa06094262239783e382be29036bcf64faa6ab6eb7f9858c6a56ff",
+289820
+],
+"src/tree_art.js": [
+"27ec8f962c6785ea43ac727043fcc51d1b640bf62889ddba84c2430faf5a177f",
+619412
+],
+"src/turn.js": [
+"9e0e1ff87f6e5806edcb00493684a9977ec1980ace60d0e5e90079401bc25e95",
+8802
+],
+"src/ui.js": [
+"20bb44531ed454bad4e52d088a9156434378ea8496800c7518aaef555fcca0e1",
+31937
+],
+"src/ui_art.js": [
+"bcaa0f034a7f13321fe3616867194ae454b6a4d78d2e292dd30b8a711f4bf4b1",
+112885
+],
+"src/update.js": [
+"870a52b1148eacaca3964d5a883047d39bc56c4e87f097a60dd1b570e8b9367a",
+2606
+],
+"src/util.js": [
+"11f1000fbc134dc51be3c37108c6f144a3df29c1a468efa4368b5a20877d8249",
+1645
+],
+"src/wboss.js": [
+"712168462e76e8a55209797ac22b318fa9597c7dc1ea1f6ed460b5aa4b0c7e61",
+52607
+],
+"src/wboss_art.js": [
+"3c28e545af0540be2822e4db75f8a19cf952c21545293961bd6792be34b6a8e5",
+4021478
+],
+"src/wfx.js": [
+"bf1d61d645b6d0217a95976b35596058b3a3d8c2fa47b4d0c761a5674210820e",
+23417
+],
+"src/world_items.js": [
+"7a755ba33aab7ef3e8a341a2b9d71bf899628708bd115d9c872700cecace6540",
+15426
+],
+"src/zoom.js": [
+"fbfb7e3e30b8788c14aa917671a044e227b3b05e1afb5372002f20527b5bec27",
+1053
+],
+"video/intro.webm": [
+"dc1a1ca340462b106d7b65e460541629cbc48ae8c7c7a797b332d8c51846720e",
+19924034
+]
+},
+"url": "https://github.com/mineczek82/mrokhelm/releases/latest"
+}
