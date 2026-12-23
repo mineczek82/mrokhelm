@@ -1,0 +1,118 @@
+// ===== Poziomy, doświadczenie i drzewko pasywne (w stylu Path of Exile) =====
+const XP_OF = {slime: 4, bat: 3, skeleton: 6, archer: 6, boss: 80, boss2: 150, boss3: 260};
+const xpNeed = l => Math.round((40 + l * 26 + l * l * 3) * (1 + Math.max(0, l - 8) * .05 + Math.max(0, l - 20) * .05)); // od 9. poziomu próg rośnie coraz szybciej
+const BR = {S: {name: 'SIŁA', col: 0xff5a4a, css: '#ff7a6a', ang: -150}, Z: {name: 'ZRĘCZNOŚĆ', col: 0x5aff8a, css: '#7aff9a', ang: -30}, I: {name: 'INTELEKT', col: 0x5aa8ff, css: '#8ac0ff', ang: 90}};
+const ST = { // efekty statystyk
+  hp: (p, v) => { p.maxHp += v; p.hp += v; }, dmg: (p, v) => p.dmgMult *= 1 + v, as: (p, v) => p.atkMult *= 1 - v, crit: (p, v) => p.crit += v, spd: (p, v) => p.speed *= 1 + v,
+  cd: (p, v) => p.cdMult *= 1 - v, leech: (p, v) => p.leech += v, gold: (p, v) => p.goldMult *= 1 + v, armor: (p, v) => p.armor = Math.min(.6, (p.armor || 0) + v), regen: (p, v) => p.regen = (p.regen || 0) + v,
+  pot: (p, v) => p.potions += v, hpPct: (p, v) => { const d = Math.round(p.maxHp * v); p.maxHp += d; p.hp = Math.min(p.hp + Math.max(d, 0), p.maxHp); },
+};
+const DESC = {hp: v => `+${v} maks. życia`, dmg: v => `+${Math.round(v * 100)}% obrażeń`, as: v => `+${Math.round(v * 100)}% szybkości ataku`, crit: v => `+${Math.round(v * 100)}% szansy na krytyk`, spd: v => `+${Math.round(v * 100)}% szybkości ruchu`,
+  cd: v => `${v > 0 ? '-' : '+'}${Math.round(Math.abs(v) * 100)}% czasu odnowienia`, leech: v => `+${v} życia za każde zabójstwo`, gold: v => `+${Math.round(v * 100)}% złota`, armor: v => `${v > 0 ? '+' : ''}${Math.round(v * 100)}% pancerza`, regen: v => `+${v} życia na sekundę`,
+  pot: v => `+${v} mikstura`, hpPct: v => `${v > 0 ? '+' : ''}${Math.round(v * 100)}% maks. życia`};
+const TREE = (() => { // generowane: 3 gałęzie, rozwidlenia, mosty między gałęziami
+  const N = {c: {id: 'c', x: 0, y: 0, t: 'start', fx: [], links: []}}, link = (a, b) => { N[a].links.push(b); N[b].links.push(a); };
+  const SM = {S: [['hp', 8], ['dmg', .04], ['hp', 8], ['armor', .02]], Z: [['spd', .03], ['as', .04], ['crit', .02], ['as', .03]], I: [['cd', .04], ['leech', 1], ['gold', .06], ['regen', .4]]};
+  const NOT = {S: [['Krew Wojownika', [['hp', 25], ['regen', .8]]], ['Ciężka Ręka', [['dmg', .12]]], ['Żelazna Skóra', [['armor', .08], ['hp', 10]]]],
+    Z: [['Taniec Ostrzy', [['as', .1], ['crit', .03]]], ['Wiatr Pustkowi', [['spd', .08], ['cd', .04]]], ['Oko Sokoła', [['crit', .08]]]],
+    I: [['Mędrzec', [['cd', .12]]], ['Pijawka', [['leech', 3], ['regen', .5]]], ['Chciwość', [['gold', .25], ['pot', 1]]]]};
+  const KEY = {S: ['Furia Berserka', [['dmg', .3], ['hpPct', -.2]], 'Potężne ciosy kosztem zdrowia'], Z: ['Szał Cienia', [['crit', .15], ['as', .1], ['armor', -.1]], 'Zabójcza precyzja, cieńszy pancerz'], I: ['Pakt Krwi', [['cd', .25], ['leech', 4], ['hpPct', -.1]], 'Moc otchłani za cenę życia']};
+  const pol = (br, r, d) => { const a = (BR[br].ang * Math.PI / 180) + d; return [Math.cos(a) * r, Math.sin(a) * r]; };
+  for (const br of 'SZI') {
+    let si = 0; const sm = () => SM[br][si++ % 4];
+    const add = (id, r, d, t, fx, name) => { const [x, y] = pol(br, r, d); N[id] = {id, br, x, y, t, fx, name, links: []}; return id; };
+    add(br + 'b1', 64, 0, 's', [sm()]); add(br + 'b2', 112, 0, 's', [sm()]); add(br + 'A', 162, 0, 'n', NOT[br][0][1], NOT[br][0][0]);
+    link('c', br + 'b1'); link(br + 'b1', br + 'b2'); link(br + 'b2', br + 'A');
+    for (const [side, sg] of [['L', -1], ['R', 1]]) {
+      add(br + side + '1', 205, sg * .2, 's', [sm()]); add(br + side + '2', 245, sg * .3, 's', [sm()]); add(br + side + '3', 280, sg * .36, 's', [sm()]);
+      const ni = side === 'L' ? 1 : 2; add(br + side + 'N', 318, sg * .4, 'n', NOT[br][ni][1], NOT[br][ni][0]);
+      link(br + 'A', br + side + '1'); link(br + side + '1', br + side + '2'); link(br + side + '2', br + side + '3'); link(br + side + '3', br + side + 'N');
+    }
+    add(br + 'k1', 222, 0, 's', [sm()]); add(br + 'k2', 272, 0, 's', [sm()]); add(br + 'K', 330, 0, 'k', KEY[br][1], KEY[br][0]); N[br + 'K'].note = KEY[br][2];
+    link(br + 'A', br + 'k1'); link(br + 'k1', br + 'k2'); link(br + 'k2', br + 'K');
+  }
+  // mosty: prawa strona gałęzi z lewą stroną następnej (po okręgu)
+  [['S', 'Z'], ['Z', 'I'], ['I', 'S']].forEach(([a, b], i) => {
+    const a0 = BR[a].ang * Math.PI / 180 + .3, a1 = (BR[b].ang + (b === 'S' ? 360 : 0)) * Math.PI / 180 - .3, r = 245;
+    let prev = a + 'R2'; for (let k = 1; k <= 3; k++) { const an = a0 + (a1 - a0) * k / 4, id = 'M' + i + k; N[id] = {id, br: k < 2 ? a : k > 2 ? b : null, x: Math.cos(an) * r, y: Math.sin(an) * r, t: 's', fx: [k === 2 ? ['hp', 5] : SM[k < 2 ? a : b][k]], links: []}; link(prev, id); prev = id; }
+    link(prev, b + 'L2');
+  });
+  for (const n of Object.values(N)) n.desc = n.t === 'start' ? 'Początek drogi' : n.fx.map(([k, v]) => DESC[k](v)).join('\n');
+  return N;
+})();
+Object.assign(GameScene.prototype, {
+  gainXP(e) {
+    const p = this.player, x = Math.round((XP_OF[e.kind] || 4) * (e.elite ? 3 : 1) * (1 + this.floor * .08));
+    p.xp += x; let up = 0; while (p.xp >= xpNeed(p.lvl)) { p.xp -= xpNeed(p.lvl); p.lvl++; p.sp++; up++; }
+    if (up) this.levelUp();
+  },
+  levelUp() {
+    const p = this.player; p.heal(Math.round(p.maxHp * .25)); SFX.play('levelup'); SFX.voice(p.cls, 'skill', 0);
+    this.fx.flashLight(p.x, p.y - 30, 0xffe27a, 380, 900); this.fx.shock(p.x, p.y, 120, 0xffe27a);
+    const beam = this.add.image(p.x, p.y, 'glow').setBlendMode('ADD').setTint(0xffd060).setOrigin(.5, 1).setScale(.8, 5).setDepth(p.y + 200).setAlpha(.9);
+    this.tweens.add({targets: beam, scaleX: .1, alpha: 0, duration: 1100, onComplete: () => beam.destroy()});
+    for (let i = 0; i < 26; i++) this.fx.sparks.emitParticleAt(p.x + (Math.random() - .5) * 50, p.y - Math.random() * 90, 1);
+    this.events.emit('levelup', p.lvl);
+  },
+});
+Object.assign(UIScene.prototype, {
+  toggleTree() {
+    const G = this.G; if (G.dead || G.won || this.optOpen) return;
+    if (this.treeO) { this.treeO.destroy(); this.treeO = null; G.paused = false; this.tweens.killTweensOf(this.treeAnim || {}); return; }
+    if (G.paused) return; G.paused = true; SFX.play('magic');
+    const W = VIEW_W, H = VIEW_H, CX = W / 2, CY = 330, K = .84, p = G.player, o = this.treeO = this.add.container(0, 0).setDepth(90000);
+    if (!this.textures.exists('treebg')) cv(this, 'treebg', 640, 360, c => { const g = c.createRadialGradient(320, 176, 10, 320, 176, 380); g.addColorStop(0, '#1c1428'); g.addColorStop(.5, '#0c0812'); g.addColorStop(1, '#030205'); c.fillStyle = g; c.fillRect(0, 0, 640, 360);
+      c.strokeStyle = 'rgba(216,168,74,.10)'; c.lineWidth = 1; for (const r of [32, 81, 125, 160]) { c.beginPath(); c.arc(320, 176, r, 0, 7); c.stroke(); }
+      for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(255,240,210,${Math.random() * .5})`; c.fillRect(Math.random() * 640, Math.random() * 360, Math.random() < .1 ? 2 : 1, 1); } });
+    o.add(this.add.image(0, 0, 'treebg').setOrigin(0).setDisplaySize(W, H).setInteractive());
+    const stars = this.add.particles(0, 0, 'dot', {x: {min: 0, max: W}, y: {min: 0, max: H}, lifespan: 2600, alpha: {start: .7, end: 0}, scale: {min: .08, max: .25}, frequency: 70, blendMode: 'ADD', tint: 0xffe8c0}); o.add(stars);
+    for (const [br, lx, ly] of [['S', 250, 300], ['Z', 1030, 300], ['I', 330, 610]]) o.add(txt(this, lx, ly, BR[br].name, 24, BR[br].css, FONT).setOrigin(.5).setAlpha(.8));
+    const lines = this.add.graphics(), glowL = this.add.graphics().setBlendMode('ADD'); o.add([lines, glowL]);
+    const pos = n => [CX + n.x * K, CY + n.y * K], has = id => p.tree.includes(id);
+    const avail = id => !has(id) && TREE[id].links.some(has);
+    const nodes = {};
+    const drawLines = () => { lines.clear(); glowL.clear(); const done = new Set();
+      for (const n of Object.values(TREE)) for (const l of n.links) { const key = [n.id, l].sort().join(); if (done.has(key)) continue; done.add(key);
+        const [x1, y1] = pos(n), [x2, y2] = pos(TREE[l]), both = has(n.id) && has(l), one = has(n.id) || has(l);
+        lines.lineStyle(both ? 5 : 4, both ? 0x8a5a1a : 0x2a2030, 1).lineBetween(x1, y1, x2, y2); lines.lineStyle(both ? 2 : 1.5, both ? 0xffd27a : one ? 0x6a5a48 : 0x3e3446, 1).lineBetween(x1, y1, x2, y2);
+        if (both) glowL.lineStyle(8, 0xffa040, .18).lineBetween(x1, y1, x2, y2); } };
+    for (const n of Object.values(TREE)) {
+      const [x, y] = pos(n), R = {start: 26, s: 9, n: 16, k: 23}[n.t], col = n.br ? BR[n.br].col : 0xd8a84a, g = this.add.graphics(), gl = this.add.image(x, y, 'glow').setBlendMode('ADD').setTint(col).setScale(R / 22).setAlpha(0);
+      const z = this.add.zone(x, y, R * 2 + 10, R * 2 + 10).setInteractive({useHandCursor: true}); nodes[n.id] = {n, g, gl, x, y, R, col}; o.add([gl, g, z]);
+      if (n.t === 'start') { const im = this.add.image(x, y - 2, 'ic_' + G.cls + '_a').setScale(.5); o.add(im); }
+      if (n.t === 'k') { const t = txt(this, x, y + (n.br === 'I' ? 38 : -38), n.name, 14, BR[n.br].css, FONT).setOrigin(.5); o.add(t); }
+      z.on('pointerover', () => this.treeTip(n, x, y)); z.on('pointerout', () => this.treeTip(null));
+      z.on('pointerdown', () => { if (!avail(n.id)) { SFX.play('click'); return; } if (p.sp <= 0) { SFX.play('hurt', .2, {vol: .5}); this.cameras.main.shake(100, .003); return; }
+        p.sp--; p.tree.push(n.id); for (const [k, v] of n.fx) ST[k](p, v); SFX.play(n.t === 's' ? 'coin' : 'perk'); if (n.t !== 's') SFX.play('holy', .1, {vol: .6});
+        const rg = this.add.image(x, y, 'ring').setBlendMode('ADD').setTint(col).setScale(R / 40); o.add(rg); this.tweens.add({targets: rg, scale: R / 10, alpha: 0, duration: 600, onComplete: () => rg.destroy()});
+        const sp = this.add.image(x, y, 'glow').setBlendMode('ADD').setTint(0xffffff).setScale(R / 8).setAlpha(.9); o.add(sp); this.tweens.add({targets: sp, scale: R / 30, alpha: 0, duration: 400, onComplete: () => sp.destroy()});
+        drawLines(); refresh(); this.treeTip(n, x, y); });
+    }
+    const flow = this.add.graphics().setBlendMode('ADD'); o.add(flow);
+    const ptsT = txt(this, CX, 34, '', 24, '#ffe9b0', FONT).setOrigin(.5); o.add(ptsT);
+    o.add(txt(this, CX, H - 22, 'Kliknij podświetlony węzeł, by go wykupić  •  T / Esc — zamknij', 14, '#a8946a', FONT_S).setOrigin(.5));
+    const tip = this.treeTipO = this.add.container(0, 0).setVisible(false); o.add(tip);
+    const refresh = () => { ptsT.setText('Drzewko rozwoju  •  Poziom ' + p.lvl + '  •  Punkty: ' + p.sp).setColor(p.sp > 0 ? '#ffe27a' : '#cdbb98');
+      for (const d of Object.values(nodes)) { const {n, g, x, y, R, col} = d, a = has(n.id), av = avail(n.id); g.clear();
+        if (n.t === 'k' || n.t === 'n' || n.t === 'start') { g.fillStyle(0x000000, .6).fillCircle(x, y + 2, R + 5); g.lineStyle(4, a ? 0xd8a84a : 0x4a3a2a, 1).strokeCircle(x, y, R + 3); g.lineStyle(1.5, a ? 0xfff0c0 : 0x6a5a48, 1).strokeCircle(x, y, R + 6); }
+        if (n.t === 'k') for (let i = 0; i < 8; i++) { const an = i * Math.PI / 4; g.fillStyle(a ? 0xffd27a : 0x5a4a38, 1).fillTriangle(x + Math.cos(an) * (R + 6), y + Math.sin(an) * (R + 6), x + Math.cos(an + .12) * (R + 13), y + Math.sin(an + .12) * (R + 13), x + Math.cos(an - .12) * (R + 13), y + Math.sin(an - .12) * (R + 13)); }
+        g.fillStyle(a ? col : 0x16101c, 1).fillCircle(x, y, R); if (a) { g.fillStyle(0xffffff, .45).fillCircle(x - R * .3, y - R * .3, R * .35); g.fillStyle(0x000000, .25).fillCircle(x + R * .2, y + R * .25, R * .5); }
+        g.lineStyle(n.t === 's' ? 2.5 : 3, a ? 0xfff2c0 : av ? col : 0x4a3e52, 1).strokeCircle(x, y, R);
+        if (n.t === 'n' && !a) { g.fillStyle(col, .35).fillCircle(x, y, R * .45); }
+        d.gl.setAlpha(a ? .55 : 0); d.av = av; } };
+    drawLines(); refresh();
+    this.treeAnim = {t: 0}; this.tweens.add({targets: this.treeAnim, t: 1, duration: 1400, repeat: -1, onUpdate: () => {
+      if (!this.treeO) return; const t = this.treeAnim.t; flow.clear();
+      for (const d of Object.values(nodes)) if (d.av && p.sp > 0) { d.gl.setAlpha(.25 + .25 * Math.sin(t * Math.PI * 2)).setScale(d.R / 22 * (1.2 + .2 * Math.sin(t * Math.PI * 2))); }
+      const done = new Set(); for (const id of p.tree) for (const l of TREE[id].links) if (has(l)) { const key = [id, l].sort().join(); if (done.has(key)) continue; done.add(key);
+        const [x1, y1] = pos(TREE[id]), [x2, y2] = pos(TREE[l]); for (const off of [0, .5]) { const f = (t + off + (x1 + y1) * .001) % 1; flow.fillStyle(0xffe8a0, .9 * Math.sin(f * Math.PI)).fillCircle(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f, 2.4); } } }});
+    o.setAlpha(0); this.tweens.add({targets: o, alpha: 1, duration: 220});
+  },
+  treeTip(n, x, y) {
+    const tip = this.treeTipO; if (!tip) return; tip.removeAll(true); if (!n) { tip.setVisible(false); return; }
+    const col = n.br ? BR[n.br].css : '#ffd88a', title = n.t === 'start' ? CLASSES[this.G.cls].name : n.name || (n.t === 's' ? 'Węzeł' : ''), lines = n.desc + (n.note ? '\n' + n.note : '');
+    const t1 = txt(this, 0, 0, title + (n.t === 'k' ? '  (kamień węgielny)' : n.t === 'n' ? '  (znaczący)' : ''), 17, col, FONT), t2 = txt(this, 0, 26, lines, 14, '#f0e6d4', FONT_S, {lineSpacing: 4});
+    const w = Math.max(t1.width, t2.width) + 28, h = 26 + t2.height + 22, g = this.add.graphics(); frameBox(g, -14, -12, w, h, 10, .96);
+    tip.add([g, t1, t2]); const tx = clamp(x + 24, 10, VIEW_W - w - 4), ty = clamp(y - h / 2, 60, VIEW_H - h - 40); tip.setPosition(tx + 14, ty + 12).setVisible(true);
+  },
+});

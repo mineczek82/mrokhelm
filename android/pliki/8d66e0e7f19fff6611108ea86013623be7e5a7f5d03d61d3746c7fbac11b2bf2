@@ -1,0 +1,19 @@
+// Barwy przedmiotów legendarnych: odcień, siła, nasycenie, jasność (wspólne dla postaci i ikon; czyta je też tools/r3d/icons.py)
+const LEG_STYLE = {
+  "gniew": {"h": 352, "a": 0.9, "sm": 0.9, "sa": 0.5, "lm": 0.9, "la": 0},
+  "korona": {"h": 95, "a": 0.8, "sm": 0.95, "sa": 0.35, "lm": 1, "la": 0},
+  "smok": {"h": 6, "a": 0.92, "sm": 0.9, "sa": 0.55, "lm": 0.82, "la": 0},
+  "rzeznik": {"h": 356, "a": 0.9, "sm": 0.8, "sa": 0.5, "lm": 0.72, "la": 0},
+  "wicher": {"h": 168, "a": 0.9, "sm": 0.8, "sa": 0.4, "lm": 1.08, "la": 0.02},
+  "feniks": {"h": 24, "a": 0.9, "sm": 0.9, "sa": 0.5, "lm": 1.02, "la": 0},
+  "chciwosc": {"h": 48, "a": 0.9, "sm": 1, "sa": 0.5, "lm": 1, "la": 0},
+  "burza": {"h": 208, "a": 0.9, "sm": 0.9, "sa": 0.4, "lm": 1, "la": 0},
+  "gwiazda": {"h": 226, "a": 0.9, "sm": 0.9, "sa": 0.45, "lm": 1, "la": 0.04},
+  "kiel": {"h": 286, "a": 0.92, "sm": 0.8, "sa": 0.4, "lm": 0.78, "la": 0},
+  "grom": {"h": 200, "a": 0.9, "sm": 0.9, "sa": 0.5, "lm": 0.96, "la": 0},
+  "szept": {"h": 150, "a": 0.9, "sm": 0.8, "sa": 0.35, "lm": 1.06, "la": 0.03},
+  "noc": {"h": 246, "a": 0.95, "sm": 0.8, "sa": 0.4, "lm": 0.62, "la": 0},
+  "arcymag": {"h": 318, "a": 0.9, "sm": 0.85, "sa": 0.35, "lm": 0.92, "la": 0},
+  "swit": {"h": 46, "a": 0.9, "sm": 0.9, "sa": 0.55, "lm": 1.06, "la": 0.03},
+  "kolba": {"h": 16, "a": 0.9, "sm": 1, "sa": 0.5, "lm": 1, "la": 0}
+};

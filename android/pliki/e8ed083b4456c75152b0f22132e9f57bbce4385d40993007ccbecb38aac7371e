@@ -1,0 +1,238 @@
+// ===== Ładowanie i menu główne: oświetlona krypta, bohaterowie na postumentach =====
+class BootScene extends Phaser.Scene {
+  constructor() { super('Boot'); }
+  preload() { initCursor(this.game); loadNpcArt(this); loadPropArt(this); loadQuestArt(this); loadTrapArt(this); this.load.image('it_atlas', ITEM_ATLAS); this.load.image('ti_atlas', TI_ATLAS); this.load.spritesheet('falcon', FALCON_IMG, {frameWidth: FALCON_W, frameHeight: FALCON_H}); for (const k of ['tr_bg2', 'tr_orn', 'tr_atlas']) this.load.image(k, TREE_ART[k]); this.load.image('ach_medal', MEDAL_IMG); for (const k in PET_ART) this.load.image('pet0_' + k, PET_ART[k].src); for (const k in EGG_ART) this.load.image(k, EGG_ART[k]); for (const k in CARD_ART) this.load.image(k, CARD_ART[k]); for (const k in CRAFT_ART) this.load.image(k, CRAFT_ART[k]); for (const k in MENU_ART) this.load.image(k, MENU_ART[k]); for (const k in UI_ART) this.load.image(k, UI_ART[k]); for (const k in BIOME_ART) this.load.image(k, BIOME_ART[k]); this.load.image('bit_atlas', BITEM_ATLAS); for (const k in INV_ART) this.load.image(k, INV_ART[k]); if (typeof TITLE_ART !== 'undefined') { this.load.image('title_bg', TITLE_ART.bg); for (const k in TITLE_ART.por) this.load.image('por_' + k, TITLE_ART.por[k]); } }
+  create() {
+    setCursorMode('arrow'); uiCam(this); const t = this.add.text(VIEW_W / 2, VIEW_H / 2, 'Ładowanie lochów…', {fontFamily: 'Georgia, serif', fontSize: '28px', color: '#e8c27a'}).setOrigin(.5);
+    this.time.delayedCall(30, () => Promise.all([r3dBoot().catch(() => {}), loadMobImgs()]).finally(() => { // modele 3D bohaterów muszą być gotowe przed wypaleniem arkuszy
+      makeItems(this); makeArt(this); makeArt2(this); makeArt3(this); makeFX2(this); makeChars(this); makeMobSheets(this); makeItemIcons(this); makeScrollIcon(this); makeNpcArt(this); makeSealArt(this); makeTreeTex(this); makeProps(this); applyPropArt(this); makeBiome2Art(this);
+      const fonts = ['900 40px "Cinzel Decorative"', '900 20px Cinzel', '700 20px Cinzel'];
+      Promise.all(fonts.map(f => document.fonts.load(f, 'ĄŁÓŻ'))).catch(() => {}).finally(() => { t.destroy(); window.BOOTED = true; if (window.onBooted) window.onBooted(); this.scene.start(window.START_SCENE || 'Menu', window.START_DATA || {}); });
+    }));
+  }
+}
+function menuHall() { // mała sala do tła menu
+  const W = 27, H = 13, grid = new Uint8Array(W * H);
+  for (let y = 3; y < 12; y++) for (let x = 1; x < W - 1; x++) grid[y * W + x] = 1;
+  const at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? 0 : grid[y * W + x];
+  return {W, H, grid, at, seed: 1717, theme: 0, carpets: [{x: 1, y: 8, w: W - 2, h: 2}], banners: [3, 9, 13, 17, 23].map((x, i) => ({x, y: 2, col: i % 3})), torches: [6, 11, 15, 20].map(x => ({x, y: 2})), props: [{x: 2, y: 3, kind: 'web'}, {x: 24, y: 3, kind: 'web', flip: true}, {x: 4, y: 10, kind: 'skull', s: 1}, {x: 22, y: 5, kind: 'bones', rot: 1}, {x: 2, y: 6, kind: 'rubble'}, {x: 24, y: 10, kind: 'rubble'}, {x: 7, y: 4, kind: 'crack', rot: .4}, {x: 20, y: 10, kind: 'crack', rot: 2}]};
+}
+class MenuScene extends Phaser.Scene {
+  constructor() { super('Menu'); }
+  init(d) { this.initPick = d && d.pick; }
+  create() {
+    setCursorMode('arrow');
+    this.starting = false; this.contO = null; this.delO = null; this.badges = []; this.vaultO = this.optO = this.nameO = this.quitO = null; this.named = false; this.abandonOk = false;
+    SFX.music('mus_menu');
+    const L = menuHall();
+    buildLevel(this, L);
+    this.lights.enable().setAmbientColor(0x3a3448);
+    const cam = uiCam(this); cam.setScroll(L.W * T / 2 + 40 - VIEW_W / 2, 6.2 * T - VIEW_H / 2); cam.setBackgroundColor('#05040a'); applyGrade(this, 'menu');
+    this.torches = L.torches.map(t => { const x = t.x * T + T / 2, y = t.y * T + T - 26;
+      return {x, y, fl: this.add.sprite(x, y + 4, 'flame_anim').setOrigin(.5, .92).setScale(.42, .4).setDepth(y + 60).play({key: 'flame_loop', startFrame: Math.floor(Math.random() * 12)}), fl2: this.add.sprite(x, y + 6, 'flame_anim').setOrigin(.5, .92).setScale(.7, .55).setDepth(y + 61).setBlendMode('ADD').setAlpha(.3).play({key: 'flame_loop', startFrame: Math.floor(Math.random() * 12)}), gl: this.add.image(x, y - 6, 'glow').setBlendMode('ADD').setTint(0xff9a3a).setAlpha(.35).setDepth(y + 59), li: this.lights.addLight(x, y + 30, 380, 0xff9040, 1.3), ph: Math.random() * 9}; });
+    for (const x of [2, 24]) this.add.image(x * T + T / 2, 5 * T + T - 4, 'pillar0').setOrigin(.5, PORG.pillar).setScale(.5).setDepth(5 * T + T).setPipeline('Light2D');
+    this.embers = this.add.particles(0, 0, 'dot', {emitting: false, lifespan: {min: 900, max: 1600}, speedY: {min: -70, max: -30}, speedX: {min: -14, max: 14}, scale: {start: .35, end: 0}, alpha: {start: 1, end: 0}, tint: [0xffc46a, 0xff8a2a], blendMode: 'ADD'}).setDepth(9000);
+    this.add.particles(0, 0, 'dot', {x: {min: 0, max: L.W * T}, y: {min: 3 * T, max: 12 * T}, lifespan: 6000, speedX: {min: -8, max: 8}, speedY: {min: -12, max: -3}, scale: .13, alpha: {onEmit: () => 0, onUpdate: (p, k, t) => Math.sin(t * Math.PI) * .55}, tint: 0xfff0d0, blendMode: 'ADD', frequency: 110}).setDepth(9500);
+    this.fogs = []; for (let i = 0; i < 10; i++) this.fogs.push(this.add.image(Math.random() * L.W * T, (8 + Math.random() * 4) * T, 'fogcloud').setScale(2 + Math.random(), 1.2).setAlpha(.45).setDepth(i % 2 ? -200 : 30000).setPipeline('Light2D'));
+    // ołtarz z bohaterem
+    const ax = 9 * T, ay = 8.6 * T; this.ax = ax; this.ay = ay;
+    this.beam = this.add.image(ax, ay - 200, 'glow').setBlendMode('ADD').setScale(1.6, 6).setAlpha(.3).setDepth(ay - 30);
+    this.altar = this.add.image(ax, ay + 30, 'pedestal').setScale(.95).setDepth(ay - 20).setPipeline('Light2D');
+    this.runes = this.add.image(ax, ay + 18, 'ring').setBlendMode('ADD').setScale(1.55, .38).setDepth(ay - 15);
+    this.runes2 = this.add.image(ax, ay + 18, 'ring').setBlendMode('ADD').setScale(1.15, .28).setAlpha(.6).setDepth(ay - 15);
+    this.aura = this.add.image(ax, ay - 80, 'glow').setBlendMode('ADD').setScale(3, 4).setAlpha(.3).setDepth(ay - 10);
+    this.spot = this.lights.addLight(ax, ay - 120, 360, 0xfff0d8, 1.5);
+    this.colLight = this.lights.addLight(ax, ay - 20, 260, 0xffffff, 1);
+    this.rise = this.add.particles(0, 0, 'dot', {x: {min: ax - 70, max: ax + 70}, y: ay + 10, lifespan: 1800, speedY: {min: -120, max: -50}, scale: {start: .4, end: 0}, alpha: {start: 1, end: 0}, blendMode: 'ADD', frequency: 45}).setDepth(ay + 5);
+    this.sparks = this.add.particles(0, 0, 'spark', {emitting: false, lifespan: 600, speed: {min: 120, max: 380}, scale: {start: 1, end: 0}, blendMode: 'ADD'}).setDepth(ay + 10);
+    this.hero = this.add.sprite(ax, ay, 'chM_berserker').setOrigin(.5, CHR.GY / CHR.FH).setScale(.92).setDepth(ay).setTint(0xfff0e0);
+    this.wpn = this.add.image(ax, ay, 'w_axe').setDepth(ay + 1).setPipeline('Light2D');
+    // tytuł, panel, medaliony
+    const title = txt(this, 430, 62, 'LOCHY OTCHŁANI', 64, '#ffe2a0', FONT_T, {strokeThickness: 10, padding: {x: 40, y: 40}}).setOrigin(.5).setScrollFactor(0).setDepth(60000); title.setShadow(0, 0, '#ff7a1a', 24, true, false);
+    this.tweens.add({targets: title, scale: 1.025, yoyo: true, repeat: -1, duration: 2400, ease: 'Sine.easeInOut'});
+    txt(this, 430, 112, 'Wybierz bohatera i zejdź tak głęboko, jak się odważysz', 17, '#d8c8b0', FONT_S).setOrigin(.5).setScrollFactor(0).setDepth(60000);
+    const ui = this.ui = this.add.container(0, 0).setScrollFactor(0).setDepth(60000);
+    const pg = this.add.graphics(); frameBox(pg, 780, 130, 476, 470, 20, .9); ui.add(pg);
+    this.pName = txt(this, 1018, 178, '', 40, '#fff', FONT_T).setOrigin(.5); this.pDesc = txt(this, 806, 216, '', 16, '#e8dcc8', FONT_S, {wordWrap: {width: 424}});
+    this.barG = this.add.graphics(); this.barLbl = ['Życie', 'Szybkość', 'Obrażenia'].map((n, j) => txt(this, 806, 268 + j * 26, n, 15, '#cbb89a', FONT_S));
+    this.abil = [0, 1, 2].map(j => { const y = 372 + j * 66; return {ic: this.add.image(836, y, 'ic_dash').setScale(.52), t1: txt(this, 876, y - 22, '', 16, '#ffd88a', FONT_S), t2: txt(this, 876, y, '', 14, '#d8ccb8', FONT_S, {wordWrap: {width: 350}})}; });
+    this.lock = txt(this, 1018, 540, '', 16, '#ff9a8a', FONT_S, {align: 'center', wordWrap: {width: 420}}).setOrigin(.5);
+    this.lockBar = this.add.graphics();
+    if (this.textures.exists('por_berserker')) { const px = 1196, py = 176, rg = this.add.graphics(); rg.fillStyle(0x07050a, 1).fillCircle(px, py, 40); rg.lineStyle(5, 0x3a2614, 1).strokeCircle(px, py, 41); rg.lineStyle(2.5, 0xe8b84a, 1).strokeCircle(px, py, 40);
+      this.pPorG = this.add.image(px, py, 'glow').setBlendMode('ADD').setScale(.9).setAlpha(.4); this.pPor = this.add.image(px, py, roundPor(this, 'por_berserker')).setScale(75 / 256);
+      ui.add([rg, this.pPorG, this.pPor]); }
+    ui.add([this.pName, this.pDesc, this.barG, ...this.barLbl, ...this.abil.flatMap(a => [a.ic, a.t1, a.t2]), this.lock, this.lockBar]);
+    const bx = 916, by = 556; this.btnG = this.add.graphics(); this.btnT = txt(this, bx, by, 'Do lochów ▶', 24, '#ffe9c0').setOrigin(.5);
+    this.drawBtn = h => { this.btnG.clear(); frameBox(this.btnG, bx - 120, by - 30, 240, 60, 16, .95); if (h) this.btnG.fillStyle(0xffd88a, .15).fillRoundedRect(bx - 116, by - 26, 232, 52, 12); };
+    const bz = this.add.zone(bx, by, 240, 60).setInteractive({useHandCursor: true}).setScrollFactor(0).setDepth(60001);
+    bz.on('pointerover', () => this.drawBtn(true)); bz.on('pointerout', () => this.drawBtn(false)); bz.on('pointerdown', () => { SFX.resume(); this.start(); });
+    ui.add([this.btnG, this.btnT]); this.tweens.add({targets: this.btnT, scale: 1.06, yoyo: true, repeat: -1, duration: 700});
+    this.ids = Object.keys(CLASSES); this.meds = {};
+    const mg = this.add.graphics().setScrollFactor(0).setDepth(59990); frameBox(mg, 70, 616, 720, 92, 18, .85);
+    this.ids.forEach((id, i) => {
+      const x = 122 + i * 103, y = 662, C = CLASSES[id], ok = isUnlocked(id);
+      const ring = this.add.graphics().setScrollFactor(0).setDepth(60000);
+      const por = this.textures.exists('por_' + id), sp = por ? this.add.image(x, y, roundPor(this, 'por_' + id)).setScale(65 / 256).setScrollFactor(0).setDepth(60001) : this.add.sprite(x, y - 2, 'chM_' + id, 0).setOrigin(.5, .31).setScale(.52).setScrollFactor(0).setDepth(60001);
+      if (!ok) sp.setTint(0x000000).setAlpha(.85); else if (!por) sp.play(id + '_Midle_down');
+      if (!por) { const mk = this.make.graphics({}, false).setScrollFactor(0); mk.fillStyle(0xffffff).fillCircle(x, y, 32); sp.setMask(mk.createGeometryMask()); }
+      const lockI = ok ? null : txt(this, x, y + 4, '🔒', 22, '#fff', FONT_S).setOrigin(.5).setScrollFactor(0).setDepth(60002);
+      const z = this.add.zone(x, y, 76, 76).setInteractive({useHandCursor: true}).setScrollFactor(0).setDepth(60003);
+      z.on('pointerdown', () => { SFX.resume(); this.pick(id); }); z.on('pointerover', () => ring.setAlpha(1)); z.on('pointerout', () => ring.setAlpha(this.sel === id ? 1 : .75));
+      this.meds[id] = {x, y, ring, sp, ok, por};
+    });
+    { const kx = 1150, ky = 56, kg = this.add.graphics().setScrollFactor(0).setDepth(60000), draw = h => { kg.clear(); frameBox(kg, kx - 100, ky - 26, 200, 52, 14, .92); if (h) kg.fillStyle(0xffd88a, .15).fillRoundedRect(kx - 96, ky - 22, 192, 44, 10); }; draw(false);
+      this.add.image(kx - 70, ky, 'coin2', 0).setScale(.42).setScrollFactor(0).setDepth(60001); txt(this, kx + 12, ky, 'Skarbiec [K]', 19, '#ffe0a0').setOrigin(.5).setScrollFactor(0).setDepth(60001);
+      const z = this.add.zone(kx, ky, 200, 52).setInteractive({useHandCursor: true}).setScrollFactor(0).setDepth(60002); z.on('pointerover', () => draw(true)); z.on('pointerout', () => draw(false)); z.on('pointerdown', () => { SFX.resume(); this.vault(); });
+      { const ox = 930, og = this.add.graphics().setScrollFactor(0).setDepth(60000), d2 = h => { og.clear(); frameBox(og, ox - 100, ky - 26, 200, 52, 14, .92); if (h) og.fillStyle(0xffd88a, .15).fillRoundedRect(ox - 96, ky - 22, 192, 44, 10); }; d2(false);
+        txt(this, ox, ky, '⚙  Opcje [O]', 19, '#ffe0a0').setOrigin(.5).setScrollFactor(0).setDepth(60001);
+        const oz = this.add.zone(ox, ky, 200, 52).setInteractive({useHandCursor: true}).setScrollFactor(0).setDepth(60002); oz.on('pointerover', () => d2(true)); oz.on('pointerout', () => d2(false)); oz.on('pointerdown', () => { SFX.resume(); this.options(); });
+        this.input.keyboard.on('keydown-O', () => this.options()); }
+      this.input.keyboard.on('keydown-K', () => this.vault()); this.input.keyboard.on('keydown-ESC', () => { if (this.vaultO) this.vault(); else if (!this.busy() && this.time.now - (this.ovClosed || 0) > 250) this.quit(); }); }
+    // ekwipunek, kupiec, drzewko
+    [[870, 'Ekwipunek [I]', () => this.openInv('inv'), 'I'], [1000, 'Kupiec [S]', () => this.openInv('shop'), 'S'], [1130, 'Drzewko [T]', () => this.openTreeM(), 'T']].forEach(([x, label, cb, key]) => {
+      const g = this.add.graphics().setScrollFactor(0).setDepth(60000), d = h => { g.clear(); frameBox(g, x - 62, 622, 124, 40, 12, .92); if (h) g.fillStyle(0xffd88a, .15).fillRoundedRect(x - 58, 626, 116, 32, 9); }; d(false);
+      txt(this, x, 642, label, 14, '#ffe0a0', FONT_S).setOrigin(.5).setScrollFactor(0).setDepth(60001);
+      const z = this.add.zone(x, 642, 124, 40).setInteractive({useHandCursor: true}).setScrollFactor(0).setDepth(60002); z.on('pointerover', () => d(true)); z.on('pointerout', () => d(false)); z.on('pointerdown', () => { SFX.resume(); cb(); });
+      this.input.keyboard.on('keydown-' + key, () => cb()); });
+    { const qx = 1196, qy = 688, qg = this.add.graphics().setScrollFactor(0).setDepth(60000), d3 = h => { qg.clear(); frameBox(qg, qx - 70, qy - 20, 140, 40, 12, .92); if (h) qg.fillStyle(0xc83a2a, .25).fillRoundedRect(qx - 66, qy - 16, 132, 32, 9); }; d3(false);
+      txt(this, qx, qy, '⏻  Wyjdź', 17, '#ffc8b8', FONT_S).setOrigin(.5).setScrollFactor(0).setDepth(60001);
+      const qz = this.add.zone(qx, qy, 140, 40).setInteractive({useHandCursor: true}).setScrollFactor(0).setDepth(60002); qz.on('pointerover', () => d3(true)); qz.on('pointerout', () => d3(false)); qz.on('pointerdown', () => { SFX.resume(); this.quit(); }); }
+    this.infoT = txt(this, 430, 138, '', 13, '#c8b48a', FONT_S).setOrigin(.5).setScrollFactor(0).setDepth(60000); this.refreshInfo();
+    this.input.keyboard.on('keydown-LEFT', () => this.step(-1)); this.input.keyboard.on('keydown-RIGHT', () => this.step(1)); this.input.keyboard.on('keydown-A', () => this.step(-1)); this.input.keyboard.on('keydown-D', () => this.step(1));
+    this.input.keyboard.on('keydown-ENTER', () => { if (!this.nameO) this.start(); }); this.input.on('pointerdown', () => SFX.resume());
+    this.atkT = 2; this.pick(this.initPick || (SAVE.data.lastClass && isUnlocked(SAVE.data.lastClass) ? SAVE.data.lastClass : 'berserker'), true); cam.fadeIn(700);
+  }
+  busy() { return this.vaultO || this.optO || this.nameO || this.quitO || this.invO || this.treeO; }
+  openInv(mode) { if (this.busy() || this.starting || this.time.now - (this.ovClosed || 0) < 250) return; this.invO = openInventory(this, {cls: this.sel, mode, sf: true, onClose: () => { this.invO = null; this.ovClosed = this.time.now; this.refreshInfo(); }}); }
+  openTreeM() { if (this.busy() || this.starting || this.time.now - (this.ovClosed || 0) < 250) return; this.treeO = openTree(this, {cls: this.sel, menu: true, sf: true, rs: RS, locked: !isUnlocked(this.sel), onClose: () => { this.treeO = null; this.ovClosed = this.time.now; this.refreshInfo(); }}); }
+  drawContinue() { // zapisana wyprawa wybranej klasy + plakietki pięter na medalionach
+    if (this.contO) { this.contO.destroy(); this.contO = null; } for (const b of this.badges || []) b.destroy(); this.badges = [];
+    const all = runsMap(); for (const id of this.ids) if (all[id] && this.meds[id]) { const m = this.meds[id], g = this.add.graphics().setScrollFactor(0).setDepth(60004), bx = m.x + 25, by = m.y - 25; g.fillStyle(0x07101c, 1).fillCircle(bx, by, 14); g.fillStyle(0x2a6a9a, 1).fillCircle(bx, by, 11.5); g.lineStyle(2, 0x9ad8ff, 1).strokeCircle(bx, by, 13);
+      this.badges.push(g, txt(this, bx, by, all[id].town ? 'P' : String(all[id].floor), 14, '#eaf8ff', FONT_S).setOrigin(.5).setScrollFactor(0).setDepth(60005)); }
+    this.drawDelete(); const r = savedRun(this.sel), ok = isUnlocked(this.sel); if (ok) this.btnT.setText(r ? 'Kontynuuj ▶' : 'Do lochów ▶'); if (!r || !ok) return;
+    const o = this.contO = this.add.container(0, 0).setDepth(60005), x = 430, y = 586, g = this.add.graphics(); frameBox(g, x - 250, y - 24, 500, 48, 14, .96); g.fillStyle(0x4ab8ff, .16).fillRoundedRect(x - 246, y - 20, 356, 40, 11); g.fillStyle(0xc83a2a, .2).fillRoundedRect(x + 118, y - 20, 128, 40, 11);
+    const t = txt(this, x - 68, y, `▶  Kontynuuj: ${r.town ? 'Przystań' : 'piętro ' + r.floor}  •  poziom ${r.carry.lvl || 1}`, 18, '#bfe8ff', FONT_S).setOrigin(.5), z = this.add.zone(x - 68, y, 356, 48).setInteractive({useHandCursor: true});
+    const xb = txt(this, x + 182, y, 'Od nowa', 16, '#ffb8a8', FONT_S).setOrigin(.5), xz = this.add.zone(x + 182, y, 128, 44).setInteractive({useHandCursor: true}); xz.on('pointerover', () => xb.setColor('#ffffff')); xz.on('pointerout', () => xb.setColor('#ffb8a8'));
+    const cls = this.sel; z.on('pointerdown', () => { SFX.resume(); this.continueRun(); }); xz.on('pointerdown', () => { if (this.busy() || this.starting) return; SFX.play('click'); this.quitO = confirmBox(this, 'Zacząć od nowa?', r.town ? `${CLASSES[cls].name} jest w Przystani: łup jest bezpieczny, nic nie stracisz.` : `Porzucisz wyprawę (${CLASSES[cls].name}, piętro ${r.floor}). Stracisz przedmioty znalezione w niej i ${Math.ceil((r.carry.gold || 0) / 2)} z ${r.carry.gold || 0} zł. Inne postacie zostają bez zmian.`, 'Od nowa', () => { this.quitO = null; abandonRun(cls); this.drawContinue(); this.refreshInfo(); }, () => { this.quitO = null; }); });
+    o.add([g, t, z, xb, xz]); sf0(o); this.tweens.add({targets: t, alpha: .75, yoyo: true, repeat: -1, duration: 900});
+  }
+  drawDelete() { if (this.delO) { this.delO.destroy(); this.delO = null; } const cls = this.sel; if (!isUnlocked(cls) || !heroUsed(cls)) return; const x = 96, y = 586, o = this.delO = this.add.container(0, 0).setDepth(60005), g = this.add.graphics(), d = h => { g.clear(); frameBox(g, x - 76, y - 20, 152, 40, 11, h ? .98 : .88); g.fillStyle(0xc83a2a, h ? .4 : .18).fillRoundedRect(x - 72, y - 16, 144, 32, 9); }; d(false); const t = txt(this, x, y, 'Usuń postać', 16, '#ffb8a8', FONT_S).setOrigin(.5), z = this.add.zone(x, y, 152, 40).setInteractive({useHandCursor: true}); z.on('pointerover', () => { d(true); t.setColor('#ffffff'); }); z.on('pointerout', () => { d(false); t.setColor('#ffb8a8'); }); z.on('pointerdown', () => this.askDelete()); o.add([g, t, z]); sf0(o); }
+  askDelete() { if (this.busy() || this.starting) return; const cls = this.sel, C = CLASSES[cls], S = clsSave(cls), I = INV(cls), n = I.bag.length + SLOTS.filter(s => I.eq[s]).length, r = savedRun(cls), it = numPl(n) + (n === 1 ? ' przedmiot' : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? ' przedmioty' : ' przedmiotów'); SFX.play('click'); if (NET.on) { this.quitO = confirmBox(this, 'Najpierw wyjdź z drużyny', 'Nie można usunąć postaci w czasie wspólnej gry.', 'Rozumiem', () => { this.quitO = null; }, () => { this.quitO = null; }); return; }
+    this.quitO = confirmBox(this, 'Usunąć postać?', `${C.name} zacznie od zera. Znikną: poziom ${S.lvl || 1} i całe drzewko, ${it} z plecaka i ekwipunku${r ? ', zapisana wyprawa (' + (r.town ? 'Przystań' : 'piętro ' + r.floor) + ')' : ''}. Złoto, skrzynia w Przystani i inne postacie zostają.`, 'Usuń', () => { this.quitO = null; this.time.delayedCall(80, () => { this.quitO = confirmBox(this, 'Na pewno?', 'Tego nie da się cofnąć.', 'Tak, usuń', () => { this.quitO = null; deleteHero(cls); SFX.play('die'); bakeHero(this, cls, 'menu'); this.pick(cls, true); this.drawContinue(); this.refreshInfo(); this.cameras.main.flash(300, 160, 40, 30); }, () => { this.quitO = null; }); }); }, () => { this.quitO = null; }); }
+  continueRun() { const r = savedRun(this.sel); if (!r || this.busy() || this.starting) return; this.starting = true; SFX.play('stairs'); SAVE.data.heroName = r.name || SAVE.data.heroName; SAVE.data.lastClass = r.cls; SAVE.save();
+    this.cameras.main.fadeOut(600); const old = r.gv !== GEN_V, back = r.back && old ? Object.assign({}, r.back, {st: null, at: null, diff: curDiff()}) : r.back; // stary układ pięter → zaczynamy piętro od wejścia
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('Game', {cls: r.cls, floor: r.floor, carry: JSON.parse(JSON.stringify(r.carry)), seed: r.seed, diff: old ? curDiff() : r.diff, restore: old ? null : r.st, at: old ? null : r.at, town: r.town, back})); }
+  refreshInfo() { if (this.infoT) this.infoT.setText('Złoto: ' + SAVE.data.gold + '   •   Rekord: piętro ' + (SAVE.data.best || 1) + '   •   Trudność: ' + DIFFS[curDiff()].name.toLowerCase()).setScale(1).setScale(Math.min(1, 560 / this.infoT.width)); }
+  step(d) { if (this.busy()) return; const i = this.ids.indexOf(this.sel); this.pick(this.ids[(i + d + this.ids.length) % this.ids.length]); }
+  pick(id, first) {
+    if (this.sel === id && !first) return;
+    this.sel = id; CUR_CLS = id; const C = CLASSES[id], ok = isUnlocked(id), col = Phaser.Display.Color.HexStringToColor(C.color).color;
+    SFX.play(first ? 'click' : 'blink');
+    // bohater pojawia się w błysku
+    this.tweens.killTweensOf([this.hero, this.wpn]);
+    if (this.pPor) { this.pPor.setTexture(roundPor(this, 'por_' + id)); if (ok) this.pPor.clearTint().setAlpha(1); else this.pPor.setTint(0x000000).setAlpha(.85); this.pPorG.setTint(col); this.pPor.setScale(62 / 256); this.tweens.add({targets: this.pPor, scale: 75 / 256, duration: 260, ease: 'Back.easeOut'}); }
+    { const hd = HERO_DIRTY[id]; try { bakeHero(this, id, 'menu'); } catch (e) { console.warn('postać w menu', e); } HERO_DIRTY[id] = hd; } this.hero.setTexture('chM_' + id, 0); if (ok) { this.hero.play(id + '_Midle_down'); this.hero.setTint(0xfff0e0); } else { this.hero.stop(); this.hero.setTint(0x101018); }
+    this.hero.setScale(.4).setAlpha(0); this.tweens.add({targets: this.hero, scale: .92, alpha: 1, duration: 420, ease: 'Back.easeOut'});
+    this.wpn.setTexture(C.weapon).setOrigin({alchemik: .5, lowczyni: .3, nekromanta: .15}[id] ?? .12, .5).setVisible(false);
+    this.wpnBase = {lowczyni: 0, nekromanta: -1.35}[id] ?? -.9;
+    for (const o of [this.runes, this.runes2, this.aura, this.beam]) o.setTint(ok ? col : 0x5a5a6a);
+    this.colLight.setColor(col);
+    this.rise.setParticleTint(ok ? col : 0x6a6a7a);
+    if (!first) { this.sparks.setParticleTint(col); this.sparks.emitParticleAt(this.ax, this.ay - 70, 30); const sh = this.add.image(this.ax, this.ay + 18, 'ring').setBlendMode('ADD').setTint(col).setScale(.3, .08).setDepth(this.ay); this.tweens.add({targets: sh, scaleX: 3, scaleY: .7, alpha: 0, duration: 600, onComplete: () => sh.destroy()}); this.cameras.main.flash(160, (col >> 16) & 255, (col >> 8) & 255, col & 255, false); }
+    // panel
+    this.pName.setText(C.name).setColor(C.color); this.pDesc.setText((ok ? 'Poziom ' + clsSave(id).lvl + '  •  ' : '') + C.desc);
+    this.barAnim = {k: 0}; this.tweens.add({targets: this.barAnim, k: 1, duration: 600, ease: 'Cubic.easeOut'});
+    this.barVals = [C.hp / 170, (C.speed - 180) / 80, {berserker: .95, alchemik: .72, cien: .78, lowczyni: .75, paladyn: .8, nekromanta: .7, kaplanka: .62}[id]]; this.barCol = col;
+    const ab = [['ic_' + id + '_a', 'LPM  •  ' + C.attack.name, ''], ['ic_' + id + '_s', 'PPM  •  ' + C.skill.name, C.skill.desc], ['ic_dash', 'Pasywna', C.passive]];
+    this.abil.forEach((a, j) => { a.y0 ||= [a.ic.y, a.t1.y, a.t2.y]; [a.ic, a.t1, a.t2].forEach((o, q) => o.setY(a.y0[q] - [0, 14, 20][j])); a.ic.setTexture(ab[j][0]); a.t1.setText(ab[j][1]); a.t2.setText(ab[j][2]); a.ic.setScale(.3); this.tweens.add({targets: a.ic, scale: .52, duration: 300, delay: j * 70, ease: 'Back.easeOut'}); });
+    const lb = this.lockBar; lb.clear();
+    if (ok) { this.lock.setText(''); this.btnT.setColor('#ffe9c0'); this.btnG.setVisible(true); this.drawBtn(false); }
+    else { const U = C.unlock, v = Math.min(SAVE.data.stats[U.stat] || 0, U.need); this.lock.setText('🔒 Zablokowana. Zadanie: ' + U.text + '  (' + v + '/' + U.need + ')').setY(546);
+      lb.fillStyle(0x2a1a12, 1).fillRoundedRect(840, 574, 356, 12, 6); lb.fillStyle(col, 1).fillRoundedRect(840, 574, Math.max(356 * v / U.need, 12), 12, 6); this.btnT.setText(''); this.btnG.setVisible(false); }
+    this.drawContinue();
+    for (const [k, md] of Object.entries(this.meds)) { md.ring.clear(); const on = k === id, cc = Phaser.Display.Color.HexStringToColor(CLASSES[k].color).color; md.ring.fillStyle(0x07050a, 1).fillCircle(md.x, md.y, 34); md.ring.lineStyle(on ? 5 : 3, on ? 0xffe27a : 0x8a6a3a, 1).strokeCircle(md.x, md.y, 35); if (on) md.ring.lineStyle(2, cc, 1).strokeCircle(md.x, md.y, 40); md.ring.setAlpha(on ? 1 : .75); md.sp.setScale(md.por ? (on ? 70 : 64) / 256 : on ? .5 : .44); if (md.por && md.ok) md.sp.setAlpha(on ? 1 : .8); }
+    this.atkT = 1.4;
+  }
+  demoAttack() { // pokaz ataku na ołtarzu
+    const id = this.sel, C = CLASSES[id], col = Phaser.Display.Color.HexStringToColor(C.color).color, ax = this.ax + 70, ay = this.ay - 70;
+    this.swingT = 1; SFX.play('swing'); this.hero.play(id + '_Matk_down'); this.hero.once('animationcomplete', () => { if (this.sel === id) this.hero.play(id + '_Midle_down'); });
+    if (['lowczyni', 'nekromanta', 'alchemik', 'kaplanka'].includes(id)) { const pr = this.add.image(this.ax + 40, this.ay - 80, id === 'lowczyni' ? 'arrow' : id === 'alchemik' ? 'w_flask' : 'glow').setBlendMode(['nekromanta', 'kaplanka'].includes(id) ? 'ADD' : 'NORMAL').setTint(id === 'nekromanta' ? 0x3affb0 : id === 'kaplanka' ? 0xfff0a8 : 0xffffff).setScale(['nekromanta', 'kaplanka'].includes(id) ? .5 : id === 'alchemik' ? .5 : 1.3).setDepth(this.ay + 20);
+      this.tweens.add({targets: pr, x: this.ax + 300, rotation: id === 'alchemik' ? 8 : 0, duration: 380, onComplete: () => { this.sparks.setParticleTint(col); this.sparks.emitParticleAt(pr.x, pr.y, 20); const s = this.add.image(pr.x, pr.y, 'hitstar').setBlendMode('ADD').setTint(col).setScale(.4).setDepth(this.ay + 21); this.tweens.add({targets: s, scale: 1.2, alpha: 0, duration: 260, onComplete: () => s.destroy()}); pr.destroy(); SFX.play('hit'); }}); }
+    else { const sl = this.add.image(ax, ay, 'slash').setBlendMode('ADD').setTint(col).setScale(.6).setDepth(this.ay + 20); this.tweens.add({targets: sl, scale: 1.4, alpha: 0, rotation: .6, duration: 240, onComplete: () => sl.destroy()}); this.sparks.setParticleTint(col); this.sparks.emitParticleAt(ax + 30, ay, 16); this.time.delayedCall(80, () => SFX.play('hit')); }
+    this.cameras.main.shake(90, .002);
+  }
+  askName() { // nazwanie bohatera przed wyprawą
+    if (this.nameO) return; const W = VIEW_W, H = VIEW_H, C = CLASSES[this.sel], o = this.nameO = this.add.container(0, 0).setScrollFactor(0).setDepth(80000);
+    const POOL = {berserker: ['Ragnar', 'Bjorn', 'Thorgal', 'Ulfgar', 'Haldor'], alchemik: ['Zefiryn', 'Ambroży', 'Kwintus', 'Mirabel'], cien: ['Szept', 'Kruk', 'Nocny', 'Vesna'], lowczyni: ['Liliana', 'Sylwia', 'Wanda', 'Ardena'], paladyn: ['Gerwazy', 'Aureliusz', 'Bogumił', 'Lucjan'], nekromanta: ['Morok', 'Velkan', 'Czarnobóg', 'Mara'], kaplanka: ['Lira', 'Seraphina', 'Jasna', 'Celestyna']};
+    let name = (SAVE.data.names || {})[this.sel] || POOL[this.sel][Math.floor(Math.random() * POOL[this.sel].length)];
+    o.add(this.add.rectangle(W / 2, H / 2, W, H, 0x05030a, .8).setInteractive());
+    const wp = SAVE.data.wp || 1, floors = []; for (let f = 1; f <= wp; f += 3) floors.push(f); this.startFloor = floors.includes(this.startFloor) ? this.startFloor : 1;
+    const g = this.add.graphics(); frameBox(g, W / 2 - 300, 200, 600, floors.length > 1 ? 356 : 300, 22, .97); o.add(g);
+    if (floors.length > 1) { const fy = 512, ft = txt(this, W / 2, fy, '', 18, '#bfe8ff', FONT_S).setOrigin(.5), al = txt(this, W / 2 - 235, fy, '◀', 22, '#ffd88a', FONT_S).setOrigin(.5), ar = txt(this, W / 2 + 235, fy, '▶', 22, '#ffd88a', FONT_S).setOrigin(.5), updF = () => { const i = floors.indexOf(this.startFloor); ft.setText(`Start: piętro ${this.startFloor} — ${THEMES[biomeOf(this.startFloor)].name}`); al.setAlpha(i > 0 ? 1 : .25); ar.setAlpha(i < floors.length - 1 ? 1 : .25); }; updF(); o.add([ft, al, ar]);
+      for (const [x, d] of [[W / 2 - 235, -1], [W / 2 + 235, 1]]) { const z = this.add.zone(x, fy, 60, 40).setInteractive({useHandCursor: true}); z.on('pointerdown', () => { const i = floors.indexOf(this.startFloor); this.startFloor = floors[clamp(i + d, 0, floors.length - 1)]; SFX.play('click'); updF(); }); o.add(z); } }
+    o.add(txt(this, W / 2, 240, 'Jak brzmi imię bohatera?', 26, '#ffd88a', FONT).setOrigin(.5));
+    o.add(txt(this, W / 2, 274, C.name, 16, C.color, FONT_S).setOrigin(.5));
+    const fg = this.add.graphics(); fg.fillStyle(0x07040a, 1).fillRoundedRect(W / 2 - 220, 306, 440, 60, 12); fg.lineStyle(2, 0xd8a84a, 1).strokeRoundedRect(W / 2 - 220, 306, 440, 60, 12); o.add(fg);
+    const nt = txt(this, W / 2, 336, '', 30, '#fff2d0', FONT).setOrigin(.5); o.add(nt);
+    const caret = this.add.rectangle(0, 336, 3, 32, 0xffd88a); o.add(caret); this.tweens.add({targets: caret, alpha: 0, yoyo: true, repeat: -1, duration: 450});
+    o.typ = () => name; const upd = () => { nt.setText(name); caret.x = W / 2 + nt.width / 2 + 6; }; upd();
+    o.add(txt(this, W / 2, 392, 'Wpisz imię z klawiatury  •  Enter — do lochów  •  Esc — wróć', 13, '#a8946a', FONT_S).setOrigin(.5));
+    const btn = (x, label, cb) => { const b = this.add.graphics(); frameBox(b, x - 110, 420, 220, 50, 12, .95); const t = txt(this, x, 445, label, 19, '#ffe9c0').setOrigin(.5); const z = this.add.zone(x, 445, 220, 50).setInteractive({useHandCursor: true}); z.on('pointerdown', () => { SFX.play('click'); cb(); }); o.add([b, t, z]); };
+    const done = () => { if (!name.trim()) return; SAVE.data.names = Object.assign(SAVE.data.names || {}, {[this.sel]: name.trim()}); SAVE.data.heroName = name.trim(); SAVE.save(); close(); this.named = true; this.start(); };
+    const close = () => { this.input.keyboard.off('keydown', onKey); o.destroy(); this.nameO = null; };
+    btn(W / 2 - 120, '🎲  Losuj', () => { const P = POOL[this.sel]; name = P[Math.floor(Math.random() * P.length)]; upd(); });
+    btn(W / 2 + 120, 'Do lochów ▶', done);
+    const onKey = e => { if (e.key === 'Enter') return done(); if (e.key === 'Escape') return close(); if (e.key === 'Backspace') name = name.slice(0, -1);
+      else if (e.key.length === 1 && /[\p{L}0-9 \-']/u.test(e.key) && name.length < 16) name += e.key; else return; SFX.play('click', .02, {vol: .5}); upd(); };
+    this.time.delayedCall(80, () => this.input.keyboard.on('keydown', onKey));
+    sf0(o); o.setAlpha(0); this.tweens.add({targets: o, alpha: 1, duration: 200});
+  }
+  quit() { if (this.busy() || this.starting) return; this.quitO = quitGame(this, () => { this.quitO = null; }); }
+  options() { if (this.busy()) return; this.optO = openOptions(this, () => { this.optO = null; }); }
+  vault() {
+    if (this.optO || this.nameO || this.invO || this.treeO || this.quitO) return;
+    if (this.vaultO) { this.vaultO.destroy(); this.vaultO = null; this.refreshInfo(); return; }
+    const o = this.vaultO = this.add.container(0, 0).setScrollFactor(0).setDepth(70000), W = VIEW_W, H = VIEW_H;
+    const dim = this.add.rectangle(W / 2, H / 2, W, H, 0x05030a, .82).setInteractive(); o.add(dim);
+    const g = this.add.graphics(); frameBox(g, W / 2 - 330, 90, 660, 540, 22, .97); o.add(g);
+    o.add(txt(this, W / 2, 128, 'Skarbiec', 40, '#ffd88a', FONT).setOrigin(.5));
+    const goldT = txt(this, W / 2, 172, '', 18, '#f4d27a', FONT_S).setOrigin(.5); o.add(goldT);
+    o.add(txt(this, W / 2, 600, 'Ulepszenia są trwałe i działają w każdej wyprawie  •  Esc / K — zamknij', 13, '#a8946a', FONT_S).setOrigin(.5));
+    const rows = META.map((m, i) => {
+      const y = 228 + i * 70, rg = this.add.graphics(), name = txt(this, W / 2 - 290, y - 12, m.name, 21, '#f0e2c4', FONT), desc = txt(this, W / 2 - 290, y + 14, m.desc + ' za poziom', 14, '#bfae96', FONT_S);
+      const btn = this.add.graphics(), bt = txt(this, W / 2 + 240, y, '', 16, '#ffe9c0', FONT_S).setOrigin(.5), z = this.add.zone(W / 2 + 240, y, 130, 44).setInteractive({useHandCursor: true});
+      o.add([rg, name, desc, btn, bt, z]); const r = {m, y, rg, btn, bt};
+      z.on('pointerdown', () => { const l = metaLvl(m.id), c = m.cost(l); if (l >= m.max || SAVE.data.gold < c) { SFX.play('hurt'); this.cameras.main.shake(120, .004); return; }
+        SAVE.data.gold -= c; SAVE.data.meta[m.id] = l + 1; SAVE.save(); SFX.play('perk'); refresh(); sf0(o);
+        const fl = this.add.image(W / 2 + 240, y, 'glow').setBlendMode('ADD').setTint(0xffd060).setScale(.4); o.add(fl); this.tweens.add({targets: fl, scale: 2, alpha: 0, duration: 500, onComplete: () => fl.destroy()}); });
+      return r; });
+    const refresh = () => { goldT.setText('Twoje złoto: ' + SAVE.data.gold);
+      for (const r of rows) { const l = metaLvl(r.m.id), max = l >= r.m.max, c = r.m.cost(l), ok = !max && SAVE.data.gold >= c;
+        r.rg.clear(); r.rg.fillStyle(0x1a1222, .8).fillRoundedRect(W / 2 - 305, r.y - 30, 610, 60, 12);
+        for (let k = 0; k < r.m.max; k++) { r.rg.fillStyle(k < l ? 0xffc84a : 0x3a2c44, 1).fillRoundedRect(W / 2 + 20 + k * 26, r.y - 7, 20, 14, 4); if (k < l) r.rg.fillStyle(0xfff2c0, .6).fillRect(W / 2 + 23 + k * 26, r.y - 5, 14, 3); }
+        r.btn.clear(); r.btn.fillStyle(max ? 0x2a4a2a : ok ? 0x5a3a10 : 0x2a2230, 1).fillRoundedRect(W / 2 + 175, r.y - 22, 130, 44, 10); r.btn.lineStyle(2, max ? 0x6ad06a : ok ? 0xffc84a : 0x4a3a54, 1).strokeRoundedRect(W / 2 + 175, r.y - 22, 130, 44, 10);
+        r.bt.setText(max ? 'MAKS' : c + ' zł').setColor(max ? '#a8f0a8' : ok ? '#ffe9c0' : '#7a6a80'); } };
+    refresh(); sf0(o); o.setAlpha(0); this.tweens.add({targets: o, alpha: 1, duration: 200});
+  }
+  start() {
+    if (this.busy() || this.starting || !isUnlocked(this.sel)) return;
+    if (savedRun(this.sel)) { this.continueRun(); return; }
+    if (!this.named) { this.askName(); return; } this.starting = true; SFX.play('stairs'); SAVE.data.lastClass = this.sel; SAVE.save();
+    this.hero.play(this.sel + '_Matk_down'); this.sparks.setParticleTint(0xffe27a); this.sparks.emitParticleAt(this.ax, this.ay - 60, 40);
+    { const cam = this.cameras.main, s = {z: 1}, sx0 = cam.scrollX, sy0 = cam.scrollY; this.tweens.add({targets: s, z: 1.7, duration: 800, ease: 'Sine.easeIn', onUpdate: () => { const k = (s.z - 1) / .7; cam.setZoom(RS * s.z); cam.setScroll(sx0 + (this.ax - VIEW_W / 2 / s.z - sx0) * k, sy0 + (this.ay - 40 - VIEW_H / 2 / s.z - sy0) * k); }}); cam.fadeOut(800); }
+    this.cameras.main.once('camerafadeoutcomplete', () => this.scene.start('Game', {cls: this.sel, floor: this.startFloor || 1, name: SAVE.data.heroName}));
+  }
+  update(time, delta) {
+    const dt = delta / 1000;
+    for (const t of this.torches) { const f = .85 + Math.sin(time / 90 + t.ph) * .08 + Math.sin(time / 37 + t.ph * 3) * .05; t.fl2.setAlpha(.22 + .12 * f); t.gl.setAlpha(.3 * f); t.li.intensity = 1.3 * f; if (Math.random() < dt * 3) this.embers.emitParticleAt(t.x, t.y - 14, 1); }
+    for (const f of this.fogs) { f.x += dt * 12; if (f.x > 28 * T) f.x = -3 * T; }
+    this.runes.rotation = time / 1800; this.runes2.rotation = -time / 1200; this.runes.setAlpha(.7 + Math.sin(time / 300) * .2); this.aura.setAlpha(.25 + Math.sin(time / 700) * .08); this.beam.setAlpha(.22 + Math.sin(time / 900) * .06);
+    this.spot.intensity = 1.5 + Math.sin(time / 500) * .15;
+    const ok = isUnlocked(this.sel);
+    if (ok) { this.atkT -= dt; if (this.atkT <= 0) { this.atkT = 2.6; this.demoAttack(); } }
+    this.swingT = Math.max((this.swingT || 0) - dt * 4, 0);
+    const h = this.hero, sw = this.swingT, wa = this.wpnBase + (sw > 0 ? (sw - .5) * -2.6 : Math.sin(time / 600) * .05);
+    this.wpn.setVisible(false);
+    if (this.barAnim) { const b = this.barG; b.clear(); this.barVals.forEach((v, j) => { const y = 276 + j * 26, w = 300 * clamp(v, .1, 1) * this.barAnim.k; b.fillStyle(0x2a1e18, 1).fillRoundedRect(900, y - 6, 300, 13, 6); b.fillStyle(this.barCol, 1).fillRoundedRect(900, y - 6, w, 13, 6); b.fillStyle(0xffffff, .3).fillRoundedRect(902, y - 5, Math.max(w - 4, 0), 4, 2); }); }
+  }
+}

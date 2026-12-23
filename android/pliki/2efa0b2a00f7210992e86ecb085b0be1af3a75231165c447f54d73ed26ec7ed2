@@ -1,0 +1,2 @@
+// Dźwięki bossów sześciu ostatnich krain (tools/biome_audio2.py)
+Object.assign(AUDIO_B64, {"roar_kraken": "a/e66107566b9158e8.bin:0:34170", "roar_quetz": "a/e66107566b9158e8.bin:34170:33441", "roar_queen": "a/e66107566b9158e8.bin:67611:28663", "laugh_circus": "a/e66107566b9158e8.bin:96274:34085", "roar_mage": "a/e66107566b9158e8.bin:130359:33538", "roar_dragon": "a/e66107566b9158e8.bin:163897:39089"});

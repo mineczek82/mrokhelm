@@ -1,0 +1,233 @@
+// ===== Wielkie drzewko rozwoju: 6 sektorów + ścieżka klasy + koła mistrzostwa + zewnętrzny pierścień (~300 węzłów) =====
+const SECT = [
+  {name: 'SIŁA', col: 0xff5a4a, css: '#ff8a7a', pool: [['hp', 8], ['dmg', .04], ['armor', .02], ['regen', .3]],
+    not: [['Krew Tytana', [['hp', 30], ['regen', .6]]], ['Żelazna Wola', [['armor', .07], ['hp', 12]]], ['Ciężka Ręka', [['dmg', .12]]]], key: ['Niezłomny', [['hpPct', .25], ['spd', -.08]], 'Ogromna wytrzymałość kosztem szybkości'],
+    mas: [['Mistrz Siły', [['hp', 40], ['armor', .05]]], ['Kamienna Skóra', [['armor', .08], ['regen', .4]]], ['Olbrzym', [['hpPct', .1]]]]},
+  {name: 'WOJOWNIK', col: 0xff9a3a, css: '#ffb870', pool: [['dmg', .04], ['as', .03], ['hp', 6], ['crit', .02]],
+    not: [['Szał Bitewny', [['as', .08], ['dmg', .06]]], ['Rzeźnik', [['dmg', .1], ['leech', 2]]], ['Mistrz Broni', [['crit', .05], ['dmg', .06]]]], key: ['Furia Berserka', [['dmg', .3], ['hpPct', -.15]], 'Potężne ciosy, mniej życia'],
+    mas: [['Mistrz Wojny', [['dmg', .15], ['as', .05]]], ['Krwawa Łaźnia', [['leech', 3], ['dmg', .05]]], ['Weteran', [['hp', 20], ['crit', .03]]]]},
+  {name: 'ZRĘCZNOŚĆ', col: 0x5aff8a, css: '#8affa8', pool: [['spd', .03], ['as', .04], ['crit', .02], ['dash', .06]],
+    not: [['Taniec Ostrzy', [['as', .1], ['crit', .03]]], ['Wiatr Pustkowi', [['spd', .08], ['dash', .15]]], ['Akrobata', [['spd', .05], ['armor', .04]]]], key: ['Szał Cienia', [['as', .2], ['armor', -.1]], 'Błyskawiczne ataki, cieńszy pancerz'],
+    mas: [['Mistrz Ostrzy', [['as', .12], ['spd', .04]]], ['Cień Wiatru', [['dash', .25], ['spd', .05]]], ['Precyzja', [['crit', .05], ['as', .04]]]]},
+  {name: 'ŁOWCA', col: 0x3ae8d8, css: '#7af4e8', pool: [['crit', .02], ['critx', .08], ['find', .06], ['gold', .06]],
+    not: [['Oko Sokoła', [['crit', .07]]], ['Zabójczy Cios', [['critx', .3]]], ['Łowca Skarbów', [['find', .2], ['gold', .15]]]], key: ['Egzekutor', [['critx', .7], ['as', -.08]], 'Druzgocące krytyki, wolniejsze ataki'],
+    mas: [['Mistrz Łowów', [['critx', .4], ['crit', .03]]], ['Złota Gorączka', [['gold', .25], ['find', .15]]], ['Instynkt', [['crit', .06]]]]},
+  {name: 'INTELEKT', col: 0x5aa8ff, css: '#9ac8ff', pool: [['cd', .04], ['regen', .3], ['xp', .06], ['leech', 1]],
+    not: [['Mędrzec', [['cd', .12]]], ['Uczony', [['xp', .2], ['cd', .04]]], ['Źródło Życia', [['regen', 1], ['hp', 10]]]], key: ['Arcymag', [['cd', .3], ['hpPct', -.1]], 'Moc umiejętności za cenę zdrowia'],
+    mas: [['Mistrz Magii', [['cd', .15], ['xp', .1]]], ['Przepływ Mocy', [['cd', .08], ['regen', .6]]], ['Oświecenie', [['xp', .25]]]]},
+  {name: 'MISTYK', col: 0xb06aff, css: '#d0a0ff', pool: [['leech', 1], ['hp', 6], ['thorns', .05], ['cd', .03]],
+    not: [['Pijawka', [['leech', 3], ['regen', .4]]], ['Ciernie', [['thorns', .15], ['armor', .04]]], ['Pakt Krwi', [['hp', 15], ['dmg', .06]]]], key: ['Pakt z Otchłanią', [['leech', 6], ['hpPct', -.1]], 'Zabójstwa leczą mocno, mniej życia'],
+    mas: [['Mistrz Krwi', [['leech', 4], ['hp', 12]]], ['Kolce Otchłani', [['thorns', .25]]], ['Nieśmiertelny', [['regen', 1], ['hp', 15]]]]},
+];
+const BRIDGE = [['Krwawa Stal', [['hp', 14], ['dmg', .06]]], ['Furia Wiatru', [['as', .06], ['spd', .04]]], ['Łowy w Mroku', [['crit', .04], ['dash', .1]]], ['Mądrość Łowcy', [['find', .1], ['xp', .1]]], ['Mistyczny Umysł', [['cd', .06], ['leech', 2]]], ['Krew Tytanów', [['hp', 18], ['thorns', .08]]]];
+// ścieżka klasy: małe węzły, 5 znaczących, kamień węgielny klasy
+const CLASS_TREE = {
+  berserker: {small: [['sk', .06], ['dmg', .03]], not: [['Krwawy Wir', [['sk', .25], ['leech', 1]]], ['Nieposkromiony', [['hp', 25], ['armor', .03]]], ['Rozpędzony Topór', [['as', .08], ['dmg', .05]]], ['Gniew Przodków', [['skcd', .15], ['dmg', .05]]], ['Rzeźnia', [['leech', 3], ['crit', .03]]]], key: ['Serce Berserka', [['dmg', .2], ['sk', .3], ['armor', -.08]], 'Czysta furia: mniej pancerza']},
+  alchemik: {small: [['sk', .07], ['cd', .03]], not: [['Żrące Mikstury', [['sk', .3]]], ['Szybkie Ręce', [['as', .1]]], ['Odporność na Trucizny', [['hp', 20], ['regen', .5]]], ['Wielki Kocioł', [['skcd', .15], ['sk', .1]]], ['Złoty Eliksir', [['gold', .15], ['find', .1]]]], key: ['Kamień Filozoficzny', [['sk', .4], ['cd', .1], ['hpPct', -.1]], 'Potężne mikstury, kruche zdrowie']},
+  cien: {small: [['skcd', .04], ['crit', .02]], not: [['Taniec Cieni', [['skcd', .2]]], ['Zatrute Ostrza', [['crit', .05], ['critx', .2]]], ['Nieuchwytny', [['dash', .2], ['spd', .05]]], ['Skrytobójca', [['sk', .3], ['crit', .03]]], ['Krew za Krew', [['leech', 2], ['as', .05]]]], key: ['Władca Mroku', [['crit', .1], ['critx', .4], ['hpPct', -.12]], 'Śmiertelne krytyki, mniej życia']},
+  lowczyni: {small: [['sk', .06], ['as', .03]], not: [['Grad Strzał', [['sk', .3]]], ['Sokole Oko', [['crit', .06]]], ['Lekki Krok', [['spd', .06], ['dash', .1]]], ['Napięta Cięciwa', [['as', .1]]], ['Tropicielka', [['find', .15], ['xp', .1]]]], key: ['Burza Strzał', [['skcd', .3], ['as', .08], ['armor', -.08]], 'Deszcz strzał bez końca, cieńszy pancerz']},
+  paladyn: {small: [['armor', .02], ['sk', .06]], not: [['Święta Tarcza', [['armor', .06], ['hp', 20]]], ['Światło Wiary', [['sk', .3], ['regen', .4]]], ['Krzyżowiec', [['dmg', .08], ['hp', 12]]], ['Błogosławieństwo', [['skcd', .18]]], ['Aura Ochrony', [['thorns', .15], ['armor', .03]]]], key: ['Wybraniec Światła', [['sk', .4], ['hpPct', .15], ['spd', -.06]], 'Święta moc i zdrowie, wolniejszy krok']},
+  nekromanta: {small: [['sk', .08], ['leech', 1]], not: [['Armia Ciemności', [['sk', .35]]], ['Pakt Kości', [['leech', 2], ['hp', 10]]], ['Dusze Potępionych', [['dmg', .08], ['cd', .05]]], ['Wieczny Głód', [['skcd', .18]]], ['Żniwiarz', [['xp', .15], ['crit', .03]]]], key: ['Pan Umarłych', [['sk', .6], ['hpPct', -.15]], 'Silniejsze sługi, mniej życia']},
+  kaplanka: {small: [['healp', .05], ['sk', .05]], not: [['Dobra Nowina', [['healp', .2]]], ['Jasny Umysł', [['cd', .06], ['skcd', .08]]], ['Światłość', [['dmg', .1], ['as', .04]]], ['Czyste Serce', [['hp', 18], ['regen', .6]]], ['Pielgrzym', [['spd', .05], ['find', .1]]]], key: ['Święta', [['healp', .4], ['sk', .2], ['dmg', -.08]], 'Więcej leczenia, trochę słabsze ciosy']},
+};
+const ST2 = Object.assign({}, ST, {xp: (p, v) => GS.xp(p, v, 1), find: (p, v) => GS.find(p, v, 1), critx: (p, v) => GS.critx(p, v, 1), thorns: (p, v) => GS.thorns(p, v, 1), dash: (p, v) => GS.dash(p, v, 1),
+  sk: (p, v) => p.skMult = (p.skMult || 1) + v, skcd: (p, v) => p.skCd = (p.skCd || 1) * (1 - v)});
+DESC.sk = v => `+${Math.round(v * 100)}% mocy umiejętności klasy`; DESC.skcd = v => `${Math.round(v * 100)}% szybsze odnawianie umiejętności klasy`;
+function fxDesc(k, v) { if (v < 0) { const a = Math.abs(v), m = {hpPct: `-${pct(a)}% maks. życia`, spd: `-${pct(a)}% szybkości ruchu`, as: `-${pct(a)}% szybkości ataku`, armor: `-${pct(a)}% pancerza`, crit: `-${pct(a)}% krytyka`, dmg: `-${pct(a)}% obrażeń`, sk: `-${pct(a)}% mocy umiejętności klasy`, mdmg: `-${pct(a)}% obrażeń sług`}; return m[k] || (DESC[k] ? DESC[k](v) : k); }
+  if (k === 'hpPct') return `+${pct(v)}% maks. życia`; if (k === 'pot') return `+${v} mikstura`; if (DESC[k] && !IDESC[k]) return DESC[k](v); return (IDESC[k] || DESC[k])(v); }
+const CLASS_GAP_KEY = 3;
+function buildTree(cls) {
+  const N = {}, D = Math.PI / 180, add = (id, r, deg, t, sec, fx, name) => { N[id] = {id, x: Math.cos(deg * D) * r, y: Math.sin(deg * D) * r, t, sec, fx, name, links: []}; }, link = (a, b) => { if (N[a] && N[b] && !N[a].links.includes(b)) { N[a].links.push(b); N[b].links.push(a); } };
+  const at = (id, x, y, t, sec, fx, name) => { N[id] = {id, x, y, t, sec, fx, name, links: []}; };
+  N.c = {id: 'c', x: 0, y: 0, t: 'c', sec: -1, fx: [], links: []};
+  const sm = (s, i, m = 1) => { const [k, v] = SECT[s].pool[i % 4]; return [[k, FLAT.has(k) || k === 'leech' ? Math.max(1, Math.round(v * m)) : Math.round(v * m * 1000) / 1000]]; };
+  for (let j = 0; j < 12; j++) { const s = j % 2 ? -1 : j / 2; add('r' + j, 92, -90 + j * 30, 's', s, s >= 0 ? sm(s, 0) : [['hp', 5]]); }
+  for (let j = 0; j < 12; j++) { link('r' + j, 'r' + ((j + 1) % 12)); if (j % 2 === 0) link('c', 'r' + j); }
+  for (let s = 0; s < 6; s++) { const th = -90 + s * 60, S = SECT[s]; let q = 1;
+    add(`s${s}a`, 132, th, 's', s, sm(s, q++)); add(`s${s}b`, 172, th, 's', s, sm(s, q++)); link('r' + s * 2, `s${s}a`); link(`s${s}a`, `s${s}b`);
+    const ax = Math.cos(th * D) * 252, ay = Math.sin(th * D) * 252; at('A' + s, ax, ay, 'n', s, S.not[0][1], S.not[0][0]);
+    for (let k = 0; k < 6; k++) { const a = (th + 180 + k * 60) * D; at(`a${s}_${k}`, ax + Math.cos(a) * 46, ay + Math.sin(a) * 46, 's', s, sm(s, q++)); }
+    for (let k = 0; k < 6; k++) link(`a${s}_${k}`, `a${s}_${(k + 1) % 6}`); link(`s${s}b`, `a${s}_0`); link('A' + s, `a${s}_3`);
+    add(`p${s}`, 322, th - 8, 's', s, sm(s, q++, 1.1));
+    const bx = Math.cos((th - 13) * D) * 384, by = Math.sin((th - 13) * D) * 384; at('B' + s, bx, by, 'n', s, S.not[1][1], S.not[1][0]);
+    for (let k = 0; k < 4; k++) { const a = (th - 13 + 180 + k * 90) * D; at(`b${s}_${k}`, bx + Math.cos(a) * 42, by + Math.sin(a) * 42, 's', s, sm(s, q++, 1.15)); }
+    for (let k = 0; k < 4; k++) link(`b${s}_${k}`, `b${s}_${(k + 1) % 4}`); link(`a${s}_3`, `p${s}`); link(`p${s}`, `b${s}_0`); link('B' + s, `b${s}_2`);
+    add(`q${s}a`, 330, th + 13, 's', s, sm(s, q++, 1.1)); add(`q${s}b`, 386, th + 17, 's', s, sm(s, q++, 1.15)); link(`a${s}_3`, `q${s}a`); link(`q${s}a`, `q${s}b`);
+    for (let k = 0; k < 6; k++) add(`o${s}_${k}`, 458, th - 25 + k * 10, 's', s, sm(s, q++, 1.25));
+    for (let k = 0; k < 5; k++) link(`o${s}_${k}`, `o${s}_${k + 1}`); link(`q${s}b`, `o${s}_4`); link(`b${s}_2`, `o${s}_1`);
+    add('X' + s, 506, th - 16, 'n', s, S.not[2][1], S.not[2][0]); link(`o${s}_1`, 'X' + s);
+    add(`k${s}`, 492, th + 15, 's', s, sm(s, q++, 1.3)); add('K' + s, 548, th + 17, 'k', s, S.key[1], S.key[0]); N['K' + s].note = S.key[2]; link(`o${s}_4`, `k${s}`); link(`k${s}`, 'K' + s);
+    add(`m${s}a`, 272, th + 23, 's', s, sm(s, 3)); add(`m${s}b`, 272, th + 37, 's', (s + 1) % 6, sm((s + 1) % 6, 2));
+    // --- koło mistrzostwa (za znaczącym X) ---
+    add(`w${s}a`, 562, th - 15, 's', s, sm(s, q++, 1.3)); add(`w${s}b`, 618, th - 14, 's', s, sm(s, q++, 1.3)); link('X' + s, `w${s}a`); link(`w${s}a`, `w${s}b`);
+    const wa = (th - 12) * D, wx = Math.cos(wa) * 700, wy = Math.sin(wa) * 700; at('W' + s, wx, wy, 'n', s, S.mas[0][1], S.mas[0][0]); N['W' + s].big = true;
+    for (let k = 0; k < 8; k++) { const a = wa + Math.PI + k * Math.PI / 4; at(`w${s}_${k}`, wx + Math.cos(a) * 48, wy + Math.sin(a) * 48, 's', s, sm(s, q++, 1.4)); }
+    for (let k = 0; k < 8; k++) link(`w${s}_${k}`, `w${s}_${(k + 1) % 8}`); link(`w${s}b`, `w${s}_0`); link('W' + s, `w${s}_4`);
+    add('V' + s, 708, th - 12 - 10.5, 'n', s, S.mas[1][1], S.mas[1][0]); add('U' + s, 708, th - 12 + 10.5, 'n', s, S.mas[2][1], S.mas[2][0]); link(`w${s}_2`, 'V' + s); link(`w${s}_6`, 'U' + s);
+    // --- ścieżka klasy w szczelinie między sektorami ---
+    const g = th + 30, C = CLASS_TREE[cls] || CLASS_TREE.berserker;
+    add(`cl${s}a`, 128, g, 'l', -2, [C.small[0]]); add(`cl${s}b`, 166, g, 'l', -2, [C.small[1]]); link('r' + (s * 2 + 1), `cl${s}a`); link(`cl${s}a`, `cl${s}b`);
+    if (s === CLASS_GAP_KEY) { add('CLK', 224, g, 'k', -2, C.key[1], C.key[0]); N.CLK.note = C.key[2]; N.CLK.cls = true; link(`cl${s}b`, 'CLK'); }
+    else { const ni = s < CLASS_GAP_KEY ? s : s - 1; add('CL' + s, 224, g, 'n', -2, C.not[ni][1], C.not[ni][0]); N['CL' + s].cls = true; link(`cl${s}b`, 'CL' + s); }
+  }
+  for (let s = 0; s < 6; s++) { const n = (s + 1) % 6; link(`a${s}_4`, `m${s}a`); link(`m${s}a`, `m${s}b`); link(`m${s}b`, `a${n}_2`); link(`o${s}_5`, `o${n}_0`); }
+  // --- zewnętrzny pierścień łączący koła mistrzostwa ---
+  for (let s = 0; s < 6; s++) { const th = -90 + s * 60, n = (s + 1) % 6;
+    for (let k = 0; k < 5; k++) { const sec = k < 2 ? s : k > 2 ? n : s; if (k === 2) add(`z${s}_2`, 800, th + 20, 'n', s, BRIDGE[s][1], BRIDGE[s][0]); else add(`z${s}_${k}`, 792, th + 2 + k * 9, 's', sec, sm(sec, k + 2, 1.5)); }
+    for (let k = 0; k < 4; k++) link(`z${s}_${k}`, `z${s}_${k + 1}`); link('U' + s, `z${s}_0`); link(`z${s}_4`, 'V' + n);
+  }
+  for (const n of Object.values(N)) n.desc = n.t === 'c' ? 'Początek drogi bohatera' : n.fx.map(([k, v]) => fxDesc(k, v)).join('\n');
+  return N;
+}
+const TREES = {}; const treeOf = cls => TREES[cls] ||= buildTree(cls);
+const TREE2 = treeOf('berserker');
+// ---------- trwały poziom i drzewko klasy ----------
+function clsSave(cls) { const d = SAVE.data; d.cls = d.cls || {}; return d.cls[cls] ||= {lvl: 1, xp: 0, sp: 0, tree: ['c']}; }
+function loadClassTree(p) { const cs = clsSave(p.cls); p.lvl = cs.lvl; p.xp = cs.xp; p.sp = cs.sp; p.tree = cs.tree.filter(id => nodeById(p.cls, id)); for (const id of p.tree) for (const [k, v] of nodeById(p.cls, id).fx) ST2[k] && ST2[k](p, v); }
+function saveCls(p) { const cs = clsSave(p.cls); cs.lvl = p.lvl; cs.xp = p.xp; cs.sp = p.sp; cs.tree = [...p.tree]; SAVE.save(); }
+Object.assign(GameScene.prototype, {
+  gainXP(e) { const p = this.player, x = Math.round((XP_OF[e.kind] || XP_OF[e.ai] || 4) * (e.elite ? 3 : 1) * (1 + this.floor * .1) * (p.xpMult || 1) * (this.mobK || 1) / Math.pow(DIFFS[this.diff].cnt, .45)); p.xp += x; PET.xp(x); while (p.xp >= xpNeed(p.lvl)) { p.xp -= xpNeed(p.lvl); p.lvl++; p.sp++; this.levelUp(); } saveCls(p); },
+});
+const _lvlUp = GameScene.prototype.levelUp; GameScene.prototype.levelUp = function () { _lvlUp.call(this); saveCls(this.player); };
+// ---------- tekstury drzewka ----------
+function makeTreeTex(sc) {
+  if (sc.textures.exists('tr2_fs')) return;
+  if (sc.textures.exists('tr_atlas')) { const src = sc.textures.get('tr_atlas').getSourceImage();
+    for (const [k, [x, y, s]] of Object.entries(TREE_FRAMES)) { const t = sc.textures.createCanvas(k, s, s); t.getContext().drawImage(src, x, y, s, s, 0, 0, s, s); t.refresh(); } }
+}
+function emblem(sc, cls) { const k = 'tr_em_' + cls; if (sc.textures.exists(k)) return; const src = sc.textures.get('ic_' + cls + '_a').getSourceImage(), col = CLASSES[cls].color;
+  cv(sc, k, 176, 176, c => { c.save(); c.beginPath(); c.arc(88, 88, 86, 0, 7); c.clip(); const g = c.createRadialGradient(70, 62, 6, 88, 88, 92); g.addColorStop(0, col); g.addColorStop(.6, '#2a1a24'); g.addColorStop(1, '#08060c'); c.fillStyle = g; c.fillRect(0, 0, 176, 176); c.drawImage(src, 18, 18, 140, 140); c.restore(); }); }
+const nodeIcon = n => { if (n.t === 'c') return null; const k = n.fx[0] ? n.fx[0][0] : 'hp'; if (typeof T3_ICON !== 'undefined' && T3_ICON[k]) return T3_ICON[k]; return 'tic2_' + ((typeof CL_ICON !== 'undefined' && CL_ICON[k]) || k); };
+const nodeCol = (n, cls) => n.col !== undefined ? n.col : n.sec >= 0 ? SECT[n.sec].col : n.sec === -2 ? Phaser.Display.Color.HexStringToColor(CLASSES[cls].color).color : 0xd8a84a;
+const nodeCss = (n, cls) => n.css ? n.css : n.sec >= 0 ? SECT[n.sec].css : n.sec === -2 ? CLASSES[cls].color : '#ffd88a';
+// ---------- okno drzewka (w menu i w grze) ----------
+function openTree(sc, o) { // o: {cls, player, onClose, menu, sf, rs, locked, view}
+  const CT = (o.view || sc.lastTreeView) === 'class'; sc.lastTreeView = CT ? 'class' : 'general';
+  makeTreeTex(sc); const W = VIEW_W, H = VIEW_H, cls = o.cls, P = o.player, cs = clsSave(cls), st = P || cs, T = CT ? classTreeOf(cls) : treeOf(cls), NODES = Object.values(T), ROOT = CT ? 'C_c' : 'c';
+  const has = id => (CT && id === 'C_c') || st.tree.includes(id), avail = id => !has(id) && T[id].links.some(has), RS_ = o.rs || 1;
+  const root = sc.add.container(0, 0).setDepth(92000);
+  // tło z paralaksą
+  const bg = sc.add.image(W / 2, H / 2, sc.textures.exists('tr_bg2') ? 'tr_bg2' : 'tr_bg').setDisplaySize(W * 1.5, W * 1.5).setInteractive(); root.add(bg);
+  const stars = sc.add.particles(0, 0, 'dot', {x: {min: 0, max: W}, y: {min: 0, max: H}, lifespan: 3600, alpha: {start: .85, end: 0}, scale: {min: .05, max: .18}, frequency: 45, blendMode: 'ADD', tint: [0xffe8c0, 0xc0d8ff, 0xffc0e0]}); root.add(stars);
+  const world = sc.add.container(W / 2, H / 2 + 14); root.add(world); let zoom = MOBIL ? .82 : .56; world.setScale(zoom * .6);
+  // ornament i mgławice sektorów
+  if (sc.textures.exists('tr_orn')) world.add(sc.add.image(0, 0, 'tr_orn').setDisplaySize(1800, 1800).setAlpha(CT ? .7 : .95)); if (!CT) { if (sc.textures.exists('tr_orn')) world.add(sc.add.image(0, 0, 'tr_orn').setDisplaySize(2560, 2560).setAlpha(.32).setAngle(30)); treeSky(sc, world); }
+  const ZONES = CT ? T.C_c.branches.map((B, b) => ({col: B.col, css: B.css, name: B.name, a: -90 + b * 120, r: 460, lr: 1075})) : SECT.map((S, s) => ({col: S.col, css: S.css, name: S.name, a: -90 + s * 60, r: 470, lr: 905}));
+  const nebs = ZONES.map(Z => { const a = Z.a * Math.PI / 180, im = sc.add.image(Math.cos(a) * Z.r, Math.sin(a) * Z.r, 'glow').setBlendMode('ADD').setTint(Z.col).setScale(CT ? 11 : 9).setAlpha(.08); world.add(im); return im; });
+  const cring = sc.add.image(0, 0, 'rune').setBlendMode('ADD').setTint(0xffd27a).setScale(4.2).setAlpha(.18); world.add(cring);
+  ZONES.forEach(Z => { const a = Z.a * Math.PI / 180, t = txt(sc, Math.cos(a) * Z.lr, Math.sin(a) * Z.lr, Z.name, 40, Z.css, FONT, {strokeThickness: 7}).setOrigin(.5).setAlpha(.9); world.add(t); });
+  const linesU = sc.add.graphics(), linesA = sc.add.graphics().setBlendMode('ADD'), lines = sc.add.graphics(), pathG = sc.add.graphics().setBlendMode('ADD'), flow = sc.add.graphics().setBlendMode('ADD'); world.add([linesU, linesA, lines, pathG, flow]);
+  const edges = []; { const done = new Set(); for (const n of NODES) for (const l of n.links) { const key = n.id < l ? n.id + '|' + l : l + '|' + n.id; if (done.has(key)) continue; done.add(key); edges.push([n, T[l]]); } }
+  const drawLines = () => { linesU.clear(); linesA.clear(); lines.clear();
+    for (const [a, b] of edges) { const A = has(a.id), B = has(b.id);
+      if (A && B) { const col = a.sec === b.sec ? nodeCol(a, cls) : 0xffd27a; linesA.lineStyle(12, col, .16).lineBetween(a.x, a.y, b.x, b.y); lines.lineStyle(9, 0x3a2406, 1).lineBetween(a.x, a.y, b.x, b.y); lines.lineStyle(4.5, 0xffe08a, 1).lineBetween(a.x, a.y, b.x, b.y); lines.lineStyle(1.5, 0xffffff, .8).lineBetween(a.x, a.y, b.x, b.y); }
+      else { linesU.lineStyle(7, 0x0a070c, 1).lineBetween(a.x, a.y, b.x, b.y); linesU.lineStyle(2.6, A || B ? 0xa8906a : 0x3e3446, 1).lineBetween(a.x, a.y, b.x, b.y); } } };
+  // węzły
+  const labels = [], lbScale = () => { const k = Math.min(1.9, Math.max(1, .72 / zoom)); for (const l of labels) l.setScale(k); };
+  const nodes = {}, R = {s: 15, n: 25, k: 36, c: 50, l: 17}, FR = {s: 'tr2_fs', n: 'tr2_fn', k: 'tr2_fk', c: 'tr2_fc', l: 'tr2_fl'}, FRK = {s: 72 / 100 * 46, n: 120 / 100 * 42, k: 168 / 100 * 38, c: 224 / 100 * 41, l: 96 / 100 * 44};
+  emblem(sc, cls);
+  for (const n of NODES) { const r = (n.big ? 1.18 : 1) * R[n.t], col = nodeCol(n, cls), items = [], d = {n, r, col, dist: Math.hypot(n.x, n.y)};
+    d.gl = sc.add.image(n.x, n.y, 'glow').setBlendMode('ADD').setTint(col).setScale(r / 14).setAlpha(0); items.push(d.gl);
+    if (n.t === 'k' || n.t === 'c' || n.big) { d.rune = sc.add.image(n.x, n.y, 'rune').setBlendMode('ADD').setTint(n.t === 'c' ? 0xffd27a : col).setScale(r / 26).setAlpha(.3); items.push(d.rune); }
+    d.disc = sc.add.image(n.x, n.y, 'tr2_disc').setScale(r * 2 / 96 * .92); items.push(d.disc);
+    d.ic = sc.add.image(n.x, n.y, n.t === 'c' ? 'tr_em_' + cls : nodeIcon(n)); d.ic.setScale(n.t === 'c' ? r * 2 / 176 * .86 : r * 2 / 96 * (n.t === 's' || n.t === 'l' ? .72 : .66)); d.ick = d.ic.scale; items.push(d.ic);
+    d.fr = sc.add.image(n.x, n.y, FR[n.t]).setScale(r / FRK[n.t]); d.frk = d.fr.scale; items.push(d.fr);
+    const z = sc.add.zone(n.x, n.y, r * (MOBIL ? 3.1 : 2.3), r * (MOBIL ? 3.1 : 2.3)).setInteractive({useHandCursor: true}); items.push(z); world.add(items);
+    if (n.t === 'n' || n.t === 'k') { const l = Math.hypot(n.x, n.y) || 1, out = CT ? (n.t === 'k' || n.big) : /^(K\d|W\d|z\d_2|g\dK)$/.test(n.id), off = (CT ? n.big : n.id[0] === 'W') ? 48 + 36 : r + 26;
+      const lx = out ? n.x + n.x / l * off : n.x, ly = out ? n.y + n.y / l * off : n.y + r + 16;
+      d.lb = txt(sc, lx, ly, n.name, n.t === 'k' ? 20 : n.big ? 19 : 16, nodeCss(n, cls), FONT, {strokeThickness: 4, backgroundColor: 'rgba(6,4,10,0.62)', padding: {x: 6, y: 2}}).setOrigin(.5); d.lb.setResolution(RS_ * 2); d.lbZ = !CT && /^[ABXVU]\d$/.test(n.id); d.lbF = n.t === 'n' && !n.big; labels.push(d.lb); world.add(d.lb); }
+    nodes[n.id] = d; if (!MOBIL) { z.on('pointerover', () => hover(n)); z.on('pointerout', () => hover(null)); } z.on('pointerup', q => { if (dragMoved) return; if (MOBIL) { hover(null); hover(n); SFX.play('click'); return; } if (q && q.rightButtonReleased && q.rightButtonReleased()) { refund(n); return; } tryAlloc(n); }); }
+  // ścieżka do węzła (najkrótsza przez niewykupione)
+  const pathTo = id => { if (has(id)) return []; const prev = {}, q = []; for (const a of [...st.tree, ...(CT ? [ROOT] : [])]) { if (!T[a] || a in prev) continue; prev[a] = null; q.push(a); }
+    while (q.length) { const u = q.shift(); if (u === id) break; for (const v of T[u].links) if (!(v in prev)) { prev[v] = u; if (!has(v)) q.push(v); } }
+    if (!(id in prev)) return null; const path = []; for (let u = id; u && !has(u); u = prev[u]) path.unshift(u); return path; };
+  let hovPath = null, hovN = null;
+  const hover = n => { if (hovN && nodes[hovN.id]) nodes[hovN.id].fr.setScale(nodes[hovN.id].frk); hovN = n; hovPath = n && !o.locked ? pathTo(n.id) : null; tipShow(n); drawPath(); };
+  const drawPath = () => { pathG.clear(); if (!hovPath || !hovPath.length) return; const ok = hovPath.length <= st.sp, col = ok ? 0x9affb0 : 0xff8a6a; let prev = T[hovPath[0]].links.find(has);
+    for (const id of hovPath) { const a = T[prev], b = T[id]; if (a) { pathG.lineStyle(10, col, .25).lineBetween(a.x, a.y, b.x, b.y); pathG.lineStyle(3, col, .9).lineBetween(a.x, a.y, b.x, b.y); } pathG.lineStyle(3, col, .9).strokeCircle(b.x, b.y, nodes[id].r + 6); prev = id; } };
+  let refresh = () => { for (const d of Object.values(nodes)) { const a = has(d.n.id), av = avail(d.n.id) && st.sp > 0 && !o.locked;
+      d.disc.setTint(a ? d.col : av ? 0x3a3040 : 0x1a1620); d.ic.setAlpha(a ? 1 : av ? .85 : .42).setTint(a ? 0xffffff : av ? 0xe8e0d8 : 0x8a8090); d.fr.setTint(a ? 0xffffff : av ? 0xe8d8c0 : 0x6a6070); d.gl.setAlpha(a ? .35 : 0); d.av = av; d.a = a; }
+    head.setText(o.locked ? `Podgląd drzewka  •  ${CLASSES[cls].name}  •  klasa zablokowana` : `${CT ? 'Drzewko klasy' : 'Drzewko ogólne'}  •  ${CLASSES[cls].name}  •  poziom ${st.lvl}`); pts.setText(o.locked ? (CLASSES[cls].unlock ? 'Odblokuj: ' + CLASSES[cls].unlock.text : '') : `Punkty do wydania: ${st.sp}`).setColor(st.sp > 0 && !o.locked ? '#ffe27a' : '#c8b89a');
+    cnt.setText(`Wykupione tutaj: ${st.tree.filter(id => T[id]).length - (CT ? 0 : 1)} / ${NODES.length - 1}`); drawLines(); drawPath(); if (sumO) showSum(); };
+  const burst = d => { if (closed) return; const rg = sc.add.image(d.n.x, d.n.y, 'ring').setBlendMode('ADD').setTint(d.col).setScale(d.r / 40); world.add(rg); sc.tweens.add({targets: rg, scale: d.r / 7, alpha: 0, duration: 700, ease: 'Cubic.easeOut', onComplete: () => rg.destroy()});
+    const sp = sc.add.image(d.n.x, d.n.y, 'glow').setBlendMode('ADD').setScale(d.r / 5).setAlpha(1); world.add(sp); sc.tweens.add({targets: sp, scale: d.r / 25, alpha: 0, duration: 500, onComplete: () => sp.destroy()});
+    sparks.setParticleTint(d.col); sparks.emitParticleAt(d.n.x, d.n.y, d.n.t === 's' || d.n.t === 'l' ? 10 : 26); d.fr.setScale(d.frk * 1.5); sc.tweens.add({targets: d.fr, scale: d.frk, duration: 420, ease: 'Back.easeOut'}); };
+  const allocOne = id => { const n = T[id]; st.sp--; st.tree.push(id); if (P) { for (const [k, v] of n.fx) ST2[k] && ST2[k](P, v); } };
+  const refund = n => { // prawy klik w menu: cofnięcie jednego punktu, jeśli reszta drzewka się nie rozpadnie
+    if (!o.menu || o.locked || !has(n.id) || n.t === 'c') return; if (savedRun(cls)) { flash('Najpierw dokończ albo porzuć zapisaną wyprawę tą klasą'); return; }
+    const rest = st.tree.filter(id => id !== n.id), S = new Set(rest), seen = new Set(['c', 'C_c']), q = ['c', 'C_c']; while (q.length) { const u = q.shift(), nd = nodeById(cls, u); if (nd) for (const v of nd.links) if (S.has(v) && !seen.has(v)) { seen.add(v); q.push(v); } }
+    if (rest.some(id => !seen.has(id))) { SFX.play('hurt', .2, {vol: .5}); flash('Od tego węzła zależą następne — cofnij najpierw je'); return; }
+    const cost = nice(12 * st.lvl); if (SAVE.data.gold < cost) { SFX.play('hurt', .2, {vol: .5}); flash(`Cofnięcie punktu kosztuje ${cost} złota (masz ${numPl(SAVE.data.gold)})`); return; }
+    SAVE.data.gold -= cost; st.sp++; st.tree = rest; SAVE.save(); SFX.play('magic'); burst(nodes[n.id]); refresh(); hover(n); };
+  const tryAlloc = n => { if (o.locked) { SFX.play('click'); return; } if (has(n.id)) return; const path = pathTo(n.id); if (!path) { SFX.play('click'); return; }
+    if (st.sp < path.length) { SFX.play('hurt', .2, {vol: .5}); sc.cameras.main.shake(100, .003); flash(st.sp ? `Za mało punktów — ta ścieżka kosztuje ${path.length}` : 'Brak punktów — zdobądź poziom'); return; }
+    path.forEach((id, i) => { allocOne(id); sc.time.delayedCall(i * 90, () => { if (closed) return; burst(nodes[id]); SFX.play(T[id].t === 's' || T[id].t === 'l' ? 'coin' : 'perk', .1); if (T[id].t !== 's' && T[id].t !== 'l') SFX.play('holy', .1, {vol: .6}); }); });
+    if (P) saveCls(P); else SAVE.save(); refresh(); hover(n); };
+  // cząsteczki w świecie drzewka
+  const sparks = sc.add.particles(0, 0, 'dot', {emitting: false, lifespan: {min: 400, max: 900}, speed: {min: 60, max: 240}, scale: {start: .35, end: 0}, alpha: {start: 1, end: 0}, blendMode: 'ADD'}); world.add(sparks);
+  // nagłówek i panel
+  const hg = sc.add.graphics(); hg.fillStyle(0x05040a, .82).fillRect(0, 0, W, 60); hg.fillGradientStyle(0x05040a, 0x05040a, 0x05040a, 0x05040a, .82, .82, 0, 0).fillRect(0, 60, W, 26); hg.lineStyle(2, 0xd8a84a, .7).lineBetween(0, 60, W, 60); root.add(hg);
+  root.add(sc.add.image(44, 30, 'tr_em_' + cls).setScale(46 / 176)); root.add(sc.add.image(44, 30, 'tr2_fs').setScale(28 / 33));
+  const head = txt(sc, 78, 19, '', 21, '#ffe9b0', FONT).setOrigin(0, .5), pts = txt(sc, 78, 43, '', 16, '#ffe27a', FONT_S).setOrigin(0, .5), cnt = txt(sc, 290, 43, '', 13, '#a8946a', FONT_S).setOrigin(0, .5); root.add([head, pts, cnt]);
+  { const need = xpNeed(st.lvl), f = clamp(st.xp / need, 0, 1), bx = 24, by = H - 30, bw = 330, xg = sc.add.graphics(); xg.fillStyle(0x05040a, .85).fillRoundedRect(bx - 6, by - 14, bw + 12, 28, 10); xg.fillStyle(0x1a1420, 1).fillRoundedRect(bx, by - 6, bw, 12, 6); xg.fillStyle(0x7a5ad8, 1).fillRoundedRect(bx, by - 6, Math.max(12, bw * f), 12, 6); xg.fillStyle(0xffffff, .25).fillRoundedRect(bx, by - 6, Math.max(12, bw * f), 4, 3); xg.lineStyle(1.5, 0xd8a84a, .7).strokeRoundedRect(bx, by - 6, bw, 12, 6);
+    root.add([xg, txt(sc, bx + bw / 2, by - 19, `Doświadczenie ${st.xp} / ${need}`, 12, '#c8b8e8', FONT_S).setOrigin(.5)]); }
+  if (!MOBIL) root.add(txt(sc, W - 20, H - 22, 'Przeciągnij: przesuwanie  •  kółko: przybliżenie  •  kliknij dalszy węzeł, by wykupić całą ścieżkę  •  ' + (o.menu ? 'prawy klik: cofnij punkt  •  ' : '') + 'Esc / T: zamknij', 12, '#a8946a', FONT_S).setOrigin(1, .5));
+  const btn = (x, label, cb, w = 150) => { const b = sc.add.graphics(); frameBox(b, x - w / 2, 10, w, 40, 10, .95); const t = txt(sc, x, 30, label, 15, '#ffe9c0', FONT_S).setOrigin(.5), z = sc.add.zone(x, 30, w, 40).setInteractive({useHandCursor: true}); z.on('pointerdown', () => { SFX.play('click'); cb(); }); root.add([b, t, z]); };
+  btn(W - 90, 'Zamknij', () => close());
+  { const tab = (x, label, v) => { const on = CT === (v === 'class'), b = sc.add.graphics(); b.fillStyle(0x07050c, .92).fillRoundedRect(x - 64, 64, 128, 38, 11); b.fillStyle(on ? 0xffc84a : 0x1a1218, on ? .28 : .9).fillRoundedRect(x - 62, 66, 124, 34, 10); b.lineStyle(2, on ? 0xffe08a : 0x7a5a3a, 1).strokeRoundedRect(x - 62, 66, 124, 34, 10);
+      const t = txt(sc, x, 83, label, 16, on ? '#ffe9b0' : '#b8a080', FONT).setOrigin(.5), z = sc.add.zone(x, 83, 124, 34).setInteractive({useHandCursor: true}); z.on('pointerdown', () => { if (on) return; SFX.play('click'); switchView(v); }); root.add([b, t, z]); };
+    tab(W / 2 - 68, 'Ogólne', 'general'); tab(W / 2 + 68, 'Klasa', 'class'); }
+  btn(W - 250, 'Podsumowanie', () => { sumO = !sumO; showSum(); }, 160);
+  btn(W - 390, 'Wyśrodkuj', () => { sc.tweens.add({targets: world, x: W / 2, y: H / 2 + 14, scale: .56, duration: 400, ease: 'Cubic.easeOut', onUpdate: () => { zoom = world.scale; lbScale(); }}); }, 110);
+  if (o.menu && !o.locked) { const cost = nice(25 * Math.max(1, st.lvl) * (1 + Math.max(0, st.lvl - 10) * .12)); btn(W - 560, `Resetuj (${cost} zł)`, () => { if (st.tree.length <= 1) return; if (savedRun(cls)) { confirmBox(sc, 'Najpierw dokończ wyprawę', 'Tą klasą masz zapisaną wyprawę. Dokończ ją albo porzuć, zanim zresetujesz drzewko.', 'OK', () => {}); return; } confirmBox(sc, 'Zresetować drzewko?', `Odzyskasz ${st.tree.length - 1} pkt. Koszt: ${cost} złota (masz ${SAVE.data.gold}).`, 'Resetuj', () => { if (SAVE.data.gold < cost) { SFX.play('hurt'); return; } SAVE.data.gold -= cost; st.sp += st.tree.length - 1; st.tree = ['c']; SAVE.save(); refresh(); SFX.play('magic'); }); }, 210); }
+  // podsumowanie bonusów
+  let sumO = false; const sumC = sc.add.container(0, 0); root.add(sumC);
+  const showSum = () => { sumC.removeAll(true); if (!sumO) return; const tot = {}; for (const id of st.tree) { const nn = nodeById(cls, id); for (const [k, v] of (nn ? nn.fx : [])) tot[k] = (tot[k] || 0) + v; }
+    const keys = Object.keys(tot), lines2 = keys.length ? keys.map(k => fxDesc(k, k === 'leech' || k === 'hp' ? Math.round(tot[k]) : Math.round(tot[k] * 1000) / 1000)) : ['Nic jeszcze nie wykupiono'];
+    const t1 = txt(sc, 0, 0, 'Bonusy z drzewka', 19, '#ffd88a', FONT), t2 = txt(sc, 0, 30, lines2.join('\n'), 14, '#f0e6d4', FONT_S, {lineSpacing: 5}), w = Math.max(t1.width, t2.width) + 34, h = t2.height + 48, g = sc.add.graphics(); frameBox(g, -17, -14, w, h, 12, .95);
+    sumC.add([g, t1, t2]); sumC.setPosition(W - w - 8, 80); if (o.sf) sf0(root); };
+  const flash = s => { if (MOBIL) { MU.toast(s, '#ff9a8a'); return; } const t = txt(sc, W / 2, H - 70, s, 18, '#ff9a8a', FONT_S, {strokeThickness: 5}).setOrigin(.5); root.add(t); if (o.sf) sf0(root); sc.tweens.add({targets: t, y: H - 100, alpha: 0, delay: 1000, duration: 600, onComplete: () => t.destroy()}); };
+  // podpowiedź
+  const tip = sc.add.container(0, 0).setVisible(false); root.add(tip);
+  const tipShow = n => { tip.removeAll(true); if (!n) { tip.setVisible(false); if (MOBIL) MU.node(null); return; } const col = nodeCss(n, cls), title = n.t === 'c' ? CLASSES[cls].name : n.name || (n.sec >= 0 ? SECT[n.sec].name.charAt(0) + SECT[n.sec].name.slice(1).toLowerCase() : n.sec === -2 ? 'Ścieżka klasy' : 'Węzeł');
+    const kind = {s: '', n: n.cls ? '  •  znaczący klasy' : n.big ? '  •  mistrzostwo' : '  •  znaczący', k: n.cls ? '  •  serce klasy' : '  •  kamień węgielny', c: '', l: '  •  ścieżka klasy'}[n.t];
+    const cost = hovPath ? hovPath.length : 0, st2 = o.locked ? 'Podgląd — klasa jeszcze zablokowana' : has(n.id) ? '✔ wykupiony' + (o.menu && !o.locked && n.t !== 'c' ? `  •  prawy klik: cofnij (${nice(12 * st.lvl)} zł)` : '') : hovPath ? (cost <= st.sp ? `Kliknij, aby wykupić${cost > 1 ? ` całą ścieżkę (${cost} pkt)` : ' (1 pkt)'}` : `Ścieżka kosztuje ${cost} pkt — masz ${st.sp}`) : 'Niedostępny';
+    if (MOBIL) { MU.node({title, kind: kind.replace('  •  ', ''), css: col, desc: n.desc + (n.note ? '\n' + n.note : ''), ok: cost <= st.sp, act: !o.locked && !has(n.id) && hovPath ? () => tryAlloc(n) : null, label: has(n.id) ? (n.t === 'c' ? '' : '✔ wykupiony') : hovPath ? (cost <= st.sp ? (cost > 1 ? `Wykup całą ścieżkę (${cost} pkt)` : 'Wykup (1 pkt)') : `Potrzeba ${cost} pkt, masz ${st.sp}`) : st2, undo: o.menu && !o.locked && has(n.id) && n.t !== 'c' ? () => refund(n) : null, undoL: `Cofnij (${numPl(nice(12 * st.lvl))} zł)`}); return; }
+    const t1 = txt(sc, 0, 0, title + kind, 18, col, FONT), t2 = txt(sc, 0, 28, n.desc + (n.note ? '\n' + n.note : ''), 15, '#f0e6d4', FONT_S, {lineSpacing: 4}), t3 = txt(sc, 0, 34 + t2.height, st2, 13, has(n.id) ? '#9aff9a' : hovPath && cost <= st.sp ? '#9affb0' : '#e8b090', FONT_S);
+    const w = Math.max(t1.width, t2.width, t3.width) + 30, h = 52 + t2.height + 10, g = sc.add.graphics(); frameBox(g, -15, -13, w, h, 12, .96); g.lineStyle(2, nodeCol(n, cls), .8).strokeRoundedRect(-13, -11, w - 4, h - 4, 11); tip.add([g, t1, t2, t3]);
+    const [px, py] = pxy(sc.input.activePointer), tx = clamp(px + 26, 10, W - w - 6), ty = clamp(py - h / 2, 70, H - h - 40); tip.setPosition(tx + 15, ty + 13).setVisible(true); if (o.sf) sf0(root); };
+  // przesuwanie i przybliżanie
+  let drag = null, dragMoved = false; const pxy = p => [p.x / RS_, p.y / RS_];
+  bg.on('pointerdown', p => { drag = [...pxy(p), world.x, world.y]; dragMoved = false; });
+  const lim = () => (CT ? 900 : 1180) * zoom;
+  const mv = p => { if (!drag || !p.isDown) return; const [x, y] = pxy(p); if (Math.abs(x - drag[0]) + Math.abs(y - drag[1]) > 4) dragMoved = true; world.setPosition(clamp(drag[2] + x - drag[0], W / 2 - lim(), W / 2 + lim()), clamp(drag[3] + y - drag[1], H / 2 - lim(), H / 2 + lim())); };
+  const up = () => { drag = null; sc.time.delayedCall(10, () => dragMoved = false); };
+  const wh = (p, objs, dx, dy) => { const [x, y] = pxy(p), nz = clamp(zoom * (dy > 0 ? .9 : 1.11), .24, 1.5), k = nz / zoom; world.x = x - (x - world.x) * k; world.y = y - (y - world.y) * k; zoom = nz; world.setScale(zoom); lbScale(); };
+  sc.input.on('pointermove', mv); sc.input.on('pointerup', up); sc.input.on('wheel', wh);
+  // animacja: otwarcie (fala od środka), energia na ścieżkach, pulsowanie
+  const t0 = sc.time.now; let reveal = 0;
+  sc.tweens.add({targets: world, scale: zoom, duration: 750, ease: 'Cubic.easeOut'});
+  const ev = sc.time.addEvent({delay: 33, loop: true, callback: () => { const t = sc.time.now / 1000, el = (sc.time.now - t0) / 1000; flow.clear();
+    if (reveal < 1000) { reveal = el * 1300; for (const d of Object.values(nodes)) { const v = clamp((reveal - d.dist) / 120, 0, 1); for (const im of [d.disc, d.ic, d.fr]) im.alpha = v * (im === d.ic ? (d.a ? 1 : d.av ? .85 : .42) : 1); } }
+    { const zf = clamp((zoom - .9) / .2, 0, 1); for (const d of Object.values(nodes)) if (d.lb) d.lb.alpha = clamp((reveal - d.dist) / 120, 0, 1) * (d.a ? 1 : .8) * (hovN === d.n ? 1 : d.lbZ ? zf : d.lbF ? clamp((zoom - .4) / .1, 0, 1) : 1); }
+    for (const [a, b] of edges) if (has(a.id) && has(b.id)) { const L = Math.hypot(b.x - a.x, b.y - a.y), n = Math.max(1, Math.round(L / 45)); for (let i = 0; i < n; i++) { const f = (t * .6 + i / n + (a.x * .013 + a.y * .007)) % 1; flow.fillStyle(0xfff4c0, .95 * Math.sin(f * Math.PI)).fillCircle(a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f, 3.4); } }
+    for (const d of Object.values(nodes)) { if (d.av) d.gl.setAlpha(.3 + .25 * Math.sin(t * 4 + d.dist * .02)).setScale(d.r / 14 * (1.3 + .15 * Math.sin(t * 4))); else if (d.a) d.gl.setAlpha(.3 + .08 * Math.sin(t * 2 + d.dist * .01)); if (d.rune) d.rune.rotation = t * (d.n.t === 'c' ? .25 : .45); }
+    if (hovN) { const d = nodes[hovN.id]; d.fr.setScale(d.frk * (1.1 + .03 * Math.sin(t * 8))); }
+    nebs.forEach((im, i) => im.setAlpha(.07 + .03 * Math.sin(t * .7 + i)));
+    cring.rotation = -t * .08; bg.setPosition(W / 2 + (world.x - W / 2) * .22, H / 2 + (world.y - H / 2) * .22); }});
+  if (MOBIL) { const bar = () => MU.tree({sp: st.sp, CT, locked: o.locked, view: v => { if (CT !== (v === 'class')) switchView(v); }, close: () => close(), sum: () => { const tot = {}; for (const id of st.tree) { const nn = nodeById(cls, id); for (const [k, v] of (nn ? nn.fx : [])) tot[k] = (tot[k] || 0) + v; } const K = Object.keys(tot); return K.length ? K.map(k => fxDesc(k, k === 'leech' || k === 'hp' ? Math.round(tot[k]) : Math.round(tot[k] * 1000) / 1000)) : ['Nic jeszcze nie wykupiono']; }, reset: o.menu && !o.locked && st.tree.length > 1 ? () => { const cost = nice(25 * Math.max(1, st.lvl) * (1 + Math.max(0, st.lvl - 10) * .12)); if (savedRun(cls)) { confirmBox(sc, 'Najpierw dokończ wyprawę', 'Tą klasą masz zapisaną wyprawę. Dokończ ją albo porzuć, zanim zresetujesz drzewko.', 'OK', () => {}); return; } confirmBox(sc, 'Zresetować drzewko?', `Odzyskasz ${st.tree.length - 1} pkt. Koszt: ${numPl(cost)} zł.`, 'Resetuj', () => { if (SAVE.data.gold < cost) { SFX.play('hurt'); MU.toast('Za mało złota!', '#ff8a8a'); return; } SAVE.data.gold -= cost; st.sp += st.tree.length - 1; st.tree = ['c']; SAVE.save(); refresh(); hover(null); SFX.play('magic'); }); } : null}); const _rf = refresh; refresh = () => { _rf(); if (!closed) bar(); }; }
+  const HD = o.handle || {}; HD.pz = (f, x, y) => { const nz = clamp(zoom * f, .24, 1.8), k = nz / zoom; world.x = x - (x - world.x) * k; world.y = y - (y - world.y) * k; zoom = nz; world.setScale(zoom); lbScale(); drag = null; dragMoved = true; }; HD.up = () => up(); const switchView = v => { cleanup(); openTree(sc, Object.assign({}, o, {view: v, handle: HD})); };
+  let closed = false; const cleanup = () => { if (closed) return; closed = true; if (MOBIL) MU.tree(null); ev.remove(); sc.input.off('pointermove', mv); sc.input.off('pointerup', up); sc.input.off('wheel', wh); sc.input.keyboard.off('keydown-ESC', close); sc.input.keyboard.off('keydown-T', close); root.destroy(); };
+  const close = () => { if (closed) return; cleanup(); o.onClose && o.onClose(); };
+  sc.time.delayedCall(80, () => { sc.input.keyboard.on('keydown-ESC', close); sc.input.keyboard.on('keydown-T', close); });
+  // przy hoverze zwykłe ramki wracają do skali
+  const _hover = hover;
+  lbScale(); refresh(); for (const d of Object.values(nodes)) { d.disc.alpha = d.ic.alpha = d.fr.alpha = 0; if (d.lb) d.lb.alpha = 0; }
+  for (const l of labels) world.bringToTop(l);
+  if (o.sf) sf0(root); root.setAlpha(0); sc.tweens.add({targets: root, alpha: 1, duration: 260}); SFX.play('magic');
+  HD.close = close; return HD;
+}
+Object.assign(UIScene.prototype, {
+  toggleTree() { const G = this.G; if (G.dead || G.won || this.optOpen || this.invO || this.time.now - (this.ovClosed || 0) < 250) return; if (this.treeO) { this.treeO.close(); return; } if (G.paused) return;
+    G.paused = true; this.treeO = openTree(this, {cls: G.cls, player: G.player, rs: RS, onClose: () => { this.treeO = null; G.paused = false; this.ovClosed = this.time.now; }}); },
+});

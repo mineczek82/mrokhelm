@@ -1,0 +1,56 @@
+// ===== Bohaterowie w ruchu: osobna ręka trzymająca broń, klatki z profilu przy chodzeniu w bok, światło krawędzi =====
+const SPR_K = .44; // skala postaci i potworów w grze (mniejsze niż w menu)
+const HERO_DRAW = () => ({berserker: drawBerserker, alchemik: drawAlchemik, cien: drawCien, lowczyni: drawLowczyni, paladyn: drawPaladyn, nekromanta: drawNekromanta});
+const ARM_L = 33, SIDE_SH = {}; // długość ręki (piksele klatki), ramię w klatkach z profilu
+const ARM_C = { // rękaw, jasna krawędź, dłoń, karwasz
+  berserker: ['#e0a070', '#f4c49a', '#e0a070', '#5a3420', 16], alchemik: ['#3fa04a', '#6ad070', '#8a5a32', '#2a5a30', 15], cien: ['#4a4070', '#7a68a8', '#4a4068', '#2a2048', 13],
+  lowczyni: ['#f8d0a8', '#ffe8cc', '#f8d0a8', '#6a4428', 12], paladyn: ['#a8b4c4', '#eef4fc', '#c8d0dc', '#e8c25a', 15], nekromanta: ['#2e2836', '#4a4458', '#c8d0c8', '#1a1420', 13]};
+function rimLight(c, w, h, col = [255, 214, 160], a = .55) { // ciepłe światło na prawej krawędzi i zimne na lewej
+  const img = c.getImageData(0, 0, w, h), d = img.data, o = new Uint8ClampedArray(d);
+  for (let y = 0; y < h; y++) for (let x = 2; x < w - 2; x++) { const i = (y * w + x) * 4; if (d[i + 3] < 200) continue;
+    const r = d[i + 11] < 40, l = d[i - 9] < 40;
+    if (r) { for (let k = 0; k < 3; k++) o[i + k] = d[i + k] + (col[k] - d[i + k]) * a; }
+    else if (l) { o[i] = d[i] * .8 + 30; o[i + 1] = d[i + 1] * .85 + 40; o[i + 2] = d[i + 2] * .9 + 70; } }
+  img.data.set(o); c.putImageData(img, 0, 0);
+}
+function sideWarp(src, w, h, sw, phi = .62) { // obrót bryły w bok (jak walec) + wykrok nóg
+  const sc = src.getContext('2d'), si = sc.getImageData(0, 0, w, h), s = si.data, t = new Uint8ClampedArray(s.length);
+  // wykrok: nogi rozchodzą się w przód i w tył
+  for (let y = 0; y < h; y++) { const k = clamp((y - 134) / 18, 0, 1); if (!k) { t.set(s.subarray(y * w * 4, (y + 1) * w * 4), y * w * 4); continue; }
+    for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (!s[i + 3]) continue; const dx = Math.round((x < 80 ? -1 : 1) * sw * 12 * k), nx = x + dx; if (nx < 0 || nx >= w) continue; const j = (y * w + nx) * 4; if (t[j + 3] > s[i + 3]) continue; t[j] = s[i]; t[j + 1] = s[i + 1]; t[j + 2] = s[i + 2]; t[j + 3] = s[i + 3]; } }
+  const out = new ImageData(w, h), o = out.data; let shx = 80;
+  for (let y = 0; y < h; y++) { let l = -1, r = -1; for (let x = 0; x < w; x++) if (t[(y * w + x) * 4 + 3] > 30) { if (l < 0) l = x; r = x; } if (l < 0) continue;
+    const c0 = (l + r) / 2, R = (r - l) / 2 + 1.5;
+    for (let x = 0; x < w; x++) { const u = (x - c0) / R; if (u < -1 || u > 1) continue; const th = Math.asin(u) - phi; if (th < -Math.PI / 2) continue;
+      const sx = c0 + R * Math.sin(th), x0 = Math.floor(sx), f = sx - x0; if (x0 < 0 || x0 >= w - 1) continue;
+      const i0 = (y * w + x0) * 4, i1 = i0 + 4, j = (y * w + x) * 4, sh = .72 + .28 * Math.cos(th + phi - .5);
+      for (let k = 0; k < 3; k++) o[j + k] = (t[i0 + k] * (1 - f) + t[i1 + k] * f) * sh; o[j + 3] = t[i0 + 3] * (1 - f) + t[i1 + 3] * f; }
+    if (y === 112) shx = c0 + R * Math.sin(phi) * .55; }
+  sc.clearRect(0, 0, w, h); sc.putImageData(out, 0, 0); return shx;
+}
+function makeArt4(scene) {
+  const tmp = document.createElement('canvas'); tmp.width = 160; tmp.height = 200; const tc = tmp.getContext('2d', {willReadFrequently: true});
+  for (const [id, fn] of Object.entries(HERO_DRAW())) {
+    // przód bez przedniej ręki (ręka z bronią jest osobna)
+    sheet(scene, 'heroN_' + id, 160, 200, 14, (c, i) => { c.translate(0, 20); const P = i < 6 ? pose('idle', i, 6) : pose('walk', i - 6, 8); P.noArm = true; fn(c, P); c.translate(0, -20); volume(c, 160, 200); });
+    rimAll(scene, 'heroN_' + id, 160, 200, 14);
+    scene.anims.create({key: id + '_nidle', frames: scene.anims.generateFrameNumbers('heroN_' + id, {start: 0, end: 5}), frameRate: 6, repeat: -1});
+    scene.anims.create({key: id + '_nwalk', frames: scene.anims.generateFrameNumbers('heroN_' + id, {start: 6, end: 13}), frameRate: 13, repeat: -1});
+    // profil: chód w bok
+    SIDE_SH[id] = [];
+    sheet(scene, 'heroS_' + id, 160, 200, 8, (c, i) => { tc.setTransform(1, 0, 0, 1, 0, 0); tc.clearRect(0, 0, 160, 200); tc.save(); tc.lineJoin = tc.lineCap = 'round'; tc.translate(0, 20);
+      const P = pose('walk', i, 8); P.noArm = true; P.blink = false; fn(tc, P); tc.restore(); volume(tc, 160, 200); SIDE_SH[id][i] = sideWarp(tmp, 160, 200, P.sw); c.drawImage(tmp, 0, 0); });
+    rimAll(scene, 'heroS_' + id, 160, 200, 8);
+    scene.anims.create({key: id + '_side', frames: scene.anims.generateFrameNumbers('heroS_' + id, {start: 0, end: 7}), frameRate: 12, repeat: -1});
+    // ręka: od barku (lewo) do pięści (prawo)
+    const [sl, hi, hand, cuff, wd] = ARM_C[id];
+    if (scene.textures.exists('arm_' + id)) scene.textures.remove('arm_' + id);
+    const at = scene.textures.createCanvas('arm_' + id, 64, 32), ac = at.getContext(); ac.lineCap = 'round';
+    A.limb(ac, 10, 16, 10 + ARM_L - 4, 16, wd, sl, hi);
+    if (id !== 'nekromanta' && id !== 'alchemik') A.rr(ac, 22, 16 - wd / 2 - 1, 14, wd + 2, 4, cuff, OL, 2.5);
+    A.e(ac, 10 + ARM_L, 16, wd * .62, wd * .62, hand, OL, 3); ac.fillStyle = 'rgba(255,255,255,.35)'; ac.beginPath(); ac.ellipse(10 + ARM_L - 2, 12, 3, 2, 0, 0, 7); ac.fill();
+    at.refresh();
+  }
+  for (const k of ['en_slime', 'en_skeleton', 'en_archer', 'en_bat', 'en_boss']) { const t = scene.textures.get(k), src = t.getSourceImage(); if (src && src.getContext) { rimLight(src.getContext('2d'), src.width, src.height, [255, 220, 170], .45); t.refresh(); } }
+}
+function rimAll(scene, key, fw, fh, n) { const t = scene.textures.get(key), c = t.getContext(); rimLight(c, fw * n, fh); t.refresh(); }

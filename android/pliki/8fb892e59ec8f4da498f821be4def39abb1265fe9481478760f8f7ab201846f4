@@ -1,0 +1,2 @@
+// medale osiągnięć (blender/medale.py, tools/medal_pack.py): kolumny = metal, wiersze = kategoria
+const MEDAL_W = 163, MEDAL_H = 180, MEDAL_IMG = "a/c0e6b07735235df0.webp";

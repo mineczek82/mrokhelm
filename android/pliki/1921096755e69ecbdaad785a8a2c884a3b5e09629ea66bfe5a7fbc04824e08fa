@@ -1,0 +1,31 @@
+// ===== Poziomy grafiki: od słabego komputera do ultra. Jeden przełącznik ustawia wszystko, resztę można zmienić ręcznie =====
+const GFX = {
+  'słaby komputer': {rs: '540p', quality: 'niska', shadows: false, refl: false, grade: false},
+  'średni': {rs: '720p', quality: 'średnia', shadows: true, refl: false, grade: true},
+  'mocny': {rs: 'auto', quality: 'wysoka', shadows: true, refl: true, grade: true},
+  'ultra': {rs: '1440p', quality: 'ultra', shadows: true, refl: true, grade: true},
+};
+const GQS = [{lights: 7, fx: .22, res: .8, mobs: 70, flash: 0, liq: 0}, {lights: 14, fx: .5, res: 1.1, mobs: 110, flash: 2, liq: 1}, {lights: 26, fx: .9, res: 1.5, mobs: 999, flash: 4, liq: 2}, {lights: 40, fx: 1, res: 1.5, mobs: 999, flash: 5, liq: 2}]; // światła na ekranie, ilość cząsteczek, ostrość podłogi, potwory na piętrze, błyski, warstwy wody
+const GQI = () => Math.max(0, ['niska', 'średnia', 'wysoka', 'ultra'].indexOf(OPT.quality)), GQ0 = GQS[GQI()], GQV = () => GQS[GQI()]; // GQ0: ustalone przy starcie (światła i ostrość wymagają przeładowania)
+const curGfx = () => { for (const k in GFX) if (Object.entries(GFX[k]).every(([a, b]) => OPT[a] === b)) return k; return 'własna'; };
+const setGfx = k => { Object.assign(OPT, GFX[k]); SAVE.save(); };
+// rzadsze cząsteczki na słabszych komputerach
+{ const P = Phaser.GameObjects.Particles.ParticleEmitter.prototype, f = P.emitParticleAt; P.emitParticleAt = function (x, y, n = 1) { const k = GQV().fx; if (k >= 1) return f.call(this, x, y, n); let m = n * k; m = Math.floor(m) + (Math.random() < m % 1 ? 1 : 0); if (m > 0) return f.call(this, x, y, m); }; }
+// liczby obrażeń z gotowych cyfr (zamiast rysowania nowego napisu przy każdym trafieniu)
+const NUMC = '0123456789+-!', NUMW = 26, NUMH = 44;
+function makeNumFont(sc) { if (sc.cache.bitmapFont.exists('numf')) return; if (sc.textures.exists('numf')) sc.textures.remove('numf'); const t = sc.textures.createCanvas('numf', NUMW * NUMC.length, NUMH), c = t.getContext(); c.font = "900 34px Cinzel, Georgia, serif"; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; [...NUMC].forEach((ch, i) => { const x = i * NUMW + NUMW / 2; c.save(); c.beginPath(); c.rect(i * NUMW, 0, NUMW, NUMH); c.clip(); c.strokeStyle = '#140a14'; c.lineWidth = 7; c.strokeText(ch, x, NUMH / 2 + 1, NUMW - 5); c.fillStyle = '#ffffff'; c.fillText(ch, x, NUMH / 2 + 1, NUMW - 5); c.restore(); }); t.refresh();
+  sc.cache.bitmapFont.add('numf', Phaser.GameObjects.RetroFont.Parse(sc, {image: 'numf', width: NUMW, height: NUMH, chars: NUMC, charsPerRow: NUMC.length, spacing: {x: 0, y: 0}})); }
+const numHex = {}; const hexOf = s => numHex[s] ??= parseInt(s.slice(1), 16);
+// płytka cieczy wielkości ekranu, jadąca za kamerą (zamiast jednej na całą mapę: 15 razy mniej pamięci)
+const LIQW = Math.ceil(VIEW_W / 1.2) + 80, LIQH = Math.ceil(VIEW_H / 1.2) + 80;
+function liqMove(sc, l, dt, t) { const v = sc.cameras.main.worldView, s = l.ts.tileScaleX, x = Math.round(v.centerX - LIQW / 2), y = Math.round(v.centerY - LIQH / 2); l.ts.setPosition(x, y); if (l.par !== undefined) { l.ox = v.x * (l.par - 1 / s) + t * 3; l.oy = v.y * (l.par - 1 / s) + t * 2; } else { l.ox = (l.ox || 0) + l.sp[0] * dt; l.oy = (l.oy || 0) + l.sp[1] * dt; } l.ts.tilePositionX = x / s + l.ox; l.ts.tilePositionY = y / s + l.oy; }
+// koła, elipsy i zaokrąglone prostokąty jako gotowe wachlarze trójkątów (Phaser w każdej klatce ciął je od nowa, co zjadało większość procesora)
+{ const G = Phaser.GameObjects.Graphics.prototype, rr = G.fillRoundedRect, H = Math.PI / 2, fan = (g, P) => { for (let i = 1; i < P.length - 1; i++) g.fillTriangle(P[0][0], P[0][1], P[i][0], P[i][1], P[i + 1][0], P[i + 1][1]); return g; }, SC = {}, unit = n => SC[n] ??= Array.from({length: n}, (_, i) => [Math.cos(i / n * 6.283185), Math.sin(i / n * 6.283185)]);
+  G.fillCircle = function (x, y, r) { return fan(this, unit(clamp(Math.round(r * .8) + 6, 8, 44)).map(([c, s]) => [x + c * r, y + s * r])); };
+  G.fillEllipse = function (x, y, w, h) { return fan(this, unit(clamp(Math.round((w + h) * .16) + 8, 12, 44)).map(([c, s]) => [x + c * w / 2, y + s * h / 2])); };
+  G.fillRoundedRect = function (x, y, w, h, r = 20) { const o = typeof r === 'number' ? {tl: r, tr: r, br: r, bl: r} : {tl: 20, tr: 20, br: 20, bl: 20, ...r}; if (Math.min(o.tl, o.tr, o.br, o.bl) < 0) return rr.call(this, x, y, w, h, r); const m = Math.min(Math.abs(w), Math.abs(h)) / 2, P = [], c = (cx, cy, q, a) => { q = Math.min(q, m); if (q < .5) { P.push([cx, cy]); return; } const n = clamp(Math.round(q * .4) + 2, 2, 8), X = a === 0 || a === 3 ? cx + q : cx - q, Y = a < 2 ? cy + q : cy - q, a0 = [Math.PI, -H, 0, H][a]; for (let i = 0; i <= n; i++) { const t = a0 + H * i / n; P.push([X + Math.cos(t) * q, Y + Math.sin(t) * q]); } };
+    c(x, y, o.tl, 0); c(x + w, y, o.tr, 1); c(x + w, y + h, o.br, 2); c(x, y + h, o.bl, 3); return fan(this, P); }; }
+// zaokrąglone rogi paska: zasłania kwadratowe rogi kolorem tła (zamiast maski liczonej w każdej klatce)
+function barCaps(g, x, y, w, h, r, col) { g.fillStyle(col, 1); const n = 5, H = Math.PI / 2; for (const [cx, cy, X, Y, a0] of [[x, y, x + r, y + r, Math.PI], [x + w, y, x + w - r, y + r, -H], [x + w, y + h, x + w - r, y + h - r, 0], [x, y + h, x + r, y + h - r, H]]) for (let i = 0; i < n; i++) { const a = a0 + H * i / n, b = a0 + H * (i + 1) / n; g.fillTriangle(cx, cy, X + Math.cos(a) * r, Y + Math.sin(a) * r, X + Math.cos(b) * r, Y + Math.sin(b) * r); } }
+// portret przycięty do koła raz, w teksturze (bez maski)
+function roundPor(sc, key) { const k = key + '_o'; if (sc.textures.exists(k)) return k; const s = sc.textures.get(key).getSourceImage(), t = sc.textures.createCanvas(k, 256, 256), c = t.getContext(); c.imageSmoothingQuality = 'high'; c.beginPath(); c.arc(128, 128, 126, 0, 7); c.clip(); c.drawImage(s, 0, 0, 256, 256); t.refresh(); return k; }

@@ -1,0 +1,22 @@
+// ===== Balans: limity i słabnące zyski. Statystyki zbierają się bez końca, ale w walce liczy się wartość „po limicie” (stare zapisy działają bez zmian) =====
+const soft = (x, a, m) => x <= a ? x : a + (m - a) * (1 - Math.exp(-(x - a) / (m - a))); // do a bez zmian, potem coraz wolniej do m
+const LIM = {spd: [1.18, 1.4], as: [1.45, 2], aoe: [1.2, 1.5], cd: [1.5, 2.5], dash: [1.25, 1.7], gold: [2, 4], crit: .75, armor: .6, dmg: 5};
+const baseSpd = p => (p.C || CLASSES[p.cls]).speed;
+const spdOf = p => baseSpd(p) * soft(p.speed / baseSpd(p), ...LIM.spd);
+const atkRate = (p, k = 1) => soft(k / Math.max(.01, p.atkMult), ...LIM.as), atkOf = (p, k = 1) => 1 / atkRate(p, k); // k = chwilowe przyspieszenie (szał, dopalacz)
+const aoeOf = p => soft(p.aoe || 1, ...LIM.aoe);
+const cdRate = p => soft(1 / Math.max(.01, p.cdMult * (p.skCd || 1)), ...LIM.cd), cdOf = p => 1 / cdRate(p);
+const dashRate = p => soft(1 / Math.max(.01, p.cdMult * (p.dashMult || 1)), ...LIM.dash), dashOf = p => 1 / dashRate(p);
+const goldOf = p => soft(Math.max(.1, p.goldMult || 1), ...LIM.gold);
+const critOf = p => Math.min(LIM.crit, p.crit || 0), critMulOf = p => soft((p.critMul || 2) + Math.max(0, (p.crit || 0) - LIM.crit) * .4, 2.6, 3.8); // nadmiar szansy wzmacnia samo trafienie
+const dmgOf = p => { const d = p.dmgMult; return d <= LIM.dmg ? d : LIM.dmg * Math.pow(d / LIM.dmg, .37); }; // przedmioty mnożą się między sobą, więc od pięciokrotności zysk słabnie
+const LAND_K = {5: 1.5, 6: 1.4}; // zestawy tych krain dają najwięcej obrażeń, więc ich potwory są twardsze
+const leechOf = p => { const m = Math.max(5, p.maxHp * .017); return soft(p.leech || 0, m * .5, m); }; // życie za zabójstwo: najwyżej 1,7% zdrowia
+// ile jeszcze brakuje do limitu (0 = pełny): bufy, które nic by nie dały, nie wypadają
+const LEFT = {boots: p => 1 - (spdOf(p) / baseSpd(p) - 1) / (LIM.spd[1] - 1), glass: p => 1 - (cdRate(p) - 1) / (LIM.cd[1] - 1), eye: p => 1 - (p.crit || 0) / LIM.crit, shield: p => 1 - (p.armor || 0) / LIM.armor, coin: p => 1 - (goldOf(p) - 1) / (LIM.gold[1] - 1)};
+// ---------- złoto: przychód z piętra i ceny w tej samej skali ----------
+const goldUnit = f => (6 + 2 * f) * (1 + f / 2); // tyle złota daje jedna skrzynia na piętrze f (przed premią)
+const nice = n => { n = Math.max(1, n); const d = Math.pow(10, Math.max(0, Math.floor(Math.log10(n)) - 1)); return Math.round(n / d) * d; }; // cena zaokrąglona do dwóch cyfr
+const relicPrice = f => nice(45 + f * 10 + f * f * 2.4);
+const pct1 = v => String(Math.round(v * 1000) / 10).replace('.', ',');
+const perkOk = (k, c, cls) => { const p = {...c, cls, C: CLASSES[cls]}; return k.id === 'spd' ? LEFT.boots(p) > .1 : k.id === 'cd' ? LEFT.glass(p) > .1 : k.id === 'crit' ? LEFT.eye(p) > .04 : k.id === 'gold' ? LEFT.coin(p) > .1 : k.id === 'atkspd' ? 1 - (atkRate(p) - 1) / (LIM.as[1] - 1) > .1 : k.id === 'potion' ? c.potions < 5 + (c.potMax || 0) : true; };

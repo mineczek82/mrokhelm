@@ -1,0 +1,2 @@
+// Kursory z Blendera (tools/r3d/cursors.py)
+const CURSOR3D = {"arrow": {"w": 135, "h": 192, "hx": 0.0572, "hy": 0.0247, "src": "a/f12c72d6c64eadd9.png"}, "hand": {"w": 124, "h": 192, "hx": 0.1067, "hy": 0.0247, "src": "a/b7f793f90940bf64.png"}, "aim": {"w": 191, "h": 192, "hx": 0.5, "hy": 0.5, "src": "a/5fcffd65187f6f67.png"}};

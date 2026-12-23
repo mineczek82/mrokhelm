@@ -1,0 +1,2 @@
+// Dźwięki nowych biomów i bossów (tools/biome_audio.py)
+Object.assign(AUDIO_B64, {"thunder": "a/e6cb8302ea3c5919.bin:0:24720", "zap": "a/e6cb8302ea3c5919.bin:24720:6609", "steam": "a/e6cb8302ea3c5919.bin:31329:24346", "roar_tree": "a/e6cb8302ea3c5919.bin:55675:35317", "roar_mech": "a/e6cb8302ea3c5919.bin:90992:30822", "roar_crys": "a/e6cb8302ea3c5919.bin:121814:35506", "roar_storm": "a/e6cb8302ea3c5919.bin:157320:31359", "laugh_count": "a/e6cb8302ea3c5919.bin:188679:28705", "whirl": "a/e6cb8302ea3c5919.bin:217384:18271"});

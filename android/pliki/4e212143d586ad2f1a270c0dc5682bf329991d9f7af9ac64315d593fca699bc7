@@ -1,0 +1,2 @@
+// nowe efekty dźwiękowe (tools/sfx9.py)
+Object.assign(AUDIO_B64, {"harfa": "a/31792496dd9b85ad.bin:0:39828", "fortepian": "a/31792496dd9b85ad.bin:39828:48413", "organy": "a/31792496dd9b85ad.bin:88241:38472", "pozytywka": "a/31792496dd9b85ad.bin:126713:42360"});
