@@ -73,9 +73,9 @@ function makeItem(lv, r, slot, cls = CUR_CLS, bio = 0) { // bio = numer biomu: �
   return {id: ++ITEM_SEQ, slot, v, rar: r, ilvl: lv, name: IBASE[slot][v] + (best ? ' ' + AFF_NAME[best[0]] : ''), imp, aff, upg: 0, cls};
 }
 const itemStats = it => { const k = upgK(it.upg || 0); return [...it.imp, ...it.aff].map(([s, v]) => [s, NOSCALE.has(s) ? v : FLAT.has(s) ? Math.round(v * k) : v * k]); };
-const itemValue = it => Math.round([8, 22, 60, 160, 420][it.rar] * (1 + (it.ilvl - 1) * .18) * (1 + (it.upg || 0) * .3) * (1 + btier(it.bset || 0) * .2));
-const sellPrice = it => nice(itemValue(it) * [.3, .4, .7, 1, 1.5][it.rar] * depthK(it.ilvl)), buyPrice = it => nice(itemValue(it) * [1.25, 1.25, 1.6, 2.2, 3.4][it.rar] * depthK(it.ilvl)); // im rzadszy, tym więcej wart
-const itemPower = it => Math.round(itemValue(it) / 4);
+const itemValue = it => it.rt ? RUN_VAL[it.rt] * it.n : Math.round([8, 22, 60, 160, 420][it.rar] * (1 + (it.ilvl - 1) * .18) * (1 + (it.upg || 0) * .3) * (1 + btier(it.bset || 0) * .2));
+const sellPrice = it => it.rt ? itemValue(it) : nice(itemValue(it) * [.3, .4, .7, 1, 1.5][it.rar] * depthK(it.ilvl)), buyPrice = it => nice(itemValue(it) * [1.25, 1.25, 1.6, 2.2, 3.4][it.rar] * depthK(it.ilvl)); // im rzadszy, tym więcej wart
+const itemPower = it => it.rt ? 0 : Math.round(itemValue(it) / 4);
 const upgCost = it => nice(itemValue(it) * (.3 + (it.upg || 0) * .2) * depthK(it.ilvl)), upgChance = it => Math.min(1, (UPG_CH[it.upg || 0] ?? 0) + .06 * (it.uf || 0)); // obok złota potrzebne są kamienie (craft.js); każda nieudana próba +6%
 const itemFullName = it => it.name + (it.upg ? ' +' + it.upg : '');
 // ---------- zapis: plecak, założone, sklep ----------
