@@ -1,0 +1,74 @@
+// MROKHELM – strona gry: pasek, iskry i głębia sceny, film, bohaterowie, przekrój lochu, numer wersji
+{
+  const $ = (q, o = document) => o.querySelector(q), $$ = (q, o = document) => [...o.querySelectorAll(q)];
+  const spokoj = matchMedia('(prefers-reduced-motion:reduce)'), waski = matchMedia('(max-width:900px)');
+
+  // ---------- pasek: pełny dopiero pod sceną ----------
+  const gora = $('#gora'), scena = $('.scena');
+  const okoPaska = new IntersectionObserver(([e]) => gora.classList.toggle('pelna', !e.isIntersecting), {rootMargin: '-90px 0px 0px'});
+  okoPaska.observe($('.napis h1'));
+
+  // ---------- na telefonie najpierw przycisk Androida ----------
+  if (/Android/i.test(navigator.userAgent)) { const w = $('#p-win'), a = $('#p-apk'); a.classList.remove('jasny'); w.classList.add('jasny'); w.parentNode.insertBefore(a, w); }
+
+  // ---------- głębia: olbrzym i półka przesuwają się za myszką ----------
+  const olbrzym = $('.vorrakh'), polka = $('.polka'); let widac = true;
+  if (matchMedia('(pointer:fine)').matches) scena.addEventListener('pointermove', e => {
+    if (spokoj.matches || waski.matches) return;
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    olbrzym.style.translate = `${x * -22}px ${y * -14}px`; polka.style.translate = `${x * 16}px ${y * 5}px`;
+  });
+
+  // ---------- iskry nad otchłanią ----------
+  const pl = $('#iskry'), c = pl.getContext('2d'), I = []; let W = 0, H = 0, ost = 0, petla = 0;
+  const miara = () => { const k = Math.min(devicePixelRatio || 1, 1.5), r = pl.getBoundingClientRect(); W = r.width; H = r.height; pl.width = W * k; pl.height = H * k; c.setTransform(k, 0, 0, k, 0, 0); };
+  const nowa = i => ({x: Math.random() * W, y: i ? Math.random() * H : H + 10, r: .8 + Math.random() ** 3 * 3.4, v: 18 + Math.random() * 46, f: Math.random() * 6.3, b: ['#ffb347', '#ff7a2a', '#ffe08a'][Math.random() * 3 | 0]});
+  const rysuj = t => {
+    petla = 0; if (!widac || document.hidden) return; const dt = Math.min(.05, (t - ost) / 1000); ost = t; c.clearRect(0, 0, W, H);
+    for (let i = 0; i < I.length; i++) { const q = I[i]; q.y -= q.v * dt; q.x += Math.sin(t / 900 + q.f) * 14 * dt; if (q.y < -10) I[i] = nowa(0); const a = Math.min(1, q.y / (H * .35)) * (.55 + .45 * Math.sin(t / 260 + q.f)); c.globalAlpha = Math.max(0, a); c.fillStyle = q.b; c.beginPath(); c.arc(q.x, q.y, q.r, 0, 6.3); c.fill(); }
+    c.globalAlpha = 1; petla = requestAnimationFrame(rysuj);
+  };
+  const rusz = () => { if (!spokoj.matches && !petla) { ost = performance.now(); petla = requestAnimationFrame(rysuj); } };
+  if (!spokoj.matches) {
+    miara(); for (let i = 0; i < (waski.matches ? 26 : 60); i++) I.push(nowa(1));
+    const okoSceny = new IntersectionObserver(([e]) => { widac = e.isIntersecting; if (widac) rusz(); }); okoSceny.observe(scena);
+    const miarka = new ResizeObserver(miara); miarka.observe(pl); document.addEventListener('visibilitychange', rusz);
+  }
+
+  // ---------- film ----------
+  const kino = $('#kino'), film = $('#film'); let ktory = 'rozgrywka';
+  const FILMY = {rozgrywka: ['wideo/rozgrywka.mp4', 'img/rozgrywka.webp', 'Nagranie z gry'], film: ['wideo/film.mp4', 'img/film.webp', 'Film otwierający']};
+  const graj = () => { if (!film.src) film.src = FILMY[ktory][0]; film.controls = true; kino.dataset.gra = 1; const p = film.play(); if (p) p.catch(() => {}); };
+  const stop = () => { film.pause(); film.removeAttribute('src'); film.load(); film.controls = false; delete kino.dataset.gra; };
+  $('#wlacz').addEventListener('click', graj);
+  for (const b of $$('.wybor-filmu button')) b.addEventListener('click', () => { if (b.dataset.f === ktory && kino.dataset.gra) return; ktory = b.dataset.f; for (const q of $$('.wybor-filmu button')) q.setAttribute('aria-pressed', q === b); stop(); film.poster = FILMY[ktory][1]; film.setAttribute('aria-label', FILMY[ktory][2]); graj(); });
+
+  // ---------- bohaterowie ----------
+  const pole = $('.bohaterowie'), Z = $$('.poczet [role=tab]');
+  const wybierz = (z, ruch) => {
+    for (const q of Z) { const on = q === z, k = $('#' + q.getAttribute('aria-controls')); q.setAttribute('aria-selected', on); q.tabIndex = on ? 0 : -1; k.hidden = !on; if (on) { pole.style.setProperty('--pole', k.dataset.pole); pole.style.setProperty('--ink', k.dataset.ink); klatki($('.postac', k)); } }
+    if (ruch) z.focus();
+  };
+  for (const [i, z] of Z.entries()) {
+    z.addEventListener('click', () => wybierz(z));
+    z.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (d) { e.preventDefault(); wybierz(Z[(i + d + Z.length) % Z.length], true); } });
+  }
+  // klatki ciosu dokładają się dopiero przy wybranej postaci
+  const klatki = p => { if (p.dataset.ok) return; p.dataset.ok = 1; for (let i = 1; i < +p.dataset.n; i++) { const m = new Image(); m.src = `img/b/${p.dataset.k}_${i}.webp`; m.alt = ''; p.append(m); } };
+  const RYTM = [[1, 90], [2, 150], [3, 60], [4, 260], [0, 0]]; // zamach, wstrzymanie, cios, powrót
+  const cios = p => { if (p.dataset.bije) return; const K = $$('img', p); if (K.length < 5 || K.some(k => !k.complete || !k.naturalWidth)) return; p.dataset.bije = 1; const krok = i => { const [k, ms] = RYTM[i]; K.forEach((m, j) => m.style.visibility = j === k ? 'visible' : 'hidden'); if (i < RYTM.length - 1) setTimeout(krok, ms, i + 1); else { K.forEach(m => m.style.visibility = ''); delete p.dataset.bije; } }; krok(0); };
+  for (const p of $$('.postac')) { p.addEventListener('click', () => cios(p)); p.addEventListener('pointerenter', () => klatki(p)); }
+  const okoPola = new IntersectionObserver(([e]) => { if (e.isIntersecting) { klatki($('.karta:not([hidden]) .postac')); okoPola.disconnect(); } }, {rootMargin: '300px'}); okoPola.observe(pole);
+
+  // ---------- przekrój lochu ----------
+  const wczytaj = w => { const m = $('.widok img', w); if (m.dataset.src) { m.src = m.dataset.src; m.removeAttribute('data-src'); } };
+  for (const w of $$('.warstwa')) {
+    const b = $('.lico', w); b.addEventListener('pointerenter', () => wczytaj(w)); b.addEventListener('focus', () => wczytaj(w));
+    b.addEventListener('click', () => { wczytaj(w); const on = w.classList.toggle('otwarta'); b.setAttribute('aria-expanded', on); });
+  }
+
+  // ---------- numer wersji prosto z gry (gdy strona stoi w internecie) ----------
+  const baza = 'https://raw.githubusercontent.com/mineczek82/mrokhelm/main/';
+  const wersja = (plik, id, f) => fetch(baza + plik).then(r => r.ok ? r.json() : null).then(m => { if (m && Number.isInteger(m.v)) $(id).textContent = f(m.v); }).catch(() => {});
+  if (/github\.io$/.test(location.hostname)) { wersja('wersja.json', '#v-pc', v => String(v)); wersja('android/wersja.json', '#v-tel', v => v % 100 ? `${Math.floor(v / 100)}.${v % 100}` : String(v / 100)); }
+}

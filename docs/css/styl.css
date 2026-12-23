@@ -1,0 +1,263 @@
+/* MROKHELM – strona gry. Kolory wzięte z krain i z postaci, krawędzie jak w rysunku: gruby tusz. */
+@font-face{font-family:Grenze;font-weight:800 900;font-display:swap;src:url(../fonty/grenze-gotisch-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Grenze;font-weight:800 900;font-display:swap;src:url(../fonty/grenze-gotisch-latin-ext-900-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:Lato;font-weight:400;font-display:swap;src:url(../fonty/lato-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Lato;font-weight:400;font-display:swap;src:url(../fonty/lato-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:Lato;font-weight:700 900;font-display:swap;src:url(../fonty/lato-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Lato;font-weight:700 900;font-display:swap;src:url(../fonty/lato-latin-ext-900-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+
+:root{
+  color-scheme:dark;
+  --tusz:#160a1a;      /* obrys i ciemny tekst */
+  --skala:#19172c;     /* skała pod nogami siedmiorga */
+  --krew:#8a1436;      /* niebo nad otchłanią */
+  --zar:#ff8c1f;       /* żar: przyciski */
+  --kosc:#fff0d8;      /* jasny tekst i jasne pola */
+  --morze:#0c6f7d;     /* wspólna gra */
+  --miod:#f4b24a;      /* dom */
+  --rama:max(5vw,18px,env(safe-area-inset-left,0px));
+  --szer:1240px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--skala);color:var(--kosc);font:17px/1.6 Lato,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h2,h3,.haslo,.imie{font-family:Grenze,"Almendra",Georgia,serif;font-weight:900;line-height:1;text-wrap:balance}
+h2{font-size:clamp(38px,5.4vw,68px)}
+h3{font-size:clamp(28px,3vw,38px)}
+a{color:inherit;text-underline-offset:.2em}
+button{font:inherit;color:inherit}
+:focus-visible{outline:4px solid #7ff0ff;outline-offset:3px;border-radius:6px}
+.srodek{max-width:var(--szer);margin-inline:auto}
+.pas{position:relative;padding:clamp(64px,8vw,120px) var(--rama)}
+.tresc{max-width:62ch;text-wrap:pretty}
+.ukryte{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* przyciski jak żetony: płaski kolor, tusz, gruby spód */
+.guzik{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:10px 24px;border:3px solid var(--tusz);border-radius:14px;background:var(--zar);color:var(--tusz);font-weight:900;font-size:19px;line-height:1.15;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 var(--tusz);transition:transform .09s,box-shadow .09s,background-color .15s}
+.guzik svg{width:26px;height:26px;flex:none}
+.guzik:hover{background:#ffa344}
+.guzik:active{transform:translateY(5px);box-shadow:0 1px 0 var(--tusz)}
+.guzik.jasny{background:var(--kosc)}
+.guzik.jasny:hover{background:#fff}
+
+/* ---------- pasek na górze ---------- */
+.gora{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:26px;padding:12px var(--rama);transition:background-color .25s}
+.gora .znak{margin-right:auto;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.gora .znak img{width:168px}
+.gora nav{display:flex;gap:26px}
+.gora nav a{color:var(--kosc);text-decoration:none;font-weight:900;padding:10px 0;text-shadow:0 1px 6px #0009}
+.gora nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.gora .guzik{min-height:44px;padding:6px 18px;font-size:17px;box-shadow:0 4px 0 var(--tusz);border-radius:11px}
+.gora.pelna{background:var(--tusz)}
+.gora.pelna .znak{opacity:1;visibility:visible}
+@media(max-width:860px){.gora nav{display:none}.gora .znak img{width:140px}.gora{padding-block:9px}}
+
+/* ---------- scena otwierająca ---------- */
+.scena{position:relative;isolation:isolate;overflow:hidden;background:var(--krew);min-height:calc(max(100svh,330px + max(100vw,1180px)*.36) + max(100vw,1180px)*.118);display:flex;align-items:flex-start;padding:clamp(96px,13vh,150px) var(--rama) 0}
+.scena .niebo{position:absolute;inset:0;z-index:-4;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.scena .vorrakh{position:absolute;z-index:-3;right:max(-3vw,calc(50vw - 840px));top:clamp(44px,6.4vh,70px);width:clamp(540px,49vw,920px);max-width:none;transform-origin:50% 90%;animation:oddech 7s ease-in-out infinite}
+.scena .iskry{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.scena .polka{position:absolute;z-index:-2;left:50%;bottom:0;width:max(100%,1180px);max-width:none;margin-left:calc(max(100%,1180px)/-2)}
+.scena .napis{width:min(640px,100%)}
+.scena h1 img{width:100%;margin-left:-1%}
+.haslo{font-size:clamp(28px,3.1vw,44px);margin-top:16px;text-shadow:0 2px 0 var(--tusz)}
+.scena .wstep{font-size:clamp(18px,1.45vw,21px);line-height:1.5;margin-top:14px;max-width:33em;text-shadow:0 1px 10px #3a0616cc;text-wrap:pretty}
+.guziki{display:flex;flex-wrap:wrap;gap:16px;margin-top:26px}
+.drobne{font-size:15px;line-height:1.5;margin-top:20px;max-width:34em;text-shadow:0 1px 8px #3a0616}
+.film-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;background:none;border:0;padding:0;font-weight:900;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+@keyframes oddech{50%{transform:scale(1.012,1.022)}}
+@media(max-width:900px){
+  .scena{display:block;min-height:0;padding:0 0 30px;background:var(--skala)}
+  .scena .obraz{position:relative;isolation:isolate;height:min(116vw,620px);overflow:hidden;background:var(--krew)}
+  .scena .vorrakh{right:auto;left:50%;margin-left:-47vw;width:94vw;top:52px}
+  .scena .polka{width:128vw;margin-left:-64vw;bottom:-9vw}
+  .scena .napis{position:relative;padding:6px var(--rama) 0;margin-inline:auto;width:min(620px,100%)}
+  .guziki .guzik{flex:1 1 220px}
+}
+@media(min-width:901px){.scena .obraz{display:contents}}
+
+/* ---------- rozgrywka ---------- */
+.gra{background:var(--skala)}
+.gra .kino{position:relative;margin-top:34px;border:4px solid var(--tusz);border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 10px 0 var(--tusz)}
+.gra video{width:100%;height:100%;object-fit:cover}
+.kino .wlacz{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.kino .wlacz span{display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:var(--zar);border:4px solid var(--tusz);color:var(--tusz);box-shadow:0 7px 0 var(--tusz);transition:transform .15s}
+.kino .wlacz:hover span{transform:scale(1.07)}
+.kino .wlacz svg{width:46px;height:46px;margin-left:7px}
+.kino[data-gra] .wlacz{display:none}
+.wybor-filmu{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.wybor-filmu button{min-height:48px;padding:8px 18px;border-radius:12px;border:3px solid var(--tusz);background:#3a2549;color:var(--kosc);font-weight:900;cursor:pointer}
+.wybor-filmu button[aria-pressed=true]{background:var(--kosc);color:var(--tusz)}
+.zasady{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 46px;margin-top:44px}
+.zasady strong{display:block;font:900 27px/1.05 Grenze,Georgia,serif;margin-bottom:8px}
+@media(max-width:820px){.zasady{grid-template-columns:1fr}}
+
+/* ---------- bohaterowie: całe pole w kolorze postaci ---------- */
+.bohaterowie{background:var(--pole);color:var(--ink);transition:background-color .35s;padding-top:clamp(52px,5.4vw,84px);padding-bottom:0;overflow:hidden}
+.bohaterowie h2{max-width:14em}
+.bohaterowie .podpis{margin-top:14px;font-size:18px}
+.poczet{position:relative;z-index:3;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:30px;max-width:760px}
+.poczet button{position:relative;display:block;padding:0;border:3px solid var(--tusz);border-radius:14px;background:var(--k);cursor:pointer;overflow:hidden;aspect-ratio:1;transition:transform .16s}
+.poczet button img{width:100%;height:100%;object-fit:cover}
+.poczet button:hover{transform:translateY(-4px)}
+.poczet button[aria-selected=true]{outline:4px solid var(--tusz);outline-offset:3px;transform:translateY(-4px)}
+.karta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:end;margin-top:22px}
+.karta[hidden]{display:none}
+.karta .opis{padding-bottom:clamp(40px,6vw,92px);align-self:center}
+.imie{font-size:clamp(64px,9.4vw,138px);line-height:.86;margin-left:-.03em}
+.motto{font-size:clamp(20px,1.9vw,26px);font-weight:900;line-height:1.25;margin-top:12px}
+.karta .kim{margin-top:14px;font-size:18px;max-width:32em}
+.moce{display:grid;gap:14px;margin-top:22px;max-width:33em}
+.moce div{display:grid;grid-template-columns:58px 1fr;gap:0 14px;align-items:center}
+.moce img{grid-row:1/3;width:58px;height:58px;border:3px solid var(--tusz);border-radius:12px;background:var(--tusz)}
+.moce dt{font-weight:900;line-height:1.2;align-self:end}
+.moce dd{line-height:1.35;align-self:start}
+.paski{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 26px;margin-top:22px;max-width:33em;font-weight:900;font-size:15px}
+.paski i{display:block;height:9px;border-radius:5px;background:color-mix(in srgb,var(--ink) 20%,transparent);margin-top:3px;overflow:hidden}
+.paski i::after{content:"";display:block;height:100%;width:var(--w);background:var(--ink);border-radius:5px}
+.odblok{margin-top:18px;font-size:16px}
+.postac{position:relative;z-index:2;display:block;align-self:end;justify-self:end;border:0;padding:0;background:none;cursor:pointer;height:calc(var(--wys)*clamp(600px,59vw,900px));margin:-340px -5% 0 0;aspect-ratio:var(--prop,1/1)}
+.postac img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.postac img+img{visibility:hidden}
+@media(max-width:900px){
+  .karta{grid-template-columns:1fr;margin-top:8px}
+  .postac{order:-1;height:auto;width:min(106%,560px);justify-self:center;margin:0 0 -8px;left:-5%}
+  .karta{gap:0}.karta .opis{padding:20px var(--rama) 64px;margin-inline:calc(var(--rama)*-1);position:relative;z-index:3;background:var(--pole);border-top:4px solid var(--tusz);transition:background-color .35s}
+  .poczet{gap:6px;margin-inline:-4px}.poczet button{border-radius:10px}
+}
+
+/* ---------- przekrój lochu ---------- */
+.krainy{background:var(--tusz);padding-inline:0;padding-bottom:0}
+.krainy .wprowadz{padding-inline:var(--rama)}
+.krainy .wprowadz p{margin-top:16px;font-size:19px}
+.szyb{margin-top:clamp(40px,4.6vw,64px);overflow-x:clip;isolation:isolate}
+.warstwa{position:relative;background:var(--g);--lewa:clamp(74px,16vw,250px)}
+.lico{position:relative;display:block;width:100%;border:0;padding:0;margin:0;background:none;text-align:left;cursor:pointer;height:var(--h);--h:clamp(58px,7.2vw,112px)}
+.fryz{position:absolute;inset:0 0 0 var(--lewa);overflow:hidden}
+.fryz img{position:absolute;bottom:0;left:0;width:max(100vw,760px);max-width:none;height:auto;transition:filter .2s}
+.brzeg{position:absolute;z-index:2;top:0;left:calc(var(--lewa) - 2px);width:30px;height:100%;overflow:hidden;pointer-events:none}
+.brzeg path{fill:var(--g);stroke:var(--tusz);stroke-width:3.5;vector-effect:non-scaling-stroke}
+.spod{position:absolute;z-index:3;left:0;bottom:-9px;width:max(100%,1400px);height:20px;pointer-events:none}
+.spod path{fill:var(--g);stroke:var(--tusz);stroke-width:3.5;vector-effect:non-scaling-stroke}
+.pietra{position:absolute;z-index:4;left:0;top:50%;transform:translateY(-50%);width:var(--lewa);padding-left:max(10px,calc(var(--rama) - 8px));font:900 clamp(20px,3vw,46px)/1 Grenze,Georgia,serif;color:var(--j);white-space:nowrap}
+.nazwa{position:absolute;z-index:4;left:calc(var(--lewa) + clamp(16px,2.4vw,40px));top:50%;transform:translateY(-50%);font:900 clamp(21px,3vw,44px)/1 Grenze,Georgia,serif;color:var(--kosc);text-shadow:0 2px 0 var(--tusz),0 0 14px var(--tusz),0 0 4px var(--tusz);transition:transform .2s}
+.lico:hover .nazwa{transform:translate(8px,-50%)}
+.lico:hover .fryz img{filter:brightness(1.22)}
+.boss{position:absolute;z-index:5;right:clamp(4px,7vw,120px);bottom:0;height:calc(var(--h)*1.42);width:auto;max-width:none;transform-origin:50% 100%;transition:transform .25s,opacity .2s}
+.warstwa:nth-child(3n+2) .boss{right:clamp(58px,19vw,320px)}.warstwa:nth-child(3n) .boss{right:clamp(112px,31vw,520px)}
+.lico:hover .boss{transform:scale(1.1)}
+.wnetrze{position:relative;display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.3,.8,.3,1)}
+.wnetrze>div{overflow:hidden;position:relative}
+.warstwa.otwarta .wnetrze{grid-template-rows:1fr}
+.warstwa.otwarta .boss{opacity:0;transform:scale(.8)}
+.sala{position:relative;height:clamp(300px,31vw,560px)}
+.sala::before{content:"";position:absolute;z-index:3;top:-3px;left:var(--lewa);width:calc(clamp(330px,37vw,640px) - var(--lewa));height:4px;background:var(--tusz)}
+.sala .widok{position:absolute;inset:0 0 0 clamp(330px,37vw,640px);overflow:hidden}
+.sala .widok img{position:absolute;top:0;left:calc(var(--lewa) - clamp(330px,37vw,640px));width:max(100vw,760px);max-width:none}
+.sala .brzeg{left:calc(clamp(330px,37vw,640px) - 2px)}
+.karta-krainy{position:relative;z-index:4;width:calc(clamp(330px,37vw,640px) - var(--rama) - 14px);max-width:470px;padding:22px 0 34px;margin-left:var(--rama)}
+.karta-krainy .opow{font-size:clamp(17px,1.35vw,20px);line-height:1.5}
+.karta-krainy dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:16px;font-size:16px;line-height:1.4}
+.karta-krainy dt{font-weight:900;color:var(--j)}
+@media(max-width:900px){
+  .sala{height:auto}
+  .sala .widok{position:relative;inset:auto;height:58vw;min-height:230px}
+  .sala .widok img{left:50%;margin-left:-380px;width:760px}
+  .sala .brzeg,.sala::before{display:none}
+  .warstwa .boss{right:2px}.warstwa:nth-child(3n+2) .boss{right:clamp(48px,16vw,150px)}.warstwa:nth-child(3n) .boss{right:clamp(22px,8vw,300px)}
+  .fryz img{left:calc(50vw - var(--lewa));margin-left:-380px;width:760px}
+  .karta-krainy{width:auto;margin:0;padding:18px var(--rama) 34px}
+}
+
+/* Vorrakh na dnie */
+.dno{position:relative;background:#12060f;isolation:isolate;overflow:hidden}
+.dno>img{width:100%;min-height:560px;object-fit:cover;object-position:50% 30%}
+.dno::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#12060f 2%,#12060fb0 28%,transparent 58%)}
+.dno .podpis-dna{position:absolute;z-index:2;inset:auto 0 0;padding:0 var(--rama) clamp(36px,5vw,70px)}
+.dno p{margin-top:14px;font-size:19px;max-width:44em}
+@media(max-width:760px){.dno>img{min-height:0;height:76vw}.dno .podpis-dna{position:relative;margin-top:-40px}.dno::after{background:linear-gradient(0deg,#12060f 48%,transparent 74%)}}
+
+/* ---------- drzewko i łup ---------- */
+.moc{background:#1a1146;overflow:hidden}
+.moc .uklad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px 60px;align-items:center}
+.moc .drzewko{position:relative;width:118%;max-width:none;margin:-60px -18% -60px 0;aspect-ratio:1}
+.moc .drzewko img{width:100%;height:100%;border-radius:50%}
+.moc .tresc{margin-top:18px;font-size:18px}
+.lup{margin-top:clamp(56px,7vw,96px)}
+.lup-gora{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lup-foto{border:5px solid var(--tusz);border-radius:18px;overflow:hidden;box-shadow:0 10px 0 var(--tusz)}.lup-foto img{display:block;width:100%;height:auto}
+@media(max-width:820px){.lup-gora{grid-template-columns:1fr}}
+.rzeczy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 34px;margin-top:44px}
+.rzeczy li{display:grid;grid-template-columns:84px 1fr;gap:2px 16px;align-items:start}
+.rzeczy img{grid-row:1/3;width:84px;height:84px}
+.rzeczy b{font:900 23px/1.05 Grenze,Georgia,serif;color:#ffc65a;padding-top:6px}
+.rzeczy span{font-size:15.5px;line-height:1.4}
+@media(max-width:1080px){.rzeczy{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.moc .uklad{grid-template-columns:1fr}.moc .drzewko{width:124%;margin:0 -12% -30px}}
+@media(max-width:560px){.rzeczy{grid-template-columns:1fr;gap:20px}.rzeczy li{grid-template-columns:68px 1fr}.rzeczy img{width:68px;height:68px}}
+
+/* ---------- razem ---------- */
+.razem{background:var(--morze);overflow:hidden}
+.razem .uklad{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.25fr);gap:40px 56px;align-items:center}
+.razem p{margin-top:18px;font-size:18px;max-width:31em}
+.sprzet{position:relative;margin-right:calc(var(--rama)*-.6);padding-bottom:9%}
+.monitor{position:relative;border:14px solid var(--tusz);border-bottom-width:30px;border-radius:18px;background:var(--tusz)}
+.monitor img{width:100%;border-radius:4px}
+.monitor::after{content:"";position:absolute;left:50%;bottom:-74px;width:34%;height:46px;margin-left:-17%;background:var(--tusz);clip-path:polygon(24% 0,76% 0,84% 78%,100% 78%,100% 100%,0 100%,0 78%,16% 78%)}
+.telefon{position:absolute;left:-7%;bottom:-1%;width:56%;border:10px solid var(--tusz);border-inline-width:22px;border-radius:30px;background:var(--tusz);box-shadow:0 0 0 3px #3d4a5a,0 16px 0 -2px #06343c}
+.telefon img{width:100%;border-radius:8px}
+@media(max-width:900px){.razem .uklad{grid-template-columns:1fr}.sprzet{margin:10px 0 0;padding-bottom:20%}.telefon{left:-2%;width:64%;border-width:7px;border-inline-width:15px;border-radius:20px}.monitor{border-width:9px;border-bottom-width:20px}.monitor::after{bottom:-54px;height:36px}}
+
+/* ---------- dom ---------- */
+.dom{background:var(--miod);color:var(--tusz);padding-bottom:0;overflow:hidden}
+.dom .uklad{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:36px 56px;align-items:center}
+.dom .pokoj{border:5px solid var(--tusz);border-radius:18px;overflow:hidden;box-shadow:0 10px 0 var(--tusz);margin-left:calc(var(--rama)*-.6)}
+.dom p{margin-top:18px;font-size:18px}
+.zwierzaki{display:flex;justify-content:space-between;align-items:flex-end;gap:0;margin:clamp(40px,5vw,70px) calc(var(--rama)*-.7) 0;border-bottom:7px solid var(--tusz)}
+.zwierzaki li{flex:0 1 auto}
+.zwierzaki img{width:clamp(74px,8.6vw,128px)}
+@media(max-width:900px){.dom .uklad{grid-template-columns:1fr}.dom .pokoj{margin:0 calc(var(--rama)*-.5)}}
+@media(max-width:820px){.zwierzaki{overflow-x:auto;scroll-snap-type:x proximity;gap:6px;justify-content:flex-start;margin-inline:calc(var(--rama)*-1);padding-inline:var(--rama);scrollbar-width:none}.zwierzaki li{flex:none;scroll-snap-align:center}.zwierzaki img{width:92px}}
+
+/* ---------- pobieranie ---------- */
+.pobierz{background:var(--krew);overflow:hidden;isolation:isolate}
+.pobierz .paszcza{position:absolute;z-index:-1;left:50%;top:0;width:max(100%,1200px);max-width:none;transform:translateX(-50%);opacity:.5}
+.pobierz h2{text-align:center;font-size:clamp(46px,7vw,92px);text-shadow:0 3px 0 var(--tusz)}
+.pobierz .aktual{text-align:center;margin:18px auto 0;font-size:19px;max-width:36em;text-shadow:0 1px 8px #3a0616}
+.paczki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:46px}
+.paczka{background:var(--kosc);color:var(--tusz);border:4px solid var(--tusz);border-radius:22px;padding:clamp(22px,2.6vw,38px);box-shadow:0 10px 0 var(--tusz);display:flex;flex-direction:column}
+.paczka h3{display:flex;align-items:center;gap:14px}
+.paczka h3 svg{width:46px;height:46px;flex:none}
+.paczka .dane{margin-top:10px;font-size:17px}
+.paczka .guzik{margin-top:20px;width:100%}
+.kroki{counter-reset:k;margin-top:26px;display:grid;gap:12px}
+.kroki li{counter-increment:k;display:grid;grid-template-columns:34px 1fr;gap:12px;line-height:1.45}
+.kroki li::before{content:counter(k);font:900 26px/1 Grenze,Georgia,serif;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--tusz);color:var(--kosc)}
+.paczka .uwaga{margin-top:auto;padding-top:18px;font-size:15.5px;line-height:1.5}
+.steam{margin-top:34px;text-align:center;font-size:18px}
+@media(max-width:820px){.paczki{grid-template-columns:1fr}}
+
+/* ---------- pytania i stopka ---------- */
+.pytania{background:var(--skala)}
+.pytania .uklad{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:30px 60px;align-items:start}
+.pytania details{border-top:3px solid #4a3459}
+.pytania details:last-child{border-bottom:3px solid #4a3459}
+.pytania summary{cursor:pointer;font-weight:900;font-size:19px;line-height:1.35;padding:18px 44px 18px 0;position:relative;list-style:none}
+.pytania summary::-webkit-details-marker{display:none}
+.pytania summary::after{content:"";position:absolute;right:8px;top:24px;width:12px;height:12px;border:solid var(--zar);border-width:0 4px 4px 0;transform:rotate(45deg);transition:transform .2s}
+.pytania details[open] summary::after{transform:translateY(6px) rotate(-135deg)}
+.pytania details p{padding:0 44px 22px 0;max-width:60ch}
+@media(max-width:820px){.pytania .uklad{grid-template-columns:1fr}}
+.stopka{background:var(--tusz);padding:44px var(--rama) calc(44px + env(safe-area-inset-bottom,0px))}
+.stopka .srodek{display:flex;flex-wrap:wrap;gap:20px 34px;align-items:center}
+.stopka img{width:190px;margin-right:auto}
+.stopka a{font-weight:900;padding:10px 0}
+.stopka small{flex-basis:100%;font-size:15px;line-height:1.5;color:#c9b6cf}
+
+/* ruch tylko dla tych, którzy go chcą */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media(max-width:600px){.kino .wlacz span{width:68px;height:68px}.kino .wlacz svg{width:30px;height:30px;margin-left:5px}}
