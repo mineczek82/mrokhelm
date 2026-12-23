@@ -1,7 +1,7 @@
 {
-"v": 5400,
+"v": 5500,
 "shell": 1,
-"opis": "Lepsze skrzynie i nowa mapa • Sześć stopni skrzyń: drewniana, żelazna, srebrna, złota, smocza i Skrzynia Otchłani. Im głębiej zejdziesz, tym lepszy w nich łup¦Better chests and a new map • Six chest grades, from wooden to the Chest of the Abyss: the deeper you go, the better the loot • The minimap is now old parchment in a golden frame",
+"opis": "Runy Ewolucji w plecaku • Podniesiona runa trafia do plecaka i układa się w stos • Runy możesz schować do skrzyni, sprzedać kupcowi albo oddać koledze w wymianie, po tyle sztuk, ile chcesz¦Evolution runes in your backpack • Runes you pick up now go to your backpack and stack • Store them, sell them or trade any number with a teammate",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/00c210fe502c1a9e.webp": [
@@ -1309,8 +1309,8 @@
 8056
 ],
 "index.html": [
-"1b230213ee5de08502b3b3a23130e1bb96b35eb6554b70dda215ad1c34d4c10f",
-8553
+"e1d550abf5fccdc4495883a9e63595fc9c368f61d44b07c9765e1841d80d2676",
+8592
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -1505,8 +1505,8 @@
 35230
 ],
 "src/dom3.js": [
-"52d4d063fbcb14449cc12bf2727bc053fb748d1e4524738bdad9a3de9509ffe9",
-35651
+"f19761f3c4a703da4bee78125ba4cdd3cc92e69c12fabae42b313f403deeab90",
+35670
 ],
 "src/dom_art.js": [
 "71b0bae92eb236470c53c3b93cc723ff71b7609ab77551cfc1c78f6208bbf0c2",
@@ -1537,12 +1537,12 @@
 47511
 ],
 "src/evo.js": [
-"30b3adbe0afd13bd0c0cd48c5c6de030b725e923d4306ed4ae1d8d9b0c8285eb",
-23385
+"aa0ddec8257128db4eae545862f3f1f004da7a9fb43620ec6a1623befa5a25d1",
+23623
 ],
 "src/evo_ui.js": [
-"8d795ec576e51c98e79fba70a84c10de4724062a4681b45e9bf6c196352ef506",
-17742
+"714c141c91956fa8ba0036a834be995e0d330ae21cf4086949d787755bee4581",
+17759
 ],
 "src/features.js": [
 "5116c3b203c2b7ecc8abe55a82e9d895336575db1061ed13866abc1b54ef6eaa",
@@ -1597,12 +1597,12 @@
 193007
 ],
 "src/invui.js": [
-"b68da8a6c46f116738f32c22fc3fb82abb5d8379e70c07d0f2bf16eb7f3b5207",
-37027
+"c8568fa2aaa747ea06fe5e5f6aa0c3b17dd6ff1568c0ff22b55b735ac3660dc1",
+37184
 ],
 "src/items.js": [
-"8a49ee20bdbe55579bf1052bd403976eae5b2418da4b8c92260f487c2c834f59",
-15696
+"0acd5942d5c23efaf6e76d9fcd92009ee72208d27600da73e8b74905bf3573f9",
+15764
 ],
 "src/items_art.js": [
 "afbbc7384c3dd98e54b031778bce9261b9bb39b97f143e7f51e4648c65f0c35e",
@@ -1653,8 +1653,8 @@
 42232
 ],
 "src/lang_en.js": [
-"52717dfb6e7dc58c6ae5f3a651e3cf5e268c95f22990eb4ae76b2a2c7ddae12f",
-181901
+"b4f1cc15ca6615774d3966351c17f535977b83c18c8fa4d6c504752479d4344d",
+183116
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -1733,8 +1733,8 @@
 27151
 ],
 "src/mobui.js": [
-"81123b81f3a42656a9bd17dd5c614a2b52c61e96396d10994aeb6331c7b20ead",
-57563
+"6deaaa2defcb08037c5e1cb9fa15400d066cf8952272079ca59e231e534bdaa3",
+58585
 ],
 "src/monsters.js": [
 "ff74f5634997b496eb39a6e0082ff31a05ea64a61d93b626634bee38bcae21e8",
@@ -1765,7 +1765,7 @@
 50144
 ],
 "src/pets.js": [
-"c4de8be4ed47791d0519b6f7247127120abbc29c227d9cfa8a6a9086545eac7b",
+"9288e727c5d3162b63d4b90cf3592531d924e614f282acc06646386187fe3d12",
 20823
 ],
 "src/pev_art.js": [
@@ -1817,12 +1817,16 @@
 5294
 ],
 "src/report.js": [
-"ca8b3a69b5073dec77b0e7fb8defe3d468d2ab13420f4088671feb6435cf6eaa",
+"493a228fa89f37b1f589a6b6f1f9926920ab9c9b88275a11e6c8f72753e20186",
 10742
 ],
 "src/runsave.js": [
 "4cdb236e0ab3004466e32c5df173f08b4837cbe308a38497078e26b9ae4214a3",
 5178
+],
+"src/runy_it.js": [
+"2722047cf2374fbff06bcfbeb8a695dde9e988d69dd652479c50f6b8218e01d1",
+6143
 ],
 "src/schody.js": [
 "dccc173d17779abec241684e24088c37df4c427ac33496403fa7e809150da67e",
@@ -1865,8 +1869,8 @@
 154
 ],
 "src/team.js": [
-"052d61665d1e9b88a685e6e6230b26f048b90cdab0f6dd5111f3f749b3f6ae95",
-25598
+"9ed6523fc363e08f2c1314aed0fe3f0c3516e55603aa5c972f59a3f03a80dc8d",
+26418
 ],
 "src/tex.js": [
 "66c08ce2b261c69373af686a1fab1bda1b017fd1a825b8e6636968d580e8a0e0",
