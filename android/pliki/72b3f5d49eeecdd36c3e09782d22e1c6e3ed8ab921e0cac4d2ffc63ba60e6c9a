@@ -18,6 +18,7 @@
 </head>
 <body>
 <div id="game"></div>
+<script src="src/app_and.js"></script>
 <script src="src/intro.js"></script>
 <script src="lib/phaser.min.js"></script>
 <script src="lib/peerjs.min.js"></script>
@@ -169,6 +170,9 @@
 <script src="src/evo.js"></script>
 <script src="src/evo_ui.js"></script>
 <script src="src/runy_it.js"></script>
+<script src="src/przystan.js"></script>
+<script src="src/ulica_art.js"></script>
+<script src="src/ulica.js"></script>
 <script src="src/portale.js"></script>
 <script src="src/jezyk_ui.js"></script>
 <script src="src/light.js"></script>
