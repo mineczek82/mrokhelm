@@ -1,0 +1,144 @@
+// ===== Generator pięter: pokoje, korytarze, pochodnie, dekoracje, potwory, skrzynie =====
+function generateFloor(floor, seed, diff = 'trudna') {
+  const DF = DIFFS[diff] || DIFFS.trudna, usedSp = new Set();
+  const rng = makeRng(seed);
+  const W = Math.min(56 + floor * 4, 76), H = Math.min(42 + floor * 3, 60);
+  const grid = new Uint8Array(W * H); // 0 = ściana, 1 = podłoga
+  const at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? 0 : grid[y * W + x];
+  const set = (x, y, v) => { if (x > 0 && y > 0 && x < W - 1 && y < H - 1) grid[y * W + x] = v; };
+  const isBoss = bossFl(floor), dp = dep(floor), theme = biomeOf(floor), TH = THEMES[theme];
+  // pokoje
+  const rooms = [], want = 9 + Math.min(floor, 6), nSeal = sealCount(floor, rng), sealRooms = [];
+  for (let i = 0; i < 400 && rooms.length < want; i++) {
+    const shape = rooms.length ? pickShape(theme, rng) : 'rect', big = shape === 'cave' || shape === 'round' || shape === 'octa' ? 2 : shape === 'cross' || shape === 'pillars' ? 1 : 0;
+    const w = rng.int(7, 13) + big, h = rng.int(6, 10) + big, x = rng.int(2, W - w - 3), y = rng.int(3, H - h - 3);
+    if (x < 2 || y < 3 || rooms.some(r => x < r.x + r.w + 3 && x + w + 3 > r.x && y < r.y + r.h + 3 && y + h + 3 > r.y)) continue;
+    rooms.push({x, y, w, h, cx: x + (w >> 1), cy: y + (h >> 1), shape});
+  }
+  if (nSeal) { // sale z Krwawymi Pieczęciami: duże i okrągłe, żeby zmieścił się zamknięty krąg
+    const s0 = rooms[0]; rooms.length = 0; rooms.push(s0);
+    for (let i = 0; i < 900 && sealRooms.length < nSeal; i++) { const w = 13, h = 11, x = rng.int(2, W - w - 3), y = rng.int(3, H - h - 3); if (rooms.some(r => x < r.x + r.w + 3 && x + w + 3 > r.x && y < r.y + r.h + 3 && y + h + 3 > r.y) || Math.hypot(x + 6 - s0.cx, y + 5 - s0.cy) < 13) continue; const r = {x, y, w, h, cx: x + 6, cy: y + 5, shape: rng.pick(['round', 'octa']), special: 'seal'}; rooms.push(r); sealRooms.push(r); }
+    for (let i = 0; i < 500 && rooms.length < want + 1; i++) { const w = rng.int(7, 12), h = rng.int(6, 9), x = rng.int(2, W - w - 3), y = rng.int(3, H - h - 3); if (rooms.some(r => x < r.x + r.w + 3 && x + w + 3 > r.x && y < r.y + r.h + 3 && y + h + 3 > r.y)) continue; rooms.push({x, y, w, h, cx: x + (w >> 1), cy: y + (h >> 1), shape: pickShape(theme, rng)}); }
+  }
+  for (const r of rooms) carveRoom(r, r.shape, set, rng);
+  // korytarze: drzewo rozpinające + kilka pętli
+  const carve = (x1, y1, x2, y2) => {
+    const wide = 2, hor = rng.chance(.5);
+    const line = (ax, ay, bx, by) => {
+      const dx = Math.sign(bx - ax), dy = Math.sign(by - ay); let x = ax, y = ay;
+      for (;;) { for (let k = 0; k < wide; k++) set(x + (dy ? k : 0), y + (dx ? k : 0), 1); if (x === bx && y === by) break; x += dx; y += dy; }
+    };
+    if (hor) { line(x1, y1, x2, y1); line(x2, y1, x2, y2); } else { line(x1, y1, x1, y2); line(x1, y2, x2, y2); }
+  };
+  const linked = [0], edges = [];
+  while (linked.length < rooms.length) {
+    let best = null;
+    for (const a of linked) for (let b = 0; b < rooms.length; b++) if (!linked.includes(b)) {
+      const d = Math.abs(rooms[a].cx - rooms[b].cx) + Math.abs(rooms[a].cy - rooms[b].cy);
+      if (!best || d < best.d) best = {a, b, d};
+    }
+    linked.push(best.b); edges.push([best.a, best.b]);
+  }
+  for (let i = 0; i < 2 + (dp >> 1); i++) { const a = rng.int(0, rooms.length - 1), b = rng.int(0, rooms.length - 1); if (a !== b) edges.push([a, b]); }
+  for (const [a, b] of edges) carve(rooms[a].cx, rooms[a].cy, rooms[b].cx, rooms[b].cy);
+  if (TH.cave) { roughen(grid, W, H, rng); roughen(grid, W, H, rng); }
+  // start i schody: najdalszy pokój po drodze
+  const start = rooms[0];
+  const bfs = (sx, sy) => {
+    const d = new Int32Array(W * H).fill(-1), q = [sy * W + sx]; d[q[0]] = 0;
+    for (let i = 0; i < q.length; i++) { const c = q[i], x = c % W, y = (c / W) | 0;
+      for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) if (at(nx, ny) && d[ny * W + nx] < 0) { d[ny * W + nx] = d[c] + 1; q.push(ny * W + nx); } }
+    return d;
+  };
+  const dd = bfs(start.cx, start.cy);
+  const okFar = rooms.filter(r => r !== start && r.special !== 'seal'); let far = okFar[0] || rooms[1] || rooms[0];
+  for (const r of okFar) if (dd[r.cy * W + r.cx] > dd[far.cy * W + far.cx]) far = r;
+  if (isBoss) { // pokój bossa większy
+    for (let y = far.y - 1; y < far.y + far.h + 1; y++) for (let x = far.x - 1; x < far.x + far.w + 1; x++) set(x, y, 1);
+    far.x--; far.y--; far.w += 2; far.h += 2;
+  }
+  const stairs = {x: far.cx, y: far.cy};
+  // pochodnie na ścianach północnych (ściana nad podłogą), co kilka kafelków
+  const torches = [], props = [], chests = [], spawns = [];
+  for (const r of rooms) {
+    for (let x = r.x + 1; x < r.x + r.w - 1; x += rng.int(3, 5)) if (!at(x, r.y - 1) && at(x, r.y)) torches.push({x, y: r.y - 1});
+  }
+  // dekoracje (nie blokują), beczki w rogach (blokują)
+  const taken = new Set([start.cy * W + start.cx, stairs.y * W + stairs.x]);
+  // Krwawe Pieczęcie: totem w środku, wokół wolna podłoga
+  const kinds = Object.keys(SEAL_KINDS); for (let i = kinds.length - 1; i > 0; i--) { const j = rng.int(0, i); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
+  const seals = sealRooms.map((r, i) => { for (let y = r.cy - 4; y <= r.cy + 4; y++) for (let x = r.cx - 4; x <= r.cx + 4; x++) if (Math.hypot(x - r.cx, y - r.cy) < 4.9) { set(x, y, 1); taken.add(y * W + x); } return {x: r.cx, y: r.cy, kind: kinds[i % kinds.length]}; });
+  // sala handlarza i kapliczka
+  const cand = rooms.filter(r => r !== start && r !== far && !r.special && r.w >= 7 && r.h >= 6); let shop = null, shrine = null;
+  if (floor >= 2 && cand.length && rng.chance(.65)) { const r = cand.splice(rng.int(0, cand.length - 1), 1)[0]; r.special = 'shop'; shop = {x: r.cx, y: r.cy - 1}; for (let dx = -2; dx <= 2; dx++) for (let dy = -1; dy <= 2; dy++) taken.add((r.cy + dy) * W + r.cx + dx); }
+  if (cand.length && rng.chance(.45)) { const r = cand.splice(rng.int(0, cand.length - 1), 1)[0]; r.special = 'shrine'; shrine = {x: r.cx, y: r.cy}; taken.add(r.cy * W + r.cx); taken.add((r.cy + 1) * W + r.cx); }
+  const liq = makeLiquids(theme, rooms, start, far, at, W, H, rng, taken);
+  const free = (x, y) => at(x, y) && !taken.has(y * W + x), PK = TH.props || ['bones', 'rubble', 'crack', 'moss', 'puddle', 'skull', 'crack', 'rubble'];
+  for (const r of rooms) {
+    const n = Math.floor(r.w * r.h / 9);
+    for (let i = 0; i < n; i++) {
+      const x = rng.int(r.x, r.x + r.w - 1), y = rng.int(r.y, r.y + r.h - 1);
+      if (!free(x, y)) continue;
+      props.push({x, y, kind: rng.pick(PK), rot: rng() * 6.28, s: .7 + rng() * .5});
+    }
+    if (r !== start && r !== far) for (const [x, y] of [[r.x, r.y], [r.x + r.w - 1, r.y], [r.x, r.y + r.h - 1], [r.x + r.w - 1, r.y + r.h - 1]]) {
+      if (rng.chance(.35) && free(x, y) && !at(x - 1, y) + !at(x + 1, y) + !at(x, y - 1) + !at(x, y + 1) >= 2) { props.push({x, y, kind: rng.pick(['barrel', 'crate', 'barrel']), solid: true}); taken.add(y * W + x); }
+    }
+    for (const [x, y] of [[r.x, r.y], [r.x + r.w - 1, r.y]]) if (rng.chance(TH.webs ?? .55) && free(x, y)) props.push({x, y, kind: 'web', flip: x !== r.x, spider: rng.chance(.35)});
+    if (r !== start) for (let i = 0; i < rng.int(0, 3); i++) { // beczki i skrzynki pod ścianami (do rozbicia)
+      const side = rng.int(0, 3), x = side < 2 ? rng.int(r.x + 1, r.x + r.w - 2) : side === 2 ? r.x : r.x + r.w - 1, y = side >= 2 ? rng.int(r.y + 1, r.y + r.h - 2) : side === 0 ? r.y : r.y + r.h - 1;
+      const out = side === 0 ? [x, y - 1] : side === 1 ? [x, y + 1] : side === 2 ? [x - 1, y] : [x + 1, y];
+      if (free(x, y) && !at(...out)) { props.push({x, y, kind: rng.chance(.6) ? 'barrel' : 'crate', solid: true}); taken.add(y * W + x); }
+    }
+    if (rng.chance(TH.drips ?? .3)) for (let i = 0; i < rng.int(1, 3); i++) { const x = rng.int(r.x + 1, r.x + r.w - 2), y = rng.int(r.y + 1, r.y + r.h - 2); if (free(x, y)) props.push({x, y, kind: 'puddle', rot: 0, s: 1.4 + rng() * .8, drip: true}); }
+    if (rng.chance(.3)) r.fog = true;
+    // skrzynia
+    if (r !== start && r !== far && r.special !== 'seal' && rng.chance(.28)) {
+      const x = rng.int(r.x + 1, r.x + r.w - 2), y = r.y + 1;
+      if (free(x, y)) { chests.push({x, y}); taken.add(y * W + x); }
+    }
+    // potwory
+    if (r !== start && !(isBoss && r === far) && !r.special) {
+      const mix = FLOOR_MIX(floor), bag = Object.entries(mix).flatMap(([k, w]) => Array(w).fill(k));
+      r.nest = floor >= 2 && rng.chance(DF.nest); // legowisko: sala pełna potworów
+      const base = 2 + Math.floor(r.w * r.h / 28) + Math.floor(dp / 2), cnt = Math.min(Math.round(base * DF.cnt * (r.nest ? 1.45 : 1)), Math.round(DF.max * (r.nest ? 1.25 : 1)));
+      for (let i = 0; i < cnt; i++) for (let t = 0; t < 6; t++) {
+        const x = rng.int(r.x + 1, r.x + r.w - 2), y = rng.int(r.y + 1, r.y + r.h - 2), k = y * W + x;
+        if (!free(x, y) || (usedSp.has(k) && t < 4)) continue; usedSp.add(k); spawns.push({x, y, kind: mobFor(rng.pick(bag), floor)}); break;
+      }
+    }
+  }
+  // wystrój: kolumny i paleniska w dużych salach, dywany, sztandary na ścianach, kryształy głębiej
+  const pillars = [], carpets = [], banners = [], braziers = [], crystals = [];
+  for (const r of rooms) {
+    if (r.w >= 10 && r.h >= 8 && r !== start && r.special !== 'seal') for (const [x, y] of [[r.x + 2, r.y + 2], [r.x + r.w - 3, r.y + 2], [r.x + 2, r.y + r.h - 3], [r.x + r.w - 3, r.y + r.h - 3]]) {
+      if (free(x, y) && !(isBoss && r === far)) { pillars.push({x, y}); taken.add(y * W + x); }
+    }
+    if (!TH.cave && r.special !== 'seal' && (r.shape === 'rect' || r.shape === 'pillars' || r.shape === 'cross') && rng.chance(.35) && r.w >= 8) { const horiz = r.w >= r.h; carpets.push(horiz ? {x: r.x + 1, y: r.cy - 1, w: r.w - 2, h: 2} : {x: r.cx - 1, y: r.y + 1, w: 2, h: r.h - 2}); }
+    for (let x = r.x + 2; x < r.x + r.w - 2; x += rng.int(4, 6)) if (!at(x, r.y - 1) && at(x, r.y) && !torches.some(t => Math.abs(t.x - x) < 2 && t.y === r.y - 1) && rng.chance(TH.cave ? .12 : .55)) banners.push({x, y: r.y - 1, col: rng.int(0, 2)});
+    if (r.w * r.h >= 70 && r !== start && r.special !== 'seal' && rng.chance(.6)) { const x = r.cx + rng.int(-1, 1), y = r.cy + (rng.chance(.5) ? -2 : 2); if (free(x, y) && !pillars.some(p => p.x === x && p.y === y)) { braziers.push({x, y}); taken.add(y * W + x); } }
+    if (floor >= 4) for (let i = 0; i < 2; i++) { const x = rng.int(r.x, r.x + r.w - 1), y = rng.int(r.y, r.y + r.h - 1); if (free(x, y) && (!at(x - 1, y) || !at(x + 1, y) || !at(x, y - 1))) { crystals.push({x, y, col: TH.crystal ?? 1}); taken.add(y * W + x); } }
+  }
+  // ozdoby krainy: pod północną ścianą sal
+  const decos = []; if (TH.deco) for (const r of rooms) { const n = r.special === 'seal' ? 2 : 2 + Math.floor(r.w / 5); for (let i = 0, t = 0; i < n && t < 30; t++) { const x = rng.int(r.x, r.x + r.w - 1), y = rng.int(r.y - 1, r.y + 2); if (!free(x, y) || at(x, y - 1) || !at(x, y + 1) || !at(x - 1, y + 1) || !at(x + 1, y + 1) || taken.has((y + 1) * W + x) || Math.abs(x - r.cx) < 2 || torches.some(q => q.x === x && q.y === y - 1) || decos.some(q => Math.abs(q.x - x) < 2 && Math.abs(q.y - y) < 2)) continue; decos.push({x, y, i: rng.int(0, 2), f: rng.chance(.5)}); taken.add(y * W + x); i++; } }
+  { const ds = new Set(decos.map(q => q.y * W + q.x)); for (let i = spawns.length - 1; i >= 0; i--) if (ds.has(spawns[i].y * W + spawns[i].x)) spawns.splice(i, 1); }
+  // patrole w korytarzach (z dala od wejścia)
+  if (DF.patrol) { const mix = FLOOR_MIX(floor), bag = Object.entries(mix).flatMap(([k, w]) => Array(w).fill(k)), n = DF.patrol + Math.floor(dp / 2);
+    for (let i = 0, t = 0; i < n && t < 300; t++) { const x = rng.int(2, W - 3), y = rng.int(2, H - 3); if (!free(x, y) || dd[y * W + x] < 14 || rooms.some(r => x >= r.x - 1 && x <= r.x + r.w && y >= r.y - 1 && y <= r.y + r.h)) continue; spawns.push({x, y, kind: mobFor(rng.pick(bag), floor)}); i++; } }
+  while (spawns.length > DF.cap) spawns.splice(rng.int(0, spawns.length - 1), 1); // limit na piętro (płynność)
+  // drożność: meble nie mogą zagrodzić schodów, skrzyń ani sal
+  const block = new Map(); for (const [nm, arr] of [['pillars', pillars], ['decos', decos], ['braziers', braziers], ['crystals', crystals], ['chests', chests]]) for (const o of arr) block.set(o.y * W + o.x, [nm, arr, o]);
+  const hard = k => block.has(k) || (shop && k === shop.y * W + shop.x) || (shrine && k === shrine.y * W + shrine.x) || seals.some(s => k === s.y * W + s.x), nb = k => [k + 1, k - 1, k + W, k - W];
+  for (let pass = 0; pass < 12; pass++) { const R = new Uint8Array(W * H), q = [start.cy * W + start.cx]; R[q[0]] = 1;
+    for (let i = 0; i < q.length; i++) for (const n of nb(q[i])) if (!R[n] && grid[n] && !hard(n)) { R[n] = 1; q.push(n); }
+    let bad = null; for (let k = 0; k < W * H && !bad; k++) if (grid[k] && !R[k] && !hard(k) && dd[k] >= 0) bad = k; // wolny kafelek odcięty meblami
+    if (bad === null) break; const seen2 = new Set([bad]), q2 = [bad]; let cut = null; for (let i = 0; i < q2.length && cut === null; i++) for (const n of nb(q2[i])) { if (block.has(n)) { cut = n; break; } if (grid[n] && !seen2.has(n)) { seen2.add(n); q2.push(n); } }
+    if (cut === null) break; const [, arr, o] = block.get(cut); arr.splice(arr.indexOf(o), 1); block.delete(cut); }
+  if (isBoss) spawns.push({x: far.cx, y: far.cy - 1, kind: BOSS_OF(floor)});
+  // kolce w korytarzach (poza pokojami)
+  const spikes = [], inRoom = (x, y) => rooms.some(r => x >= r.x - 1 && x <= r.x + r.w && y >= r.y - 1 && y <= r.y + r.h);
+  for (let i = 0, g = 0; i < 400 && spikes.length < 4 + dp * 2; i++) { const x = rng.int(2, W - 3), y = rng.int(2, H - 3); if (!at(x, y) || inRoom(x, y) || taken.has(y * W + x)) continue;
+    spikes.push({x, y, g}); for (const [dx, dy] of [[1, 0], [0, 1]]) if (at(x + dx, y + dy) && !inRoom(x + dx, y + dy)) spikes.push({x: x + dx, y: y + dy, g}); g++; }
+  // dla każdego kafelka ściany: czy ma obok podłogę (rysujemy tylko widoczne ściany)
+  return {diff, liq, seals, decos, shop, shrine, spikes, bossKind: isBoss ? BOSS_OF(floor) : null, W, H, grid, at, rooms, start: {x: start.cx, y: start.cy}, stairs, stairsRoom: far, torches, props, chests, spawns, pillars, carpets, banners, braziers, crystals, theme, isBoss, floor, seed};
+}

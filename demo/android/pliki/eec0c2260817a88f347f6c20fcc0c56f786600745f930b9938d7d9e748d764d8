@@ -1,0 +1,167 @@
+// ===== Relikwie, skarbiec, elity, nowi bossowie, pułapki, sklep, kapliczka =====
+Object.assign(ENEMIES, {
+  boss2: {name: 'Król Szkieletów', hp: 950, speed: 78, r: 44, dmg: 20, gold: [35, 45], xp: 25, boss: true},
+  boss3: {name: 'Lisz Otchłani', hp: 860, speed: 90, r: 40, dmg: 18, gold: [45, 60], xp: 30, boss: true, flying: true},
+});
+const landBoss = t => THEMES[t].boss || ['boss', 'boss2', 'boss3', 'boss2', 'boss', 'boss2', 'boss3'][t]; // strażnik krainy
+const BOSS_OF = f => chiefFl(f) ? 'herszt' + biomeOf(f) : landBoss(biomeOf(f));
+// ----- relikwie -----
+const RARITY = [{name: 'Zwykły', col: '#e8e8e8', hex: 0xe8e8e8}, {name: 'Rzadki', col: '#4aa8ff', hex: 0x4aa8ff}, {name: 'Epicki', col: '#c060ff', hex: 0xc060ff}, {name: 'Legendarny', col: '#ff9a2a', hex: 0xff9a2a}];
+const RELICS = [
+  {id: 'blade', icon: 'rel_blade', names: ['Stary sztylet', 'Ostrze łowcy', 'Klinga cienia', 'Kieł Otchłani'], vals: [.04, .07, .11, .18], desc: v => '+' + Math.round(v * 100) + '% obrażeń', apply: (p, v) => p.dmgMult *= 1 + v},
+  {id: 'heart', icon: 'rel_heart', names: ['Kamienne serce', 'Serce trolla', 'Serce smoka', 'Serce tytana'], vals: [10, 16, 26, 40], desc: v => '+' + v + ' maks. życia', apply: (p, v) => { p.maxHp += v; p.hp += v; }},
+  {id: 'boots', icon: 'rel_boots', names: ['Zdarte buty', 'Buty zwiadowcy', 'Skrzydlate buty', 'Buty wiatru'], vals: [.03, .05, .07, .1], desc: v => '+' + Math.round(v * 100) + '% szybkości', apply: (p, v) => p.speed *= 1 + v},
+  {id: 'glass', icon: 'rel_glass', names: ['Piaskowa klepsydra', 'Klepsydra mędrca', 'Klepsydra czasu', 'Wieczna klepsydra'], vals: [.04, .07, .1, .15], desc: v => '-' + Math.round(v * 100) + '% odnowienia umiejętności', apply: (p, v) => p.cdMult *= 1 - v},
+  {id: 'eye', icon: 'rel_eye', names: ['Szklane oko', 'Oko sokoła', 'Oko demona', 'Oko Otchłani'], vals: [.02, .035, .055, .08], desc: v => '+' + pct1(v) + '% szansy na krytyka', apply: (p, v) => p.crit += v},
+  {id: 'fang', icon: 'rel_fang', names: ['Wilczy kieł', 'Kieł wampira', 'Kieł nietoperza-króla', 'Kieł pradawnego'], vals: [1, 1, 2, 3], desc: v => 'leczy ' + v + ' życia za każde zabójstwo', apply: (p, v) => p.leech += v},
+  {id: 'coin', icon: 'rel_coin', names: ['Szczęśliwa moneta', 'Złoty talar', 'Moneta skąpca', 'Moneta króla'], vals: [.08, .13, .2, .35], desc: v => '+' + Math.round(v * 100) + '% złota', apply: (p, v) => p.goldMult *= 1 + v},
+  {id: 'shield', icon: 'rel_shield', names: ['Drewniana tarcza', 'Tarcza strażnika', 'Tarcza rycerza', 'Egida bogów'], vals: [.02, .035, .055, .08], desc: v => '-' + pct1(v) + '% otrzymanych obrażeń', apply: (p, v) => p.armor = Math.min((p.armor || 0) + v, .6)},
+  {id: 'crown', icon: 'rel_crown', names: ['Cierniowy wianek', 'Korona rzeźnika', 'Korona demona', 'Korona Otchłani'], vals: [.04, .07, .1, .16], desc: v => '+' + Math.round(v * 100) + '% siły krytyków', apply: (p, v) => p.critMul = (p.critMul || 2) + v},
+  {id: 'tome', icon: 'rel_tome', names: ['Notatki ucznia', 'Księga adepta', 'Księga mistrza', 'Zakazany tom'], vals: [.04, .07, .11, .17], desc: v => '+' + Math.round(v * 100) + '% mocy umiejętności', apply: (p, v) => p.skMult = (p.skMult || 1) + v},
+  {id: 'moss', icon: 'rel_moss', names: ['Żywy mech', 'Leczniczy bluszcz', 'Kwiat życia', 'Pąk pradawnych'], vals: [.15, .25, .4, .7], desc: v => '+' + String(v).replace('.', ',') + ' życia na sekundę', apply: (p, v) => p.regen = (p.regen || 0) + v},
+  {id: 'clover', icon: 'rel_clover', names: ['Trójlistna koniczyna', 'Czterolistna koniczyna', 'Srebrna koniczyna', 'Koniczyna losu'], vals: [.03, .05, .07, .1], desc: v => '+' + Math.round(v * 100) + '% szansy na przedmioty', apply: (p, v) => p.findMult = (p.findMult || 1) + v},
+  {id: 'star', icon: 'rel_star', names: ['Okruch gwiazdy', 'Gwiazda wędrowca', 'Gwiazda mędrca', 'Gwiazda zaranna'], vals: [.03, .05, .08, .12], desc: v => '+' + Math.round(v * 100) + '% doświadczenia', apply: (p, v) => p.xpMult = (p.xpMult || 1) + v},
+];
+function rollRelic(minR = 0, luck = 0, p = null) { // p: bohater — bufy, które nic by już nie dały, nie wypadają
+  const w = [60, 28, 10, 2].map((x, i) => i < minR ? 0 : x * (i ? 1 + luck : 1)), s = w.reduce((a, b) => a + b); let r = Math.random() * s, rar = 0; while (r > w[rar]) r -= w[rar++];
+  const W = RELICS.map(t => { const L = p && LEFT[t.id] ? LEFT[t.id](p) : 1, b = {blade: 1.3, heart: 1.3}[t.id] || (['clover', 'star', 'moss'].includes(t.id) ? .7 : 1); return L < .12 ? 0 : b * Math.min(1, .35 + L); }); let q = Math.random() * W.reduce((a, b) => a + b), ti = 0; while (ti < W.length - 1 && q > W[ti]) q -= W[ti++]; const t = RELICS[ti];
+  return {id: t.id, rar, icon: t.icon, name: t.names[rar], v: t.vals[rar], desc: t.desc(t.vals[rar])};
+}
+const relicTpl = id => RELICS.find(r => r.id === id);
+// ----- skarbiec: ulepszenia na stałe -----
+const META = [
+  {id: 'hp', name: 'Krzepa', desc: '+10 maks. życia', max: 5, cost: l => 30 * (l + 1), apply: (p, l) => { p.maxHp += 10 * l; p.hp += 10 * l; }},
+  {id: 'dmg', name: 'Siła', desc: '+5% obrażeń', max: 5, cost: l => 40 * (l + 1), apply: (p, l) => p.dmgMult *= 1 + .05 * l},
+  {id: 'pot', name: 'Zapasy', desc: '+1 mikstura na start', max: 2, cost: l => 60 * (l + 1), apply: (p, l) => p.potions += l},
+  {id: 'gold', name: 'Szczęście', desc: '+10% złota', max: 5, cost: l => 35 * (l + 1), apply: (p, l) => p.goldMult *= 1 + .1 * l},
+  {id: 'spd', name: 'Zwinność', desc: '+3% szybkości', max: 5, cost: l => 35 * (l + 1), apply: (p, l) => p.speed *= 1 + .03 * l},
+];
+SAVE.data.meta = SAVE.data.meta || {};
+if (SAVE.data.meta.scroll > 0) { const g = [90, 180, 5000, 50000].slice(0, SAVE.data.meta.scroll).reduce((a, b) => a + b, 0); delete SAVE.data.meta.scroll; SAVE.data.gold = (SAVE.data.gold || 0) + g; SAVE.data.zwrot = g; } // portal jest bez limitu: złoto za „Zapasowy zwój” wraca do skarbca
+const metaLvl = id => SAVE.data.meta[id] || 0;
+function applyMeta(p) { for (const m of META) if (metaLvl(m.id)) m.apply(p, metaLvl(m.id)); }
+// ----- pocisk wroga (kule Lisza) -----
+class EOrb {
+  constructor(sc, x, y, a, dmg, speed = 230, homing = 0, col = 0xff5ae8) {
+    Object.assign(this, {sc, x, y, a, dmg, speed, homing, col, t: 3.2, done: false}); this.gy = y + 30;
+    this.spr = sc.add.image(x, y, 'glow').setBlendMode('ADD').setTint(col).setScale(.36).setDepth(36000); this.core = sc.add.image(x, y, 'dot').setBlendMode('ADD').setScale(1.2).setDepth(36001);
+  }
+  update(dt) {
+    const sc = this.sc, p = sc.player; this.t -= dt;
+    if (this.homing) this.a += clamp(angDiff(this.a, Math.atan2(p.y - this.gy, p.x - this.x)), -this.homing * dt, this.homing * dt);
+    this.x += Math.cos(this.a) * this.speed * dt; this.y += Math.sin(this.a) * this.speed * dt; this.gy += Math.sin(this.a) * this.speed * dt;
+    this.spr.setPosition(this.x, this.y).setScale(.34 + Math.sin(this.t * 18) * .04); this.core.setPosition(this.x, this.y);
+    if (dist(this.x, this.gy, p.x, p.y) < p.r + 10) { p.hurt(this.dmg, this); return this.kill(); }
+    if (sc.solid(Math.floor(this.x / T), Math.floor(this.gy / T)) || this.t <= 0) this.kill();
+  }
+  kill() { this.done = true; this.sc.fx.burst(this.x, this.y, this.col, 6); this.spr.destroy(); this.core.destroy(); }
+}
+// ----- Król Szkieletów -----
+Enemy.prototype.bossAI2 = function (dt, d, a, spd) {
+  const sc = this.sc, p = sc.player, rage = this.hp < this.maxHp * .5; this.bmx = this.bmy = 0; this.atkT = (this.atkT ?? 2.5) - dt;
+  if (this.state === 'spinW') { this.stT -= dt; if (this.stT <= 0) { this.state = 'idle'; SFX.play('heavy'); sc.fx.spin({x: this.x, y: this.y - 10}); sc.fx.shock(this.x, this.y, 150, 0xb04aff); sc.cameras.main.shake(220, .008); if (dist(this.x, this.y, p.x, p.y) < 150) p.hurt(this.dmg, this); } return; }
+  if (this.state === 'spikes') return;
+  if (d > 60) { this.bmx = Math.cos(a) * spd * (rage ? 1.3 : 1); this.bmy = Math.sin(a) * spd * (rage ? 1.3 : 1); }
+  if (this.atkT <= 0) {
+    this.atkT = rage ? 2.6 : 3.6; this.n = (this.n || 0) + 1;
+    if (this.n % 3 === 0) { SFX.play('boss2_roar', .5); for (let i = 0; i < (rage ? 4 : 3); i++) { const an = Math.random() * 6.28, x = this.x + Math.cos(an) * 90, y = this.y + Math.sin(an) * 90; if (!sc.blockedCircle(x, y, 17)) { const e = new Enemy(sc, x, y, mobFor('skeleton', sc.floor), sc.floor); e.awake = true; e.noLoot = true; sc.enemies.push(e); sc.fx.burst(x, y - 20, 0xb04aff, 14); sc.fx.shock(x, y, 50, 0xb04aff); } } }
+    else if (d < 170 || this.n % 2) { this.state = 'spinW'; this.stT = .9; sc.fx.telegraphCircle(this.x, this.y, 150, .9, 0xb04aff); }
+    else { this.state = 'spikes'; const ang = a, n = 8; SFX.play('slam', .3, {rate: 1.3});
+      for (let i = 1; i <= n; i++) { const x = this.x + Math.cos(ang) * i * 62, y = this.y + Math.sin(ang) * i * 62; if (!sc.L.at(Math.floor(x / T), Math.floor(y / T))) break;
+        sc.fx.telegraphCircle(x, y, 40, .45 + i * .08, 0xff5050);
+        sc.time.delayedCall((450 + i * 80), () => { const im = sc.add.image(x, y + 10, 'spikes', 2).setScale(1.6).setOrigin(.5, .8).setDepth(y + 10).setPipeline('Light2D'); sc.tweens.add({targets: im, alpha: 0, delay: 500, duration: 300, onComplete: () => im.destroy()}); sc.fx.chunks.setParticleTint(0xe8e0cc); sc.fx.chunks.emitParticleAt(x, y, 5); SFX.play('hit', .03); if (dist(x, y, p.x, p.y) < 44) p.hurt(this.dmg, {x, y: y + 30}); }); }
+      sc.time.delayedCall(450 + n * 80 + 200, () => { if (this.state === 'spikes') this.state = 'idle'; }); }
+  }
+};
+// ----- Lisz Otchłani -----
+Enemy.prototype.bossAI3 = function (dt, d, a, spd) {
+  const sc = this.sc, p = sc.player, rage = this.hp < this.maxHp * .5; this.bmx = this.bmy = 0; this.atkT = (this.atkT ?? 2) - dt;
+  this.z = 26 + Math.sin(this.t * 2) * 8;
+  const want = d < 220 ? -1 : d > 340 ? 1 : 0; this.bmx = Math.cos(a) * spd * want + Math.cos(a + 1.57) * spd * .4 * Math.sin(this.t * .7); this.bmy = Math.sin(a) * spd * want + Math.sin(a + 1.57) * spd * .4 * Math.sin(this.t * .7);
+  if (this.atkT > 0) return;
+  this.atkT = rage ? 2.1 : 2.9; this.n = (this.n || 0) + 1; const k = this.n % 4, dmg = Math.round(this.dmg * .75);
+  if (k === 1 || k === 3) { SFX.play('blink'); const cnt = rage ? 18 : 14, off = Math.random(); for (let i = 0; i < cnt; i++) sc.shots.push(new EOrb(sc, this.x, this.y - 50, off + i / cnt * Math.PI * 2, dmg, 210)); sc.fx.shock(this.x, this.y, 90, 0xff5ae8); }
+  else if (k === 2) { SFX.play('boss3_laugh', 2); for (let i = 0; i < 3; i++) sc.time.delayedCall(i * 220, () => { if (this.alive) sc.shots.push(new EOrb(sc, this.x, this.y - 50, Math.atan2(p.y - this.y, p.x - this.x) + (i - 1) * .4, dmg, 270, 2.4, 0xc060ff)); }); }
+  else { // teleport
+    sc.fx.burst(this.x, this.y - 40, 0xc060ff, 30); for (let t = 0; t < 20; t++) { const an = Math.random() * 6.28, r = 220 + Math.random() * 120, x = p.x + Math.cos(an) * r, y = p.y + Math.sin(an) * r; if (!sc.blockedCircle(x, y, this.r) && sc.lineOfSight(x, y, p.x, p.y)) { this.x = this.okx = x; this.y = this.oky = y; break; } }
+    sc.fx.burst(this.x, this.y - 40, 0xc060ff, 30); sc.fx.shock(this.x, this.y, 80, 0xc060ff); SFX.play('blink');
+    if (rage) for (let i = 0; i < 3; i++) { const [bx, by] = sc.freePos(this.x + (i - 1) * 50, this.y + 40, 14), e = new Enemy(sc, bx, by, mobFor('bat', sc.floor), sc.floor); e.awake = true; e.noLoot = true; sc.enemies.push(e); }
+  }
+};
+// ----- elity -----
+function makeElite(e) {
+  e.elite = true; e.maxHp = e.hp = Math.round(e.hp * 2.3); e.dmg = Math.round(e.dmg * 1.4); e.baseScale = e.baseScale * 1.25; e.spr.setScale(e.baseScale); e.r = Math.round(e.r * 1.2);
+  const cols = [0xff5a2a, 0x4ad8ff, 0xffd84a]; e.eliteCol = cols[Math.floor(Math.random() * 3)];
+  e.aura = e.sc.add.image(e.x, e.y, 'glow').setBlendMode('ADD').setTint(e.eliteCol).setScale(1.7, .7).setAlpha(.85).setDepth(-450);
+  e.back = e.sc.add.image(e.x, e.y, 'glow').setBlendMode('ADD').setTint(e.eliteCol).setScale(1.1).setAlpha(.5);
+  e.halo = e.sc.add.image(e.x, e.y, 'ring').setBlendMode('ADD').setTint(e.eliteCol).setScale(.55, .2).setAlpha(.8).setDepth(-440);
+}
+// ----- GameScene: sklep, kapliczka, kolce, relikwie, elity -----
+Object.assign(GameScene.prototype, {
+  setupFeatures() {
+    const L = this.L; this.prompt = this.add.text(0, 0, '', {fontFamily: FONT_S, fontSize: '15px', fontStyle: '700', color: '#fff2c0', stroke: '#0c0610', strokeThickness: 5, align: 'center'}).setOrigin(.5, 1).setDepth(46000).setVisible(false);
+    this.relicBeams = [];
+    { const er = makeRng((this.seed ^ 0x5bd1e995) >>> 0 || 3); for (const e of this.enemies) if (!e.D.boss && this.floor >= 2 && er() < Math.min(.4, (.12 + (dep(this.floor) - 1) * .008) * DIFFS[this.diff].el)) makeElite(e); }
+    // kolce w korytarzach
+    this.spikes = (L.spikes || []).map((s, i) => ({tx: s.x, ty: s.y, x: s.x * T + T / 2, y: s.y * T + T / 2, ph: (s.g || 0) * .9, hit: false, spr: this.add.sprite(s.x * T + T / 2, s.y * T + T / 2, 'spikes', 0).setDepth(-480).setPipeline('Light2D')}));
+    // sklep (obiekt sceny jest ten sam na każdym piętrze: kupiec i kapliczka z poprzedniego muszą zniknąć, inaczej zostaje „niewidzialny sklepikarz”)
+    this.shopItems = []; this.merchant = null; this.shrine = null;
+    if (L.shop) { const x = L.shop.x * T + T / 2, y = L.shop.y * T + T / 2; this.solidSet.add(L.shop.y * L.W + L.shop.x);
+      this.addMerchant(x, y);
+      const f = dep(this.floor), offers = [{kind: 'potion', label: 'Mikstura', price: nice(12 + f * 4 + f * f * .4)}, {kind: 'relic', label: 'Buf', price: nice(relicPrice(f) * .6), relic: shopRelic(rollRelic(1, 0, this.player))}, {kind: 'heal', label: 'Leczenie 50%', price: nice(18 + f * 3 + f * f * .4)}];
+      if (f >= 4) offers.push({kind: 'relic', label: 'Buf', price: nice(relicPrice(f) * 1.7), relic: shopRelic(rollRelic(2, 0, this.player))});
+      offers.forEach((o, i) => { const ox = x + (i - (offers.length - 1) / 2) * 64, oy = y + 86; const ped = this.add.image(ox, oy + 12, 'pedestal').setScale(.22).setDepth(oy).setPipeline('Light2D');
+        const ic = this.add.image(ox, oy - 14, o.kind === 'relic' ? o.relic.icon : o.kind === 'potion' ? 'potion2' : o.kind === 'scroll' ? 'ic_scroll' : 'rel_heart').setScale(o.kind === 'potion' ? .5 : o.kind === 'scroll' ? .36 : .55).setDepth(oy + 1);
+        const gl = this.add.image(ox, oy - 14, 'glow').setBlendMode('ADD').setTint(o.kind === 'relic' ? RARITY[o.relic.rar].hex : 0xffd88a).setScale(.5).setAlpha(.5).setDepth(oy);
+        const pt = this.add.text(ox, oy + 26, numPl(o.price) + ' zł', {fontFamily: FONT_S, fontSize: '14px', fontStyle: '700', color: '#ffe27a', stroke: '#0c0610', strokeThickness: 4}).setOrigin(.5).setDepth(oy + 2);
+        this.shopItems.push({...o, x: ox, y: oy, ic, gl, pt, ped, sold: false}); });
+    }
+    if (L.shrine) { const x = L.shrine.x * T + T / 2, y = L.shrine.y * T + T / 2; this.solidSet.add(L.shrine.y * L.W + L.shrine.x);
+      this.shrine = {x, y, used: false, spr: this.add.image(x, y + 14, 'shrine').setOrigin(.5, PORG.shrine).setScale(.5).setDepth(y + 14).setPipeline('Light2D'), gl: this.add.image(x, y - 50, 'glow').setBlendMode('ADD').setTint(0x6ad8ff).setScale(.9).setAlpha(.6).setDepth(y + 15), li: this.lights.addLight(x, y - 40, 260, 0x6ad8ff, 1.4)}; }
+  },
+  updateFeatures(dt, time, inp) {
+    const p = this.player;
+    for (const s of this.spikes) { const ph = (time / 1000 + s.ph) % 3.2, f = ph < 2 ? 0 : ph < 2.6 ? 1 : 2; if (s.spr.frame.name != f) { s.spr.setFrame(f); if (f === 2) { s.hit = false; if (Math.abs(s.x - p.x) < 500 && Math.abs(s.y - p.y) < 400) SFX.play('swing', .1); } }
+      s.spr.setTint(f === 1 && Math.sin(time / 60) > 0 ? 0xff8a8a : 0xffffff);
+      if (f === 2 && !s.hit && Math.abs(p.x - s.x) < 26 && Math.abs(p.y - s.y) < 26) { s.hit = true; p.hurt(8 + dep(this.floor) * 2, {x: s.x, y: s.y + 40}); }
+      if (f === 2) for (const e of this.enemies) if (!e.D.flying && !e.spiked && Math.abs(e.x - s.x) < 24 && Math.abs(e.y - s.y) < 24) { e.spiked = .8; e.hurt(10 + dep(this.floor) * 2, null, false, 0); } }
+    for (const e of this.enemies) { if (e.spiked) e.spiked = Math.max(e.spiked - dt, 0); if (e.aura) { e.back.setPosition(e.x, e.y - 40 - e.z).setDepth(e.y - 1).setVisible(e.spr.visible).setAlpha(.4 + Math.sin(time / 160) * .15); e.aura.setPosition(e.x, e.y + 2).setVisible(e.spr.visible).setAlpha(.7 + Math.sin(time / 200) * .15); e.halo.setPosition(e.x, e.y + 2).setScale(.56 + Math.sin(time / 260) * .05, .24 + Math.sin(time / 260) * .02).setVisible(e.spr.visible); } }
+    // relikwie: słup światła w kolorze rzadkości
+    for (const it of this.pickups) if (it.beam) { it.beam.setPosition(it.x, it.y - 70).setAlpha(.35 + Math.sin(time / 300) * .12); }
+    // podpowiedź i interakcje (E)
+    let txt = '', act = null;
+    for (const o of this.shopItems) if (!o.sold && dist(p.x, p.y, o.x, o.y) < 50) { txt = '[E] ' + (o.kind === 'relic' ? o.relic.name + ' (' + RARITY[o.relic.rar].name.toLowerCase() + ')\n' + o.relic.desc : o.label) + ' — ' + numPl(o.price) + ' zł'; act = () => this.buy(o); }
+    if (this.shrine && !this.shrine.used && dist(p.x, p.y, this.shrine.x, this.shrine.y) < 64) { txt = '[E] Pomódl się przy kapliczce\n(błogosławieństwo albo klątwa…)'; act = () => this.pray(); }
+    if (this.merchant && !txt && dist(p.x, p.y, this.merchant.x, this.merchant.y) < 90) txt = 'Witaj, wędrowcze! Kupisz coś?';
+    if (txt) { const sx = act ? p.x : this.merchant.x, sy = act ? p.y - 70 : this.merchant.y - 104; this.prompt.setText(txt).setPosition(sx, sy).setVisible(true); } else this.prompt.setVisible(false);
+    if (act && inp.use) act();
+    this.updateMerchant(time);
+    if (this.shrine && !this.shrine.used) this.shrine.gl.setAlpha(.5 + Math.sin(time / 400) * .2);
+    for (const o of this.shopItems) if (!o.sold) { o.ic.setY(o.y - 16 + Math.sin(time / 400 + o.x) * 3); o.gl.setY(o.ic.y).setAlpha(.4 + Math.sin(time / 300) * .15); }
+  },
+  buy(o) {
+    const p = this.player; if (goldAll(p) < o.price) { this.fx.num(p.x, p.y - 70, 'Za mało złota!', '#ff8a8a', 16); SFX.play('click'); return; }
+    { const a = Math.min(p.gold, o.price); p.gold -= a; if (o.price > a) { SAVE.data.gold -= o.price - a; SAVE.save(); } } o.sold = true; o.ic.destroy(); o.gl.destroy(); o.pt.setText('sprzedane').setColor('#9a8a7a'); SFX.play('buy'); SFX.play('merchant', 1);
+    if (o.kind === 'potion') { p.potions = Math.min(p.potions + 1, p.potCap()); this.events.emit('potion'); }
+    else if (o.kind === 'heal') p.heal(Math.round(p.maxHp * .5));
+    else if (o.kind === 'scroll') { p.scrolls = (p.scrolls || 0) + 1; this.fx.num(p.x, p.y - 60, '+1 zwój portalu', '#9ad8ff', 16); }
+    else this.takeRelic(o.relic);
+    this.fx.burst(o.x, o.y - 14, 0xffd86a, 18);
+  },
+  pray() {
+    const p = this.player, s = this.shrine; s.used = true; s.gl.setTint(0x5a5a6a); s.li.intensity = .3; SFX.play('perk');
+    this.fx.shock(s.x, s.y, 120, 0x6ad8ff); this.fx.flashLight(s.x, s.y - 30, 0x9ae8ff, 400, 800);
+    if (Math.random() < .6) { const perk = PERKS[Math.floor(Math.random() * PERKS.length)]; perk.apply(p); p.perks.push(perk.id); this.events.emit('banner', 'BŁOGOSŁAWIEŃSTWO', perk.name + ': ' + perk.desc); }
+    else { const loss = Math.min(Math.round(p.maxHp * .25), p.hp - 1); p.hp -= loss; this.fx.num(p.x, p.y - 60, '-' + loss, '#ff5a5a', 22); this.hurtFlash(); SFX.play('curse'); this.events.emit('banner', 'KLĄTWA!', 'Tracisz życie, ale coś zostaje w zamian…'); this.dropRelic(s.x, s.y + 40, 2, true); }
+  },
+  dropRelic(x, y, minR = 0, own = false, rel0 = null) { // own: nagroda jednego gracza (zadanie), a nie rzecz ze świata
+    const rel = rel0 || rollRelic(minR, dep(this.floor) * .05, this.player), spr = this.add.image(x, y, rel.icon).setScale(.55), col = RARITY[rel.rar].hex;
+    const gl = this.add.image(x, y, 'glow').setBlendMode('ADD').setTint(col).setScale(.6).setDepth(30000);
+    const beam = this.add.image(x, y - 70, 'glow').setBlendMode('ADD').setTint(col).setScale(.35, 2.4).setDepth(30000);
+    const a = Math.random() * 6.28; this.pickups.push({x, y, kind: 'relic', rel, spr, gl, beam, sh: this.add.image(x, y, 'shadow').setDepth(-400).setAlpha(.6), ss: .4, t: 0, ph: 0, z: 4, vz: 420, vx: Math.cos(a) * 80, vy: Math.sin(a) * 50, noMagnet: true});
+    if (rel.rar >= 2) { SFX.play('relic'); this.fx.flashLight(x, y, col, 300, 600); }
+  },
+  takeRelic(rel) {
+    const p = this.player; relicTpl(rel.id).apply(p, rel.v); p.relics = [...(p.relics || []), rel]; SFX.play('perk'); this.events.emit('relic', rel); SFX.play('relic', .5);
+  },
+});

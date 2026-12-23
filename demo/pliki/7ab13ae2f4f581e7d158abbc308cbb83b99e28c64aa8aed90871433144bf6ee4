@@ -1,0 +1,150 @@
+// ===== Biomy: 7 krain co 3 piętra, losowe kształty sal, animowane ciecze, cząsteczki, dekoracje i zagrożenia =====
+// ciecze: 1 woda, 2 lawa, 3 lód, 4 źródło (leczy), 5 ruchome piaski, 6 otchłań
+Object.assign(THEMES[0], {liquid: 0, part: 'dust', shapes: {rect: 3, cross: 2, L: 2, pillars: 2, octa: 1, round: 1}, crystal: 1});
+Object.assign(THEMES[1], {liquid: 1, liqChance: .6, part: 'drips', shapes: {cave: 3, round: 2, rect: 2, L: 1}, cave: true, crystal: 1});
+Object.assign(THEMES[2], {streak: 'rgba(20,8,6,.5)', liquid: 2, liqChance: .5, part: 'embers', shapes: {cave: 3, round: 2, cross: 1, octa: 1}, cave: true, crystal: 0, props: ['crack', 'rubble', 'bones', 'skull', 'crack'], webs: .1, drips: 0});
+THEMES.push(
+  {name: 'Lodowe groty', fH: [198, 214], fS: 22, fL: [36, 44], grout: '#16222e', bH: [200, 218], bS: 20, bL: [30, 38], top: ['#34445e', '#1a2436'], moss: 0, rim: 'rgba(220,245,255,.4)', ambient: 0x8494b4, streak: 'rgba(220,240,255,.35)',
+    props: ['crack', 'rubble', 'bones', 'crack'], webs: 0, drips: 0, ice: true, liquid: 3, liqChance: .6, part: 'snow', shapes: {cave: 4, round: 3, octa: 1}, cave: true, crystal: 1},
+  {name: 'Grzybowe jaskinie', fH: [262, 290], fS: 12, fL: [20, 27], grout: '#0c0812', bH: [270, 300], bS: 14, bL: [20, 28], top: ['#241a30', '#120c1a'], moss: .3, rim: 'rgba(120,255,220,.28)', ambient: 0x6e749c, streak: 'rgba(90,255,200,.25)',
+    props: ['moss', 'rubble', 'crack', 'bones', 'moss', 'puddle'], webs: .7, drips: .2, fungal: true, liquid: 4, liqChance: .3, part: 'spores', shapes: {cave: 4, round: 3, L: 1}, cave: true, crystal: 3},
+  {name: 'Piaskowa świątynia', fH: [34, 44], fS: 36, fL: [37, 45], grout: '#2e2214', bH: [32, 42], bS: 34, bL: [32, 40], top: ['#4a3822', '#2e2212'], moss: 0, rim: 'rgba(255,230,170,.34)', ambient: 0x9e8a76, streak: 'rgba(70,45,20,.45)',
+    props: ['bones', 'skull', 'rubble', 'crack', 'bones'], webs: .3, drips: 0, sand: true, liquid: 5, liqChance: .45, part: 'sand', shapes: {rect: 3, pillars: 3, cross: 2, octa: 1}, crystal: 0},
+  {name: 'Otchłań', fH: [254, 276], fS: 18, fL: [16, 22], grout: '#06040c', bH: [258, 290], bS: 22, bL: [15, 22], top: ['#1c1232', '#0a0618'], moss: 0, rim: 'rgba(190,140,255,.42)', ambient: 0x7a6aa0, streak: 'rgba(150,100,255,.35)',
+    props: ['crack', 'rubble', 'skull', 'crack'], webs: 0, drips: 0, voidb: true, liquid: 6, liqChance: .45, part: 'void', shapes: {octa: 3, round: 2, cross: 2, cave: 1}, crystal: 2},
+);
+const GEN_V = 8;
+let biomeOf = floor => Math.floor((Math.max(1, floor) - 1) / 3) % THEMES.length;
+// ---------- kształty sal ----------
+function pickShape(theme, rng) { const S = THEMES[theme].shapes || {rect: 1}, tot = Object.values(S).reduce((a, b) => a + b, 0); let t = rng() * tot; for (const [k, w] of Object.entries(S)) { t -= w; if (t <= 0) return k; } return 'rect'; }
+function carveRoom(r, shape, set, rng) { const {x, y, w, h} = r, cx = x + (w - 1) / 2, cy = y + (h - 1) / 2, ph = rng() * 6.28, ph2 = rng() * 6.28, q = Math.floor(rng() * 4); r.shape = shape;
+  for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) { const dx = (xx - cx) / (w / 2), dy = (yy - cy) / (h / 2); let ok = true;
+    if (shape === 'round') ok = dx * dx + dy * dy <= 1.1;
+    else if (shape === 'cross') ok = Math.abs(dx) < .48 || Math.abs(dy) < .48;
+    else if (shape === 'L') { const sx = q & 1 ? 1 : -1, sy = q & 2 ? 1 : -1; ok = !(dx * sx > .18 && dy * sy > .18); }
+    else if (shape === 'cave') { const a = Math.atan2(dy, dx), rr = 1 + .2 * Math.sin(a * 3 + ph) + .12 * Math.sin(a * 5 + ph2); ok = Math.hypot(dx, dy) <= rr * .96; }
+    else if (shape === 'octa') ok = Math.abs(dx) + Math.abs(dy) <= 1.42;
+    else if (shape === 'pillars') ok = !(w >= 8 && h >= 7 && (xx - x) % 3 === 2 && (yy - y) % 3 === 2 && xx > x + 1 && xx < x + w - 2 && yy > y + 1 && yy < y + h - 2 && !(xx === r.cx && yy === r.cy));
+    if (ok) set(xx, yy, 1); }
+  set(r.cx, r.cy, 1); }
+function roughen(grid, W, H, rng) { const at = (x, y) => grid[y * W + x], add = [];
+  for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) { if (at(x, y)) continue; let n = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) n += at(x + dx, y + dy); if (n >= 3 && rng() < .28) add.push(y * W + x); }
+  for (const i of add) grid[i] = 1; }
+// ---------- ciecze ----------
+function makeLiquids(theme, rooms, start, far, at, W, H, rng, taken) { const TH = THEMES[theme], liq = new Uint8Array(W * H); if (!TH.liquid) return liq;
+  for (const r of rooms) { if (r === start || r === far || r.special || rng() > (TH.liqChance || .4)) continue;
+    const hurtL = [2, 6, 8, 11, 17].includes(TH.liquid), put = (x, y) => { if (hurtL && (Math.abs(x - r.cx - .5) < 1.6 || Math.abs(y - r.cy - .5) < 1.6)) return; if (at(x, y) && !taken.has(y * W + x) && !(x === r.cx && y === r.cy)) liq[y * W + x] = TH.liquid; };
+    const blobs = r.w * r.h > 80 ? 2 : 1;
+    for (let b = 0; b < blobs; b++) { const bx = r.x + 1 + rng() * (r.w - 3), by = r.y + 1 + rng() * (r.h - 3), rx = 1.2 + rng() * (TH.liquid === 3 ? 2.6 : 1.8), ry = 1 + rng() * (TH.liquid === 3 ? 2 : 1.4), ph = rng() * 6.28;
+      for (let y = Math.floor(by - ry - 1); y <= by + ry + 1; y++) for (let x = Math.floor(bx - rx - 1); x <= bx + rx + 1; x++) { const dx = (x - bx) / rx, dy = (y - by) / ry, a = Math.atan2(dy, dx); if (Math.hypot(dx, dy) <= 1 + .25 * Math.sin(a * 3 + ph)) put(x, y); } }
+    if ((TH.liquid === 2 || TH.liquid === 1) && r.w >= 8 && rng() < .3) { let y = r.cy + (rng() < .5 ? -1 : 1) * Math.floor(r.h / 4); for (let x = r.x; x < r.x + r.w; x++) { if (rng() < .3) y += rng() < .5 ? -1 : 1; y = clamp(y, r.y + 1, r.y + r.h - 2); put(x, y); if (rng() < .5) put(x, y + 1); } }
+  }
+  for (let i = 0; i < W * H; i++) if (liq[i]) taken.add(i); return liq; }
+const LIQ = {1: {base: ['#1e4a6a', '#0e2a44'], rim: 'rgba(200,240,255,.55)', hgt: 45, name: 'water'}, 2: {base: ['#8a2406', '#3a0802'], rim: 'rgba(255,190,80,.85)', hgt: 40, glow: 'rgba(255,110,30,.55)', name: 'lava'},
+  3: {base: ['#8ab8dc', '#3e6a98'], rim: 'rgba(230,248,255,.7)', hgt: 150, name: 'ice'}, 4: {base: ['#0a4a48', '#03201f'], rim: 'rgba(140,255,230,.6)', hgt: 45, glow: 'rgba(90,255,200,.16)', name: 'spring'},
+  5: {base: ['#c8a060', '#8a6430'], rim: 'rgba(255,240,200,.5)', hgt: 70, name: 'sand'}, 6: {base: ['#0a0614', '#04020a'], rim: 'rgba(190,120,255,.85)', hgt: 25, glow: 'rgba(170,90,255,.55)', name: 'abyss'}};
+// rysowanie kafelka cieczy w teksturze mapy (podkład pod animację)
+const liqRad = (L, lq, x, y, r) => { const s = (dx, dy) => L.liq[(y + dy) * L.W + x + dx] === lq; return [!s(-1, 0) && !s(0, -1) ? r : 0, !s(1, 0) && !s(0, -1) ? r : 0, !s(1, 0) && !s(0, 1) ? r : 0, !s(-1, 0) && !s(0, 1) ? r : 0]; };
+function drawLiquidTile(c, h, e, lq, px, py, x, y, L, R) { const Q = LIQ[lq], W = L.W, same = (xx, yy) => L.liq[yy * W + xx] === lq, rad = liqRad(L, lq, x, y, T * .42);
+  const shape = k => { k.beginPath(); k.roundRect(px, py, T, T, rad); };
+  c.save(); h.save(); e.save(); for (const k of [c, h, e]) { shape(k); k.clip(); }
+  c.fillStyle = A.lg(c, px, py, px + T, py + T, [[0, Q.base[0]], [1, Q.base[1]]]); c.fillRect(px, py, T, T);
+  for (let i = 0; i < 8; i++) { c.fillStyle = `rgba(255,255,255,${.03 + R() * .05})`; c.beginPath(); c.ellipse(px + R() * T, py + R() * T, 3 + R() * 8, 1.5 + R() * 3, R() * 3, 0, 7); c.fill(); }
+  if (lq === 3) { c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1.2; c.beginPath(); let qx = px + R() * T, qy = py + R() * T; c.moveTo(qx, qy); for (let k = 0; k < 3; k++) { qx += (R() - .5) * 30; qy += (R() - .5) * 30; c.lineTo(qx, qy); } c.stroke(); }
+  h.fillStyle = `rgb(${Q.hgt},${Q.hgt},${Q.hgt})`; h.fillRect(px, py, T, T);
+  if (Q.glow) { e.fillStyle = Q.glow; e.fillRect(px, py, T, T); }
+  for (const [dx, dy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) { if (same(x + dx, y + dy)) continue; const g = dy ? A.lg(c, 0, dy < 0 ? py : py + T, 0, dy < 0 ? py + 10 : py + T - 10, [[0, Q.rim], [1, 'rgba(0,0,0,0)']]) : A.lg(c, dx < 0 ? px : px + T, 0, dx < 0 ? px + 10 : px + T - 10, 0, [[0, Q.rim], [1, 'rgba(0,0,0,0)']]);
+    c.fillStyle = g; if (dy) c.fillRect(px, dy < 0 ? py : py + T - 10, T, 10); else c.fillRect(dx < 0 ? px : px + T - 10, py, 10, T);
+    if (Q.glow) { e.fillStyle = Q.rim; if (dy) e.fillRect(px, dy < 0 ? py : py + T - 3, T, 3); else e.fillRect(dx < 0 ? px : px + T - 3, py, 3, T); } }
+  rad.forEach((r, i) => { if (!r) return; const cx2 = px + (i === 1 || i === 2 ? T - r : r), cy2 = py + (i >= 2 ? T - r : r), a0 = [Math.PI, -Math.PI / 2, 0, Math.PI / 2][i]; for (const k of Q.glow ? [c, e] : [c]) { k.strokeStyle = Q.rim; k.lineWidth = 4; k.beginPath(); k.arc(cx2, cy2, r - 1, a0, a0 + Math.PI / 2); k.stroke(); } });
+  c.restore(); h.restore(); e.restore(); return !!Q.glow; }
+// dekoracje podłogi biomu (na zwykłych kafelkach)
+function biomeFloor(TH, c, h, e, R, px, py, x, y, at) { let glow = false;
+  if (TH.ice) { if (!at(x, y - 1)) { c.fillStyle = A.lg(c, 0, py, 0, py + 22, [[0, 'rgba(245,252,255,.85)'], [1, 'rgba(245,252,255,0)']]); c.fillRect(px, py, T, 22); }
+    if (R() < .35) { c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1; c.beginPath(); let qx = px + R() * T, qy = py + R() * T; c.moveTo(qx, qy); for (let k = 0; k < 3; k++) { qx += (R() - .5) * 20; qy += (R() - .5) * 20; c.lineTo(qx, qy); } c.stroke(); }
+    if (R() < .25) A.e(c, px + R() * T, py + R() * T, 6 + R() * 10, 3 + R() * 4, 'rgba(255,255,255,.35)'); }
+  if (TH.fungal) { if (R() < .3) { glow = true; e.strokeStyle = 'rgba(90,255,200,.55)'; e.lineWidth = 1.2; e.beginPath(); let qx = px + R() * T, qy = py + R() * T; e.moveTo(qx, qy); for (let k = 0; k < 4; k++) { qx += (R() - .5) * 26; qy += (R() - .5) * 26; e.lineTo(qx, qy); } e.stroke(); }
+    if (R() < .2) { glow = true; const sx = px + 10 + R() * (T - 20), sy = py + 10 + R() * (T - 20); for (let k = 0; k < 3; k++) { const ox = sx + (R() - .5) * 14, oy = sy + (R() - .5) * 10, rr = 2 + R() * 2.5, col = R() < .5 ? '90,255,200' : '200,140,255'; A.e(c, ox, oy, rr, rr * .8, `rgb(${col})`); e.fillStyle = `rgba(${col},.7)`; e.beginPath(); e.arc(ox, oy, rr * 2.2, 0, 7); e.fill(); } } }
+  if (TH.sand) { if (!at(x, y - 1) || !at(x - 1, y) || !at(x + 1, y)) A.e(c, px + T / 2 + (R() - .5) * 20, py + T / 2 + (R() - .5) * 20, 18 + R() * 12, 8 + R() * 6, 'rgba(230,200,140,.45)');
+    if (R() < .08) { c.strokeStyle = 'rgba(90,60,20,.55)'; c.lineWidth = 1.6; const gx = px + T / 2, gy = py + T / 2; c.beginPath(); c.arc(gx, gy, 9, 0, 7); c.moveTo(gx - 6, gy); c.lineTo(gx + 6, gy); c.moveTo(gx, gy - 6); c.lineTo(gx, gy + 6); c.stroke(); } }
+  if (TH.voidb) { if (R() < .3) { glow = true; e.strokeStyle = 'rgba(180,110,255,.6)'; e.lineWidth = 1.4; const side = Math.floor(R() * 4), a = [[px, py, px + T, py], [px, py + T, px + T, py + T], [px, py, px, py + T], [px + T, py, px + T, py + T]][side]; e.beginPath(); e.moveTo(a[0], a[1]); e.lineTo(a[2], a[3]); e.stroke(); }
+    for (let k = 0; k < 3; k++) { c.fillStyle = `rgba(220,200,255,${.2 + R() * .5})`; c.fillRect(px + R() * T, py + R() * T, 1.4, 1.4); } }
+  if (TH.lava && R() < .2) { glow = true; for (let k = 0; k < 3; k++) { e.fillStyle = 'rgba(255,120,40,.7)'; e.fillRect(px + R() * T, py + R() * T, 2, 2); } A.e(c, px + R() * T, py + R() * T, 8 + R() * 8, 4 + R() * 4, 'rgba(20,10,8,.35)'); }
+  return glow; }
+// dekoracje ścian biomu
+function biomeWall(TH, c, h, e, R, px, py, topH, face, fy, FH) { let glow = false;
+  if (TH.ice) { c.fillStyle = A.lg(c, 0, py, 0, py + topH, [[0, 'rgba(240,250,255,.0)'], [1, 'rgba(240,250,255,.55)']]); c.fillRect(px, py + topH * .5, T, topH * .5);
+    if (face) { for (let k = 0; k < 4; k++) { const ix = px + 6 + R() * (T - 12), ih = 6 + R() * 16; c.fillStyle = A.lg(c, 0, fy + FH - 2, 0, fy + FH + ih, [[0, '#f4fcff'], [1, 'rgba(160,210,255,.6)']]); c.beginPath(); c.moveTo(ix - 3, fy + FH - 2); c.lineTo(ix, fy + FH + ih); c.lineTo(ix + 3, fy + FH - 2); c.fill(); }
+      c.fillStyle = 'rgba(230,248,255,.75)'; c.fillRect(px, fy - 2, T, 4); } }
+  if (TH.fungal && face && R() < .35) { glow = true; for (let k = 0; k < 2 + Math.floor(R() * 2); k++) { const sx = px + 8 + R() * (T - 16), sy = fy + 8 + R() * (FH - 14), rr = 4 + R() * 4, col = R() < .6 ? '90,255,200' : '200,140,255'; A.e(c, sx, sy, rr, rr * .45, `rgb(${col})`, 'rgba(0,0,0,.6)', 1); e.fillStyle = `rgba(${col},.55)`; e.beginPath(); e.ellipse(sx, sy, rr * 2, rr * 1.2, 0, 0, 7); e.fill(); } }
+  if (TH.sand && face && R() < .45) { c.strokeStyle = 'rgba(90,60,20,.65)'; c.lineWidth = 1.5; const gx = px + 10 + R() * (T - 24), gy = fy + 6; for (let k = 0; k < 2; k++) { const ox = gx + k * 13; const t = Math.floor(R() * 4); c.beginPath();
+      if (t === 0) { c.arc(ox + 4, gy + 6, 3, 0, 7); c.moveTo(ox + 4, gy + 9); c.lineTo(ox + 4, gy + 20); c.moveTo(ox, gy + 13); c.lineTo(ox + 8, gy + 13); } else if (t === 1) { c.moveTo(ox, gy + 18); c.lineTo(ox + 4, gy + 4); c.lineTo(ox + 8, gy + 18); } else if (t === 2) { c.ellipse(ox + 4, gy + 11, 5, 3, 0, 0, 7); c.moveTo(ox + 1, gy + 11); c.lineTo(ox + 7, gy + 11); } else { c.moveTo(ox, gy + 6); c.quadraticCurveTo(ox + 8, gy + 4, ox + 6, gy + 12); c.lineTo(ox + 2, gy + 20); }
+      c.stroke(); } if (R() < .3) { glow = true; e.fillStyle = 'rgba(255,200,80,.4)'; e.fillRect(gx - 2, gy + 2, 28, 22); } }
+  if (TH.voidb && face && R() < .4) { glow = true; e.strokeStyle = 'rgba(180,110,255,.85)'; e.lineWidth = 1.8; e.beginPath(); let qx = px + R() * T, qy = fy + 2; e.moveTo(qx, qy); for (let k = 0; k < 4; k++) { qx += (R() - .5) * 14; qy += FH / 4; e.lineTo(qx, qy); } e.stroke(); }
+  if (TH.lava && face && R() < .2) { glow = true; e.strokeStyle = 'rgba(255,110,30,.8)'; e.lineWidth = 1.6; e.beginPath(); e.moveTo(px + R() * T, fy + 4); e.lineTo(px + R() * T, fy + FH - 4); e.stroke(); }
+  return glow; }
+// ---------- efekty w grze ----------
+const PART = {snow: {lifespan: 5000, speedY: {min: 22, max: 48}, speedX: {min: -16, max: 16}, scale: {start: .32, end: .18}, alpha: {start: .9, end: 0}, tint: [0xffffff, 0xdff4ff], rate: 70},
+  spores: {lifespan: 5500, speedY: {min: -22, max: -6}, speedX: {min: -10, max: 10}, scale: {start: .3, end: 0}, alpha: {start: 1, end: 0}, tint: [0x5affc8, 0xc88aff, 0x9affd0], blend: 'ADD', rate: 40},
+  sand: {lifespan: 2600, speedY: {min: -6, max: 8}, speedX: {min: 50, max: 110}, scale: {start: .2, end: .08}, alpha: {start: .7, end: 0}, tint: [0xe8d0a0, 0xc8a870], rate: 60},
+  void: {lifespan: 3200, speedY: {min: -30, max: -8}, speedX: {min: -12, max: 12}, scale: {start: .32, end: 0}, alpha: {start: 1, end: 0}, tint: [0xb06aff, 0xe0c8ff, 0x6a4aff], blend: 'ADD', rate: 35},
+  embers: {lifespan: 2400, speedY: {min: -60, max: -25}, speedX: {min: -14, max: 14}, scale: {start: .28, end: 0}, alpha: {start: 1, end: 0}, tint: [0xff8a2a, 0xffd27a], blend: 'ADD', rate: 28},
+  drips: {lifespan: 900, speedY: {min: 260, max: 340}, speedX: 0, scale: {start: .16, end: .12}, alpha: {start: .7, end: .2}, tint: [0xbfe8ff], rate: 9},
+  dust: null};
+Object.assign(GameScene.prototype, {
+  liqAt(x, y) { const L = this.L; if (!L.liq) return 0; const tx = Math.floor(x / T), ty = Math.floor(y / T); return L.liq[ty * L.W + tx] || 0; },
+  setupBiome() { const L = this.L, TH = THEMES[L.theme], q = QL(); this.bio = {layers: [], props: [], t: 0, acc: 0};
+    // ciecze: animowane warstwy z maską
+    if (L.liq && L.liq.some(v => v)) for (const lq of [1, 2, 3, 4, 5, 6]) { if (!L.liq.includes(lq)) continue;
+      const K = 8, cnv = document.createElement('canvas'); cnv.width = L.W * K; cnv.height = L.H * K; const cc = cnv.getContext('2d'); cc.filter = 'blur(1.6px)'; cc.fillStyle = '#fff';
+      for (let y = 0; y < L.H; y++) for (let x = 0; x < L.W; x++) if (L.liq[y * L.W + x] === lq) { cc.beginPath(); cc.roundRect(x * K - .3, y * K - .3, K + .6, K + .6, liqRad(L, lq, x, y, K * .42)); cc.fill(); }
+      const mk = 'liqmask_' + lq; if (this.textures.exists(mk)) this.textures.remove(mk); this.textures.addCanvas(mk, cnv);
+      const mimg = this.make.image({x: 0, y: 0, key: mk, add: false}).setOrigin(0).setScale(T / K), mask = mimg.createBitmapMask();
+      const tex = {1: 'liq_water', 2: 'liq_lava', 3: 'liq_ice', 4: 'liq_spring', 5: 'liq_sand', 6: 'liq_abyss'}[lq];
+      const mkLayer = (scale, alpha, blend, tint, sp) => { if (this.bio.layers.filter(l => l.lq === lq).length >= GQV().liq) return {}; const ts = this.add.tileSprite(0, 0, LIQW, LIQH, tex).setOrigin(0).setDepth(-985).setAlpha(alpha).setTileScale(scale, scale); if (lq === 1 || lq === 3 || lq === 5) ts.setPipeline('Light2D'); if (blend) ts.setBlendMode(blend); if (tint) ts.setTint(tint); ts.setMask(mask); const l = {ts, sp, lq, a: alpha}; this.bio.layers.push(l); return l; };
+      if (lq === 1) { mkLayer(1.4, .5, 'ADD', 0xbfe8ff, [14, 9]); mkLayer(2.1, .28, 'ADD', 0x9ad8ff, [-10, 6]); }
+      if (lq === 2) { mkLayer(1.2, .75, 'ADD', null, [10, 4]); mkLayer(2, .35, 'ADD', 0xffd27a, [-6, 8]); }
+      if (lq === 3) { mkLayer(1.6, .18, 'ADD', null, [0, 0]); }
+      if (lq === 4) { mkLayer(1.3, .42, 'ADD', 0x9affe0, [8, -6]); mkLayer(2.2, .22, 'ADD', 0xd8a8ff, [-6, -4]); }
+      if (lq === 5) { mkLayer(1.5, .65, null, null, [6, 3]); }
+      if (lq === 6) { const a = mkLayer(1.5, .9, null, null, [0, 0]); a.par = .35; mkLayer(2.5, .55, 'ADD', 0xb06aff, [4, -3]).par = .55; }
+      // światła i punkty efektów nad cieczą
+      const cells = []; for (let i = 0; i < L.W * L.H; i++) if (L.liq[i] === lq) cells.push(i); this.bio['cells' + lq] = cells;
+      if (lq === 2 || lq === 4 || lq === 6) { const seen = new Set(); let n = 0; for (const i of cells) { const x = i % L.W, y = (i / L.W) | 0, k = (x >> 2) + ',' + (y >> 2); if (seen.has(k) || n > 10) continue; seen.add(k); n++;
+        const li = this.lights.addLight(x * T + T / 2, y * T + T / 2, 220, lq === 2 ? 0xff6a1a : lq === 4 ? 0x5affc8 : 0xa86aff, 1.1); this.bio.props.push({li, ph: Math.random() * 9, kind: 'light'});
+        this.tintLights.push([x * T + T / 2, y * T + T / 2, 200, .5, lq === 2 ? 1 : lq === 4 ? .4 : .7, lq === 2 ? .45 : 1, lq === 2 ? .2 : lq === 4 ? .8 : 1]); } }
+    }
+    // cząsteczki otoczenia
+    const P = PART[TH.part]; if (P && q >= 1) { this.bio.em = this.add.particles(0, 0, P.tex || 'dot', {emitting: false, ...(P.rotate ? {rotate: P.rotate} : {}), lifespan: P.lifespan, speedY: P.speedY, speedX: P.speedX, scale: P.scale, alpha: P.alpha, tint: P.tint, blendMode: P.blend || 'NORMAL'}).setDepth(39000); this.bio.rate = P.rate * (q >= 2 ? 1 : .6); }
+    // dekoracje animowane
+    this.bio.drift = this.add.particles(0, 0, 'dot', {emitting: false, lifespan: 1800, speedY: {min: -34, max: -10}, speedX: {min: -12, max: 12}, scale: {start: .3, end: 0}, alpha: {start: 1, end: 0}, blendMode: 'ADD'}).setDepth(39001);
+    this.bio.fall = this.add.particles(0, 0, 'dot', {emitting: false, lifespan: 700, speedY: {min: 140, max: 200}, speedX: {min: -6, max: 6}, scale: {start: .22, end: .14}, alpha: {start: .8, end: 0}}).setDepth(39001);
+    const rooms = L.rooms.filter(r => r !== L.rooms[0]); const freeTile = r => { for (let k = 0; k < 14; k++) { const tx = r.x + 1 + Math.floor(Math.random() * Math.max(1, r.w - 2)), ty = r.y + 1 + Math.floor(Math.random() * Math.max(1, r.h - 2)); if (L.at(tx, ty) && !this.solid(tx, ty) && !(L.liq && L.liq[ty * L.W + tx])) return [tx * T + T / 2, ty * T + T / 2]; } return null; };
+    let lights = 0;
+    if (TH.fungal) for (const r of rooms) for (let i = 0; i < 1 + Math.floor(r.w * r.h / 40); i++) { const p = freeTile(r); if (!p) continue; const [x, y] = p;
+      const im = this.add.image(x, y + 8, 'shroom_small').setOrigin(.5, .9).setScale(.5 + Math.random() * .3).setDepth(y + 8); const gl = this.add.image(x, y - 10, 'glow').setBlendMode('ADD').setTint(Math.random() < .5 ? 0x5affc8 : 0xc88aff).setScale(.9).setAlpha(.4).setDepth(y + 9);
+      const li = lights++ < 12 ? this.lights.addLight(x, y - 10, 160, gl.tintTopLeft, .8) : null; this.bio.props.push({im, gl, li, ph: Math.random() * 9, kind: 'shroom', x, y}); this.tintLights.push([x, y - 10, 150, .35, .35, 1, .8]); }
+    if (TH.voidb) for (const r of rooms) for (let i = 0; i < Math.floor(r.w * r.h / 45); i++) { const p = freeTile(r); if (!p) continue; const [x, y] = p;
+      const im = this.add.image(x, y - 40, 'vrock').setScale(.35 + Math.random() * .25).setDepth(y + 30).setPipeline('Light2D'), sh = this.add.image(x, y + 4, 'shadow').setScale(.6, .3).setAlpha(.4).setDepth(-499);
+      this.bio.props.push({im, sh, ph: Math.random() * 9, kind: 'rock', x, y, rot: (Math.random() - .5) * .4}); }
+    if (TH.sand && q >= 1) for (const r of rooms) if (Math.random() < .35) { const p = freeTile(r); if (p) this.bio.props.push({kind: 'sandfall', x: p[0], y: p[1], ph: Math.random() * 9}); }
+    if (TH.ice && q >= 1) for (const r of rooms) if (Math.random() < .3) { const p = freeTile(r); if (p) { const gl = this.add.image(p[0], p[1], 'glow').setBlendMode('ADD').setTint(0xbfe8ff).setScale(2.2, 1).setAlpha(.15).setDepth(-480); this.bio.props.push({kind: 'mist', gl, ph: Math.random() * 9, x: p[0], y: p[1]}); } }
+  },
+  updateBiome(dt, time) { const B = this.bio; if (!B) return; const t = time / 1000, cam = this.cameras.main, p = this.player;
+    for (const l of B.layers) { liqMove(this, l, dt, t); if (l.lq === 2) l.ts.setAlpha(l.a * (.85 + .15 * Math.sin(t * 2.2))); }
+    if (B.em) { B.acc += dt * B.rate; const wv = cam.worldView; while (B.acc >= 1) { B.acc -= 1; const x = wv.x + Math.random() * wv.width, y = ['snow', 'drips', 'leaves', 'confetti'].includes(THEMES[this.L.theme].part) ? wv.y - 10 + Math.random() * wv.height * .4 : wv.y + Math.random() * wv.height; if (this.isVisible(x, y + 60) || ['snow', 'leaves', 'wind', 'confetti', 'spray'].includes(THEMES[this.L.theme].part)) B.em.emitParticleAt(x, y, 1); } }
+    for (const o of B.props) { if (o.kind === 'light') o.li.intensity = .9 + .3 * Math.sin(t * 2 + o.ph);
+      else if (o.kind === 'shroom') { const f = .5 + .5 * Math.sin(t * 1.6 + o.ph); o.gl.setAlpha(.25 + .3 * f).setScale(.8 + .2 * f); if (o.li) o.li.intensity = .5 + .5 * f; o.im.setVisible(this.isVisible(o.x, o.y)); o.gl.setVisible(o.im.visible); if (Math.random() < dt * .8 && o.im.visible) { B.drift.setParticleTint(o.gl.tintTopLeft); B.drift.emitParticleAt(o.x + (Math.random() - .5) * 16, o.y - 16, 1); } }
+      else if (o.kind === 'rock') { const b = Math.sin(t * 1.3 + o.ph) * 6; o.im.setPosition(o.x, o.y - 44 + b).setRotation(o.rot + Math.sin(t * .7 + o.ph) * .08).setVisible(this.isVisible(o.x, o.y)); o.sh.setScale(.6 - b * .01, .3).setVisible(o.im.visible); }
+      else if (o.kind === 'sandfall') { if (this.isVisible(o.x, o.y) && Math.random() < dt * 24) { B.fall.setParticleTint(Math.random() < .5 ? 0xe8d0a0 : 0xc8a870); B.fall.emitParticleAt(o.x + (Math.random() - .5) * 10, o.y - 110 + Math.random() * 10, 1); } if (Math.random() < dt * 3 && this.isVisible(o.x, o.y)) { B.drift.setParticleTint(0xd8b880); B.drift.emitParticleAt(o.x, o.y, 1); } }
+      else if (o.kind === 'mist') o.gl.setAlpha(.1 + .06 * Math.sin(t * .8 + o.ph)).setX(o.x + Math.sin(t * .3 + o.ph) * 20); }
+    // ciecze pod bohaterem i potworami
+    if (!p || !p.alive || this.town || this.leaving || this.won) return; const lq = this.liqAt(p.x, p.y); p.envK = lq === 1 ? .7 : lq === 5 ? .5 : lq === 6 ? .85 : 1; p.onIce = lq === 3;
+    this.envT = (this.envT || 0) - dt;
+    if (lq === 1 && Math.random() < dt * 8 && (Math.abs(p.ivx || 0) + Math.abs(p.ivy || 0)) > 20) { B.drift.setParticleTint(0xbfe8ff); B.drift.emitParticleAt(p.x + (Math.random() - .5) * 20, p.y, 2); if (Math.random() < .2) SFX.play('footstep', .3, {rate: 1.6, vol: .5}); }
+    if ((lq === 2 || lq === 6) && this.envT <= 0) { this.envT = .5; const n = Math.round((lq === 2 ? 5 : 4) + dep(this.floor) * .5); p.hp -= n; this.fx.num(p.x, p.y - 50, '-' + n, lq === 2 ? '#ff9a4a' : '#d0a0ff', 15); this.fx.burst(p.x, p.y - 10, lq === 2 ? 0xff7a2a : 0xb06aff, 8); if (lq === 2) p.status('burn', 6); if (p.hp <= 0) { p.hp = 0; p.alive = false; this.playerDied(); return; } }
+    if (lq === 4 && this.envT <= 0) { this.envT = .5; if (p.hp < p.maxHp) { const n = Math.max(1, Math.round(p.maxHp * .02)); p.hp = Math.min(p.maxHp, p.hp + n); this.fx.num(p.x, p.y - 50, '+' + n, '#7dffb8', 14); B.drift.setParticleTint(0x5affc8); B.drift.emitParticleAt(p.x, p.y - 10, 5); } }
+    if (lq === 5 && Math.random() < dt * 6) { B.drift.setParticleTint(0xd8b070); B.drift.emitParticleAt(p.x, p.y + 2, 1); }
+    this.envE = (this.envE || 0) - dt; if (this.envE <= 0) { this.envE = .5; for (const e of this.enemies) { if (!e.alive || e.ai === 'bat' || e.D.boss) continue; const el = this.liqAt(e.x, e.y); if (el === 1 || el === 5) e.slow = .6; else if (el === 2 || el === 6) e.hurt(Math.round(4 + dep(this.floor) * .5), null, false, 0); } }
+  },
+});
