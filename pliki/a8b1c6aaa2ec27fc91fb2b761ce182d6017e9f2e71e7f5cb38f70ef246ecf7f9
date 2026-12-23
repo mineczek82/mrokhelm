@@ -139,8 +139,12 @@
 <script src="src/dom.js"></script>
 <script src="src/dom2.js"></script>
 <script src="src/dom_ui.js"></script>
+<script src="src/meble3_art.js"></script>
+<script src="src/dom3.js"></script>
 <script src="src/update.js"></script>
 <script src="src/title.js"></script>
+<script src="src/port.js"></script>
+<script src="src/light.js"></script>
 <script src="src/main.js"></script>
 </body>
 </html>

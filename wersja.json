@@ -1,7 +1,7 @@
 {
-"v": 41,
+"v": 42,
 "shell": 2,
-"opis": "Własny dom w Przystani: cztery rozmiary, setki mebli, trofea, medale, zwierzyniec, choinka i odwiedziny kolegów.",
+"opis": "Dom część druga: gabloty, manekiny, posągi, ogród i wywary, księga gości, prezenty, 18 rzadkich mebli z lochów. Przystań prosto z menu, wybór łatwiejszego piętra przy portalu, spokojniejsze światło i nowe ceny domów.",
 "files": {
 "fonts/cinzel-decorative-latin-900-normal.woff2": [
 "30318b42fd7fdb8436bdf2e4a10c90e8064f911e303a481196c1772a381c53e0",
@@ -28,8 +28,8 @@
 8056
 ],
 "index.html": [
-"43eacf532be7c60938875c1531917c0a783466862b4793dac79dd0af16bd33ce",
-7129
+"a8b1c6aaa2ec27fc91fb2b761ce182d6017e9f2e71e7f5cb38f70ef246ecf7f9",
+7280
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -44,19 +44,19 @@
 752427
 ],
 "src/ach.js": [
-"f3fbde4643a0000fa475767eaae17cafdf8c58da709e7cf7c9554b9da4bd3d1c",
-22677
+"f1c2bdadaebc1b33854d9a61fc55a8ef3227e1d5aecdd1c31b1c5c5d4d575e1b",
+23267
 ],
 "src/ach_art.js": [
-"536975b0ede527d08a584182b4678103a896a57d490a080c57bf0543a97fce0d",
-391017
+"d7f71cfc75306cd65f663a5162c06f01ddf1d928575972bbc2688bd69ff158be",
+438745
 ],
 "src/ach_look.js": [
 "26655f097f450b345cf202111291686efaa96a9d6ad0a3c88fc1c06920f62fb1",
 19155
 ],
 "src/ach_ui.js": [
-"eada8e5855efba72f1f1a1580a018953c172cb3e841d46dd83636f82486c0d7f",
+"d7267b93955960d05b4c38ad6d17bd62f9e7ba5d51df4e0a2c67a3095fcd14b6",
 15964
 ],
 "src/arena_art.js": [
@@ -204,24 +204,28 @@
 6996
 ],
 "src/dom.js": [
-"2416e124b04f935ab83212fa0774144b78355715a61647ddd8e88d2016824b76",
-36454
+"93e6a97d58bd2cf21578430a84b4e23b6d239af667e3d99e0a4521fa5ac11ca9",
+36467
 ],
 "src/dom2.js": [
-"b0b7b553854b95daf7f0b8624e099b2687e0afe3dc6c8a0ca1f1bb09a15b7433",
-33195
+"8fb812a4c9d652fb2e13c800fd57a2c059c70cadf731fb05e3b735da2e6e720a",
+33758
+],
+"src/dom3.js": [
+"ec0d43bcb8d73373f4b7847eaaa4cf9676bfcdfa2a76088fdce9343f9dc8d654",
+35544
 ],
 "src/dom_art.js": [
 "49cbeb548ba0e719124158ae7fbd0a488ac66c26a7fc63da623d4837c8513614",
 591696
 ],
 "src/dom_ui.js": [
-"32acca0150cea70d0ec07ca8e35c57b25766d7772a79caaa6543ff2c18b3fffb",
-27287
+"6953968f80d415c70d1eef282cefbbe0bc25c9f44ec9b6fd04fff23585e17522",
+28316
 ],
 "src/dropit.js": [
-"9b873bab8b4d6dde5f2d610ccec8a21d9509a14020a92f798408107e2a897e9a",
-4539
+"ba497e83c35b7cf6ed462e11680189524efa66683cdd6b26cd34d2e40aa57d9f",
+4554
 ],
 "src/duel.js": [
 "4836c38552a8d8c2eb56793118458cf6493146b9ed24ace1fcca58927de8b979",
@@ -335,6 +339,10 @@
 "b2a34059141390e6acd8898042f6598f53f624d4514a22456efcd4ff81ef9a04",
 23101
 ],
+"src/light.js": [
+"05139670c57b75dbea3204fed032d9b4791630436911faa3d180682c5a86f91a",
+759
+],
 "src/lobby.js": [
 "b23334f854293360b28709282663ab527223c4c0ebf6b3b81ae3fd840a616a21",
 28622
@@ -347,6 +355,10 @@
 "3fddd59abefedf0517f15a4c1830752b1f87e727f5994369d83caee872598f03",
 406128
 ],
+"src/meble3_art.js": [
+"885366ffd3402d6ca0df2751fff83d292c7412a337ca9026825700b7b132ef70",
+259327
+],
 "src/meble_art.js": [
 "942e236d1f57a79ad5b1e05b9554b0bd438d43aed5572cad7d3cec76611602d2",
 1454737
@@ -356,8 +368,8 @@
 36615
 ],
 "src/menu2.js": [
-"35bac5be42664da36d9c6a32a163673991f0f2caad2adb4717c83cc83fb5afb0",
-25463
+"6c1c272b59b43b26708c3edfea13c6dfd5d1c849eadee0cb0dec1c12a9f15e94",
+25733
 ],
 "src/menu_art.js": [
 "3e0b23e2eb648d0d3800ef2568b23b893a2eb1ee41c78b8eb0da6b6ae1228f65",
@@ -495,6 +507,10 @@
 "992a1d2f48eea6523f7a0c988461345887bd9b833063b7a11275cdab941af15a",
 24638
 ],
+"src/port.js": [
+"096e7d303c9b37f5f36b8d21acb310662379e5e198a81cea8ecc55c05c6646eb",
+6190
+],
 "src/prop_art.js": [
 "88741755300d567e6d110c490e0e51fecc55c7e670354f27b7293492477a9196",
 517749
@@ -520,7 +536,7 @@
 5266
 ],
 "src/report.js": [
-"5e0f14bbb6234a775c5b38e3b5c4d2a240a20ed87e8b8b9990dfc972f9a979ef",
+"e252f2ebb5db5ec8b8a1b0b13572658cd4df62e0829f9db0332e68ca419be90a",
 10448
 ],
 "src/runsave.js": [
@@ -556,8 +572,8 @@
 454091
 ],
 "src/town.js": [
-"d9ba7f21ebbb05dfdab9558b9ecec7f24a3f8139e5c953a8687d692476e8d225",
-15866
+"afc9d4849f9b048b556a72ae0e4284a47dbff22058a0e801642edc43b4b49c1a",
+15883
 ],
 "src/trap_art.js": [
 "de340cf0ef8b0728fc38bc87e58fee42fe64d90ef70cda4737208d076fd0f35a",

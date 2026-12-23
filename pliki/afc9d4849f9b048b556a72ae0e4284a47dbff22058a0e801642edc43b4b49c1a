@@ -95,8 +95,8 @@ Object.assign(GameScene.prototype, {
   setupTown() { const L = this.L, T2 = T / 2;
     this.setupTownNpcs();
     // posąg na środku
-    { const s = L.npcs.statue, x = s.x * T + T2, y = s.y * T + T2; this.solidSet.add(s.y * L.W + s.x); this.add.image(x, y + 14, 'shrine').setOrigin(.5, PORG.shrine).setScale(.62).setDepth(y + 14).setPipeline('Light2D');
-      this.statueGl = this.add.image(x, y - 60, 'glow').setBlendMode('ADD').setTint(0x9ad8ff).setScale(1.8).setAlpha(.4).setDepth(y + 15); this.lights.addLight(x, y - 40, 260, 0x9ad8ff, 1.1); }
+    { const s = L.npcs.statue, x = s.x * T + T2, y = s.y * T + T2; this.solidSet.add(s.y * L.W + s.x); this.add.image(x, y + 14, 'shrine').setOrigin(.5, PORG.shrine).setScale(.62).setDepth(y + 14).setPipeline('Light2D').setTint(0xccd0de);
+      this.statueGl = this.add.image(x, y - 60, 'glow').setBlendMode('ADD').setTint(0x9ad8ff).setScale(1.8).setAlpha(.4).setDepth(y + 15); this.lights.addLight(x, y - 40, 260, 0x9ad8ff, .5); }
     const pp = L.portal, back = this.back; this.backPortal = makePortal(this, pp.x * T + T2, pp.y * T + T2 + 20, 0xb08aff, back ? 'Powrót do lochu — piętro ' + back.floor : 'Portal');
     this.seen.fill(1); this.computeFov(true);
     this.time.delayedCall(400, () => this.events.emit('banner', 'PRZYSTAŃ KUPCÓW', this.banked ? `Zabezpieczono ${this.banked.gold} zł i ${this.banked.n} ${this.banked.n === 1 ? 'przedmiot' : 'przedmiotów'}  •  łup jest bezpieczny` : 'Twój łup jest tu bezpieczny'));
