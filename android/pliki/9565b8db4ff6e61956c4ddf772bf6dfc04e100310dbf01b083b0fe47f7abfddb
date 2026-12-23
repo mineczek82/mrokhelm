@@ -51,7 +51,7 @@ class UIScene extends Phaser.Scene {
     G.events.on('potion', () => { this.pot.setScale(.65); this.tweens.add({targets: this.pot, scale: .42, duration: 300, ease: 'Back.easeOut'}); });
     // umiejętności
     this.makeSkillBar();
-    this.mm = this.add.graphics(); this.mmT = 0;
+    mapInit(this); this.mm = this.add.graphics(); mapInit2(this); this.mmT = 0;
     this.bossBg = this.add.graphics(); this.bossLag = 1;
     this.bossName = txt(this, 767, 30, '', 22, '#ffb8a8', FONT).setOrigin(.5).setVisible(false);
     this.banner = txt(this, VIEW_W / 2, 200, '', 46, '#ffe9b0', FONT_T).setOrigin(.5).setAlpha(0);
@@ -184,19 +184,7 @@ class UIScene extends Phaser.Scene {
     const g = this.sealG; g.clear(); if (this.boss && this.boss.alive || !S.some(s => s.seen)) { this.sealT.setVisible(false); return; } this.sealT.setVisible(true);
     if (f || act) { const q = f || act, k = f ? 1 - q.got / Math.max(1, q.total) : Math.min(1, q.fill / q.need), w = 340, x = 767 - w / 2; this.sealT.setText(f ? SEAL_KINDS[q.kind].name + '  •  ożywieni ' + (q.total - q.got) + '/' + q.total : 'Krew totemu  •  ' + Math.min(q.need, Math.round(q.fill)) + '/' + q.need); frameBox(g, x - 14, 44, w + 28, 32, 12, .9); g.fillStyle(0x1a0508, 1).fillRoundedRect(x, 53, w, 14, 6); g.fillStyle(0xc8141e, 1).fillRoundedRect(x, 53, Math.max(8, w * k), 14, 6); g.fillStyle(0xffffff, .28).fillRoundedRect(x + 3, 55, Math.max(2, w * k - 6), 4, 2); }
     else { const n = S.length, dn = S.filter(s => s.st === 'done' || s.st === 'gift').length; this.sealT.setText('Krwawe Pieczęcie  ' + dn + '/' + n); for (let i = 0; i < n; i++) { const x = 767 + (i - (n - 1) / 2) * 24, on = i < dn; g.lineStyle(2, on ? 0xffd84a : 0xc02030, 1).strokeCircle(x, 52, 7); if (on) g.fillStyle(0xffd84a, 1).fillCircle(x, 52, 4); } } }
-  drawMinimap() {
-    const G = this.G, L = G.L, MW = L.mw || L.W, m = this.mm, s = 3, w = MW * s, h = L.H * s, x0 = VIEW_W - w - 26, y0 = 22;
-    m.clear(); frameBox(m, x0 - 12, y0 - 12, w + 24, h + 24, 14, .78);
-    for (let y = 0; y < L.H; y++) for (let x = 0; x < MW; x++) { const i = y * L.W + x; if (!G.seen[i] || !L.at(x, y)) continue; m.fillStyle(G.vis[i] ? 0x9a8a78 : 0x4e4250, 1).fillRect(x0 + x * s, y0 + y * s, s, s); }
-    for (const c of G.chests) if (!c.open && G.seen[c.ty * L.W + c.tx]) m.fillStyle(0xffd84a, 1).fillRect(x0 + c.tx * s - 1, y0 + c.ty * s - 1, 5, 5);
-    if (G.stairsOpen && G.seen[L.stairs.y * L.W + L.stairs.x]) { m.fillStyle(0xb08aff, 1).fillCircle(x0 + L.stairs.x * s + 1.5, y0 + L.stairs.y * s + 1.5, 4 + Math.sin(this.time.now / 200)); }
-    const seenAt = (x, y) => G.seen[Math.floor(y / T) * L.W + Math.floor(x / T)], pt = (x, y) => [x0 + x / T * s, y0 + y / T * s];
-    for (const q of G.seals || []) if (q.seen || seenAt(q.x, q.y)) { const [mx, my] = pt(q.x, q.y), dn = q.st === 'done', gf = q.st === 'gift'; m.lineStyle(2, dn ? 0x6a5058 : gf ? 0xffd84a : 0xff2a38, 1).strokeCircle(mx, my, 7); m.fillStyle(dn ? 0x6a5058 : gf ? 0xffd84a : 0xff2a38, q.st === 'ready' || gf ? .6 + .4 * Math.sin(this.time.now / 160) : dn ? .5 : .35).fillCircle(mx, my, 3.5); }
-    if (G.merchant && seenAt(G.merchant.x, G.merchant.y - 20)) { const [mx, my] = pt(G.merchant.x, G.merchant.y - 14); m.fillStyle(0x3a2208, 1).fillCircle(mx, my, 6); m.fillStyle(0xffc83a, 1).fillCircle(mx, my, 4.6); m.fillStyle(0x8a5a10, 1).fillRect(mx - 1, my - 2.6, 2, 5.2); }
-    if (G.shrine && !G.shrine.used && seenAt(G.shrine.x, G.shrine.y)) { const [mx, my] = pt(G.shrine.x, G.shrine.y); m.fillStyle(0x6ad8ff, 1).fillTriangle(mx - 4, my + 3, mx + 4, my + 3, mx, my - 5); }
-    for (const e of G.enemies) if (G.isVisible(e.x, e.y)) m.fillStyle(0xff4a4a, 1).fillCircle(x0 + e.x / T * s, y0 + e.y / T * s, e.kind === 'boss' ? 4 : 2);
-    m.fillStyle(0xffffff, 1).fillCircle(x0 + G.player.x / T * s, y0 + G.player.y / T * s, 3.2);
-  }
+  drawMinimap() { mapDraw(this); } // pergamin, ikony i wielka mapa: mapa.js
   // ----- nakładki -----
   clearOverlay() { if (this.overlay) { this.overlay.destroy(true); this.overlay = null; } }
   button(group, x, y, w, label, cb) {
