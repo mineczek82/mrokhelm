@@ -165,6 +165,7 @@
 <script src="src/light.js"></script>
 <script src="src/mobgl.js"></script>
 <script src="src/mobui.js"></script>
+<script src="src/aktin.js"></script>
 <script src="src/mobil.js"></script>
 <script src="src/main.js"></script>
 </body>

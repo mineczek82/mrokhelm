@@ -1,7 +1,7 @@
 {
-"v": 49,
+"v": 50,
 "shell": 2,
-"opis": "Złoty Konwój: eskorta wózka ze złotem, bezpieczne zejście, tłumaczenia",
+"opis": "Gra sama powie o nowej wersji • Gdy pojawi się aktualizacja, zobaczysz w grze komunikat z listą nowości • Klawisz [U] zapisuje wyprawę i od razu uruchamia nową wersję",
 "files": {
 "fonts/cinzel-decorative-latin-900-normal.woff2": [
 "30318b42fd7fdb8436bdf2e4a10c90e8064f911e303a481196c1772a381c53e0",
@@ -28,8 +28,8 @@
 8056
 ],
 "index.html": [
-"ca2e37040c2b1a1b58cff25bca4ddd794e28a8e78245fb3f93a8e52ab5533fab",
-8129
+"c7faef4b5aa0459499abd7e70f21a5f55fd2c34816e070518957a2e90267907f",
+8166
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -58,6 +58,10 @@
 "src/ach_ui.js": [
 "d7267b93955960d05b4c38ad6d17bd62f9e7ba5d51df4e0a2c67a3095fcd14b6",
 15964
+],
+"src/aktin.js": [
+"277188ba2395e40237d347adb77d75776ccb5563ae6bf4a652d0f1479dda9229",
+5862
 ],
 "src/app_and.js": [
 "40c88de78e58a91e67c7f1813402e1c9f0d521fc4ac3ef4afb3be804d6831130",
@@ -368,8 +372,8 @@
 42232
 ],
 "src/lang_en.js": [
-"68556edecb9e0ef289d93ac4474ac865caa0ae6de6b4fa967b54c57bb0cf965d",
-170934
+"e2390d780393d634d5a93017baef422a17f3366cf864333687c827ea21eb496a",
+172254
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -544,7 +548,7 @@
 5266
 ],
 "src/report.js": [
-"cb7b1c8c3a3208db3c255bc63d3ea55c80e5f67a43c14a269addd74ca8714b27",
+"314ac3174ba42b517eb9713a9f617fc76456338a5943c325cc607a231d109568",
 10747
 ],
 "src/runsave.js": [
@@ -636,8 +640,8 @@
 112885
 ],
 "src/update.js": [
-"870a52b1148eacaca3964d5a883047d39bc56c4e87f097a60dd1b570e8b9367a",
-2606
+"dc386077345dc22d76538c71988b1f1de56dcf11b0f1be35812c77259e03b1bb",
+2794
 ],
 "src/util.js": [
 "11f1000fbc134dc51be3c37108c6f144a3df29c1a468efa4368b5a20877d8249",
