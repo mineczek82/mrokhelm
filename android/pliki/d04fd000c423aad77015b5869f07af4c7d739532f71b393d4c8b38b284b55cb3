@@ -157,7 +157,7 @@ class UIScene extends Phaser.Scene {
     setBar(this.xpBar, p.xp / xpNeed(p.lvl), time, 30); this.lvlT.setText(p.lvl); this.xpTxt.setText(p.xp + ' / ' + xpNeed(p.lvl) + ' PD');
     this.spDot.setVisible(p.sp > 0).setScale(1 + Math.sin(time / 200) * .12); this.spNum.setVisible(p.sp > 0).setText(p.sp); this.treeIc.setAlpha(p.sp > 0 ? .8 + Math.sin(time / 250) * .2 : .9);
     this.questHud(dt);
-    this.fpsT.setText(OPT.fps ? Math.round(this.game.loop.actualFps) + ' FPS' + (MOBIL ? `  •  gra ${Math.round(MGL.cpu)} ms  •  obraz ${Math.round(MGL.s * 100)}%` : '') : '');
+    this.fpsT.setText(OPT.fps ? Math.round(this.game.loop.actualFps) + ' FPS' + (MOBIL ? `  •  gra ${Math.round(MGL.cpu)} ms  •  obraz ${Math.round(MGL.s * 100)}%  •  przycięcia ${MGL.jn}` : '') : '');
     const low = k < .3 && p.alive; this.hpFill.setTint(low && Math.sin(time / 130) > 0 ? 0xffa0a0 : 0xffffff);
     this.hpTxt.setText(Math.ceil(p.hp) + ' / ' + p.maxHp);
     this.portGlow.setAlpha(.35 + Math.sin(time / 500) * .12 + (low ? .3 : 0)).setTint(low ? 0xff3a3a : Phaser.Display.Color.HexStringToColor(CLASSES[G.cls].color).color);

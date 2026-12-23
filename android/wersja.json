@@ -1,7 +1,7 @@
 {
-"v": 4304,
+"v": 4305,
 "shell": 1,
-"opis": "Bez przycięć przy walce mieczem, płynne drzewko, celowanie z pomocą (zmienisz w opcjach) i poprawione menu",
+"opis": "Mniej przycinania na początku gry, automatyczne celowanie na start, menu zawsze mieści się na ekranie",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/00fd53845e8e2b19.webp": [
@@ -1189,8 +1189,8 @@
 11318
 ],
 "src/hero3d.js": [
-"3956f85d1a6d10b32b535dd8e2bc673e8b0d2d001a8512c6cafbe9698d0beff2",
-7445
+"9f20852fe4a2751dadf6d29b22b188b6002b3921b3c6c31bb63d841076344dc3",
+7469
 ],
 "src/hero3d_glb.js": [
 "0bca8522306120d8d60e2342e6d03cf71a4e4c35fe0a6e516493c3f15515ea08",
@@ -1277,8 +1277,8 @@
 1454737
 ],
 "src/menu.js": [
-"e8ed083b4456c75152b0f22132e9f57bbce4385d40993007ccbecb38aac7371e",
-36635
+"0361ebd63e8857901033cb3bfb9ebe8b0a20066e45e2a0343d88eecd9a5e3df7",
+36673
 ],
 "src/menu2.js": [
 "6c1c272b59b43b26708c3edfea13c6dfd5d1c849eadee0cb0dec1c12a9f15e94",
@@ -1297,20 +1297,20 @@
 6541
 ],
 "src/mobgl.js": [
-"0152684951443c2ba9d38dfa374056ec17b292d95d2a48c27bf0d7bfcb3efb7a",
-16860
+"1197e09e287e0df6dea4cb2b2425b11653797e0b3d842bb1c7d10b2bcdaf7aa2",
+19053
 ],
 "src/mobil.js": [
-"3b5ab8592b12e30737fd737fe234aa75f2ff871fe15e5acfc0eb3c4d447c61bc",
-28483
+"3e89804cb7e56e159aab30cbf904e90ac784294eb48dc86df3c2bdbc51d21bea",
+28482
 ],
 "src/mobs3d.js": [
 "de9c29bf717307b5b5c42ee1b80c22a8f9d78c57bbf1274442263fd05293ca97",
 27151
 ],
 "src/mobui.js": [
-"b28921c91a9202a6c0f3675540b9cda02c88605ae02dbce0432ed2fd125daafd",
-55662
+"f1c2c2bb73b42017e043ccf06104c3858505f98351d3cf7e9c7e2411d6567b79",
+55798
 ],
 "src/monsters.js": [
 "ff74f5634997b496eb39a6e0082ff31a05ea64a61d93b626634bee38bcae21e8",
@@ -1369,8 +1369,8 @@
 5266
 ],
 "src/report.js": [
-"33dbf6eafb15b848223192533445d179a0d5ecc08f434ad3a078d78c874012f6",
-10577
+"a2a0cf5af909e47c9d5cba3db4a4a17325206567d1518e72518c606f4e3c5f36",
+10742
 ],
 "src/runsave.js": [
 "4cdb236e0ab3004466e32c5df173f08b4837cbe308a38497078e26b9ae4214a3",
@@ -1449,8 +1449,8 @@
 14468
 ],
 "src/ui.js": [
-"1e11f5004214c73533e9ecdc51f48cb52069df02e9110b334ebf3d63bf6b6afb",
-32259
+"d04fd000c423aad77015b5869f07af4c7d739532f71b393d4c8b38b284b55cb3",
+32287
 ],
 "src/ui_art.js": [
 "3d64d3f2422f99ec13b4fb6cc39575a8fa2f5e67c04807e4217c9cfa08dd61a1",
@@ -1481,8 +1481,8 @@
 15426
 ],
 "src/zoom.js": [
-"ddea0a56e232a48e3cbe3866106b73a923bff38ee59ea5b5882b0b5e731f3ab5",
-1110
+"c20b586398a1bda0085a4f0223c4e8caaa7b60c5045a501cbcdd2f367442ff7a",
+1317
 ],
 "video/intro.webm": [
 "745e69319b6a8c0be50bccc9269e2399e45fd9fa5f694308c1e979d55ab2127f",

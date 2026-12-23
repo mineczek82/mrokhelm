@@ -47,7 +47,7 @@ function r3dSheet(scene, key, D, list, scale) { // arkusz klatek gry/menu wyrend
   if (!reuse) { if (t) scene.textures.remove(key); t = scene.textures.createCanvas(key, cols * fw, rows * fh); }
   const sel = r3dSel(id), gk = JSON.stringify(sel); if (reuse && t._gk === gk) return t._idx; // ten sam strój: nic nie trzeba rysować
   if (R3D_LAZY) { // przy starcie gry tylko układ klatek; obraz powstaje, gdy postać zostanie wybrana w menu albo wejdzie do lochu (HERO_DIRTY)
-    const ix = {}; let k = 0; for (const [dir, anim, n] of list) { ix[anim + '_' + dir] = [k, k + n - 1]; for (let i = 0; i < n; i++, k++) if (!reuse) t.add(k, 0, (k % cols) * fw, Math.floor(k / cols) * fh, fw, fh); } if (scale === 1) HERO_DIRTY[id] = true; t._gk = ''; return ix; }
+    const ix = {}; let k = 0; for (const [dir, anim, n] of list) { ix[anim + '_' + dir] = [k, k + n - 1]; for (let i = 0; i < n; i++, k++) if (!reuse) t.add(k, 0, (k % cols) * fw, Math.floor(k / cols) * fh, fw, fh); } if (scale === 1) HERO_DIRTY[id] = true; t._gk = ''; if (MOBIL) MGL.slim(t); return ix; }
   const c = t.getContext(); c.clearRect(0, 0, t.width, t.height); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
   r3dApply(M, sel); const idx = {}, wp = CH_WPOS[key] = []; let k = 0;
   for (const [dir, anim, n] of list) { idx[anim + '_' + dir] = [k, k + n - 1];
