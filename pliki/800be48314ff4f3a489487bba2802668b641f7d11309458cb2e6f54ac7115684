@@ -21,6 +21,7 @@
 <script src="src/intro.js"></script>
 <script src="lib/phaser.min.js"></script>
 <script src="lib/peerjs.min.js"></script>
+<script src="src/jezyk.js"></script>
 <script src="src/seal.js"></script>
 <script src="src/util.js"></script>
 <script src="src/data.js"></script>
@@ -150,6 +151,7 @@
 <script src="src/port.js"></script>
 <script src="src/kamien.js"></script>
 <script src="src/promien.js"></script>
+<script src="src/jezyk_ui.js"></script>
 <script src="src/light.js"></script>
 <script src="src/mobgl.js"></script>
 <script src="src/mobui.js"></script>
