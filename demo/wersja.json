@@ -1,7 +1,7 @@
 {
-"v": 52,
+"v": 53,
 "shell": 2,
-"opis": "Dziewięć epickich strojów • Wyglądy bohaterów to już nie kolory, ale prawdziwe stroje: zbroje, hełmy, korony, peleryny i ruchome skrzydła • Pasują każdej postaci, a broń dostaje barwy stroju¦Nine epic outfits • Hero looks are now real outfits with armour, crowns, capes and moving wings • They fit every hero and your weapon takes on their colours",
+"opis": "Ramka bohatera, która rośnie razem z nim • Co 30 poziomów panel z życiem i portretem zmienia się w coraz potężniejszą, ruchomą ramkę: runy, złote skrzydła, smok, kryształ burzy i Oko Otchłani¦A hero frame that grows with you • Every 30 levels your health panel gets a mightier animated frame: runes, golden wings, a dragon, a storm crystal and the Eye of the Abyss",
 "files": {
 "fonts/cinzel-decorative-latin-900-normal.woff2": [
 "30318b42fd7fdb8436bdf2e4a10c90e8064f911e303a481196c1772a381c53e0",
@@ -28,8 +28,8 @@
 8056
 ],
 "index.html": [
-"c55079b36f1d94b784c76f122b8e2f5257b98d9c36701b9e4f837b432ac77c06",
-8358
+"7ad71362a821d09a4b6bd1f11275e4b61b861564e798f6e18f39a6dabbf8f757",
+8436
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -160,8 +160,8 @@
 22491
 ],
 "src/buffs.js": [
-"6bbf2509042f81ef802ba0be16e09c2b423f9e64e48ad457545862ced93d6f57",
-8852
+"0a1f2e613cc8bd4bc955c0db55e3c3c91d0afd628388e739423298ecf149a295",
+8866
 ],
 "src/cards.js": [
 "53514531a8a7ecb82011ec51c9d23008a5b8d3726a6bf09fb4934723c50dc117",
@@ -192,8 +192,8 @@
 48101
 ],
 "src/coop_ui.js": [
-"51bd88c2f79ca6edf2f914894a3fa1a19e8d7953a41951cac5ec723c9e22e518",
-15068
+"e12b19be6004ceab8d05b5f81e0d40e07dd85a7fbe5a87f410213b4705f9ab3a",
+15228
 ],
 "src/craft.js": [
 "86b3a0462044a8321c5e43990beaaff42e1e2e0ef5f0186789f3f2ebcef0a931",
@@ -380,8 +380,8 @@
 42232
 ],
 "src/lang_en.js": [
-"5e00f4849248cd0d6cbf66dba1f244672ae2a998e73d9107dec2b7ed4c6bcf24",
-181359
+"2cd0a167268c4f6a58d57c4a66cf29e7311078e7ba25e21341df18cddc4274aa",
+181654
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -396,8 +396,8 @@
 759
 ],
 "src/lobby.js": [
-"e31344926d88c85e80aa2b9cad7539c059806d819ab0683b6dadb10c2081bbad",
-28658
+"f7d58ff82ccec4d9575a874be9b98d0749c8018f4548bd240b47b8f66434cd01",
+28775
 ],
 "src/main.js": [
 "2025acabc9062e76e093182d288f4b7510dc7947819c2665152406ded2ef366d",
@@ -555,12 +555,20 @@
 "94c0880bcd4a9966e03f0c09499472c5b0224e89278dd52735a952f813a5cb74",
 14840
 ],
+"src/ramki.js": [
+"aa5d07db13aa71d0af34b910960b395db776113e9e364b87a76db905dd57309f",
+20128
+],
+"src/ramki_art.js": [
+"92491a94398bbf4131f0d97fa10d79c74a92bb057e95d30fab1b36b28c161fcb",
+6061281
+],
 "src/relicbar.js": [
-"5312285ee8603797d6540dd6d3d9a080d23308eca8debd270859e2f009f5f828",
-5266
+"cb57c09dfc6a88259d437cb65d6da46692f62da878b53af49c1234d4fb6b5277",
+5294
 ],
 "src/report.js": [
-"f9c985f504209f58d3cfff011b1b6127e79152c427eabf8b3a1af5ad84f4730c",
+"1c3ecb83183a74f1a9882e825259c63e87d73be5a5642e745242266ee443d64f",
 10747
 ],
 "src/runsave.js": [
@@ -600,8 +608,8 @@
 1573514
 ],
 "src/team.js": [
-"f635c29d8709cfe1794483a61783c3720d64d9c80be929f495b41483a1dcc29c",
-25584
+"052d61665d1e9b88a685e6e6230b26f048b90cdab0f6dd5111f3f749b3f6ae95",
+25598
 ],
 "src/tex.js": [
 "66c08ce2b261c69373af686a1fab1bda1b017fd1a825b8e6636968d580e8a0e0",
@@ -636,8 +644,8 @@
 44546
 ],
 "src/tree3.js": [
-"a97c00fbccef0ff407fc77e13569ee35daf619b7cff5dce827cb7b9964e6889b",
-37598
+"6899f755c443e4608d480ae039e4d748aaa438376fd6a898b1c312c407d69cfc",
+37648
 ],
 "src/tree3_art.js": [
 "4c1fbc4a47fa06094262239783e382be29036bcf64faa6ab6eb7f9858c6a56ff",
@@ -652,8 +660,8 @@
 14468
 ],
 "src/ui.js": [
-"9d01b77d6953fa66ff2af95aa24f0e0f8d769a7651b25b735498e7f4f79263c0",
-32195
+"d55743c27cd4f524ad45261090887e470e0e79f55ee03bd190b355c4460c9a60",
+32894
 ],
 "src/ui_art.js": [
 "bcaa0f034a7f13321fe3616867194ae454b6a4d78d2e292dd30b8a711f4bf4b1",

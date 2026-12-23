@@ -1,7 +1,7 @@
 {
-"v": 5200,
+"v": 5300,
 "shell": 1,
-"opis": "Dziewięć epickich strojów • Wyglądy bohaterów to już nie kolory, ale prawdziwe stroje: zbroje, hełmy, korony, peleryny i ruchome skrzydła • Pasują każdej postaci, a broń dostaje barwy stroju¦Nine epic outfits • Hero looks are now real outfits with armour, crowns, capes and moving wings • They fit every hero and your weapon takes on their colours",
+"opis": "Ramka bohatera, która rośnie razem z nim • Co 30 poziomów panel z życiem i portretem zmienia się w coraz potężniejszą, ruchomą ramkę: runy, złote skrzydła, smok, kryształ burzy i Oko Otchłani¦A hero frame that grows with you • Every 30 levels your health panel gets a mightier animated frame: runes, golden wings, a dragon, a storm crystal and the Eye of the Abyss",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/00c210fe502c1a9e.webp": [
@@ -156,6 +156,10 @@
 "24a85b5a67fcfd7b32c6e379589a6a17b48c59ba78fe25f6345f57021e499c58",
 130310
 ],
+"a/2576004676f6cc4b.webp": [
+"2576004676f6cc4b16e91937a68c1d717b54d64e4d45722f98b655fe475ece23",
+184076
+],
 "a/25e277e6e8087253.webp": [
 "25e277e6e8087253612be967829f2ada4df40878bd42e4b40c681ef8c95c92d5",
 27506
@@ -232,6 +236,10 @@
 "31792496dd9b85ad0d1294120ae326f0b8bd7f88c42618b43c7a63b88c73d6b3",
 169073
 ],
+"a/325ca2c8ff371fb0.webp": [
+"325ca2c8ff371fb0212ab07099894a7659f64908dbe09afbd501191c2ec6e6e5",
+543262
+],
 "a/3403ed130742aba2.webp": [
 "3403ed130742aba2ab3b3114e8609bd0d18f803ca7e88b2a54e0bc15d47d8f44",
 53530
@@ -255,6 +263,10 @@
 "a/3dc1ce574c60b7fc.webp": [
 "3dc1ce574c60b7fc83132d2e6be00c9149c686654bc36237b3933216f13e6a66",
 66218
+],
+"a/3f91aa1f0097b0c9.webp": [
+"3f91aa1f0097b0c92970d4dbd08e081e1b603e1f9dcf1398423d49a07ed4da60",
+224530
 ],
 "a/40852deeee6581f6.webp": [
 "40852deeee6581f66e22f21550570e779176cb820ea004fc71ddb966823d6fd0",
@@ -420,6 +432,10 @@
 "73b5f63c9ccd291381a54513cae245b76bbc0ddfb6f6b476a05dc9d6c2c535e7",
 846423
 ],
+"a/7452c11458025467.webp": [
+"7452c114580254672274abb5bb17723e5d98d028cc0fda73737bb1aac0ded46a",
+606064
+],
 "a/74dd07c97b1435b0.webp": [
 "74dd07c97b1435b0a1c6d528f42f7600565757da6afd4f91ac46aeded56263e7",
 108954
@@ -512,6 +528,10 @@
 "8ee22097efc0122e5641631a4703462cd5208d65a614ec2d6eb95ac4c7db99ef",
 94460
 ],
+"a/8f8d12fc25a6d408.webp": [
+"8f8d12fc25a6d408aab8f7f6bf3168d351c82f1568d7d39e615bfa3d834d4e4a",
+357944
+],
 "a/907c49495732b420.webp": [
 "907c49495732b42012dcbdd16757b7b1cb91a848a4cb953fa9a6ccd40a9f6525",
 463536
@@ -531,6 +551,14 @@
 "a/949c6f8b048c8b71.webp": [
 "949c6f8b048c8b71f1e27f9a57459250a39a4d47f0c25f352184cdf84b78ab20",
 494644
+],
+"a/957c86595208dac8.webp": [
+"957c86595208dac8910691efad3deb5354192c06a9b615d9edc9e3eeac23be89",
+257472
+],
+"a/95e0f18c15c5fe3e.webp": [
+"95e0f18c15c5fe3e12c41018a21dff81804fd30227fa1e9f04641bb520169ac3",
+146360
 ],
 "a/9692c946ab9b39fc.webp": [
 "9692c946ab9b39fc9d369ca3c45df4fbe052f3c1f66d601c08d01d6c988bb552",
@@ -563,6 +591,10 @@
 "a/a19a677f3a447a54.webp": [
 "a19a677f3a447a54ca0f532af4a9e9ed4d77509a5c5f42bf90fc1abaa374aa69",
 320122
+],
+"a/a20876c8ca904ae2.webp": [
+"a20876c8ca904ae2109d611e68b11472a7309d3c27d865b6b76548ef68ddedc0",
+487816
 ],
 "a/a3b1ad6bf03bab14.webp": [
 "a3b1ad6bf03bab1477bc672dcfb925ea09945a5fd7291c7ce23e0eb07f95cffe",
@@ -708,6 +740,10 @@
 "c760cb033a5b216bb4e16bcccc7667e60da5f9091a9fd06ef540e64cd1d4d4d1",
 24306
 ],
+"a/c7b3717002c3217d.webp": [
+"c7b3717002c3217d2d1ccdfb13c8f1bacda041e3de772af697a41adfdc701b37",
+397738
+],
 "a/c7e3aabc3f2a380e.webp": [
 "c7e3aabc3f2a380eaef4109ce49d02a75783aa5bba53cf9859e338ed363a819c",
 26666
@@ -792,6 +828,10 @@
 "e74014ae936a84f33c624402d5ee3be6759a5cb6edbfda9e9360acb78a41e2ba",
 652162
 ],
+"a/e9e1bd34f6399c0e.webp": [
+"e9e1bd34f6399c0e11a8dfbd860e42b4d93fa29ef72536f67a08a47b5998edfa",
+338436
+],
 "a/eb31431b213c8a9c.webp": [
 "eb31431b213c8a9c8ddfe00b1f3855c277cadd7eaa51fa62938ed37a890d0215",
 101496
@@ -807,6 +847,10 @@
 "a/ee14bfeee79b5ae9.webp": [
 "ee14bfeee79b5ae9413910a247131c9dc1e8d0b60c7b655d5b887e9d6ed7ec64",
 134854
+],
+"a/ee28764aec4de113.webp": [
+"ee28764aec4de11393a94c19c2762c9aabc5c2bb9076f2d352c70ac5768534ed",
+577658
 ],
 "a/ef621a93853bc5dc.webp": [
 "ef621a93853bc5dc3a8138985072b83c83c13046a7d060474d0f632ef85ebfe2",
@@ -856,6 +900,10 @@
 "f9b489e18330fb8c3e64fe7dcf0a626fe20bda590d71764d8051ea9ceaf45c3a",
 75050
 ],
+"a/faf44395728cba4d.webp": [
+"faf44395728cba4dbe4ffdd04611ab146f41b8c596f93c2d958cb785f9699c9f",
+423570
+],
 "a/fcf0776652461b72.webp": [
 "fcf0776652461b7275fa4c1c1d15f209b382c1b62e10ad60a250ccefb0ee2b29",
 139684
@@ -897,8 +945,8 @@
 8056
 ],
 "index.html": [
-"01dd28b6f9c410b182549ed555e3981e3085352603a89277849e4d635a528d94",
-8397
+"7f30f9b3130b511f644b432e24b6462f5a1bfcab9c85b17d0efe067f9513b2bb",
+8475
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -1029,8 +1077,8 @@
 22491
 ],
 "src/buffs.js": [
-"6bbf2509042f81ef802ba0be16e09c2b423f9e64e48ad457545862ced93d6f57",
-8852
+"0a1f2e613cc8bd4bc955c0db55e3c3c91d0afd628388e739423298ecf149a295",
+8866
 ],
 "src/cards.js": [
 "53514531a8a7ecb82011ec51c9d23008a5b8d3726a6bf09fb4934723c50dc117",
@@ -1061,8 +1109,8 @@
 48101
 ],
 "src/coop_ui.js": [
-"51bd88c2f79ca6edf2f914894a3fa1a19e8d7953a41951cac5ec723c9e22e518",
-15068
+"e12b19be6004ceab8d05b5f81e0d40e07dd85a7fbe5a87f410213b4705f9ab3a",
+15228
 ],
 "src/craft.js": [
 "86b3a0462044a8321c5e43990beaaff42e1e2e0ef5f0186789f3f2ebcef0a931",
@@ -1249,8 +1297,8 @@
 42232
 ],
 "src/lang_en.js": [
-"5e00f4849248cd0d6cbf66dba1f244672ae2a998e73d9107dec2b7ed4c6bcf24",
-181359
+"2cd0a167268c4f6a58d57c4a66cf29e7311078e7ba25e21341df18cddc4274aa",
+181654
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -1265,8 +1313,8 @@
 759
 ],
 "src/lobby.js": [
-"e31344926d88c85e80aa2b9cad7539c059806d819ab0683b6dadb10c2081bbad",
-28658
+"f7d58ff82ccec4d9575a874be9b98d0749c8018f4548bd240b47b8f66434cd01",
+28775
 ],
 "src/main.js": [
 "2025acabc9062e76e093182d288f4b7510dc7947819c2665152406ded2ef366d",
@@ -1392,12 +1440,20 @@
 "52349be2cde6b83d85f1b6e399dfe0038e6f28a7106020d41def47d6a60753c3",
 14883
 ],
+"src/ramki.js": [
+"aa5d07db13aa71d0af34b910960b395db776113e9e364b87a76db905dd57309f",
+20128
+],
+"src/ramki_art.js": [
+"9c40527b3aa4e3f539c80c6b12b846ef34fc21fc2cfdada9fe33993d233a6667",
+1361
+],
 "src/relicbar.js": [
-"5312285ee8603797d6540dd6d3d9a080d23308eca8debd270859e2f009f5f828",
-5266
+"cb57c09dfc6a88259d437cb65d6da46692f62da878b53af49c1234d4fb6b5277",
+5294
 ],
 "src/report.js": [
-"f9c985f504209f58d3cfff011b1b6127e79152c427eabf8b3a1af5ad84f4730c",
+"1c3ecb83183a74f1a9882e825259c63e87d73be5a5642e745242266ee443d64f",
 10747
 ],
 "src/runsave.js": [
@@ -1437,8 +1493,8 @@
 154
 ],
 "src/team.js": [
-"f635c29d8709cfe1794483a61783c3720d64d9c80be929f495b41483a1dcc29c",
-25584
+"052d61665d1e9b88a685e6e6230b26f048b90cdab0f6dd5111f3f749b3f6ae95",
+25598
 ],
 "src/tex.js": [
 "66c08ce2b261c69373af686a1fab1bda1b017fd1a825b8e6636968d580e8a0e0",
@@ -1473,8 +1529,8 @@
 44546
 ],
 "src/tree3.js": [
-"a97c00fbccef0ff407fc77e13569ee35daf619b7cff5dce827cb7b9964e6889b",
-37598
+"6899f755c443e4608d480ae039e4d748aaa438376fd6a898b1c312c407d69cfc",
+37648
 ],
 "src/tree3_art.js": [
 "1a5985484a631cc7d1850787822c49d8e9dccdd6177d110c0cd42dfe7c203790",
@@ -1489,8 +1545,8 @@
 14468
 ],
 "src/ui.js": [
-"9d01b77d6953fa66ff2af95aa24f0e0f8d769a7651b25b735498e7f4f79263c0",
-32195
+"d55743c27cd4f524ad45261090887e470e0e79f55ee03bd190b355c4460c9a60",
+32894
 ],
 "src/ui_art.js": [
 "3d64d3f2422f99ec13b4fb6cc39575a8fa2f5e67c04807e4217c9cfa08dd61a1",

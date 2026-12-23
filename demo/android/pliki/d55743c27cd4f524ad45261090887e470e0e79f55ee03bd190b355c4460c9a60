@@ -37,44 +37,7 @@ class UIScene extends Phaser.Scene {
   create() {
     this.overlay = null; this.optOpen = false; this.treeO = null; this.invO = null; this.boss = null; this.chosen = false; this.sealG = this.sealT = null; // stare napisy znikają razem z poprzednim piętrem
     uiCam(this); const G = this.G, p = G.player, C = CLASSES[G.cls], col = Phaser.Display.Color.HexStringToColor(C.color).color;
-    this.bg = this.add.graphics(); this.g = this.add.graphics(); this.fxg = this.add.graphics();
-    // portret w medalionie
-    frameBox(this.bg, 14, 12, 470, 142, 18);
-    makeBarTex(this);
-    this.bg.fillStyle(0x07050a, 1).fillCircle(70, 68, 46); this.bg.lineStyle(6, 0x3a2614, 1).strokeCircle(70, 68, 47); this.bg.lineStyle(3, 0xe8b84a, 1).strokeCircle(70, 68, 46);
-    this.portGlow = this.add.image(70, 68, 'glow').setTint(col).setBlendMode('ADD').setScale(.9).setAlpha(.5);
-    this.port = this.textures.exists('por_' + G.cls) ? this.add.image(70, 68, roundPor(this, 'por_' + G.cls)).setScale(85 / 256) : this.add.sprite(70, 66, 'chM_' + G.cls, 0).setOrigin(.5, .31).setScale(.8).play(G.cls + '_Midle_down');
-    if (!this.textures.exists('por_' + G.cls)) { const mg = this.make.graphics({}, false); mg.fillStyle(0xffffff).fillCircle(70, 68, 42); this.port.setMask(mg.createGeometryMask()); }
-    this.ring = this.add.graphics(); this.ring.lineStyle(2, 0xfff2c0, .7).strokeCircle(70, 68, 41);
-    // pasek życia
-    this.hpX = 128; this.hpY = 26; this.hpW = 340; this.hpH = 26;
-    this.bg.fillStyle(0x1a080c, 1).fillRoundedRect(this.hpX - 4, this.hpY - 4, this.hpW + 8, this.hpH + 8, 14); this.bg.lineStyle(2, 0xd8a84a, 1).strokeRoundedRect(this.hpX - 4, this.hpY - 4, this.hpW + 8, this.hpH + 8, 14);
-    this.lag = this.add.rectangle(this.hpX, this.hpY, this.hpW, this.hpH, 0xffd8a0, .9).setOrigin(0);
-    this.hpFill = this.add.image(this.hpX, this.hpY + this.hpH / 2, 'bar_hp').setOrigin(0, .5).setDisplaySize(this.hpW, this.hpH);
-    this.hpWave = this.add.tileSprite(this.hpX, this.hpY, this.hpW, this.hpH, 'bar_wave').setOrigin(0).setBlendMode('ADD').setAlpha(.55).setTint(0xff8a7a);
-    this.shine = this.add.image(this.hpX, this.hpY + 8, 'glow').setBlendMode('ADD').setScale(.4, .12).setAlpha(.5);
-    { const cg = this.add.graphics(); barCaps(cg, this.hpX, this.hpY, this.hpW, this.hpH, 12, 0x1a080c); }
-    this.hpTxt = txt(this, this.hpX + this.hpW / 2, this.hpY + this.hpH / 2, '', 17, '#fff', FONT_S).setOrigin(.5);
-    this.shown = p.hp; this.lagV = p.hp; this.lagT = 0; this.prevHp = p.hp;
-    this.add.text(this.hpX - 2, this.hpY + this.hpH / 2, '❤', {fontSize: '22px', color: '#ff5a6a', stroke: '#200', strokeThickness: 4}).setOrigin(.5);
-    // pasek zrywu (energia) i doświadczenia
-    const bar = (y, h, key, tint, icon, icol) => { this.bg.fillStyle(0x07040a, 1).fillRoundedRect(this.hpX - 3, y - 3, this.hpW + 6, h + 6, (h + 6) / 2); this.bg.lineStyle(1.5, 0x8a6a3a, 1).strokeRoundedRect(this.hpX - 3, y - 3, this.hpW + 6, h + 6, (h + 6) / 2);
-      const f = this.add.image(this.hpX, y + h / 2, key).setOrigin(0, .5).setDisplaySize(this.hpW, h), w = this.add.tileSprite(this.hpX, y, this.hpW, h, 'bar_wave').setOrigin(0).setBlendMode('ADD').setAlpha(.5).setTint(tint), m = null, cg = this.add.graphics(); barCaps(cg, this.hpX, y, this.hpW, h, h / 2, 0x07040a);
-      const tip = this.add.image(this.hpX, y + h / 2, 'glow').setBlendMode('ADD').setTint(tint).setScale(.25, h / 40).setAlpha(.9);
-      this.add.text(this.hpX - 14, y + h / 2, icon, {fontSize: (h + 6) + 'px', color: icol, stroke: '#000', strokeThickness: 3}).setOrigin(.5);
-      return {y, h, f, w, m, tip, v: 1}; };
-    this.enBar = bar(62, 11, 'bar_en', 0x8af0ff, '⚡', '#7ae8ff'); this.xpBar = bar(82, 9, 'bar_xp', 0xffd88a, '✦', '#ffd27a'); this.xpBar.v = 0;
-    this.lvlG = this.add.graphics(); this.lvlG.fillStyle(0x1a0c1a, 1).fillCircle(70, 122, 16); this.lvlG.lineStyle(3, 0xe8b84a, 1).strokeCircle(70, 122, 16); this.lvlG.lineStyle(1, 0xfff0c0, .6).strokeCircle(70, 122, 12);
-    this.lvlT = txt(this, 70, 122, '', 16, '#ffe9b0', FONT).setOrigin(.5);
-    this.xpTxt = txt(this, this.hpX + this.hpW - 4, 96, '', 11, '#cdb88a', FONT_S).setOrigin(1, .5);
-    this.spBadge = txt(this, 112, 140, '', 12, '#ffe27a', FONT_S).setOrigin(.5).setAlpha(0);
-    // imię, klasa, piętro, złoto, mikstury
-    const hn = SAVE.data.heroName; this.className = txt(this, this.hpX + 2, 100, hn || C.name, 19, C.color);
-    this.classSub = txt(this, this.hpX + 10 + this.className.width, 104, hn ? C.name : '', 13, '#bba888', FONT_S); this.className.setScale(Math.min(1, 150 / this.className.width)); this.classSub.setX(this.hpX + 10 + this.className.displayWidth); this.classSub.setScale(Math.max(.01, Math.min(1, (320 - this.classSub.x) / Math.max(1, this.classSub.width))));
-    this.floorTxt = txt(this, this.hpX + 2, 126, '', 14, '#e8c27a');
-    this.coin = this.add.sprite(338, 120, 'coin2').setScale(.45).play('coin_spin');
-    this.goldTxt = txt(this, 352, 120, '', 19, '#ffe27a', FONT_S).setOrigin(0, .5);
-    this.pot = this.add.image(428, 120, 'potion2').setScale(.38); this.potTxt = txt(this, 442, 120, '', 17, '#ff9ab0', FONT_S).setOrigin(0, .5);
+    this.g = this.add.graphics(); this.fxg = this.add.graphics(); this.heroC = null; this.makeHero(p);
     // zadanie
     { const qy = 22 + G.L.H * 3 + 18, qx = VIEW_W - 266; this.qy = qy; this.qBox = this.add.graphics(); frameBox(this.qBox, qx, qy, 252, 138, 14, .82);
       this.qHead = txt(this, qx + 14, qy + 12, '', 13, '#d8a84a', FONT); this.qStars = txt(this, qx + 238, qy + 12, '', 12, '#ffd27a', FONT_S).setOrigin(1, 0);
@@ -88,7 +51,6 @@ class UIScene extends Phaser.Scene {
     G.events.on('potion', () => { this.pot.setScale(.65); this.tweens.add({targets: this.pot, scale: .42, duration: 300, ease: 'Back.easeOut'}); });
     // umiejętności
     this.makeSkillBar();
-    this.bg.setDepth(-1);
     this.mm = this.add.graphics(); this.mmT = 0;
     this.bossBg = this.add.graphics(); this.bossLag = 1;
     this.bossName = txt(this, 767, 30, '', 22, '#ffb8a8', FONT).setOrigin(.5).setVisible(false);
@@ -138,11 +100,51 @@ class UIScene extends Phaser.Scene {
     this.tweens.add({targets: this.bannerSub, alpha: 1, duration: 450, delay: 200});
     this.tweens.add({targets: [this.banner, this.bannerSub], alpha: 0, delay: 2600, duration: 700});
   }
+  makeHero(p) { // panel bohatera w lewym górnym rogu; od 30. poziomu ramka i portret z ramki.js
+    const G = this.G, C = CLASSES[G.cls], col = Phaser.Display.Color.HexStringToColor(C.color).color, rt = this.ramTier = ramT(p.lvl); if (this.heroC) this.heroC.destroy(); const n0 = this.children.list.length;
+    this.bg = this.add.graphics();
+    makeBarTex(this); if (rt) ramBase(this, rt); else frameBox(this.bg, 14, 12, 470, 142, 18);
+    if (!rt) { this.bg.fillStyle(0x07050a, 1).fillCircle(70, 68, 46); this.bg.lineStyle(6, 0x3a2614, 1).strokeCircle(70, 68, 47); this.bg.lineStyle(3, 0xe8b84a, 1).strokeCircle(70, 68, 46); }
+    this.portGlow = this.add.image(70, 68, 'glow').setTint(col).setBlendMode('ADD').setScale(.9).setAlpha(.5);
+    this.port = this.textures.exists('por_' + G.cls) ? this.add.image(70, 68, roundPor(this, 'por_' + G.cls)).setScale(85 / 256) : this.add.sprite(70, 66, 'chM_' + G.cls, 0).setOrigin(.5, .31).setScale(.8).play(G.cls + '_Midle_down');
+    if (!this.textures.exists('por_' + G.cls)) { const mg = this.make.graphics({}, false); mg.fillStyle(0xffffff).fillCircle(70, 68, 42); this.port.setMask(mg.createGeometryMask()); }
+    this.ring = this.add.graphics(); if (rt) { ramFront(this, rt); this.bg = this.add.graphics(); } else this.ring.lineStyle(2, 0xfff2c0, .7).strokeCircle(70, 68, 41);
+    // pasek życia
+    this.hpX = rt ? 138 : 128; this.hpY = 26; this.hpW = rt ? 330 : 340; this.hpH = 26;
+    this.bg.fillStyle(0x1a080c, 1).fillRoundedRect(this.hpX - 4, this.hpY - 4, this.hpW + 8, this.hpH + 8, 14); this.bg.lineStyle(2, rt ? RAM_BAR[rt] : 0xd8a84a, 1).strokeRoundedRect(this.hpX - 4, this.hpY - 4, this.hpW + 8, this.hpH + 8, 14);
+    this.lag = this.add.rectangle(this.hpX, this.hpY, this.hpW, this.hpH, 0xffd8a0, .9).setOrigin(0);
+    this.hpFill = this.add.image(this.hpX, this.hpY + this.hpH / 2, 'bar_hp').setOrigin(0, .5).setDisplaySize(this.hpW, this.hpH);
+    this.hpWave = this.add.tileSprite(this.hpX, this.hpY, this.hpW, this.hpH, 'bar_wave').setOrigin(0).setBlendMode('ADD').setAlpha(.55).setTint(0xff8a7a);
+    this.shine = this.add.image(this.hpX, this.hpY + 8, 'glow').setBlendMode('ADD').setScale(.4, .12).setAlpha(.5);
+    { const cg = this.add.graphics(); barCaps(cg, this.hpX, this.hpY, this.hpW, this.hpH, 12, 0x1a080c); }
+    this.hpTxt = txt(this, this.hpX + this.hpW / 2, this.hpY + this.hpH / 2, '', 17, '#fff', FONT_S).setOrigin(.5);
+    this.shown = p.hp; this.lagV = p.hp; this.lagT = 0; this.prevHp = p.hp;
+    this.add.text(this.hpX - 2, this.hpY + this.hpH / 2, '❤', {fontSize: '22px', color: '#ff5a6a', stroke: '#200', strokeThickness: 4}).setOrigin(.5);
+    // pasek zrywu (energia) i doświadczenia
+    const bar = (y, h, key, tint, icon, icol) => { this.bg.fillStyle(0x07040a, 1).fillRoundedRect(this.hpX - 3, y - 3, this.hpW + 6, h + 6, (h + 6) / 2); this.bg.lineStyle(1.5, rt ? RAM_BAR[rt] : 0x8a6a3a, rt ? .75 : 1).strokeRoundedRect(this.hpX - 3, y - 3, this.hpW + 6, h + 6, (h + 6) / 2);
+      const f = this.add.image(this.hpX, y + h / 2, key).setOrigin(0, .5).setDisplaySize(this.hpW, h), w = this.add.tileSprite(this.hpX, y, this.hpW, h, 'bar_wave').setOrigin(0).setBlendMode('ADD').setAlpha(.5).setTint(tint), m = null, cg = this.add.graphics(); barCaps(cg, this.hpX, y, this.hpW, h, h / 2, 0x07040a);
+      const tip = this.add.image(this.hpX, y + h / 2, 'glow').setBlendMode('ADD').setTint(tint).setScale(.25, h / 40).setAlpha(.9);
+      this.add.text(this.hpX - 14, y + h / 2, icon, {fontSize: (h + 6) + 'px', color: icol, stroke: '#000', strokeThickness: 3}).setOrigin(.5);
+      return {y, h, f, w, m, tip, v: 1}; };
+    this.enBar = bar(62, 11, 'bar_en', 0x8af0ff, '⚡', '#7ae8ff'); this.xpBar = bar(82, 9, 'bar_xp', 0xffd88a, '✦', '#ffd27a'); this.xpBar.v = 0;
+    this.lvlG = this.add.graphics(); if (!rt) { this.lvlG.fillStyle(0x1a0c1a, 1).fillCircle(70, 122, 16); this.lvlG.lineStyle(3, 0xe8b84a, 1).strokeCircle(70, 122, 16); this.lvlG.lineStyle(1, 0xfff0c0, .6).strokeCircle(70, 122, 12); }
+    this.lvlT = txt(this, 70, rt ? 124 : 122, '', 16, '#ffe9b0', FONT).setOrigin(.5);
+    this.xpTxt = txt(this, this.hpX + this.hpW - 4, 96, '', 11, '#cdb88a', FONT_S).setOrigin(1, .5);
+    this.spBadge = txt(this, 112, 140, '', 12, '#ffe27a', FONT_S).setOrigin(.5).setAlpha(0);
+    // imię, klasa, piętro, złoto, mikstury
+    const hn = SAVE.data.heroName; this.className = txt(this, this.hpX + 2, 100, hn || C.name, 19, C.color);
+    this.classSub = txt(this, this.hpX + 10 + this.className.width, 104, hn ? C.name : '', 13, '#bba888', FONT_S); this.className.setScale(Math.min(1, 150 / this.className.width)); this.classSub.setX(this.hpX + 10 + this.className.displayWidth); this.classSub.setScale(Math.max(.01, Math.min(1, (320 - this.classSub.x) / Math.max(1, this.classSub.width))));
+    this.floorTxt = txt(this, this.hpX + 2, 126, '', 14, '#e8c27a');
+    this.coin = this.add.sprite(338, 120, 'coin2').setScale(.45).play('coin_spin');
+    this.goldTxt = txt(this, 352, 120, '', 19, '#ffe27a', FONT_S).setOrigin(0, .5);
+    this.pot = this.add.image(428, 120, 'potion2').setScale(.38); this.potTxt = txt(this, 442, 120, '', 17, '#ff9ab0', FONT_S).setOrigin(0, .5);
+    const O = this.children.list.slice(n0); this.heroC = this.add.container(rt ? 14 : 0, rt ? 12 : 0, O); if (MOBIL) this.cameras.main.ignore(this.heroC);
+  }
   update(time, delta) { if (this.taleO && this.taleO.scene) this.taleO.setVisible(!this.overlay); // opowieść nie zasłania wyboru mocy ani śmierci
     const G = this.G, p = G.player, dt = delta / 1000; if (!p) return;
     // życie: płynne, z jasnym „śladem” utraconego życia i połyskiem
     if (p.hp < this.prevHp) { this.lagT = .45; this.port.setTint(0xff6a6a); this.time.delayedCall(120, () => this.port.clearTint()); this.tweens.add({targets: this.port, x: 70 + 4, duration: 40, yoyo: true, repeat: 2}); }
-    if (p.hp > this.prevHp) { this.fxg.clear(); const gl = this.add.image(this.hpX + this.hpW / 2, this.hpY + this.hpH / 2, 'glow').setTint(0x7aff8a).setBlendMode('ADD').setScale(3, .5); this.tweens.add({targets: gl, alpha: 0, duration: 500, onComplete: () => gl.destroy()}); }
+    if (p.hp > this.prevHp) { this.fxg.clear(); const gl = this.add.image(this.hpX + this.hpW / 2, this.hpY + this.hpH / 2, 'glow').setTint(0x7aff8a).setBlendMode('ADD').setScale(3, .5); this.heroC.add(gl); this.tweens.add({targets: gl, alpha: 0, duration: 500, onComplete: () => gl.destroy()}); }
     this.prevHp = p.hp; this.shown += (p.hp - this.shown) * Math.min(dt * 12, 1);
     this.lagT -= dt; if (this.lagT <= 0) this.lagV += (this.shown - this.lagV) * Math.min(dt * 5, 1); if (this.lagV < this.shown) this.lagV = this.shown;
     const k = clamp(this.shown / p.maxHp, 0, 1), kl = clamp(this.lagV / p.maxHp, 0, 1);
@@ -152,7 +154,7 @@ class UIScene extends Phaser.Scene {
     // zryw i doświadczenie
     const setBar = (b, v, time, speed) => { b.v += (v - b.v) * Math.min(dt * 10, 1); const w = Math.max(this.hpW * clamp(b.v, 0, 1), 1); b.f.setCrop(0, 0, 256 * w / this.hpW, 32); b.w.setSize(w, b.h); b.w.tilePositionX = -time / speed; b.tip.setPosition(this.hpX + w, b.y + b.h / 2).setAlpha(b.v > .02 && b.v < .995 ? .9 : 0); };
     const dm = p.C.dashCd * dashOf(p), en = 1 - clamp(p.dashT / dm, 0, 1); setBar(this.enBar, en, time, 14);
-    if (en >= 1 && !this.enFull) { this.enFull = true; const fl = this.add.image(this.hpX + this.hpW / 2, this.enBar.y + 5, 'glow').setBlendMode('ADD').setTint(0x8af0ff).setScale(3.5, .35); this.tweens.add({targets: fl, alpha: 0, scaleX: 5, duration: 450, onComplete: () => fl.destroy()}); } if (en < 1) this.enFull = false;
+    if (en >= 1 && !this.enFull) { this.enFull = true; const fl = this.add.image(this.hpX + this.hpW / 2, this.enBar.y + 5, 'glow').setBlendMode('ADD').setTint(0x8af0ff).setScale(3.5, .35); this.heroC.add(fl); this.tweens.add({targets: fl, alpha: 0, scaleX: 5, duration: 450, onComplete: () => fl.destroy()}); } if (en < 1) this.enFull = false;
     this.enBar.f.setAlpha(en >= 1 ? .85 + Math.sin(time / 180) * .15 : .75);
     setBar(this.xpBar, p.xp / xpNeed(p.lvl), time, 30); this.lvlT.setText(p.lvl); this.xpTxt.setText(p.xp + ' / ' + xpNeed(p.lvl) + ' PD');
     this.spDot.setVisible(p.sp > 0).setScale(1 + Math.sin(time / 200) * .12); this.spNum.setVisible(p.sp > 0).setText(p.sp); this.treeIc.setAlpha(p.sp > 0 ? .8 + Math.sin(time / 250) * .2 : .9);
