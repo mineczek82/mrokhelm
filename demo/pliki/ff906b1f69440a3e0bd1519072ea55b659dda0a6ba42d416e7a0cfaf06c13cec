@@ -31,7 +31,7 @@ const FURN = {}, FCAT = [['siedz', 'Siedzenia'], ['stoly', 'Stoły'], ['szafy', 
 const SEASON = () => { const N = window.ACH_NOW ? new Date(window.ACH_NOW) : new Date(), m = N.getMonth(), d = N.getDate(); return m === 11 || m === 0 && d <= 10; }, XMAS = () => { const N = window.ACH_NOW ? new Date(window.ACH_NOW) : new Date(); return N.getMonth() === 11 && N.getDate() >= 24 && N.getDate() <= 26 ? N.getFullYear() * 100 + N.getDate() : 0; };
 // ---------- stan ----------
 const DOM = {
-  d() { const D = SAVE.data; let o = D.dom; if (!o || typeof o !== 'object') o = D.dom = {lv: 0}; if (!Array.isArray(o.it)) o.it = []; for (const k of ['own', 'st']) if (!o[k] || typeof o[k] !== 'object') o[k] = {}; o.lv = clamp(o.lv | 0, 0, 4); return o; },
+  d() { const D = SAVE.data; let o = D.dom; if (!o || typeof o !== 'object') o = D.dom = {lv: 0}; if (!Array.isArray(o.it)) o.it = []; for (const k of ['own', 'st']) if (!o[k] || typeof o[k] !== 'object') o[k] = {}; o.lv = clamp(o.lv | 0, 0, 4); if (!o.rv) { o.rv = 1; if (typeof MEB_OBR !== 'undefined') for (const q of o.it) if (MEB_OBR[q[0]] && q[3] % 2) q[3] = 0; } return o; }, // rv: od wersji 48 te meble mają prawdziwe boki i tył, a dawne „odbicie” wraca do widoku z przodu
   kills(b) { return b === 'wboss' ? SAVE.data.wbK || ACH.d().s.wb || 0 : +ACH.d().b[b] || 0; },
   lands() { const d = ACH.d(), L = d.L ||= {}; if (!d.L0) { d.L0 = 1; for (let f = 1; f <= (SAVE.data.best || 1); f += 3) L[biomeOf(f)] = 1; } return L; },
   ok(F) { if (F.tr) return this.kills(F.tr) > 0; if (F.md) return ACH.tier(ACH_BY[F.md]) > 0; if (F.c === 'swieta') return SEASON() || (this.d().own[F.id] || 0) > 0; return F.L === undefined || !!this.lands()[F.L]; },

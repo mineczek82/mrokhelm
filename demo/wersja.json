@@ -1,7 +1,7 @@
 {
-"v": 47,
+"v": 48,
 "shell": 2,
-"opis": "Sąd Niebios Paladyna, portal bez zwojów, malowanie całego domu",
+"opis": "Dom: przez meble się nie przechodzi, obracanie i przeciąganie",
 "files": {
 "fonts/cinzel-decorative-latin-900-normal.woff2": [
 "30318b42fd7fdb8436bdf2e4a10c90e8064f911e303a481196c1772a381c53e0",
@@ -28,8 +28,8 @@
 8056
 ],
 "index.html": [
-"86073bc03784921ed017e777c4d2ac8ab40953c971bcf9fea9c14cd96d7c5ffc",
-7930
+"97775f68205bf905e934ee1fd108021ad7c12fd014b8a168a2c5e2414b0acca0",
+7972
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -216,12 +216,12 @@
 116343
 ],
 "src/dom.js": [
-"b762f9bb95c9a14665447e453e9e1fdeefed1ee6a4ce1f4468a51d24a74ae1e0",
-37829
+"ff906b1f69440a3e0bd1519072ea55b659dda0a6ba42d416e7a0cfaf06c13cec",
+38058
 ],
 "src/dom2.js": [
-"47e96dcc1d972a1f81eee690b02b249856932e446953b71d832781479da058d7",
-33944
+"ea272034ce2e5435925e7e8dcd9a1d162295e662f3b8dafd72642a3d77393945",
+34843
 ],
 "src/dom3.js": [
 "52d4d063fbcb14449cc12bf2727bc053fb748d1e4524738bdad9a3de9509ffe9",
@@ -232,8 +232,8 @@
 591696
 ],
 "src/dom_ui.js": [
-"5d2a8cd83a8abfc31599543f657d4639ec912dfbe2e5a9e6eaabfa512d4f4167",
-31334
+"0601a57c82253b22d6a15c9af4e9a504af5f96cbb904ab336df9aa980104dde8",
+31780
 ],
 "src/dropit.js": [
 "ba497e83c35b7cf6ed462e11680189524efa66683cdd6b26cd34d2e40aa57d9f",
@@ -356,8 +356,8 @@
 42232
 ],
 "src/lang_en.js": [
-"39323d7da05d36a1faf2353a89528d919e1c98bf84142abdb4871aa8b7915f44",
-167866
+"72ea1acbd3d305d8b32012c764552a195ffacd0b9b60e3bb15e8fa832cbe824c",
+168267
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -386,6 +386,10 @@
 "src/meble3_art.js": [
 "885366ffd3402d6ca0df2751fff83d292c7412a337ca9026825700b7b132ef70",
 259327
+],
+"src/meble4_art.js": [
+"f90f0ce9052bba4ee206a433eba0458cb585bf06ec68248f17b7ec116e26b8df",
+789366
 ],
 "src/meble_art.js": [
 "942e236d1f57a79ad5b1e05b9554b0bd438d43aed5572cad7d3cec76611602d2",
@@ -416,8 +420,8 @@
 19053
 ],
 "src/mobil.js": [
-"08b87ff98a0459344800079bbcea9347c4d3a5a084e9852c651f616f4acffb63",
-28655
+"d5c9fbdb5897b025c9f29185b41fee8c4670257ae369082bb0eef1019ddb043f",
+28668
 ],
 "src/mobs3d.js": [
 "de9c29bf717307b5b5c42ee1b80c22a8f9d78c57bbf1274442263fd05293ca97",
@@ -528,7 +532,7 @@
 5266
 ],
 "src/report.js": [
-"f52649415d88080ec3aef5cc70665a6bc4004f467d672ee46107edda6c11803b",
+"dccd32daf9c72b48920981b8b674d8841c9c546d7aae93b0146d286922238efa",
 10747
 ],
 "src/runsave.js": [
