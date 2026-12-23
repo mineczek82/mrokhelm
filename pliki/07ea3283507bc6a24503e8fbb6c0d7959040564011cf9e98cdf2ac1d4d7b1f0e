@@ -199,7 +199,7 @@ class UIScene extends Phaser.Scene {
   clearOverlay() { if (this.overlay) { this.overlay.destroy(true); this.overlay = null; } }
   button(group, x, y, w, label, cb) {
     const bg = this.add.graphics(); const draw = h => { bg.clear(); frameBox(bg, x - w / 2, y - 28, w, 56, 14, h ? .98 : .9); if (h) bg.fillStyle(0xffd88a, .12).fillRoundedRect(x - w / 2 + 4, y - 24, w - 8, 48, 12); };
-    draw(false); const t = txt(this, x, y, label, 22, '#f4e8d0').setOrigin(.5);
+    draw(false); const t = txt(this, x, y, label, 22, '#f4e8d0').setOrigin(.5); t.setScale(Math.min(1, (w - 20) / t.width));
     const z = this.add.zone(x, y, w, 52).setInteractive({useHandCursor: true});
     z.on('pointerover', () => draw(true)); z.on('pointerout', () => draw(false)); z.on('pointerdown', () => { SFX.play('click'); cb(); });
     group.addMultiple([bg, t, z]);
@@ -213,7 +213,7 @@ class UIScene extends Phaser.Scene {
     o.add(txt(this, VIEW_W / 2, 150, NET.on ? 'MENU GRY' : 'PAUZA', 52, '#ffe9b0', FONT_T).setOrigin(.5));
     this.button(o, VIEW_W / 2, 232, 300, 'Wznów', () => this.togglePause()); this.button(o, VIEW_W / 2, 290, 300, NET.on ? 'Drużyna i kod gry' : 'Wspólna gra', () => { this.optOpen = true; coopPanel(this, () => { this.optOpen = false; }); });
     this.button(o, VIEW_W / 2, 348, 300, 'Opcje', () => { this.optOpen = true; openOptions(this, () => { this.optOpen = false; }); });
-    this.button(o, VIEW_W / 2, 406, 300, 'Osiągnięcia', () => this.openAch());
+    this.button(o, VIEW_W / 2 - 76, 406, 148, 'Osiągnięcia', () => this.openAch()); this.button(o, VIEW_W / 2 + 76, 406, 148, 'Zwierzaki', () => this.openPets());
     this.button(o, VIEW_W / 2, 522, 300, 'Zgłoś błąd', () => this.report());
     this.button(o, VIEW_W / 2, 580, 300, 'Wyjdź z gry', () => { this.optOpen = true; G.autosaveRun(); quitGame(this, () => { this.optOpen = false; }); });
     this.button(o, VIEW_W / 2, 464, 300, 'Zapisz i wyjdź do menu', () => { G.paused = false; G.autosaveRun(); coopToMenu(); this.scene.stop('Game'); this.scene.start('Menu'); });

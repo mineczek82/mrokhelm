@@ -86,7 +86,7 @@ function clsSave(cls) { const d = SAVE.data; d.cls = d.cls || {}; return d.cls[c
 function loadClassTree(p) { const cs = clsSave(p.cls); p.lvl = cs.lvl; p.xp = cs.xp; p.sp = cs.sp; p.tree = cs.tree.filter(id => nodeById(p.cls, id)); for (const id of p.tree) for (const [k, v] of nodeById(p.cls, id).fx) ST2[k] && ST2[k](p, v); }
 function saveCls(p) { const cs = clsSave(p.cls); cs.lvl = p.lvl; cs.xp = p.xp; cs.sp = p.sp; cs.tree = [...p.tree]; SAVE.save(); }
 Object.assign(GameScene.prototype, {
-  gainXP(e) { const p = this.player, x = Math.round((XP_OF[e.kind] || XP_OF[e.ai] || 4) * (e.elite ? 3 : 1) * (1 + this.floor * .1) * (p.xpMult || 1) * (this.mobK || 1) / Math.pow(DIFFS[this.diff].cnt, .45)); p.xp += x; while (p.xp >= xpNeed(p.lvl)) { p.xp -= xpNeed(p.lvl); p.lvl++; p.sp++; this.levelUp(); } saveCls(p); },
+  gainXP(e) { const p = this.player, x = Math.round((XP_OF[e.kind] || XP_OF[e.ai] || 4) * (e.elite ? 3 : 1) * (1 + this.floor * .1) * (p.xpMult || 1) * (this.mobK || 1) / Math.pow(DIFFS[this.diff].cnt, .45)); p.xp += x; PET.xp(x); while (p.xp >= xpNeed(p.lvl)) { p.xp -= xpNeed(p.lvl); p.lvl++; p.sp++; this.levelUp(); } saveCls(p); },
 });
 const _lvlUp = GameScene.prototype.levelUp; GameScene.prototype.levelUp = function () { _lvlUp.call(this); saveCls(this.player); };
 // ---------- tekstury drzewka ----------

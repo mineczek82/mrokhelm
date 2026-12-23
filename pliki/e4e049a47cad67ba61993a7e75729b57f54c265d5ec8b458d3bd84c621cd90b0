@@ -31,6 +31,7 @@
 <script src="src/audio5.js"></script>
 <script src="src/audio6.js"></script>
 <script src="src/audio7.js"></script>
+<script src="src/audio8.js"></script>
 <script src="src/sound.js"></script>
 <script src="src/gfx.js"></script>
 <script src="src/tex.js"></script>
@@ -129,6 +130,8 @@
 <script src="src/ach.js"></script>
 <script src="src/ach_look.js"></script>
 <script src="src/ach_ui.js"></script>
+<script src="src/pet_art.js"></script>
+<script src="src/pets.js"></script>
 <script src="src/update.js"></script>
 <script src="src/title.js"></script>
 <script src="src/main.js"></script>

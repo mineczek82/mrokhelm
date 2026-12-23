@@ -1,7 +1,7 @@
 {
-"v": 39,
+"v": 40,
 "shell": 2,
-"opis": "Osiągnięcia: medale, tytuły, aury i wyglądy bohatera.",
+"opis": "Zwierzaki: jajka z bossów, zbieranie złota, dwanaście gatunków.",
 "files": {
 "fonts/cinzel-decorative-latin-900-normal.woff2": [
 "30318b42fd7fdb8436bdf2e4a10c90e8064f911e303a481196c1772a381c53e0",
@@ -28,8 +28,8 @@
 8056
 ],
 "index.html": [
-"ddc463d8ed20fc5109869bad7424faab39c5e7d05b2a880293a324b1ad13b16e",
-6747
+"e4e049a47cad67ba61993a7e75729b57f54c265d5ec8b458d3bd84c621cd90b0",
+6860
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -44,8 +44,8 @@
 752427
 ],
 "src/ach.js": [
-"e3aa6dbfe19f49ac2d1f8b07acf3dc31b4a0b9c3bd5bdd6e7eae963644585f8a",
-22091
+"fa02a7593ff7c3ef3d89440d3f33ff5de0ad06f0f8e555cd6024f36dc32d918a",
+22362
 ],
 "src/ach_art.js": [
 "536975b0ede527d08a584182b4678103a896a57d490a080c57bf0543a97fce0d",
@@ -56,8 +56,8 @@
 19155
 ],
 "src/ach_ui.js": [
-"fb131fd8bb97028b0ca4cfe01ea415007a39ee4ad2b257cc08afb2dae76ef4c4",
-15803
+"eada8e5855efba72f1f1a1580a018953c172cb3e841d46dd83636f82486c0d7f",
+15964
 ],
 "src/arena_art.js": [
 "0e6d2ea3cd5690d42618eb4bea72bb82c04f7d1a78cd09f8a2bac2731836daa4",
@@ -110,6 +110,10 @@
 "src/audio7.js": [
 "263890b191457432d774d1773d384a4a969b1fa4954448f31a756b413c456a40",
 118228
+],
+"src/audio8.js": [
+"942b4c0fbaabfd9548e75fbdd24ff3a98babcb529eac497e17acb438ab38998e",
+23560
 ],
 "src/back.js": [
 "ad0d63e5dbbad7a79588e0d0e72d23047b9698c8cba117319e14477374fd0767",
@@ -168,8 +172,8 @@
 16560
 ],
 "src/coop.js": [
-"1f016f6fc3acb2a382e1008ae2c54d651d6f92345d648ee0f368633fdf8b161f",
-47836
+"222433476fa060b2a2ef39e4133c6a4a034da4666a3b5bbd68faef355bd1a7bf",
+47859
 ],
 "src/coop_ui.js": [
 "25529af213f8dbcc0b00741a50bec2d8cf5ac584c3be3db54647989570cca9c2",
@@ -320,8 +324,8 @@
 2420
 ],
 "src/menu.js": [
-"5fe4fa75d14c5be48b1bc1ef685dd0e20474678bfe60192f1aab85c886b9610e",
-36487
+"89a1d31a206747e33ee994c6c1059e3c69358eba326b80a51d421c14ea494644",
+36615
 ],
 "src/menu2.js": [
 "35bac5be42664da36d9c6a32a163673991f0f2caad2adb4717c83cc83fb5afb0",
@@ -455,6 +459,14 @@
 "a2a7fb5aa3fccc65c2fc8ecd8a6a005bf6202f5f03804048ec3c8b29896ceb47",
 13162
 ],
+"src/pet_art.js": [
+"10e25de6ef4659575a0daf0cccc2005e8cdbdcc093644a08a4d3442d30f5f44f",
+1362276
+],
+"src/pets.js": [
+"992a1d2f48eea6523f7a0c988461345887bd9b833063b7a11275cdab941af15a",
+24638
+],
 "src/prop_art.js": [
 "88741755300d567e6d110c490e0e51fecc55c7e670354f27b7293492477a9196",
 517749
@@ -480,7 +492,7 @@
 5266
 ],
 "src/report.js": [
-"32fb9e19ac0f0a80476da4ab28d286595c8b1cb1c0dc7596ce2966f3c68616c2",
+"a382f992dd6ea05753979934daa42fa52fed0ac8c29c250c6ad510d21a342501",
 10448
 ],
 "src/runsave.js": [
@@ -532,8 +544,8 @@
 13526
 ],
 "src/tree2.js": [
-"32bc3fe734de0383dc47456ef4c78699ff805fcf25275106461316a20dab3a0a",
-36545
+"85d23436254edcf059dcec197126bb529228b27348bf104fe69a459d3a205b4d",
+36556
 ],
 "src/tree3.js": [
 "674496fa2b9b452d3c7b557cce87998d296453055c346a05bd8b59d96c5d3916",
@@ -552,8 +564,8 @@
 8802
 ],
 "src/ui.js": [
-"cb4f976bd3d69353308de8a5bfa19a94daeb2b7e86bf88f539918aca0b6c626f",
-32018
+"07ea3283507bc6a24503e8fbb6c0d7959040564011cf9e98cdf2ac1d4d7b1f0e",
+32147
 ],
 "src/ui_art.js": [
 "bcaa0f034a7f13321fe3616867194ae454b6a4d78d2e292dd30b8a711f4bf4b1",
