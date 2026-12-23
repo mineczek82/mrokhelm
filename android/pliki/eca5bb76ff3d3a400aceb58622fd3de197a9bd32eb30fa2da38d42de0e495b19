@@ -1,0 +1,85 @@
+// ===== Nowy pasek umiejętności: ozdobna płyta, okrągłe gniazda, promieniowe odliczanie, błysk gotowości, liczniki =====
+function roundIcon(sc, key, zoom = 1.18) { const k = 'icR_' + key; if (sc.textures.exists(k) || !sc.textures.exists(key)) return sc.textures.exists(k) ? k : key; const src = sc.textures.get(key).getSourceImage(), S = 96;
+  cv(sc, k, S, S, c => { c.save(); c.beginPath(); c.arc(S / 2, S / 2, S / 2 - 1, 0, 7); c.clip(); c.fillStyle = '#120c16'; c.fillRect(0, 0, S, S); const w = S * zoom; c.drawImage(src, (S - w) / 2, (S - w) / 2, w, w); c.restore();
+    const g = c.createRadialGradient(S * .5, S * .5, S * .3, S * .5, S * .5, S * .5); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.45)'); c.fillStyle = g; c.beginPath(); c.arc(S / 2, S / 2, S / 2 - 1, 0, 7); c.fill(); }); return k; }
+Object.assign(UIScene.prototype, {
+  makeSkillBar() { const G = this.G, cx = VIEW_W / 2, by = VIEW_H - 40;
+    this.add.image(cx, by + 2, 'hud_plate').setScale(.5);
+    const defs = [['LPM', 'ic_' + G.cls + '_a'], ['PPM', 'ic_' + G.cls + '_s'], ['SPACJA', 'ic_dash'], ['Q', 'ic_potion'], ['R', 'ic_portal']];
+    this.slots = defs.map(([k, ic], i) => { const x = cx + (i - 2) * 62, y = by - 4, R = 26;
+      const glow = this.add.image(x, y, 'glow').setBlendMode('ADD').setTint(i === 3 ? 0xff4a6a : i === 4 ? 0x5ab8ff : 0xffd27a).setScale(.55).setAlpha(0);
+      this.add.image(x, y, 'hud_socket').setDisplaySize(R * 2 + 6, R * 2 + 6);
+      const im = this.add.image(x, y, roundIcon(this, ic)).setDisplaySize(R * 1.62, R * 1.62); const base = im.scaleX;
+      const cd = this.add.graphics(); this.add.image(x, y, 'hud_glass').setDisplaySize(R * 2 + 6, R * 2 + 6);
+      const key = this.add.image(x, y + R + 4, 'hud_key').setDisplaySize(k.length > 3 ? 46 : 30, 14); const lbl = txt(this, x, y + R + 4, k, 9, '#ffe7b0', FONT_S, {strokeThickness: 2}).setOrigin(.5);
+      const num = txt(this, x, y, '', 18, '#ffffff', FONT_S, {strokeThickness: 4}).setOrigin(.5);
+      let bd = null, bn = null; if (i === 3) { bd = this.add.image(x + 19, y - 18, 'hud_badge').setDisplaySize(20, 20); bn = txt(this, x + 19, y - 18, '', 11, '#ffffff', FONT_S, {strokeThickness: 3}).setOrigin(.5); }
+      return {x, y, R, im, base, cd, glow, num, bd, bn, ready: true, flash: 0}; });
+    // drzewko [T] i plecak [I] na skrzydłach
+    const side = (x, ic, k, cb) => { const y = by - 2; this.add.image(x, y, 'hud_socket').setDisplaySize(40, 40); const im = this.add.image(x, y, ic).setDisplaySize(26, 26); this.add.image(x, y, 'hud_glass').setDisplaySize(40, 40);
+      this.add.image(x, y + 21, 'hud_key').setDisplaySize(20, 12); txt(this, x, y + 21, k, 8, '#ffe7b0', FONT_S, {strokeThickness: 2}).setOrigin(.5);
+      const z = this.add.zone(x, y, 40, 40).setInteractive({useHandCursor: true}); z.on('pointerdown', cb); z.on('pointerover', () => im.setScale(im.scaleX * 1.12)); z.on('pointerout', () => im.setDisplaySize(26, 26)); return im; };
+    this.treeIc = side(cx - 196, 'hud_tree', 'T', () => this.toggleTree()); this.bagIc = side(cx + 196, 'hud_bag', 'I', () => this.toggleInv());
+    this.spDot = this.add.circle(cx - 182, by - 18, 8, 0xff4a2a).setStrokeStyle(2, 0xffe0a0); this.spNum = txt(this, cx - 182, by - 18, '', 10, '#fff', FONT_S).setOrigin(.5);
+    this.cdG = this.add.graphics();
+  },
+  updSkillBar(time, dt, p, G) {
+    const cds = [[p.atkT, p.C.attack.cd * atkOf(p)], [p.skillT, p.C.skill.cd * cdOf(p)], [p.dashT, p.C.dashCd * dashOf(p)], [p.potions > 0 ? 0 : 1, 1], G.recallT > 0 ? [G.recallT, 1.2] : [PORT.t, PORT.max]];
+    const t = time / 1000;
+    this.slots.forEach((s, i) => { const [tt, m] = cds[i], f = clamp(tt / m, 0, 1), c = s.cd; c.clear(); const empty = (i === 3 && p.potions <= 0);
+      if (f > 0 && !empty) { const a0 = -Math.PI / 2, a1 = a0 + f * Math.PI * 2, r = s.R * .82; c.fillStyle(0x05030a, .66); c.slice(s.x, s.y, r, a0, a1, false); c.fillPath();
+        c.lineStyle(2, 0xffe08a, .9); c.beginPath(); c.arc(s.x, s.y, r, a0, a1); c.strokePath(); c.fillStyle(0xfff4c0, 1).fillCircle(s.x + Math.cos(a1) * r, s.y + Math.sin(a1) * r, 2.2); c.fillStyle(0xffd27a, .35).fillCircle(s.x + Math.cos(a1) * r, s.y + Math.sin(a1) * r, 5); }
+      s.num.setText((i < 3 || i === 4 && !(G.recallT > 0)) && tt > .9 ? Math.ceil(tt) : '');
+      if (s.bn) { const n = p.potions; s.bn.setText(n); s.bd.setAlpha(n > 0 ? 1 : .45); s.bn.setAlpha(n > 0 ? 1 : .5); }
+      const rdy = f <= 0 && !empty;
+      if (rdy && !s.ready && i !== 3 && m > 1.3) { s.flash = 1; const rg = this.add.image(s.x, s.y, 'ring').setBlendMode('ADD').setTint(0xffe27a).setScale(.32); this.tweens.add({targets: rg, scale: .62, alpha: 0, duration: 420, onComplete: () => rg.destroy()}); }
+      s.flash = Math.max(0, s.flash - dt * 2.5); s.ready = rdy;
+      s.im.setScale(s.base * (1 + s.flash * .18)).setAlpha(empty ? .4 : rdy ? 1 : .72).setTint(empty ? 0x6a6070 : 0xffffff);
+      s.glow.setAlpha(rdy ? (i >= 3 ? .18 + .1 * Math.sin(t * 2.4 + i) : .12) + s.flash * .6 : 0);
+      if (i === 4 && G.recallT > 0) s.glow.setAlpha(.5 + .3 * Math.sin(t * 14));
+    });
+  },
+});
+// ===== Ekran wyboru mocy po zejściu po schodach: rozdane karty, medaliony z ikonami, animacje =====
+const PERK_IC = {dmg: 'tic2_dmg', hp: 'tic2_hp', spd: 'tic2_spd', cd: 'tic2_cd', crit: 'tic2_crit', leech: 'tic2_leech', atkspd: 'tic2_as', dash: 'tic2_dash', gold: 'tic2_gold', potion: 'tic2_pot'};
+const PERK_COL = {dmg: 0xff7a4a, hp: 0xff4a5a, spd: 0x5ab8ff, cd: 0x8ad8ff, crit: 0xffb04a, leech: 0xff3a5a, atkspd: 0xffe04a, dash: 0x5aff9a, gold: 0xffd84a, potion: 0xff5a8a};
+Object.assign(UIScene.prototype, {
+  perkScreen(carry) {
+    const G = this.G, W = VIEW_W, H = VIEW_H; SFX.play('perk');
+    const pool = PERKS.filter(p => perkOk(p, carry, G.cls)), pick = [];
+    while (pick.length < 3 && pool.length) pick.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    const o = this.overlay = this.add.group(), objs = []; const add = x => { o.add(x); objs.push(x); return x; };
+    const dim = add(this.add.rectangle(0, 0, W, H, 0x040208, 0).setOrigin(0)); this.tweens.add({targets: dim, fillAlpha: .9, duration: 400});
+    const vx = add(this.add.image(W / 2, H / 2 - 10, 'fx_vortex').setBlendMode('ADD').setTint(0x8a5aff).setScale(3.4).setAlpha(0)); this.tweens.add({targets: vx, alpha: .22, duration: 800});
+    const vx2 = add(this.add.image(W / 2, H / 2 - 10, 'fx_vortex').setBlendMode('ADD').setTint(0xffb86a).setScale(2.2).setAlpha(0)); this.tweens.add({targets: vx2, alpha: .14, duration: 800});
+    const dust = add(this.add.particles(0, 0, 'dot', {x: {min: 0, max: W}, y: {min: 0, max: H}, lifespan: 2600, speedY: {min: -24, max: -6}, scale: {start: .14, end: 0}, alpha: {start: .7, end: 0}, blendMode: 'ADD', tint: [0xffd27a, 0xb08aff], frequency: 60}));
+    const t1 = add(txt(this, W / 2, 86, 'Schodzisz na piętro ' + (G.floor + 1), 40, '#ffe9b0', FONT_T, {strokeThickness: 6}).setOrigin(.5).setAlpha(0).setScale(.8));
+    this.tweens.add({targets: t1, alpha: 1, scale: 1, duration: 500, ease: 'Back.easeOut'});
+    const orn = add(this.add.graphics()); orn.lineStyle(2, 0xd8a84a, .8).lineBetween(W / 2 - 260, 122, W / 2 - 30, 122).lineBetween(W / 2 + 30, 122, W / 2 + 260, 122); orn.fillStyle(0xffd27a, 1).fillTriangle(W / 2, 114, W / 2 + 9, 122, W / 2, 130).fillTriangle(W / 2, 114, W / 2 - 9, 122, W / 2, 130);
+    add(txt(this, W / 2, 148, 'Wybierz jedną moc  •  kliknij kartę albo naciśnij 1, 2, 3', 17, '#d8c8b0', FONT_S).setOrigin(.5));
+    const cards = [];
+    const choose = i => { if (this.chosen) return; this.chosen = true; const perk = pick[i]; perk.apply(carry); carry.perks = [...(carry.perks || []), perk.id]; SFX.play('potion'); SFX.play('holy', .1, {vol: .7});
+      cards.forEach((c, j) => { if (j === i) { this.tweens.add({targets: c.ct, scale: 1.15, duration: 260, ease: 'Back.easeOut'}); c.burst(); } else this.tweens.add({targets: c.ct, y: c.ct.y + 120, alpha: 0, angle: (j - i) * 8, duration: 420, ease: 'Cubic.easeIn'}); });
+      this.cameras.main.flash(300, 255, 230, 180); this.time.delayedCall(650, () => G.nextFloor(carry)); };
+    pick.forEach((perk, i) => { const x = W / 2 + (i - 1) * 290, y = 400, col = PERK_COL[perk.id] || 0xffd27a;
+      const ct = add(this.add.container(x, y + 260).setAlpha(0).setAngle((i - 1) * 14));
+      const gl = this.add.image(0, 0, 'glow').setBlendMode('ADD').setTint(col).setScale(3.2, 4).setAlpha(0);
+      const rays = this.add.image(0, -84, 'fx_rays').setBlendMode('ADD').setTint(col).setScale(.75).setAlpha(.0);
+      const card = this.add.image(0, 0, 'perk_card').setDisplaySize(236, 330);
+      const ig = this.add.image(0, -84, 'glow').setBlendMode('ADD').setTint(col).setScale(1.1).setAlpha(.55);
+      const ic = this.add.image(0, -84, PERK_IC[perk.id] || 'tic2_sk').setDisplaySize(70, 70);
+      const nm = txt(this, 0, 6, perk.name, 22, '#ffe3a0', FONT, {strokeThickness: 5}).setOrigin(.5);
+      const ds = txt(this, 0, 54, perk.desc, 16, '#efe3cf', FONT_S, {align: 'center', wordWrap: {width: 190}}).setOrigin(.5, 0);
+      const kk = this.add.image(0, 152, 'hud_badge').setDisplaySize(30, 30), kn = txt(this, 0, 152, String(i + 1), 14, '#ffffff', FONT_S, {strokeThickness: 3}).setOrigin(.5);
+      ct.add([gl, rays, card, ig, ic, nm, ds, kk, kn]);
+      this.tweens.add({targets: ct, y, alpha: 1, angle: 0, duration: 620, delay: 250 + i * 140, ease: 'Back.easeOut', onComplete: () => SFX.play('click')});
+      const z = add(this.add.zone(x, y, 236, 330).setInteractive({useHandCursor: true}));
+      const c = {ct, gl, rays, ic, hv: 0, burst: () => { const rg = this.add.image(x, y - 84, 'ring').setBlendMode('ADD').setTint(col).setScale(.4); o.add(rg); this.tweens.add({targets: rg, scale: 3, alpha: 0, duration: 600, onComplete: () => rg.destroy()}); }};
+      z.on('pointerover', () => { c.hov = true; SFX.play('click', .05, {vol: .4}); }); z.on('pointerout', () => c.hov = false); z.on('pointerdown', () => choose(i)); cards.push(c); });
+    const ev = this.time.addEvent({delay: 30, loop: true, callback: () => { const t = this.time.now / 1000; vx.rotation = t * .25; vx2.rotation = -t * .4;
+      cards.forEach((c, i) => { c.hv += ((c.hov ? 1 : 0) - c.hv) * .2; if (this.chosen) return; c.ct.setScale(1 + c.hv * .05); c.ct.y = 400 - c.hv * 14 + Math.sin(t * 1.6 + i) * 3; c.gl.setAlpha(.08 + c.hv * .3); c.rays.setAlpha(c.hv * .55).setRotation(t * .6); c.ic.setAngle(Math.sin(t * 2 + i) * 4); }); }});
+    o.ev = ev; const k1 = () => choose(0), k2 = () => choose(1), k3 = () => choose(2);
+    this.input.keyboard.once('keydown-ONE', k1); this.input.keyboard.once('keydown-TWO', k2); this.input.keyboard.once('keydown-THREE', k3);
+    this.events.once('perkdone', () => ev.remove()); this.chosen = false;
+  },
+});
