@@ -261,3 +261,4 @@ button{font:inherit;color:inherit}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
 @media(max-width:600px){.kino .wlacz span{width:68px;height:68px}.kino .wlacz svg{width:30px;height:30px;margin-left:5px}}
+.pobierz:not(:has(.paczki)) .paszcza{opacity:.24}

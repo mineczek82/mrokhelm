@@ -9,7 +9,7 @@
   okoPaska.observe($('.napis h1'));
 
   // ---------- na telefonie najpierw przycisk Androida ----------
-  if (/Android/i.test(navigator.userAgent)) { const w = $('#p-win'), a = $('#p-apk'); a.classList.remove('jasny'); w.classList.add('jasny'); w.parentNode.insertBefore(a, w); }
+  if ($('#p-apk') && /Android/i.test(navigator.userAgent)) { const w = $('#p-win'), a = $('#p-apk'); a.classList.remove('jasny'); w.classList.add('jasny'); w.parentNode.insertBefore(a, w); }
 
   // ---------- głębia: olbrzym i półka przesuwają się za myszką ----------
   const olbrzym = $('.vorrakh'), polka = $('.polka'); let widac = true;
