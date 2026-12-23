@@ -1,0 +1,6 @@
+// ===== Telefon: rozpoznanie i lżejsze ustawienia na start (wczytuje się zaraz po dźwięku, przed grafiką) =====
+const MOBIL = !!window.MrokA || /[?&]mobil/.test(location.search);
+if (MOBIL) { Object.assign(OPT, {quality: 'niska', rs: '720p', refl: false, shadows: false, grade: true, res: 'pełny ekran'}); if (SAVE.data.mob1 !== 2) { SAVE.data.mob1 = 2; OPT.zoom = 2; try { SAVE.save(); } catch (e) {} } } // grafiki się nie wybiera: resztę dopasowuje mobgl.js
+// Phaser trzyma w pamięci drugą kopię każdego rysunku (setki MB), której gra nie używa
+{ const P = Phaser.Textures.TextureManager.prototype, f = P.createCanvas, g = CanvasRenderingContext2D.prototype, gi = g.getImageData, mini = () => { const c = document.createElement('canvas'); c.width = c.height = 1; return gi.call(c.getContext('2d'), 0, 0, 1, 1); }; let one = null;
+  P.createCanvas = function (k, w, h) { g.getImageData = () => (one ||= mini()); let t; try { t = f.call(this, k, w, h); } finally { g.getImageData = gi; } return t; }; }

@@ -1,7 +1,7 @@
 {
-"v": 4400,
+"v": 4500,
 "shell": 1,
-"opis": "Naprawione wejście do Vorrakha: szczelina znów prowadzi na jego arenę i nie zawiesza gry",
+"opis": "Kamień Zapomnienia cofa punkt w drzewku, słup światła nad legendarnym łupem",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/00fd53845e8e2b19.webp": [
@@ -937,8 +937,8 @@
 8056
 ],
 "index.html": [
-"03de42e90d92dbb2a150c6768d6eef9e91d4098b1b19ad3d413c1f125c98f415",
-7661
+"4fb7c00b8a8a2cf1eceee4fcfa0172020839f22e1baf6bde8aa731f5f00ddba1",
+7738
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -1097,12 +1097,12 @@
 15068
 ],
 "src/craft.js": [
-"ed5dd4149237a22b9fe20c8a2bcabe0d9096d5f012185cafc2f342f286503b0b",
-13816
+"86b3a0462044a8321c5e43990beaaff42e1e2e0ef5f0186789f3f2ebcef0a931",
+14071
 ],
 "src/craft_art.js": [
-"99faa866ed28202b73cc198e3bae54cf9bdb2bcaac8bf4d4d001763474006a61",
-39427
+"f2adb313049c8a6a7750774c9876d052b222f0ddcb7275ae54f1526d32a4d375",
+47045
 ],
 "src/cursor.js": [
 "e37b1011036bec6a074a5df52e98bfde0a0792bfb7a09c1a1d5e37b223fe3ffe",
@@ -1169,8 +1169,8 @@
 14466
 ],
 "src/game.js": [
-"7466ffc22dd9ea6729645615bd9cbd5c6a6943ff315cba62b36a826af793aae4",
-45657
+"82f1db5ed58e3c6a9fe7602048aa8ff5122edcec16c7b4febe4c7647260fd20a",
+45727
 ],
 "src/gear.js": [
 "f448639ef2024f41493561a4f4d3a47772045fc1d79b05b56d17cae16b02554d",
@@ -1235,6 +1235,10 @@
 "src/items_fx.js": [
 "fefa7df44cbd7e0cf8cefbce4d8c8eb0e4b8ce9adb7c72a2820e160c639a7da0",
 9404
+],
+"src/kamien.js": [
+"30c585fb5efeb327f4693b8c9e51ecd359d945c4fee5b77b16cf977f8d269130",
+4574
 ],
 "src/landquest.js": [
 "8fe076b3a7094869fe13300b2573a5536d351fc8650d62611dd5f0b50a2180ef",
@@ -1309,8 +1313,8 @@
 27151
 ],
 "src/mobui.js": [
-"460a876b7cb426f747a890d682c8f65bec39a67bc4ff0850b730d7ab3ea20839",
-56124
+"360f40070c71301659669388de771b410087dce1f43e2ce80a10a65406762c0b",
+56775
 ],
 "src/monsters.js": [
 "ff74f5634997b496eb39a6e0082ff31a05ea64a61d93b626634bee38bcae21e8",
@@ -1344,6 +1348,10 @@
 "096e7d303c9b37f5f36b8d21acb310662379e5e198a81cea8ecc55c05c6646eb",
 6190
 ],
+"src/promien.js": [
+"af10408e5201db019934ed8442d83f54ccb60d1ae6ee81fcf785917cb66ccbdd",
+10438
+],
 "src/prop_art.js": [
 "bf7146efa31cd29732176131d8824b3faa3e4061d5375b8332b5b5b6dd7bea3f",
 486773
@@ -1369,7 +1377,7 @@
 5266
 ],
 "src/report.js": [
-"1a09b49476abebc31b1f6787386cb55499139e5ca0d898388530a07757d9069f",
+"e3b5fad8d02a134ddf192b5e13ab42329b08179964e49ac521d6d75d06558c29",
 10742
 ],
 "src/runsave.js": [
@@ -1413,8 +1421,8 @@
 919
 ],
 "src/town.js": [
-"afc9d4849f9b048b556a72ae0e4284a47dbff22058a0e801642edc43b4b49c1a",
-15883
+"8394762aa6c2897177c8b2ecfcaf7ad5e0263ad273fb7be9bddbc0ab3cc459b6",
+15889
 ],
 "src/trap_art.js": [
 "7c1466d87c6e28d7510a7982228db238f21a68b96cfa3dea8d08c0ce3ec3fc84",
@@ -1429,8 +1437,8 @@
 13526
 ],
 "src/tree2.js": [
-"f42110167652d02deea75c7a7ebf0ad95d9617247062e7d748d9e241a4803787",
-43295
+"2f02a5ffaac90e0bdbc6ad8e4fc407f6be373658a94d1316a6d1e2d162f82b37",
+44524
 ],
 "src/tree3.js": [
 "674496fa2b9b452d3c7b557cce87998d296453055c346a05bd8b59d96c5d3916",

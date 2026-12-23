@@ -1,0 +1,27 @@
+// ===== Uruchomienie gry =====
+// skala renderowania: ostrzejszy obraz w wyższej rozdzielczości (logika UI zostaje w 1280×720)
+const RS = (() => { const m = {'540p': .75, '720p': 1, '900p': 1.25, '1080p': 1.5, '1440p': 2}[OPT.rs]; if (m) return m;
+  const s = window.screen || {width: 1280, height: 720}, d = window.devicePixelRatio || 1; return clamp(Math.round(Math.min(s.width * d / VIEW_W, s.height * d / VIEW_H) * 4) / 4, 1, 1.5); })();
+{ const f = Phaser.GameObjects.GameObjectFactory.prototype, t0 = f.text; f.text = function (...a) { const t = t0.apply(this, a); t.setResolution(RS); return t; };
+  const C = Phaser.Cameras.Scene2D.Camera.prototype, sh = C.shake; C.shake = function (...a) { if (MOBIL) { if (a[0] <= 100) return this; a[1] = (a[1] ?? .05) * .6; } return OPT.shake ? sh.apply(this, a) : this; }; }
+function uiCam(sc) { sc.cameras.main.setOrigin(0, 0).setZoom(RS); return sc.cameras.main; }
+window.GAME = new Phaser.Game({
+  type: Phaser.WEBGL,
+  parent: 'game',
+  width: Math.round(VIEW_W * RS), height: Math.round(VIEW_H * RS),
+  backgroundColor: '#05040a',
+  scale: {mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH},
+  render: {antialias: true, maxLights: GQ0.lights, powerPreference: 'high-performance', ...(MOBIL ? {antialiasGL: false, autoMobilePipeline: false, maxTextures: 8} : {})},
+  fps: {target: 60},
+  scene: [BootScene, TitleScene, MenuScene, GameScene, UIScene],
+});
+['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, () => SFX.resume()));
+SFX.init(); if (OPT.res !== 'okno') applyWindowMode();
+// po każdej zmianie rozmiaru okna (np. maksymalizacji) odśwież przeliczanie pozycji myszy
+const refreshScale = () => { try { GAME.scale.refresh(); GAME.scale.updateBounds && GAME.scale.updateBounds(); } catch (e) {} };
+window.addEventListener('resize', () => { refreshScale(); setTimeout(refreshScale, 250); setTimeout(refreshScale, 1000); });
+[300, 1000, 2500, 5000].forEach(t => setTimeout(refreshScale, t));
+document.addEventListener('visibilitychange', refreshScale); window.addEventListener('focus', refreshScale);
+// gdy komputer nie wyrabia wysokiej rozdzielczości renderowania — automatycznie zejdź do 720p
+if (RS > 1 && OPT.rs === 'auto') { const fps = []; const iv = setInterval(() => { if (document.hidden) return; fps.push(GAME.loop.actualFps); if (fps.length > 6) fps.shift();
+  if (fps.length >= 5 && fps.reduce((a, b) => a + b, 0) / fps.length < 28) { clearInterval(iv); OPT.rs = '720p'; SAVE.save(); location.reload(); } if (performance.now() > 40000) clearInterval(iv); }, 1000); }
