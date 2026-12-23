@@ -70,5 +70,5 @@
   // ---------- numer wersji prosto z gry (gdy strona stoi w internecie) ----------
   const baza = 'https://raw.githubusercontent.com/mineczek82/mrokhelm/main/';
   const wersja = (plik, id, f) => fetch(baza + plik).then(r => r.ok ? r.json() : null).then(m => { if (m && Number.isInteger(m.v)) $(id).textContent = f(m.v); }).catch(() => {});
-  if (/github\.io$/.test(location.hostname)) { wersja('wersja.json', '#v-pc', v => String(v)); wersja('android/wersja.json', '#v-tel', v => v % 100 ? `${Math.floor(v / 100)}.${v % 100}` : String(v / 100)); }
+  if (/github\.io$/.test(location.hostname)) { wersja('demo/wersja.json', '#v-pc', v => String(v)); wersja('demo/android/wersja.json', '#v-tel', v => v % 100 ? `${Math.floor(v / 100)}.${v % 100}` : String(v / 100)); }
 }
