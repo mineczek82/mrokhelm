@@ -1,7 +1,7 @@
 {
-"v": 48,
+"v": 49,
 "shell": 2,
-"opis": "Dom: przez meble się nie przechodzi, obracanie i przeciąganie",
+"opis": "Złoty Konwój: eskorta wózka ze złotem, bezpieczne zejście, tłumaczenia",
 "files": {
 "fonts/cinzel-decorative-latin-900-normal.woff2": [
 "30318b42fd7fdb8436bdf2e4a10c90e8064f911e303a481196c1772a381c53e0",
@@ -28,8 +28,8 @@
 8056
 ],
 "index.html": [
-"4b7b9c394effd80f91bd777023b201e5ba01ceca096d20781092cb06db3b84db",
-7896
+"b7db84bdbf9ac629ec363a1e57c6772662ddcdc4c2e8ec77d47fd1e0148b07cb",
+8053
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -44,8 +44,8 @@
 752427
 ],
 "src/ach.js": [
-"15a4e6ec3f09287c843e7e24489ba478310403888ad9846e078831050c121812",
-23531
+"6154f00c7de7b4e03b646485ebf294c2da58945ea4ff3453636da062748a02f5",
+24147
 ],
 "src/ach_art.js": [
 "d7f71cfc75306cd65f663a5162c06f01ddf1d928575972bbc2688bd69ff158be",
@@ -90,6 +90,10 @@
 "src/audio.js": [
 "ec9db862b9aaa9f5d64c59e133c9628845d40d10eef865a4f3301061813e7044",
 787835
+],
+"src/audio10.js": [
+"a38df920d61dff58168798c11ecf774c1cb84447f2f1f70af06102e6301304e4",
+63555
 ],
 "src/audio2.js": [
 "0e333171270d5c5ab30b8903a49d5e333fcd93f5152044301c4f5d0942e2193d",
@@ -180,8 +184,8 @@
 16568
 ],
 "src/coop.js": [
-"c19ef0fd147f01e03717d473ce7f3afdf81635c827f644d41b5fb76b8263f012",
-47903
+"3f27ec07a7036ac5e22470c745be441fef4526db1860bdf592d505f4e4a86aee",
+48101
 ],
 "src/coop_ui.js": [
 "51bd88c2f79ca6edf2f914894a3fa1a19e8d7953a41951cac5ec723c9e22e518",
@@ -260,8 +264,8 @@
 14466
 ],
 "src/game.js": [
-"ffe73e4948bd0446d76570d3ce625d55d5a46fb262a80b3fe2abc3de718452ee",
-45646
+"f57cc05e86b3c98ec4cd06162d9ff07f26e7069e283366ced60d10b0f23bd3ca",
+45574
 ],
 "src/gear.js": [
 "f448639ef2024f41493561a4f4d3a47772045fc1d79b05b56d17cae16b02554d",
@@ -328,8 +332,8 @@
 9404
 ],
 "src/jezyk.js": [
-"f162b0b457cef861c7451f833cc24963bd1ae42c87e0d0160b8e6396bb629dff",
-8176
+"211456923c36ac39353012c863cc63ed56b8de86c61d7ef40c988bcfa5ff24d5",
+8375
 ],
 "src/jezyk_ui.js": [
 "11cd3026627298b907479f3be2da182530849ee75459a4fc07fee2742a484a28",
@@ -338,6 +342,14 @@
 "src/kamien.js": [
 "30c585fb5efeb327f4693b8c9e51ecd359d945c4fee5b77b16cf977f8d269130",
 4574
+],
+"src/konwoj.js": [
+"5326205bf99d9825ace1b3284f8cff6cac2b36ae70a8c52592289e27f325d147",
+27665
+],
+"src/konwoj_art.js": [
+"596652eb0a3f64d65ba5932d9f89f864f527bf19e660c8ae87fd4b44e536592a",
+1460753
 ],
 "src/landquest.js": [
 "8fe076b3a7094869fe13300b2573a5536d351fc8650d62611dd5f0b50a2180ef",
@@ -348,8 +360,8 @@
 42232
 ],
 "src/lang_en.js": [
-"72ea1acbd3d305d8b32012c764552a195ffacd0b9b60e3bb15e8fa832cbe824c",
-168267
+"68556edecb9e0ef289d93ac4474ac865caa0ae6de6b4fa967b54c57bb0cf965d",
+170934
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -588,12 +600,16 @@
 5266
 ],
 "src/report.js": [
-"4e66523e6c227f1a74eeeaff26a4746d73d42ac3e2b72c83558cb3819b4f3212",
+"8730847213b14bd06b613643a9fac2fab3ee6f61d48d42ea5126ef2dcca33b7b",
 10742
 ],
 "src/runsave.js": [
 "4cdb236e0ab3004466e32c5df173f08b4837cbe308a38497078e26b9ae4214a3",
 5178
+],
+"src/schody.js": [
+"3c5c256a59992ac0db2de5abb75047ba8b70117141aa92f1b500854f5a64984a",
+2892
 ],
 "src/seal.js": [
 "1f729476b0991e91f02aa0b360c3d40c9694e11174f4d4f0af2c43be00dee990",

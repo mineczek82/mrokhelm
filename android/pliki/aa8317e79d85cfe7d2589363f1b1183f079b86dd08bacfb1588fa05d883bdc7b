@@ -1,0 +1,2 @@
+// nowe efekty dźwiękowe (tools/sfx10.py)
+Object.assign(AUDIO_B64, {"kon_beee": "a/19eca1069b661195.bin:0:15096", "kon_rog": "a/19eca1069b661195.bin:15096:18259", "kon_kola": "a/19eca1069b661195.bin:33355:14219"});

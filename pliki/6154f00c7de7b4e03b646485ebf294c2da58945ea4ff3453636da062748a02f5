@@ -15,6 +15,8 @@ const ACHS = [
   ['bclean', 'boss', 'Taniec ze śmiercią', 'bclean', [1, 3, 10, 30, 80], n => `Pokonaj ${N_(n)} ${PLN(n, 'bossa', 'bossów', 'bossów')} bez utraty życia`, {1: ['t:Tancerz ostrzy'], 3: ['a:dusze']}],
   ['seals', 'boss', 'Łamacz Pieczęci', 'seals', [1, 10, 40, 120, 300], n => `Złam ${N_(n)} ${PLN(n, 'Krwawą Pieczęć', 'Krwawe Pieczęcie', 'Krwawych Pieczęci')}`, {2: ['t:Łamacz Pieczęci']}],
   ['deep', 'wyprawa', 'W głąb Otchłani', 'deep', [5, 12, 24, 40, 60], n => `Dotrzyj na piętro ${N_(n)}`, {2: ['t:Zwiadowca głębin'], 3: ['l:lod'], 4: ['t:Zdobywca Otchłani']}],
+  ['konw', 'wyprawa', 'Złoty Konwój', 'konw', [1, 5, 15, 40, 100], n => `Dowieź ${N_(n)} ${PLN(n, 'wózek', 'wózki', 'wózków')} ze złotem do kantoru`, {1: ['t:Strażnik konwoju'], 3: ['t:Zaufany krasnoludów']}],
+  ['konwp', 'wyprawa', 'Pewna ręka', 'konwp', [1, 3, 8, 20, 50], n => `Dowieź ${N_(n)} ${PLN(n, 'wózek', 'wózki', 'wózków')}, tracąc najwyżej 20% ładunku`, {2: ['t:Żywa tarcza']}],
   ['floors', 'wyprawa', 'Wędrowiec', 'floors', [10, 60, 250, 800, 2000], n => `Zejdź po schodach ${N_(n)} razy`, {2: ['t:Wędrowiec']}],
   ['lands', 'wyprawa', 'Odkrywca krain', 'lands', [2, 4, 7, 10, 12], n => `Odwiedź ${N_(n)} ${PLN(n, 'krainę', 'krainy', 'krain')}`, {2: ['t:Odkrywca'], 3: ['a:mroz'], 4: ['a:natura']}],
   ['quest', 'wyprawa', 'Człowiek od zadań', 'quest', [5, 25, 100, 300, 800], n => `Wykonaj ${N_(n)} zadań`, {2: ['t:Bohater ludu']}],
@@ -46,6 +48,7 @@ const ACHS = [
   ['wywar', 'dom', 'Mistrz wywarów', 'wywar', [1, 6, 12, 18, 21], n => n === 1 ? 'Uwarz pierwszy wywar z ziół' : `Odkryj ${N_(n)} przepisów na wywary`, {2: ['t:Zielarz'], 4: ['t:Wielki alchemik']}],
   ['petn', 'dom', 'Opiekun zwierząt', 'petn', [1, 3, 6, 9, 12], n => `Miej ${N_(n)} ${PLN(n, 'zwierzaka', 'zwierzaki', 'zwierzaków')}`, {1: ['t:Opiekun zwierząt'], 4: ['t:Władca zwierząt']}],
   // tajne: jeden stopień, do odkrycia widać tylko podpowiedź
+  ['x_konw', 'tajne', 'Królewski dostawca', 'x_konw', [1], () => 'Dowieź królewski złoty wóz, tracąc najwyżej 20% ładunku', {0: ['t:Królewski dostawca']}, 'Najcenniejszy ładunek nie lubi rys.'],
   ['x_noc', 'tajne', 'Nocny marek', 'x_noc', [1], () => 'Walcz w lochu po północy', {0: ['t:Nocny marek']}, 'Potwory nie śpią. Ty też nie musisz.'],
   ['x_wlos', 'tajne', 'Na włosku', 'x_wlos', [1], () => 'Pokonaj bossa, mając mniej niż 8% życia', {0: ['t:Cudem żywy']}, 'Czasem wystarczy odrobina życia.'],
   ['x_gol', 'tajne', 'Bez niczego', 'x_gol', [1], () => 'Zejdź niżej z 6. piętra lub głębszego bez założonych przedmiotów', {0: ['t:Goły i wesoły']}, 'Po co komu zbroja?'],
