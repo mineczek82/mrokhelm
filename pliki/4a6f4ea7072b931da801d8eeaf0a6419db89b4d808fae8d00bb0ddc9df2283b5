@@ -168,7 +168,7 @@ class GameScene extends Phaser.Scene {
     this.newUnlocks = this.town ? [] : stat('deepest', this.floor, true);
     if (this.newUnlocks.length) this.time.delayedCall(1500, () => this.newUnlocks.forEach(id => this.events.emit('unlock', id)));
     // kamera
-    const cam = this.cameras.main; cam.setBounds(-T * 4, -T * 4, L.W * T + T * 8, L.H * T + T * 8); cam.startFollow(this.player.spr, true, .14, .14); cam.setZoom(1.2 * RS); applyGrade(this, L.theme); cam.setBackgroundColor('#05040a'); cam.fadeIn(500);
+    const cam = this.cameras.main; cam.setBounds(-T * 4, -T * 4, (L.mw || L.W) * T + T * 8, L.H * T + T * 8); cam.startFollow(this.player.spr, true, .14, .14); cam.setZoom(1.2 * RS); applyGrade(this, L.theme); cam.setBackgroundColor('#05040a'); cam.fadeIn(500);
     try { if (this.game.renderer.type === Phaser.WEBGL) { if (QL() >= 2) cam.postFX.addVignette(.5, .5, .88, .32);  } } catch (e) {}
     // sterowanie
     this.keys = this.input.keyboard.addKeys('W,A,S,D,UP,DOWN,LEFT,RIGHT,SPACE,SHIFT,E,Q,F,ESC');

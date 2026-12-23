@@ -1,7 +1,7 @@
 {
-"v": 40,
+"v": 41,
 "shell": 2,
-"opis": "Zwierzaki: jajka z bossów, zbieranie złota, dwanaście gatunków.",
+"opis": "Własny dom w Przystani: cztery rozmiary, setki mebli, trofea, medale, zwierzyniec, choinka i odwiedziny kolegów.",
 "files": {
 "fonts/cinzel-decorative-latin-900-normal.woff2": [
 "30318b42fd7fdb8436bdf2e4a10c90e8064f911e303a481196c1772a381c53e0",
@@ -28,8 +28,8 @@
 8056
 ],
 "index.html": [
-"e4e049a47cad67ba61993a7e75729b57f54c265d5ec8b458d3bd84c621cd90b0",
-6860
+"43eacf532be7c60938875c1531917c0a783466862b4793dac79dd0af16bd33ce",
+7129
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -44,8 +44,8 @@
 752427
 ],
 "src/ach.js": [
-"fa02a7593ff7c3ef3d89440d3f33ff5de0ad06f0f8e555cd6024f36dc32d918a",
-22362
+"f3fbde4643a0000fa475767eaae17cafdf8c58da709e7cf7c9554b9da4bd3d1c",
+22677
 ],
 "src/ach_art.js": [
 "536975b0ede527d08a584182b4678103a896a57d490a080c57bf0543a97fce0d",
@@ -115,6 +115,10 @@
 "942b4c0fbaabfd9548e75fbdd24ff3a98babcb529eac497e17acb438ab38998e",
 23560
 ],
+"src/audio9.js": [
+"2bf8618a4f066d7971fd6150ff7e25f788bb021da5ff408ce55faa0f28262407",
+225564
+],
 "src/back.js": [
 "ad0d63e5dbbad7a79588e0d0e72d23047b9698c8cba117319e14477374fd0767",
 5949
@@ -172,12 +176,12 @@
 16560
 ],
 "src/coop.js": [
-"222433476fa060b2a2ef39e4133c6a4a034da4666a3b5bbd68faef355bd1a7bf",
-47859
+"c19ef0fd147f01e03717d473ce7f3afdf81635c827f644d41b5fb76b8263f012",
+47903
 ],
 "src/coop_ui.js": [
-"25529af213f8dbcc0b00741a50bec2d8cf5ac584c3be3db54647989570cca9c2",
-14983
+"c1ca60d4b62e86bfd3905199c05212e2a0bf4c8ec37f1a9ba364feb6e7950d26",
+14995
 ],
 "src/craft.js": [
 "ed5dd4149237a22b9fe20c8a2bcabe0d9096d5f012185cafc2f342f286503b0b",
@@ -198,6 +202,22 @@
 "src/data.js": [
 "b897ed304258ba237a3f9fc0d8b0193ef33c7b7c9ae3f3adf5486be90c2b5707",
 6996
+],
+"src/dom.js": [
+"2416e124b04f935ab83212fa0774144b78355715a61647ddd8e88d2016824b76",
+36454
+],
+"src/dom2.js": [
+"b0b7b553854b95daf7f0b8624e099b2687e0afe3dc6c8a0ca1f1bb09a15b7433",
+33195
+],
+"src/dom_art.js": [
+"49cbeb548ba0e719124158ae7fbd0a488ac66c26a7fc63da623d4837c8513614",
+591696
+],
+"src/dom_ui.js": [
+"32acca0150cea70d0ec07ca8e35c57b25766d7772a79caaa6543ff2c18b3fffb",
+27287
 ],
 "src/dropit.js": [
 "9b873bab8b4d6dde5f2d610ccec8a21d9509a14020a92f798408107e2a897e9a",
@@ -232,8 +252,8 @@
 14466
 ],
 "src/game.js": [
-"f7f5dc59fc2712b63874ccf42030bfa99b2b4946daa2b2534f2a8f48502d9892",
-45005
+"4a6f4ea7072b931da801d8eeaf0a6419db89b4d808fae8d00bb0ddc9df2283b5",
+45015
 ],
 "src/gear.js": [
 "f448639ef2024f41493561a4f4d3a47772045fc1d79b05b56d17cae16b02554d",
@@ -300,8 +320,8 @@
 9404
 ],
 "src/landquest.js": [
-"8a554b94c8a369f9a07303844bb1886b338cdb0b4f2f01366c69cc6b9b1a0a09",
-14730
+"8fe076b3a7094869fe13300b2573a5536d351fc8650d62611dd5f0b50a2180ef",
+14742
 ],
 "src/lands3.js": [
 "42425e1c10412c9cd7b7ad01f24d92b8ea4c42f3fb9e79ffe223d898c12f94c3",
@@ -322,6 +342,14 @@
 "src/main.js": [
 "be9d1b1f629d2a8baad918ff573e98255d796ca0580dd9d4f4ce76e2ae7347ea",
 2420
+],
+"src/meble2_art.js": [
+"3fddd59abefedf0517f15a4c1830752b1f87e727f5994369d83caee872598f03",
+406128
+],
+"src/meble_art.js": [
+"942e236d1f57a79ad5b1e05b9554b0bd438d43aed5572cad7d3cec76611602d2",
+1454737
 ],
 "src/menu.js": [
 "89a1d31a206747e33ee994c6c1059e3c69358eba326b80a51d421c14ea494644",
@@ -480,8 +508,8 @@
 4212
 ],
 "src/quests2.js": [
-"26daa603c191d8e00a7161c2dfc090dfd0aa546aa3f0575a6b378dbaaef84cc8",
-15103
+"d2af023636df4d5143e8b58c5441765e3d3e7ca7d70edfb9a411d4ccb8808081",
+15115
 ],
 "src/r3dgl.js": [
 "94c0880bcd4a9966e03f0c09499472c5b0224e89278dd52735a952f813a5cb74",
@@ -492,7 +520,7 @@
 5266
 ],
 "src/report.js": [
-"a382f992dd6ea05753979934daa42fa52fed0ac8c29c250c6ad510d21a342501",
+"5e0f14bbb6234a775c5b38e3b5c4d2a240a20ed87e8b8b9990dfc972f9a979ef",
 10448
 ],
 "src/runsave.js": [
@@ -564,8 +592,8 @@
 8802
 ],
 "src/ui.js": [
-"07ea3283507bc6a24503e8fbb6c0d7959040564011cf9e98cdf2ac1d4d7b1f0e",
-32147
+"3636a71c548ebc9ab2f64abeb0cb85c10a262c61e020cf532fc13e0e6ebd06ae",
+32163
 ],
 "src/ui_art.js": [
 "bcaa0f034a7f13321fe3616867194ae454b6a4d78d2e292dd30b8a711f4bf4b1",
@@ -580,8 +608,8 @@
 1645
 ],
 "src/wboss.js": [
-"712168462e76e8a55209797ac22b318fa9597c7dc1ea1f6ed460b5aa4b0c7e61",
-52607
+"30e8092338b4e6ea0a1042ab3711175847c966574f3d3a9663bbc8c0d770344d",
+52619
 ],
 "src/wboss_art.js": [
 "3c28e545af0540be2822e4db75f8a19cf952c21545293961bd6792be34b6a8e5",
