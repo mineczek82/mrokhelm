@@ -1,7 +1,7 @@
 {
-"v": 51,
+"v": 52,
 "shell": 2,
-"opis": "Ewolucje zwierzaków • Każdy zwierzak ewoluuje trzy razy: rośnie i dostaje nowy, coraz bardziej epicki wygląd¦Pet evolutions • Every pet evolves three times into a bigger, more epic form • Evolved pets give you bonuses and fight by your side • Evolution Runes drop from bosses, elites and chests",
+"opis": "Dziewięć epickich strojów • Wyglądy bohaterów to już nie kolory, ale prawdziwe stroje: zbroje, hełmy, korony, peleryny i ruchome skrzydła • Pasują każdej postaci, a broń dostaje barwy stroju¦Nine epic outfits • Hero looks are now real outfits with armour, crowns, capes and moving wings • They fit every hero and your weapon takes on their colours",
 "files": {
 "fonts/cinzel-decorative-latin-900-normal.woff2": [
 "30318b42fd7fdb8436bdf2e4a10c90e8064f911e303a481196c1772a381c53e0",
@@ -28,8 +28,8 @@
 8056
 ],
 "index.html": [
-"07b05d666f01e228b60f3373bfb409a34ed38645824db9533cc164116c1f61dd",
-8278
+"c55079b36f1d94b784c76f122b8e2f5257b98d9c36701b9e4f837b432ac77c06",
+8358
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -56,8 +56,8 @@
 19155
 ],
 "src/ach_ui.js": [
-"d7267b93955960d05b4c38ad6d17bd62f9e7ba5d51df4e0a2c67a3095fcd14b6",
-15964
+"0370e6ce32703851fd7b3534d8a9f7bac8dc3241237f5a2b520e752a05e65fa2",
+16385
 ],
 "src/aktin.js": [
 "277188ba2395e40237d347adb77d75776ccb5563ae6bf4a652d0f1479dda9229",
@@ -380,8 +380,8 @@
 42232
 ],
 "src/lang_en.js": [
-"285b0a72c8b6b2e0f65e4fd6a75e3deacf15deab5bf1e3c64b48596c865d1bb8",
-180186
+"5e00f4849248cd0d6cbf66dba1f244672ae2a998e73d9107dec2b7ed4c6bcf24",
+181359
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -560,7 +560,7 @@
 5266
 ],
 "src/report.js": [
-"40bf88d35d2ee8323876b90717d14163b2b8d83a41b5996f7266be1a88ab8ae6",
+"f9c985f504209f58d3cfff011b1b6127e79152c427eabf8b3a1af5ad84f4730c",
 10747
 ],
 "src/runsave.js": [
@@ -592,12 +592,12 @@
 7078
 ],
 "src/stroje.js": [
-"4e207958492a3930988f055da350039c27b58ffbc561a64c64df3454c1d80f47",
-7265
+"e29ef803ceb94595073f9e6f4bb587ee8f6dd94c091a8aca5aa3264b523c64c6",
+10341
 ],
 "src/stroje_glb.js": [
-"62a398e17afefbb72c415264938be53b49589f5fe8964d75ce0e3c450b0585ab",
-1453738
+"24fe4c0299bca5cce815044ae346d25a4a2ce37e97558ba881d44a87b6789630",
+1573514
 ],
 "src/team.js": [
 "f635c29d8709cfe1794483a61783c3720d64d9c80be929f495b41483a1dcc29c",

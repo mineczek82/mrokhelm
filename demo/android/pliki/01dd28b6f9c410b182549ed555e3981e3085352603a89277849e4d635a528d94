@@ -136,6 +136,8 @@
 <script src="src/ach_art.js"></script>
 <script src="src/ach.js"></script>
 <script src="src/ach_look.js"></script>
+<script src="src/stroje_glb.js"></script>
+<script src="src/stroje.js"></script>
 <script src="src/ach_ui.js"></script>
 <script src="src/pet_art.js"></script>
 <script src="src/pets.js"></script>
