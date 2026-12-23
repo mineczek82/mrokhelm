@@ -1,0 +1,2 @@
+// Stopnie skrzyń w lochach: rendery z Blendera (blender/skrz_loch.py, tools/skrzl_pack.py)
+const SKL_ART = [{k: "zelazna", w: 194, h: 194, ox: 0.5, oy: 0.8763, src: "a/2c4c58dc5d9c2d8c.webp"}, {k: "srebrna", w: 160, h: 186, ox: 0.5, oy: 0.914, src: "a/62ace2d95dcbf48c.webp"}, {k: "zlota", w: 223, h: 194, ox: 0.5067, oy: 0.8763, src: "a/c4f0e59c80f6cb80.webp"}, {k: "smocza", w: 192, h: 209, ox: 0.5, oy: 0.9282, src: "a/8843f9075d212dde.webp"}, {k: "otchlani", w: 255, h: 219, ox: 0.498, oy: 0.9041, src: "a/cc000880f234ac8b.webp"}];

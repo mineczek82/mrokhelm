@@ -330,9 +330,9 @@ class GameScene extends Phaser.Scene {
     this.tweens.add({targets: beam, scaleY: 3.2, scaleX: 1, alpha: {from: 1, to: 0}, duration: 900, ease: 'Cubic.easeOut', onComplete: () => beam.destroy()});
     this.fx.flashLight(c.x, c.y - 20, 0xffd88a, 320, 700); this.fx.shock(c.x, c.y, 70, 0xffd86a);
     const nu = stat('chests', 1); nu.forEach(id => this.events.emit('unlock', id));
-    this.time.delayedCall(220, () => { this.fx.burst(c.x, c.y - 24, 0xffd86a, 24);
-      { const n = Math.min(22, 6 + this.floor * 2), v = Math.max(1, Math.round(goldUnit(this.floor) / n)); for (let i = 0; i < n; i++) this.time.delayedCall(i * 40, () => this.drop(c.x, c.y - 10, 'coin', v, 1.4)); }
-      if (Math.random() < .55) this.drop(c.x, c.y - 10, 'potion', 1, 1.2); if (Math.random() < .35) this.drop(c.x, c.y - 10, 'gem', 1, 1.2); if (Math.random() < .22) this.dropRelic(c.x, c.y + 30, 0); if (Math.random() < .12) this.drop(c.x, c.y - 10, 'potion', 1, 1.2); if (Math.random() < .36) this.dropItem(c.x + 20, c.y + 26, .3, 0); });
+    const K = SKL[c.gr | 0]; this.time.delayedCall(220, () => { this.fx.burst(c.x, c.y - 24, 0xffd86a, 24);
+      { const n = Math.min(22, 6 + this.floor * 2), v = Math.max(1, Math.round(goldUnit(this.floor) * K.z / n)); for (let i = 0; i < n; i++) this.time.delayedCall(i * 40, () => this.drop(c.x, c.y - 10, 'coin', v, 1.4)); }
+      if (Math.random() < .55) this.drop(c.x, c.y - 10, 'potion', 1, 1.2); if (Math.random() < K.g) this.drop(c.x, c.y - 10, 'gem', 1, 1.2); if (Math.random() < K.r) this.dropRelic(c.x, c.y + 30, 0); if (Math.random() < .12) this.drop(c.x, c.y - 10, 'potion', 1, 1.2); if (Math.random() < K.i) this.dropItem(c.x + 20, c.y + 26, K.b, K.m); });
   }
   enemyDied(e) {
     const p = this.player; p.kills++; { const lc = leechOf(p); if (lc >= .5) p.heal(p.rp ? 0 : Math.round(lc)); } this.gainXP(e); this.questEvent('kill', e); if (e.si !== undefined) this.killedSi.push(e.si);

@@ -1,7 +1,7 @@
 {
-"v": 5300,
+"v": 5400,
 "shell": 1,
-"opis": "Ramka bohatera, która rośnie razem z nim • Co 30 poziomów panel z życiem i portretem zmienia się w coraz potężniejszą, ruchomą ramkę: runy, złote skrzydła, smok, kryształ burzy i Oko Otchłani¦A hero frame that grows with you • Every 30 levels your health panel gets a mightier animated frame: runes, golden wings, a dragon, a storm crystal and the Eye of the Abyss",
+"opis": "Lepsze skrzynie i nowa mapa • Sześć stopni skrzyń: drewniana, żelazna, srebrna, złota, smocza i Skrzynia Otchłani. Im głębiej zejdziesz, tym lepszy w nich łup¦Better chests and a new map • Six chest grades, from wooden to the Chest of the Abyss: the deeper you go, the better the loot • The minimap is now old parchment in a golden frame",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/00c210fe502c1a9e.webp": [
@@ -120,6 +120,10 @@
 "19eca1069b661195c7ead190ecd5e3270bb71972a4fc30586f4a2cff7757792e",
 47574
 ],
+"a/1eedce20b324be30.webp": [
+"1eedce20b324be300baa9b1a8d7918b86d0ee476a53f1c9d2cf964607d802db5",
+17556
+],
 "a/1ef5bcd12dae9cb8.ogg": [
 "1ef5bcd12dae9cb8a6d2313d9acedce040c3215d12c816ea9f8d2d34c18317e6",
 601624
@@ -203,6 +207,10 @@
 "a/2bfb60f1778a003c.webp": [
 "2bfb60f1778a003ca39a7964cf8fc58ebfed0f2e06db77d64ded1793be980d04",
 384816
+],
+"a/2c4c58dc5d9c2d8c.webp": [
+"2c4c58dc5d9c2d8c6a37ede95189db6976ae4d878762a610e4452b6eeb894fff",
+54640
 ],
 "a/2cedc9b21c2c24ed.webp": [
 "2cedc9b21c2c24ed056eb9d27c252d7236911fcf485a2956f8a4b962f1d2c279",
@@ -372,6 +380,10 @@
 "60a4c87b5fa62741f1b65fb16c084294476b0adc46ef154e8961227f427c3e23",
 69280
 ],
+"a/62ace2d95dcbf48c.webp": [
+"62ace2d95dcbf48ce59ab83e3c19f68a24debd139aa253be11e094ad5cd8ef6a",
+73444
+],
 "a/64b1f6ca12044dfb.webp": [
 "64b1f6ca12044dfb45e7339f9ba91c1586f37cb9c06d4ed3638b5de23ec4ea04",
 266902
@@ -495,6 +507,10 @@
 "a/87929bff7626e3cd.webp": [
 "87929bff7626e3cdd2c2ae66e85a56745b56e70ff60de99fefc702382d6eedda",
 14658
+],
+"a/8843f9075d212dde.webp": [
+"8843f9075d212dde6f2faf58b42d8ed66f6d827718bd9d27ef8aed288def46f3",
+104790
 ],
 "a/888d1bc080ade86e.webp": [
 "888d1bc080ade86ef15a55148c983fb8d9e947fd4120bddd0900119879314785",
@@ -736,6 +752,10 @@
 "c498ae1d312511ebb1a702c1bd0ff33a93cb8efee6aa18615a23202c8f6b7c76",
 256770
 ],
+"a/c4f0e59c80f6cb80.webp": [
+"c4f0e59c80f6cb802fd916114903940e805e15ea7fb0926d62413c56319c077a",
+101088
+],
 "a/c760cb033a5b216b.webp": [
 "c760cb033a5b216bb4e16bcccc7667e60da5f9091a9fd06ef540e64cd1d4d4d1",
 24306
@@ -755,6 +775,10 @@
 "a/cae11bddf9d530c7.webp": [
 "cae11bddf9d530c7b25bfded1218cb7cffc3a8df53f3def9b43958e86825778e",
 98508
+],
+"a/cc000880f234ac8b.webp": [
+"cc000880f234ac8b40704dab74af23cfca3b0db1fa5cfab53653c9aac9ec4bd9",
+123480
 ],
 "a/d1e6fa75742f0388.webp": [
 "d1e6fa75742f0388e7ad47d16967728dce6a5871d333c1565265e412af4ef2e6",
@@ -945,8 +969,8 @@
 8056
 ],
 "index.html": [
-"7f30f9b3130b511f644b432e24b6462f5a1bfcab9c85b17d0efe067f9513b2bb",
-8475
+"e4f8c226fa49c4406db46c8f9e4810ff114c6b00b6948ce574c8124771b1a5f5",
+8629
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -1109,8 +1133,8 @@
 48101
 ],
 "src/coop_ui.js": [
-"e12b19be6004ceab8d05b5f81e0d40e07dd85a7fbe5a87f410213b4705f9ab3a",
-15228
+"3b997227b3c1359534fbcc39bc9b2a4af58fc7b3b2fabee9d37cb48df67ddd61",
+15285
 ],
 "src/craft.js": [
 "86b3a0462044a8321c5e43990beaaff42e1e2e0ef5f0186789f3f2ebcef0a931",
@@ -1201,8 +1225,8 @@
 14466
 ],
 "src/game.js": [
-"17d6ccb358c2da9f1f75a21d0a6e1adf5e6ae76537bf8961fcae9d67ef5230f8",
-45771
+"1c0e4f8981560e6de4d755690a583b4f1c6cfa71bf9325b7fb45a6f58f3233f2",
+45805
 ],
 "src/gear.js": [
 "f448639ef2024f41493561a4f4d3a47772045fc1d79b05b56d17cae16b02554d",
@@ -1281,24 +1305,24 @@
 4574
 ],
 "src/konwoj.js": [
-"4f5af59beddc0af7bdf4ec326bf88445136a301214fd087c7d2eac066fc99cc4",
-27744
+"213369395374b6b18e57f0756f7752be8a155a80969197ae305b368fba9a0ed1",
+27603
 ],
 "src/konwoj_art.js": [
 "eda9260903e6bc60e5825d04fb477d3f7ede1277b885977de7e8586d3759ac58",
 10577
 ],
 "src/landquest.js": [
-"8fe076b3a7094869fe13300b2573a5536d351fc8650d62611dd5f0b50a2180ef",
-14742
+"66426b775f0da999a0531c64593b8a4493f2fbe70eabedf7c792a639cc7cad32",
+14675
 ],
 "src/lands3.js": [
 "42425e1c10412c9cd7b7ad01f24d92b8ea4c42f3fb9e79ffe223d898c12f94c3",
 42232
 ],
 "src/lang_en.js": [
-"2cd0a167268c4f6a58d57c4a66cf29e7311078e7ba25e21341df18cddc4274aa",
-181654
+"52717dfb6e7dc58c6ae5f3a651e3cf5e268c95f22990eb4ae76b2a2c7ddae12f",
+181901
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -1319,6 +1343,14 @@
 "src/main.js": [
 "2025acabc9062e76e093182d288f4b7510dc7947819c2665152406ded2ef366d",
 2575
+],
+"src/mapa.js": [
+"8685ff3bebb20181f7033be06957e91a92a275309d9518d136d4ec22a76cd7b5",
+21496
+],
+"src/mapa_art.js": [
+"326e967ffd987d20b49bc8cc87c1ab2d0998cf3f71f9132e18642539ad87578e",
+8859
 ],
 "src/meble2_art.js": [
 "3fddd59abefedf0517f15a4c1830752b1f87e727f5994369d83caee872598f03",
@@ -1361,16 +1393,16 @@
 19053
 ],
 "src/mobil.js": [
-"d5c9fbdb5897b025c9f29185b41fee8c4670257ae369082bb0eef1019ddb043f",
-28668
+"2748fdca28976948aea1479ec74cc0a69f47acebdf1191d2469f18c5ebb06fbc",
+28696
 ],
 "src/mobs3d.js": [
 "de9c29bf717307b5b5c42ee1b80c22a8f9d78c57bbf1274442263fd05293ca97",
 27151
 ],
 "src/mobui.js": [
-"7cf3f86a487279c4066fd3cc3ece5c01f4c2f8c78f44355ca975b5e475413b3b",
-56814
+"81123b81f3a42656a9bd17dd5c614a2b52c61e96396d10994aeb6331c7b20ead",
+57563
 ],
 "src/monsters.js": [
 "ff74f5634997b496eb39a6e0082ff31a05ea64a61d93b626634bee38bcae21e8",
@@ -1433,8 +1465,8 @@
 4212
 ],
 "src/quests2.js": [
-"a0a811c23fbb75683090c15bd06100e20b9a823a0f07c6f36e45c5e51853ae0c",
-15103
+"1a0b9252d5413ff696f878ea1d56261f370c5c72da29f6a8f92ba9cde2429243",
+14984
 ],
 "src/r3dgl.js": [
 "52349be2cde6b83d85f1b6e399dfe0038e6f28a7106020d41def47d6a60753c3",
@@ -1453,7 +1485,7 @@
 5294
 ],
 "src/report.js": [
-"1c3ecb83183a74f1a9882e825259c63e87d73be5a5642e745242266ee443d64f",
+"9ed742c4b393ac553df83e3387d681357aad057575853f9c29da8548fa5b87aa",
 10747
 ],
 "src/runsave.js": [
@@ -1479,6 +1511,14 @@
 "src/skrz.js": [
 "e8cb5e4a198ea1d7ca2c9d14a432aad249dcebf61ec036e8585f25dfec4d607d",
 11442
+],
+"src/skrzl.js": [
+"996f7ca8e442f9f7d623ad08cddbf4894884d584317893dd4637d919cf30f0ad",
+5710
+],
+"src/skrzl_art.js": [
+"a6aeffb6af179230c662ccbc29ad64fe29aac80489d21c52d47493b55f143e72",
+538
 ],
 "src/sound.js": [
 "137f3bdce1af9a9ed7a2bb8b767b5260029c5fb6b010d8564be0784da83c8f34",
@@ -1545,8 +1585,8 @@
 14468
 ],
 "src/ui.js": [
-"d55743c27cd4f524ad45261090887e470e0e79f55ee03bd190b355c4460c9a60",
-32894
+"9565b8db4ff6e61956c4ddf772bf6dfc04e100310dbf01b083b0fe47f7abfddb",
+30963
 ],
 "src/ui_art.js": [
 "3d64d3f2422f99ec13b4fb6cc39575a8fa2f5e67c04807e4217c9cfa08dd61a1",
