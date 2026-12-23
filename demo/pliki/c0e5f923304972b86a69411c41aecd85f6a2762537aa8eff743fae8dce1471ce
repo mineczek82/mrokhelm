@@ -1,0 +1,86 @@
+// ===== Handlarz, kapliczka, relikwie, Król Szkieletów, Lisz, kolce =====
+function drawSkeletonKing(c, P) {
+  c.save(); c.scale(2, 2);
+  const X = 70, bob = -P.up * 3;
+  A.p(c, [[46, 74 + bob], [94, 74 + bob], [104 + P.cape * .3, 150], [88, 144], [80 + P.cape * .2, 156], [70, 146], [60 + P.cape * .2, 156], [52, 144], [36 + P.cape * .3, 150]], A.lg(c, 0, 74, 0, 156, [[0, '#6a1a3a'], [1, '#2a0814']]), OL, 3); // płaszcz
+  drawSkeleton(c, P);
+  const hy = 44 + bob;
+  for (const s of [-1, 1]) { A.e(c, X + s * 11, hy, 8, 9, '#1a0e14'); A.glow(c, X + s * 11, hy + 1, 11, 'rgba(190,90,255,.95)'); A.e(c, X + s * 11, hy + 1, 3, 3, '#f0d0ff'); }
+  c.beginPath(); c.moveTo(X - 24, hy - 14); c.lineTo(X - 28, hy - 40); c.lineTo(X - 14, hy - 26); c.lineTo(X, hy - 46); c.lineTo(X + 14, hy - 26); c.lineTo(X + 28, hy - 40); c.lineTo(X + 24, hy - 14); c.closePath();
+  c.fillStyle = A.lg(c, 0, hy - 46, 0, hy - 14, [[0, '#d8d0e0'], [1, '#5a5468']]); c.fill(); c.strokeStyle = OL; c.lineWidth = 3; c.stroke(); // żelazna korona
+  for (const x of [-14, 0, 14]) { A.e(c, X + x, hy - 20, 3, 3, '#b04aff', OL, 1.5); }
+  A.e(c, 50, 76 + bob, 16, 10, A.lg(c, 0, 66, 0, 86, [[0, '#8a8498'], [1, '#3a3448']]), OL, 3, -.3); A.e(c, 90, 76 + bob, 16, 10, A.lg(c, 0, 66, 0, 86, [[0, '#8a8498'], [1, '#3a3448']]), OL, 3, .3);
+  c.restore();
+}
+function drawLich(c, i) {
+  const X = 130, f = Math.sin(i / 4 * Math.PI * 2), by = 150 + f * 6;
+  A.glow(c, X, by + 60, 90, 'rgba(160,60,255,.35)');
+  c.beginPath(); c.moveTo(X - 50, by - 50); c.quadraticCurveTo(X - 80, by + 40, X - 70 + f * 6, by + 120); for (let k = 0; k <= 8; k++) c.lineTo(X - 70 + k * 17.5 + f * 4 * (k % 2 ? 1 : -1), by + 120 + (k % 2 ? -18 : 6)); c.quadraticCurveTo(X + 80, by + 40, X + 50, by - 50); c.closePath();
+  c.fillStyle = A.lg(c, X - 80, 0, X + 80, 0, [[0, '#1a0e2a'], [.45, '#4a2a6a'], [1, '#140a20']]); c.fill(); c.strokeStyle = OL; c.lineWidth = 5; c.stroke();
+  c.strokeStyle = '#c87aff'; c.lineWidth = 3; c.beginPath(); c.moveTo(X, by - 30); c.lineTo(X, by + 100); c.stroke();
+  for (let k = 0; k < 4; k++) { c.fillStyle = 'rgba(220,150,255,.85)'; c.font = 'bold 14px serif'; c.fillText('ᛉᚦᛟᛞ'[k], X - 30, by + k * 22); }
+  for (const s of [-1, 1]) { const hx = X + s * 78, hy = by + 10 - f * 6 * s; A.limb(c, X + s * 40, by - 34, hx, hy, 14, '#2a1a3a'); A.glow(c, hx, hy - 6, 26, 'rgba(200,90,255,.9)'); for (let k = -1; k <= 1; k++) { c.strokeStyle = '#e8e0cc'; c.lineWidth = 4; c.beginPath(); c.moveTo(hx + k * 5, hy); c.lineTo(hx + k * 7, hy + 14); c.stroke(); } }
+  for (const s of [-1, 1]) { A.e(c, X + s * 40, by - 40, 26, 16, '#e8e0cc', OL, 4); A.e(c, X + s * 40, by - 42, 6, 6, '#3a1a4a'); }
+  const hy = by - 74;
+  c.beginPath(); c.moveTo(X, hy - 60); c.quadraticCurveTo(X + 56, hy - 40, X + 52, hy + 20); c.quadraticCurveTo(X + 40, hy + 46, X, hy + 48); c.quadraticCurveTo(X - 40, hy + 46, X - 52, hy + 20); c.quadraticCurveTo(X - 56, hy - 40, X, hy - 60); c.closePath();
+  c.fillStyle = A.lg(c, 0, hy - 60, 0, hy + 48, [[0, '#3a2058'], [1, '#140a20']]); c.fill(); c.strokeStyle = OL; c.lineWidth = 5; c.stroke();
+  A.e(c, X, hy + 6, 32, 32, A.lg(c, 0, hy - 26, 0, hy + 38, [[0, '#fff8e8'], [1, '#b8ae96']]), OL, 4);
+  A.rr(c, X - 18, hy + 24, 36, 18, 6, '#e0d8c4', OL, 3); for (let x = X - 13; x <= X + 13; x += 6.5) { c.strokeStyle = OL; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, hy + 25); c.lineTo(x, hy + 40); c.stroke(); }
+  for (const s of [-1, 1]) { A.e(c, X + s * 13, hy + 4, 10, 11, '#12061a'); A.glow(c, X + s * 13, hy + 4, 18, 'rgba(255,90,220,.95)'); A.e(c, X + s * 13, hy + 4, 4, 4, '#ffe0ff'); }
+  A.p(c, [[X, hy + 12], [X - 5, hy + 20], [X + 5, hy + 20]], '#2a1a1e');
+  for (const s of [-1, 1]) { c.beginPath(); c.moveTo(X + s * 20, hy - 24); c.quadraticCurveTo(X + s * 50, hy - 56, X + s * 36, hy - 92); c.quadraticCurveTo(X + s * 34, hy - 60, X + s * 10, hy - 28); c.closePath(); c.fillStyle = A.lg(c, 0, hy - 92, 0, hy - 24, [[0, '#f0e0ff'], [1, '#6a4a8a']]); c.fill(); c.strokeStyle = OL; c.lineWidth = 3.5; c.stroke(); } // rogi
+}
+function drawMerchant(c, P) {
+  const X = 80, bob = P.br * 1.5;
+  A.rr(c, 30, 70 + bob, 52, 70, 14, A.lg(c, 30, 0, 82, 0, [[0, '#5a3818'], [1, '#8a5a2a']]), OL, 4); // plecak
+  for (const [x, y, k] of [[38, 66, '#c84a3a'], [56, 60, '#3a7ac8'], [70, 68, '#c8a83a']]) A.rr(c, x, y + bob, 14, 18, 4, k, OL, 2.5);
+  A.rr(c, 26, 108 + bob, 20, 16, 5, '#e8c25a', OL, 2.5);
+  for (const s of [-1, 1]) A.rr(c, X + s * 14 - 12, 150, 24, 16, 7, '#3a2414', OL);
+  c.save(); c.translate(0, bob);
+  c.beginPath(); c.moveTo(54, 84); c.quadraticCurveTo(38, 124, 46, 154); c.quadraticCurveTo(80, 162, 114, 154); c.quadraticCurveTo(122, 124, 106, 84); c.quadraticCurveTo(80, 78, 54, 84); c.closePath();
+  c.fillStyle = A.lg(c, 40, 0, 120, 0, [[0, '#6a2a5a'], [.5, '#a84a8a'], [1, '#4a1a3a']]); c.fill(); c.strokeStyle = OL; c.lineWidth = 4; c.stroke();
+  A.rr(c, 52, 116, 56, 9, 3, '#5a3a1a', OL, 2.5); A.e(c, 98, 132, 10, 12, A.lg(c, 0, 120, 0, 144, [[0, '#c89a5a'], [1, '#8a5a2a']]), OL, 2.5); A.e(c, 98, 122, 6, 3, '#e8c25a');
+  A.limb(c, 106, 94, 120, 110, 13, '#8a3a7a'); c.strokeStyle = OL; c.lineWidth = 3; c.beginPath(); c.moveTo(122, 110); c.lineTo(122, 126); c.stroke();
+  A.glow(c, 122, 136, 26, 'rgba(255,200,90,.9)'); A.rr(c, 114, 126, 16, 20, 4, 'rgba(255,220,120,.85)', OL, 2.5); A.rr(c, 112, 124, 20, 4, 2, '#3a2a1a');
+  const hy = 54;
+  A.e(c, X, hy, 28, 28, A.rg(c, 72, hy - 8, 3, 30, [[0, '#ffd8b8'], [1, '#e0a07a']]), OL);
+  c.beginPath(); c.moveTo(58, hy + 6); c.quadraticCurveTo(60, hy + 44, 80, hy + 50); c.quadraticCurveTo(100, hy + 44, 102, hy + 6); c.quadraticCurveTo(80, hy + 22, 58, hy + 6); c.fillStyle = A.lg(c, 0, hy, 0, hy + 50, [[0, '#e8e8f0'], [1, '#a8a8b8']]); c.fill(); c.strokeStyle = OL; c.lineWidth = 3; c.stroke();
+  A.e(c, X, hy + 6, 7, 6, '#e89a7a', OL, 2.5);
+  for (const s of [-1, 1]) { if (P.blink) { c.strokeStyle = OL; c.lineWidth = 3; c.beginPath(); c.moveTo(X + s * 10 - 5, hy - 2); c.lineTo(X + s * 10 + 5, hy - 2); c.stroke(); } else { A.e(c, X + s * 10, hy - 2, 4.5, 5, '#fff', OL, 2); A.e(c, X + s * 10, hy - 1, 2.4, 3, '#2a1a0a'); } }
+  c.beginPath(); c.moveTo(44, hy + 4); c.quadraticCurveTo(44, hy - 40, 80, hy - 42); c.quadraticCurveTo(116, hy - 40, 116, hy + 4); c.quadraticCurveTo(106, hy - 18, 80, hy - 22); c.quadraticCurveTo(54, hy - 18, 44, hy + 4); c.closePath();
+  c.fillStyle = A.lg(c, 44, 0, 116, 0, [[0, '#4a1a3a'], [.5, '#8a3a7a'], [1, '#3a1430']]); c.fill(); c.strokeStyle = OL; c.lineWidth = 3.5; c.stroke();
+  c.restore();
+}
+function makeArt3(scene) {
+  const mk = (k, w, h, d) => { if (scene.textures.exists(k)) scene.textures.remove(k); const t = scene.textures.createCanvas(k, w, h), c = t.getContext(); c.lineJoin = c.lineCap = 'round'; d(c); t.refresh(); };
+  sheet(scene, 'en_boss2', 280, 340, 8, (c, i) => { drawSkeletonKing(c, pose('walk', i, 8)); volume(c, 280, 340); });
+  sheet(scene, 'en_boss3', 260, 300, 4, (c, i) => { drawLich(c, i); volume(c, 260, 300); });
+  sheet(scene, 'npc_merchant', 160, 200, 4, (c, i) => { c.translate(0, 20); drawMerchant(c, pose('idle', i, 4)); c.translate(0, -20); volume(c, 160, 200); });
+  scene.anims.create({key: 'boss2_walk', frames: scene.anims.generateFrameNumbers('en_boss2', {start: 0, end: 7}), frameRate: 8, repeat: -1});
+  scene.anims.create({key: 'boss3_idle', frames: scene.anims.generateFrameNumbers('en_boss3', {start: 0, end: 3}), frameRate: 5, repeat: -1});
+  scene.anims.create({key: 'merchant_idle', frames: scene.anims.generateFrameNumbers('npc_merchant', {start: 0, end: 3}), frameRate: 4, repeat: -1});
+  mk('w_greatsword', 200, 60, c => { A.rr(c, 4, 22, 40, 16, 6, '#3a2a3a', OL, 3.5); A.rr(c, 40, 6, 12, 48, 4, A.lg(c, 0, 6, 0, 54, [[0, '#b04aff'], [1, '#4a1a7a']]), OL, 3); A.p(c, [[52, 16], [180, 18], [198, 30], [180, 42], [52, 44]], A.lg(c, 0, 16, 0, 44, [[0, '#d0d0e0'], [1, '#5a5a70']]), OL, 4); c.strokeStyle = 'rgba(190,120,255,.9)'; c.lineWidth = 3; c.beginPath(); c.moveTo(60, 30); c.lineTo(180, 30); c.stroke(); });
+  mk('shrine', 140, 200, c => {
+    A.e(c, 70, 188, 60, 12, 'rgba(0,0,0,.5)');
+    A.rr(c, 14, 150, 112, 40, 8, A.lg(c, 14, 0, 126, 0, [[0, '#4a4248'], [.5, '#9a8e88'], [1, '#3a3236']]), OL, 4); A.rr(c, 6, 140, 128, 16, 6, A.lg(c, 0, 140, 0, 156, [[0, '#b8aca4'], [1, '#6a5e5a']]), OL, 3.5);
+    A.rr(c, 40, 50, 60, 94, 8, A.lg(c, 40, 0, 100, 0, [[0, '#5a5258'], [.45, '#b0a49c'], [1, '#4a4248']]), OL, 4);
+    c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(120,220,255,.95)'; c.lineWidth = 3; c.beginPath(); c.moveTo(70, 66); c.lineTo(70, 126); c.moveTo(56, 84); c.lineTo(84, 84); c.moveTo(58, 110); c.lineTo(70, 98); c.lineTo(82, 110); c.stroke(); c.restore();
+    A.p(c, [[34, 52], [70, 22], [106, 52]], A.lg(c, 0, 22, 0, 52, [[0, '#c8bcb4'], [1, '#6a5e5a']]), OL, 4);
+    for (const x of [22, 118]) { A.rr(c, x - 5, 120, 10, 22, 3, '#f0e8d0', OL, 2); A.glow(c, x, 114, 14, 'rgba(255,200,90,.9)'); A.e(c, x, 116, 3, 6, '#ffe8a0'); }
+  });
+  const relic = (k, draw) => mk(k, 64, 64, c => { c.translate(32, 32); draw(c); });
+  relic('rel_blade', c => { c.rotate(-.8); A.rr(c, -26, -4, 14, 8, 3, '#5a3a22', OL, 2.5); A.rr(c, -13, -10, 5, 20, 2, '#e8c25a', OL, 2); A.p(c, [[-8, -5], [24, -4], [30, 0], [24, 4], [-8, 5]], A.lg(c, 0, -5, 0, 5, [[0, '#ffffff'], [1, '#8a96a8']]), OL, 2.5); });
+  relic('rel_heart', c => { c.beginPath(); c.moveTo(0, 22); c.bezierCurveTo(-34, 0, -22, -26, 0, -10); c.bezierCurveTo(22, -26, 34, 0, 0, 22); c.fillStyle = A.rg(c, -8, -8, 2, 30, [[0, '#ffb0c0'], [.5, '#e8283a'], [1, '#7a0818']]); c.fill(); c.strokeStyle = OL; c.lineWidth = 3; c.stroke(); A.e(c, -9, -6, 5, 3, '#ffffffcc', null, 0, -.6); });
+  relic('rel_boots', c => { A.p(c, [[-14, -22], [2, -22], [2, 8], [22, 10], [24, 22], [-16, 22]], A.lg(c, 0, -22, 0, 22, [[0, '#8a5a2a'], [1, '#4a2a12']]), OL, 3); for (const s of [-1, 1]) A.p(c, [[-16, -16 + s * 0], [-28, -24], [-22, -10]], '#ffffff', OL, 2); A.rr(c, -16, 14, 40, 8, 3, '#3a2010', OL, 2); });
+  relic('rel_glass', c => { A.rr(c, -18, -26, 36, 6, 2, '#a87a3a', OL, 2.5); A.rr(c, -18, 20, 36, 6, 2, '#a87a3a', OL, 2.5); c.beginPath(); c.moveTo(-14, -20); c.lineTo(14, -20); c.lineTo(2, 0); c.lineTo(14, 20); c.lineTo(-14, 20); c.lineTo(-2, 0); c.closePath(); c.fillStyle = 'rgba(200,230,255,.6)'; c.fill(); c.strokeStyle = OL; c.lineWidth = 2.5; c.stroke(); A.p(c, [[-10, 18], [10, 18], [0, 6]], '#ffd84a'); A.p(c, [[-6, -14], [6, -14], [0, -6]], '#ffd84a'); });
+  relic('rel_eye', c => { c.beginPath(); c.moveTo(-28, 0); c.quadraticCurveTo(0, -24, 28, 0); c.quadraticCurveTo(0, 24, -28, 0); c.fillStyle = '#fff6e8'; c.fill(); c.strokeStyle = OL; c.lineWidth = 3; c.stroke(); A.e(c, 0, 0, 12, 12, A.rg(c, -3, -3, 1, 13, [[0, '#ffe27a'], [1, '#c86a0a']]), OL, 2); A.e(c, 0, 0, 5, 9, '#140a04'); A.e(c, -4, -4, 3, 3, '#fff'); });
+  relic('rel_fang', c => { c.beginPath(); c.moveTo(-12, -24); c.quadraticCurveTo(14, -20, 12, -8); c.quadraticCurveTo(10, 14, -4, 26); c.quadraticCurveTo(0, 6, -12, -24); c.fillStyle = A.lg(c, 0, -24, 0, 26, [[0, '#fffaf0'], [1, '#c8bea4']]); c.fill(); c.strokeStyle = OL; c.lineWidth = 3; c.stroke(); A.e(c, 0, 18, 4, 4, '#e8283a'); });
+  relic('rel_coin', c => { A.e(c, 4, 4, 22, 22, '#9a6a0a', OL, 3); A.e(c, 0, 0, 22, 22, A.rg(c, -6, -6, 2, 24, [[0, '#fff6c0'], [.6, '#f2c03a'], [1, '#a8700a']]), OL, 3); A.e(c, 0, 0, 14, 14, null, 'rgba(150,100,10,.8)', 2); A.p(c, [[0, -9], [3, -3], [9, 0], [3, 3], [0, 9], [-3, 3], [-9, 0], [-3, -3]], '#a8700a'); });
+  relic('rel_shield', c => { c.beginPath(); c.moveTo(-22, -24); c.lineTo(22, -24); c.quadraticCurveTo(24, 10, 0, 28); c.quadraticCurveTo(-24, 10, -22, -24); c.closePath(); c.fillStyle = A.lg(c, -22, -24, 22, 28, [[0, '#d0d8e4'], [1, '#5a6474']]); c.fill(); c.strokeStyle = OL; c.lineWidth = 3; c.stroke(); c.fillStyle = '#c83a3a'; c.fillRect(-3, -18, 6, 36); c.fillRect(-14, -6, 28, 6); });
+  sheet(scene, 'spikes', 48, 48, 3, (c, i) => {
+    for (let k = 0; k < 9; k++) { const x = 9 + (k % 3) * 15, y = 9 + Math.floor(k / 3) * 15;
+      A.e(c, x, y + 2, 5, 3.5, 'rgba(0,0,0,.65)');
+      if (i === 1) A.p(c, [[x - 3, y + 2], [x, y - 3], [x + 3, y + 2]], '#c8ccd8', OL, 1.2);
+      if (i === 2) { A.p(c, [[x - 4, y + 3], [x, y - 13], [x + 4, y + 3]], A.lg(c, x - 4, 0, x + 4, 0, [[0, '#6a7080'], [.4, '#f0f4ff'], [1, '#5a6070']]), OL, 1.5); } }
+  });
+}

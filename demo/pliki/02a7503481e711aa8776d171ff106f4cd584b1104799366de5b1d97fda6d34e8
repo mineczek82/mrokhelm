@@ -1,0 +1,15 @@
+// ===== Ochrona przed zmienianiem liczb w pamięci (Cheat Engine): ważne wartości leżą zaszyfrowane, a klucz zmienia się przy każdym zapisie =====
+// Każda wartość ma dwie zakodowane kopie z różnymi kluczami. Gdy się nie zgadzają, ktoś podmienił pamięć: wraca ostatnia dobra kopia sprzed chwili.
+const GUARD = (() => { const B = new ArrayBuffer(8), F = new Float64Array(B), U = new Uint32Array(B), rn = new Uint32Array(256); let ri = 256, hits = 0; const key = () => { if (ri > 255) { crypto.getRandomValues(rn); ri = 0; } return rn[ri++]; };
+  class Box { constructor(v) { this.set(v); } // a,b = liczba ^ klucz; c,d = druga kopia odwrócona innym kluczem
+    set(v) { F[0] = v; const k = this.k = key(), m = this.m = key(); this.a = U[0] ^ k; this.b = U[1] ^ (k << 7 | k >>> 25); this.c = ~U[1] ^ m; this.d = ~U[0] ^ (m << 11 | m >>> 21); this.n = 0; }
+    get() { const k = this.k, m = this.m, x = (this.a ^ k) >>> 0, y = (this.b ^ (k << 7 | k >>> 25)) >>> 0; if (x !== (~(this.d ^ (m << 11 | m >>> 21))) >>> 0 || y !== (~(this.c ^ m)) >>> 0) { hits++; const o = this.old; U[0] = x; U[1] = y; const v = o === undefined ? 0 : o.v(); this.set(v); return v; } U[0] = x; U[1] = y; return F[0]; } }
+  // kopia zapasowa: poprzednia dobra wartość, odświeżana najwyżej co sekundę
+  class Old { constructor(v) { const k = this.k = key(); F[0] = v; this.p = [U[0] ^ k, U[1] ^ ~k]; } v() { U[0] = this.p[0] ^ this.k; U[1] = this.p[1] ^ ~this.k; return F[0]; } }
+  const read = b => { const v = b.get(); if (++b.n > 600) { b.n = 0; b.set(v); b.old = new Old(v); } return v; }, write = (b, v) => { b.set(v); b.old = new Old(v); };
+  return {get hits() { return hits; }, Box,
+    own(o, keys) { if (!o || typeof o !== 'object') return o; for (const k of keys) { const D = Object.getOwnPropertyDescriptor(o, k); if (!D || D.get || typeof D.value !== 'number' || !Number.isFinite(D.value)) continue; const b = new Box(D.value); b.old = new Old(D.value); let raw; Object.defineProperty(o, k, {enumerable: true, configurable: true, get: () => raw !== undefined ? raw : read(b), set: v => { if (typeof v === 'number') { raw = undefined; write(b, v); } else raw = v; }}); } return o; },
+    proto(P, keys) { for (const k of keys) { const s = Symbol(k); Object.defineProperty(P, k, {configurable: true, enumerable: true, get() { const b = this[s]; return b === undefined ? undefined : b instanceof Box ? read(b) : b.r; }, set(v) { const b = this[s]; if (typeof v !== 'number') { this[s] = {r: v}; return; } if (b instanceof Box) write(b, v); else { const n = new Box(v); n.old = new Old(v); this[s] = n; } }}); } }}; })();
+{ GUARD.own(SAVE.data, ['gold', 'best']); GUARD.proto(Player.prototype, ['hp', 'maxHp', 'gold', 'lvl', 'xp', 'sp', 'dmgMult', 'armor', 'crit', 'critMul', 'speed', 'atkMult', 'cdMult', 'potions', 'scrolls']);
+  clsSave = (f => function (cls) { return GUARD.own(f(cls), ['lvl', 'xp', 'sp']); })(clsSave);
+  let seen = 0, last = -1e9; setInterval(() => { if (GUARD.hits > seen) { seen = GUARD.hits; if (performance.now() - last > 15000) { last = performance.now(); lobToast('Ktoś próbował zmienić pamięć gry. Przywrócono prawidłowe wartości.'); } } }, 1500); }

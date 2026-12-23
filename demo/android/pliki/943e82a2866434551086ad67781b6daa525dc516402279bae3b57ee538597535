@@ -1,0 +1,2 @@
+// nowe efekty dźwiękowe (tools/sfx8.py)
+Object.assign(AUDIO_B64, {"pet_hatch": "a/5b3b85486ca8ab22.bin:0:17602"});

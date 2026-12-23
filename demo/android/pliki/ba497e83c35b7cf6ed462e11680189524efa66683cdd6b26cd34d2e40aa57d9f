@@ -1,0 +1,24 @@
+// ===== Wyrzucanie przedmiotów z plecaka na ziemię: prawy przycisk myszy w ekwipunku. W drużynie leżący przedmiot widzą wszyscy, a kto go podniósł, rozstrzyga gospodarz =====
+{ const G = GameScene.prototype, _lf = G.lootFx, _cs = G.captureState, _as = G.applyState; let seq = 0;
+  const okItem = i => !!i && typeof i === 'object' && typeof i.name === 'string' && i.name.length < 80 && SLOTS.includes(i.slot) && i.rar >= 0 && i.rar <= 4 && Array.isArray(i.imp) && Array.isArray(i.aff) && !(i.upg > 10);
+  const find = (sc, d) => sc.pickups.find(k => k.did === d && !k.taken), wipe = (sc, k) => { k.taken = true; for (const o of [k.spr, k.sh, k.gl, k.beam]) if (o) o.destroy(); if (k.fxd) k.fxd(k); sc.pickups = sc.pickups.filter(o => o !== k); };
+  const put = (sc, it, x, y, ex) => { const n = sc.pickups.length; sc.dropItem(x, y, 0, 0, null, it, true); const k = sc.pickups[n]; if (k) { k.vx = k.vy = 0; k.vz = 210; Object.assign(k, ex); } return k; };
+  G.dropFromBag = function (it) { const p = NET.on ? NET.hero || this.player : this.player, I = INV(this.cls); if (!p || !p.alive || p.dn || this.won || this.dead || this.leaving || !I.bag.some(x => x.id === it.id)) return false;
+    I.bag = I.bag.filter(x => x.id !== it.id); const n = this.pickups.filter(k => k.hold && !k.taken).length, a = (p.aim || 0) + (n % 7) * .85 * (n % 2 ? 1 : -1), [x, y] = this.freePos(p.x + Math.cos(a) * 58, p.y + Math.sin(a) * 46, 20), did = NET.on && this.rps && this.rps.size ? NET.pid + '.' + Date.now().toString(36) + '.' + ++seq : null;
+    put(this, it, x, y, {hold: true, own: true, safe: !it.fresh, did}); if (did) NET.push('di', Math.round(x), Math.round(y), it, did); SAVE.save(); this.autosaveRun(); return true; };
+  // podnoszenie: własny przedmiot dopiero, gdy się od niego odejdzie i wróci
+  G.lootFx = function (k, time, dt, bob, d) { if (k.hold && d > 64) k.hold = false; return _lf.call(this, k, time, dt, bob, d); };
+  G.takeDrop = function (k) { const I = INV(this.cls); if (I.bag.length >= I.size) return this.takeItem(k.item);
+    if (k.did && NET.on && NET.guest) { if (!(this.time.now - (k.rq || -9e9) < 1500)) { k.rq = this.time.now; NET.push('dq', k.did); } return false; }
+    if (k.did && !NET.on && !k.own) { wipe(this, k); return false; } if (!this.got(k)) return false; if (k.did && NET.on) NET.push('dt', k.did, NET.pid); return true; };
+  G.got = function (k) { const it = k.own ? k.item : {...k.item, id: Math.floor(Math.random() * 9e15)}; if (!this.takeItem(it)) return false; if (k.safe && k.own) delete it.fresh; SAVE.save(); return true; };
+  // na zapisie piętra zostają tylko przedmioty wyrzucone w grze solo; ten sam przedmiot nigdy nie jest naraz na ziemi i w plecaku
+  G.captureState = function () { const all = this.pickups; this.pickups = all.filter(k => !k.did); let S; try { S = _cs.call(this); if (S && S.loot) for (const l of S.loot) if (l.k === 'item') { const k = this.pickups.find(q => q.item === l.it); if (k && k.own) { l.own = 1; if (k.safe) l.sf = 1; } } } finally { this.pickups = all; } return S; };
+  G.applyState = function (S) { if (S && S.loot) { const I = INV(this.cls), have = new Set([...I.bag, ...Object.values(I.eq || {}), ...((SAVE.data.stash || {}).items || []), ...domItems()].filter(Boolean).map(x => x.id + x.name)); S = {...S, loot: S.loot.filter(l => l.k !== 'item' || !l.it || !have.has(l.it.id + l.it.name))}; } const r = _as.call(this, S); if (S && S.loot) for (const l of S.loot) if (l.own) { const k = this.pickups.find(q => q.item === l.it); if (k) { k.own = true; k.safe = !!l.sf; } } return r; };
+  // drużyna: di = leży na ziemi, dq = gość chce podnieść, dt = gospodarz ogłasza, kto podniósł
+  const _sh = coopShared, _eg = coopEvGuest;
+  coopShared = function (sc, rp, q) { const [k, a, b, c, d] = q; if (k === 'di') { if (!okItem(c) || find(sc, d)) return false; put(sc, c, a, b, {did: d}); return true; }
+    if (k === 'dt') { const o = find(sc, a); if (!o) return false; wipe(sc, o); if (b === NET.pid && !sc.got(o)) { const p = NET.hero || sc.player, id = NET.pid + '.' + Date.now().toString(36) + '.' + ++seq; put(sc, o.item, p.x, p.y + 40, {hold: true, own: o.own, safe: o.safe, did: id}); setTimeout(() => NET.push('di', Math.round(p.x), Math.round(p.y + 40), o.item, id), 0); } return false; }
+    return _sh(sc, rp, q); };
+  coopEvGuest = function (sc, rp, pid, q) { if (q[0] === 'dt') return false; if (q[0] === 'dq') { const o = find(sc, q[1]); if (o) wipe(sc, o); NET.push('dt', q[1], o ? pid : -1); return false; } return _eg(sc, rp, pid, q); };
+}

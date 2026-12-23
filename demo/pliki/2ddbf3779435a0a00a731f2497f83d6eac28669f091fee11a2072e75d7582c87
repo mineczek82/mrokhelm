@@ -1,0 +1,68 @@
+// ===== Bohaterowie 3D z Blendera (hero3d_glb.js + r3dgl.js): założone przedmioty zmieniają kształt postaci =====
+// Hełm, zbroja i broń to osobne modele przypięte do szkieletu; rzadkość dokłada ozdoby (+r1 klejnot, +r2 złoto, +r3 kolce i runy) i zmienia kolory.
+const R3D_SLOTS = [null, 'helmet', 'armor', 'gloves', 'boots', 'weapon', 'amulet'];
+// legendy mają własne barwy (te same co na ikonach z Blendera)
+for (const k in LEG_STYLE) GEAR_STYLE['L_' + k] = LEG_STYLE[k];
+const r3dStyleOf = it => it.leg && GEAR_STYLE['L_' + it.leg] ? 'L_' + it.leg : it.rar || 0;
+for (const id in R3G_GLB) if (CH_ART[id]) { CH_ART[id].r3d = id; CH_ART[id].anims = HANIM; }
+let R3D_BOOT = null, R3D_LAZY = false;
+function r3dBoot() { // wczytuje modele (raz); przy braku WebGL postacie wracają do rysunków 2D
+  if (!R3D_BOOT) R3D_BOOT = Promise.all(Object.keys(R3G_GLB).map(id => r3gLoad(id, R3G_GLB[id]).then(M => { R3G_GLB[id] = ''; return M; }).catch(e => { console.warn('r3g', id, e); if (CH_ART[id]) CH_ART[id].r3d = CH_ART[id].anims = null; })));
+  return R3D_BOOT;
+}
+function r3dReady(scene, id) { return !!R3G.models[id]; }
+function r3dRecolor(r, g, b, T) { // to samo co recolorHex (gear.js), na pikselu
+  const R = r / 255, G = g / 255, B = b / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B); let l = (mx + mn) / 2, hh = 0, s = 0;
+  if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); hh = (mx === R ? (G - B) / d + (G < B ? 6 : 0) : mx === G ? (B - R) / d + 2 : (R - G) / d + 4) * 60; }
+  if (T.a) { const dh = ((T.h - hh + 540) % 360) - 180; hh = (hh + dh * T.a + 360) % 360; }
+  s = Math.min(1, Math.max(0, s * T.sm + T.sa * (1 - Math.abs(2 * l - 1)))); l = Math.min(1, Math.max(0, l * T.lm + T.la));
+  const q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q, f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+  return [Math.round(f(hh / 360 + 1 / 3) * 255), Math.round(f(hh / 360) * 255), Math.round(f(hh / 360 - 1 / 3) * 255)];
+}
+function r3dSel(cls, eqIn) { // założone przedmioty → warianty modelu, ozdoby rzadkości i kolory części
+  const M = R3G.models[cls], eq = eqIn || (typeof INV === 'function' && typeof SAVE !== 'undefined' && SAVE && SAVE.data ? INV(cls).eq : {}) || {}, B = (typeof CLASS_BASES !== 'undefined' && CLASS_BASES[cls]) || {};
+  const shp = it => it.bset || (it.leg && typeof LEG_BY !== 'undefined' && LEG_BY[it.leg] && LEG_BY[it.leg].look) || 0; const sel = {rar: {}, style: {}}, has = (sl, v) => !!(M && M.vars[sl].has(v)), first = sl => M ? [...M.vars[sl]][0] : null;
+  for (const [slot, ch] of [['helmet', 'h'], ['armor', 'a']]) {
+    const it = eq[slot]; if (!it) { sel[slot] = null; continue; }
+    let v = shp(it) ? 's' + shp(it) : ch + (it.v || 0); if (!has(slot, v)) v = ch + ((B[slot] || [0])[0]); if (!has(slot, v)) v = first(slot);
+    sel[slot] = v; sel.rar[slot] = it.rar || 0; sel.style[slot] = it.bset ? null : r3dStyleOf(it); }
+  const w = eq.weapon, wt = w ? w.v || 0 : (B.weapon || [0])[0], ws = w && shp(w) ? 's' + shp(w) : '';
+  let v = 'w' + wt + ws; if (!has('weapon', v)) v = 'w' + ((B.weapon || [0])[0]) + ws; if (!has('weapon', v)) v = 'w' + ((B.weapon || [0])[0]); if (!has('weapon', v)) v = first('weapon');
+  sel.weapon = v; sel.rar.weapon = w ? w.rar || 0 : 0; sel.style.weapon = w && !w.bset ? r3dStyleOf(w) : null;
+  sel.raw = {};
+  for (const [slot, ch] of [['gloves', 'g'], ['boots', 'b']]) { const it = eq[slot]; if (!it) { sel[slot] = null; sel.style[slot] = null; continue; }
+    let v = shp(it) ? 's' + shp(it) : ch + (it.v || 0); if (!has(slot, v)) v = ch + ((B[slot] || [0])[0]); if (!has(slot, v)) v = first(slot);
+    sel[slot] = v; sel.rar[slot] = it.rar || 0; sel.style[slot] = it.bset ? 10 + it.bset : r3dStyleOf(it); if (it.bset) sel.raw[R3D_SLOTS.indexOf(slot)] = 1; }
+  sel.amulet = eq.amulet ? 'm0' : null; sel.gem = eq.amulet ? (GEM_COL[eq.amulet.bset ? 10 + eq.amulet.bset : eq.amulet.rar || 0] || GEM_COL[0])[1] : null;
+  sel.hair = !sel.helmet || sel.helmet === 'h2';
+  return sel;
+}
+function r3dApply(M, sel) { // widoczność wariantów + kolory materiałów wg części
+  r3gEquip(M, sel); const st = {}; R3D_SLOTS.forEach((s, i) => { if (s && sel.style[s] !== null && sel.style[s] !== undefined) st[i] = GEAR_STYLE[sel.style[s]] || GEAR_STYLE[0]; }); r3gStyle(M, st, sel.raw, sel.gem);
+}
+const R3D_FR = {}; for (const [dr, a, i, f] of R3G.LIST) R3D_FR[dr + '_' + a + '_' + i] = f;
+function r3dSheet(scene, key, D, list, scale) { // arkusz klatek gry/menu wyrenderowany z modelu 3D z bieżącym ekwipunkiem
+  const id = D.r3d, M = R3G.models[id], fw = CHR.FW * scale, fh = CHR.FH * scale, total = list.reduce((s, x) => s + x[2], 0), cols = Math.min(total, Math.floor(4096 / fw)), rows = Math.ceil(total / cols);
+  let t = scene.textures.exists(key) ? scene.textures.get(key) : null; const reuse = !!(t && t.getContext && t.width === cols * fw && t.height === rows * fh);
+  if (!reuse) { if (t) scene.textures.remove(key); t = scene.textures.createCanvas(key, cols * fw, rows * fh); }
+  const sel = r3dSel(id), gk = JSON.stringify(sel); if (reuse && t._gk === gk) return t._idx; // ten sam strój: nic nie trzeba rysować
+  if (R3D_LAZY) { // przy starcie gry tylko układ klatek; obraz powstaje, gdy postać zostanie wybrana w menu albo wejdzie do lochu (HERO_DIRTY)
+    const ix = {}; let k = 0; for (const [dir, anim, n] of list) { ix[anim + '_' + dir] = [k, k + n - 1]; for (let i = 0; i < n; i++, k++) if (!reuse) t.add(k, 0, (k % cols) * fw, Math.floor(k / cols) * fh, fw, fh); } if (scale === 1) HERO_DIRTY[id] = true; t._gk = ''; if (MOBIL) MGL.slim(t); return ix; }
+  const c = t.getContext(); c.clearRect(0, 0, t.width, t.height); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+  r3dApply(M, sel); const idx = {}, wp = CH_WPOS[key] = []; let k = 0;
+  for (const [dir, anim, n] of list) { idx[anim + '_' + dir] = [k, k + n - 1];
+    for (let i = 0; i < n; i++, k++) { const nm = `${dir}_${anim}_${i}`, f = R3D_FR[nm] ?? R3D_FR[`${dir}_idle_0`], x = (k % cols) * fw, y = Math.floor(k / cols) * fh;
+      r3gPose(M, dir, f); r3gRender(M, c, x, y, fw, fh); if (!reuse) t.add(k, 0, x, y, fw, fh); wp[k] = r3gTip(M); } }
+  t.refresh(); t._gk = gk; t._idx = idx; return idx;
+}
+{ const _cs = chSheet; chSheet = function (scene, key, D, list, scale = 1) { if (D && D.r3d && r3dReady(scene, D.r3d)) return r3dSheet(scene, key, D, list, scale); return _cs(scene, key, D, list, scale); }; }
+function r3dRotTex(scene, id) { // 24 widoki dookoła (co 15°) do obracania postaci w ekwipunku
+  const M = R3G.models[id]; if (!M) return null;
+  const sel = r3dSel(id), gk = JSON.stringify(sel), key = 'chR_' + id, fw = R3G.FW, cols = 8;
+  let t = scene.textures.exists(key) ? scene.textures.get(key) : null; if (t && t._gk === gk) return key;
+  if (!t) { t = scene.textures.createCanvas(key, cols * fw, 3 * fw); for (let k = 0; k < 24; k++) t.add(k, 0, (k % cols) * fw, Math.floor(k / cols) * fw, fw, fw); }
+  const c = t.getContext(); c.clearRect(0, 0, t.width, t.height); r3dApply(M, sel);
+  for (let k = 0; k < 24; k++) { r3gPose(M, 'down', 1, k * 15); r3gRender(M, c, (k % cols) * fw, Math.floor(k / cols) * fw, fw, fw); }
+  t.refresh(); t._gk = gk; return key;
+}
+{ const _mc = makeChars; makeChars = function (scene) { R3D_LAZY = true; try { return _mc(scene); } finally { R3D_LAZY = false; } }; }

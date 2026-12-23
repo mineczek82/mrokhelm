@@ -1,0 +1,314 @@
+// ===== Rysunki postaci: wspólne części + szczegóły każdej klasy w trzech widokach =====
+function shadeHex(h, k) { h = gmap(h); const n = parseInt(h.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, f = x => Math.round(clamp(k < 1 ? x * k : x + (255 - x) * (k - 1), 0, 255)); return `rgb(${f(r)},${f(g)},${f(b)})`; }
+const tri = (h, a = 1.35, b = .62) => [shadeHex(h, a), gmap(h), shadeHex(h, b)];
+const farK = (set, far) => far ? set.map(x => x.startsWith('#') ? shadeHex(x, .62) : x) : set;
+const isFar = (v, i) => v === 'side' && i === 1;
+// ---------- części wspólne ----------
+function stdLeg(o) { // o: pant, boot, cuff, knee, robe
+  return (c, v, L, i, P, J) => { const far = isFar(v, i), pt = farK(tri(o.pant), far), bt = farK(tri(o.boot), far), lw = o.lw || 1;
+    G2.limb(c, L.h, L.k, 5.4 * lw, 4.7 * lw, ...pt); G2.limb(c, L.k, L.a, 4.7 * lw, 4.1 * lw, ...pt);
+    if (o.knee) { G2.E(c, L.k[0], L.k[1], 4.4, 3.6, G2.R(c, L.k[0] - 1, L.k[1] - 1, .5, 5, [[0, shadeHex(o.knee, 1.6)], [1, far ? shadeHex(o.knee, .6) : o.knee]])); }
+    const bk = G2.lerp2(L.k, L.a, o.bootTop ?? .42); G2.limb(c, bk, L.a, 5.1, 4.6, ...bt);
+    if (o.cuff) { G2.E(c, bk[0], bk[1], 5.8, 2.6, far ? shadeHex(o.cuff, .65) : o.cuff); for (let k = -1; k <= 1; k++) G2.E(c, bk[0] + k * 3, bk[1] - .6, 1.4, 1.2, shadeHex(o.cuff, 1.25)); }
+    const [ax, ay] = L.a;
+    if (v === 'side') { G2.Q(c, [[ax - 4.5, ay - 3], [ax + 3, ay - 3.5], [ax + 8.5, ay + 1.5, ax + 8.5, ay - 2], [ax - 4.5, ay + 1.6]], G2.L(c, 0, ay - 4, 0, ay + 2, [[0, bt[0]], [1, bt[2]]])); G2.ln(c, [[ax - 4.5, ay + 1.4], [ax + 8, ay + 1.4]], shadeHex(o.boot, .4), 1.3); }
+    else { G2.E(c, ax, ay + .4, 5, 3.4, G2.L(c, 0, ay - 3, 0, ay + 3, [[0, bt[0]], [1, bt[2]]])); if (v === 'down') G2.E(c, ax - .8, ay - .8, 2.2, 1.2, 'rgba(255,255,255,.25)'); }
+  };
+}
+function stdArm(o) { // o: sleeve, fore, hand, cuff, pad(fn)
+  return (c, v, A, i, P, J) => { const far = isFar(v, i), sl = farK(tri(o.sleeve), far), fo = farK(tri(o.fore || o.sleeve), far), hd = farK(tri(o.hand), far);
+    G2.limb(c, A.s, A.e, o.w1 ?? 4.6, o.w2 ?? 4, ...sl); G2.limb(c, A.e, A.h, o.w2 ?? 4, o.w3 ?? 3.5, ...fo);
+    if (o.cuff) { const a = G2.lerp2(A.e, A.h, .35), b = G2.lerp2(A.e, A.h, .82); G2.limb(c, a, b, 4.3, 4.0, ...farK(tri(o.cuff), far)); G2.ln(c, [G2.lerp2(a, b, .5), G2.lerp2(a, b, .52)], 'rgba(255,240,200,.5)', 1); }
+    G2.E(c, A.h[0], A.h[1], o.hr ?? 3.9, o.hr ?? 3.9, G2.R(c, A.h[0] - 1.2, A.h[1] - 1.2, .5, 4.5, [[0, hd[0]], [.6, hd[1]], [1, hd[2]]]));
+    if (o.pad) o.pad(c, v, A, i, far, J);
+  };
+}
+function torsoPath(c, v, J, o = {}) { // o: w (barki), hw (biodra), chest, belly, len (wydłużenie w dół)
+  const w = o.w ?? 1, low = o.len ?? 0, [px, py] = J.pelvis, [tx, ty] = J.top;
+  if (v === 'side') { const ch = o.chest ?? 8, bk = o.back ?? 7; c.beginPath(); c.moveTo(tx + 3, ty - 1); c.quadraticCurveTo(tx + ch + 2, G2.mix(ty, py, .3), px + (o.belly ?? 6), py - 3); c.lineTo(px + (o.belly ?? 6) + 1, py + 3 + low); c.lineTo(px - bk, py + 3 + low); c.quadraticCurveTo(px - bk - 2, G2.mix(ty, py, .5), tx - 6, ty + 1); c.closePath(); return; }
+  const [a, b] = J.sh[0][0] < J.sh[1][0] ? [J.sh[0], J.sh[1]] : [J.sh[1], J.sh[0]], [h1, h2] = J.hip[0][0] < J.hip[1][0] ? [J.hip[0], J.hip[1]] : [J.hip[1], J.hip[0]];
+  const ex = 3 * w; c.beginPath(); c.moveTo(a[0] - ex, a[1] + 1); c.quadraticCurveTo(tx, ty - 4, b[0] + ex, b[1] + 1); c.quadraticCurveTo(b[0] + ex + 1, G2.mix(b[1], h2[1], .5), h2[0] + 2.5, h2[1] + 3 + low); c.quadraticCurveTo(px, py + 6 + low, h1[0] - 2.5, h1[1] + 3 + low); c.quadraticCurveTo(a[0] - ex - 1, G2.mix(a[1], h1[1], .5), a[0] - ex, a[1] + 1); c.closePath();
+}
+function fillPath(c, fill) { c.fillStyle = fill; c.fill(); }
+function bodyGrad(c, J, cols) { const [tx, ty] = J.top, [px, py] = J.pelvis; return G2.L(c, tx - 14, ty, px + 14, py + 6, [[0, shadeHex(cols, 1.35)], [.45, cols], [1, shadeHex(cols, .6)]]); }
+function eyes(c, H, v, col, o = {}) { // oczy z białkiem, tęczówką i błyskiem
+  const [x, y] = H, ey = y + (o.dy ?? 1), sp = o.sp ?? 5.2;
+  const one = (ex, s = 1) => { if (o.blink) { G2.ln(c, [[ex - 2.4, ey], [ex + 2.4, ey + .3]], '#2a1410', 1.3); return; }
+    G2.E(c, ex, ey, 2.6 * s, 2.5, '#fbf6ee'); G2.E(c, ex + (v === 'side' ? .8 : 0), ey + .2, 1.75 * s, 2.05, col); G2.E(c, ex + (v === 'side' ? 1 : 0), ey + .4, .95 * s, 1.2, '#120a08'); G2.E(c, ex - .6, ey - .8, .7, .7, '#fff');
+    G2.ln(c, [[ex - 2.8 * s, ey - 1.9], [ex + 2.8 * s, ey - 2.2]], 'rgba(40,20,14,.8)', .9); };
+  if (v === 'down') { one(x - sp); one(x + sp); } else if (v === 'side') one(x + 6.6, .8);
+}
+function brows(c, H, v, col, ang = .25, dy = -3.6, w = 1.8) { const [x, y] = H; if (v === 'down') { G2.ln(c, [[x - 8, y + dy - ang * 3], [x - 2.5, y + dy + ang * 2]], col, w); G2.ln(c, [[x + 8, y + dy - ang * 3], [x + 2.5, y + dy + ang * 2]], col, w); } else if (v === 'side') G2.ln(c, [[x + 4, y + dy - ang * 2], [x + 9.5, y + dy + ang * 2]], col, w); }
+function faceBase(c, H, v, skin, o = {}) { // owal twarzy + nos + uszy
+  const [x, y] = H, r = o.r ?? 13.5, sk = tri(skin, 1.22, .72);
+  if (v === 'side') { G2.Q(c, [[x - r * .85, y - 2], [x - 2, y - r, x - r * .9, y - r * .8], [x + r * .8, y - 4, x + r * .75, y - r * .7], [x + r * .98, y + 1.5], [x + r * .78, y + 4], [x + r * .7, y + 7, x + r * .85, y + 6], [x + 2, y + r * .95, x + r * .5, y + r * .9], [x - r * .85, y - 2, x - r * .9, y + r * .6]], G2.R(c, x + 2, y - 3, 2, r * 1.2, [[0, sk[0]], [.6, sk[1]], [1, sk[2]]]));
+    if (!o.noEar) { G2.E(c, x - 2, y + 1, 2.6, 3.6, sk[2]); G2.E(c, x - 2, y + 1, 1.4, 2.2, shadeHex(skin, .55)); } return; }
+  G2.E(c, x, y, r * .9, r, G2.R(c, x - 3, y - 4, 2, r * 1.15, [[0, sk[0]], [.55, sk[1]], [1, sk[2]]]));
+  if (v === 'down') { if (!o.noEar) for (const s of [-1, 1]) { G2.E(c, x + s * r * .9, y + 1.5, 2.4, 3.4, sk[2]); } G2.E(c, x, y + 4.2, 1.8, 1.4, shadeHex(skin, .82)); G2.E(c, x - .6, y + 3.6, .8, .6, 'rgba(255,255,255,.45)'); G2.E(c, x - 6.5, y + 5.5, 2.4, 1.3, 'rgba(255,110,100,.28)'); G2.E(c, x + 6.5, y + 5.5, 2.4, 1.3, 'rgba(255,110,100,.28)'); }
+  else for (const s of [-1, 1]) G2.E(c, x + s * r * .9, y + 1.5, 2.4, 3.4, sk[2]);
+}
+function mouth(c, H, v, col = '#7a3020', smile = .6) { const [x, y] = H; if (v === 'down') { c.strokeStyle = col; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x - 2.6, y + 8); c.quadraticCurveTo(x, y + 8 + smile * 1.8, x + 2.6, y + 8); c.stroke(); } else if (v === 'side') G2.ln(c, [[x + 9, y + 8.2], [x + 11.3, y + 8 - smile * .6]], col, 1.1); }
+function smear(c, J, P, len, col) { // smuga cięcia (wyłączona w klatkach — rysuje ją gra)
+  if (!P.smear || !P.fx || P.anim !== 'atk') return; const h = J.arm[0].h3, prev = chPose(P.type, 'atk', Math.max(0, P.i - 1), P.n), d1 = chDir(prev.w[0], prev.w[1], 1), d2 = J.wdir;
+  c.save(); c.globalCompositeOperation = 'lighter'; const N = 8;
+  for (let k = 0; k < N; k++) { const t0 = k / N, t1 = (k + 1) / N, dA = [G2.mix(d1[0], d2[0], t0), G2.mix(d1[1], d2[1], t0), G2.mix(d1[2], d2[2], t0)], dB = [G2.mix(d1[0], d2[0], t1), G2.mix(d1[1], d2[1], t1), G2.mix(d1[2], d2[2], t1)];
+    const nA = Math.hypot(...dA) || 1, nB = Math.hypot(...dB) || 1, pA = chProj(J.v, v3(h, dA, len / nA)), pB = chProj(J.v, v3(h, dB, len / nB)), qA = chProj(J.v, v3(h, dA, len * .45 / nA)), qB = chProj(J.v, v3(h, dB, len * .45 / nB));
+    c.fillStyle = `rgba(${col},${.08 + t1 * .32 * (P.fx === 2 ? 1.3 : 1)})`; c.beginPath(); c.moveTo(qA[0], qA[1]); c.lineTo(pA[0], pA[1]); c.lineTo(pB[0], pB[1]); c.lineTo(qB[0], qB[1]); c.closePath(); c.fill(); }
+  c.restore();
+}
+function shadowOval(c) { }
+// ================= BERSERKER =================
+CH_ART.berserker = {hero: true, type: 'axe', dims: {sw: 13.5, hw: 8},
+  leg: stdLeg({pant: '#5e3c26', boot: '#3a2618', cuff: '#b49674', bootTop: .4, lw: 1.12}),
+  arm: stdArm({sleeve: '#e2a072', fore: '#e2a072', hand: '#dc9a6c', cuff: '#5a3820', w1: 6, w2: 5.2, w3: 4.5, hr: 4.8,
+    pad: (c, v, A, i, far) => { const s = A.s, col = far ? '#6e5e4c' : '#9a8668'; for (let k = 0; k < 6; k++) { const an = -Math.PI + k * .55; G2.E(c, s[0] + Math.cos(an) * 4.5, s[1] - 1 + Math.sin(an) * 3.5, 3.6, 3, k % 2 ? col : shadeHex(col.startsWith('#') ? col : '#9a8668', 1.15)); } } }),
+  torso(c, v, J, P) { torsoPath(c, v, J, {w: 1.15, chest: 9, back: 8, belly: 7}); fillPath(c, bodyGrad(c, J, '#dc9a6c'));
+    const [tx, ty] = J.top, [px, py] = J.pelvis;
+    if (v === 'down') { G2.ln(c, [[tx - 6, ty + 9], [tx - 1, ty + 11.5], [tx, ty + 9]], 'rgba(110,50,25,.55)', 1); G2.ln(c, [[tx + 6, ty + 9], [tx + 1, ty + 11.5], [tx, ty + 9]], 'rgba(110,50,25,.55)', 1); for (let k = 0; k < 3; k++) { G2.ln(c, [[tx - 3.5, ty + 15 + k * 4], [tx - .6, ty + 15.4 + k * 4]], 'rgba(110,50,25,.45)', .9); G2.ln(c, [[tx + 3.5, ty + 15 + k * 4], [tx + .6, ty + 15.4 + k * 4]], 'rgba(110,50,25,.45)', .9); }
+      G2.ln(c, [[tx - 9, ty + 6], [tx - 4, ty + 10], [tx - 9, ty + 14]], 'rgba(40,90,210,.8)', 1.6); G2.ln(c, [[tx + 9, ty + 6], [tx + 4, ty + 10], [tx + 9, ty + 14]], 'rgba(40,90,210,.8)', 1.6); }
+    if (v === 'up') { G2.ln(c, [[tx, ty + 3], [px, py - 2]], 'rgba(110,50,25,.45)', 1.2); G2.ln(c, [[tx - 7, ty + 6], [tx - 3, ty + 13]], 'rgba(110,50,25,.35)', 1); G2.ln(c, [[tx + 7, ty + 6], [tx + 3, ty + 13]], 'rgba(110,50,25,.35)', 1); }
+    if (v === 'side') { G2.ln(c, [[tx + 6, ty + 8], [tx + 2, ty + 13]], 'rgba(110,50,25,.5)', 1); G2.ln(c, [[tx + 7, ty + 8], [tx + 3, ty + 12], [tx + 7, ty + 16]], 'rgba(40,90,210,.8)', 1.5); }
+    // skórzany pas przez pierś z ćwiekami
+    const s1 = v === 'up' ? J.sh[1] : J.sh[0], p2 = v === 'up' ? J.hip[0] : J.hip[1];
+    if (v !== 'side') { G2.ln(c, [[s1[0], s1[1] + 1], [p2[0], p2[1] - 4]], '#3a2414', 4.2); G2.ln(c, [[s1[0], s1[1] + .3], [p2[0], p2[1] - 4.7]], '#6a4426', 1); for (let k = 1; k < 5; k++) { const q = G2.lerp2(s1, p2, k / 5.4); G2.E(c, q[0], q[1] - 1.2, 1, 1, '#e8d090'); } }
+    else { G2.ln(c, [[tx - 4, ty + 1], [px + 5, py - 5]], '#3a2414', 4); for (let k = 1; k < 4; k++) { const q = G2.lerp2([tx - 4, ty + 1], [px + 5, py - 5], k / 4); G2.E(c, q[0], q[1], 1, 1, '#e8d090'); } }
+    // pas, klamra i kilt
+    const bw = v === 'side' ? 7 : 10.5, bx = v === 'side' ? px - .5 : px;
+    G2.P(c, [[bx - bw, py - 5], [bx + bw, py - 5], [bx + bw + .5, py + .5], [bx - bw - .5, py + .5]], G2.L(c, 0, py - 5, 0, py + 1, [[0, '#7a5230'], [1, '#3a2414']]));
+    if (v !== 'up') { const kx = v === 'side' ? px + 5 : px; G2.E(c, kx, py - 2.3, 3.6, 3.4, G2.R(c, kx - 1, py - 3.3, .5, 4, [[0, '#fff2a8'], [.6, '#d8a840'], [1, '#7a5214']])); G2.E(c, kx, py - 2.3, 1.4, 1.3, '#5a3a10'); }
+    const kw = v === 'side' ? 8 : 11, ks = v === 'side' ? 4 : 6; for (let k = 0; k < ks; k++) { const x0 = bx - kw + k * (kw * 2 / ks), x1 = x0 + kw * 2 / ks, sway = (P.legs[0][0] - P.legs[1][0]) * 1.5 * (k / ks - .5);
+      G2.P(c, [[x0, py + .4], [x1, py + .4], [x1 + sway + .4, py + 10], [x0 + sway - .4, py + 10]], k % 2 ? '#8a1c1a' : '#a82622'); G2.ln(c, [[x0 + .6, py + 1], [x0 + sway, py + 9.5]], 'rgba(0,0,0,.25)', .7); G2.E(c, (x0 + x1) / 2 + sway, py + 8, 1.4, 1, '#9aa0aa'); }
+  },
+  head(c, v, J, P) { const H = J.head, [x, y] = H;
+    if (v === 'up') { faceBase(c, H, v, '#dc9a6c'); G2.E(c, x, y + 4, 10.5, 8, G2.L(c, 0, y - 2, 0, y + 12, [[0, '#d8642e'], [1, '#8a2e10']])); for (let k = -2; k <= 2; k++) G2.ln(c, [[x + k * 3.2, y], [x + k * 2.8, y + 10]], 'rgba(90,30,8,.5)', .8); G2.limb(c, [x, y + 9], [x + .5, y + 19], 2.6, 2.1, '#e8743a', '#c0501e', '#7a2a0e'); for (let k = 0; k < 3; k++) G2.ln(c, [[x - 2, y + 11 + k * 3], [x + 2.4, y + 12.4 + k * 3]], 'rgba(90,30,8,.6)', .7); G2.E(c, x + .5, y + 19, 2.6, 1.7, '#c8ccd8'); }
+    else faceBase(c, H, v, '#dc9a6c');
+    if (v === 'down') { eyes(c, H, v, '#4a90e0', {blink: P.blink}); brows(c, H, v, '#7a2a0e', .45, -3.2, 2.2);
+      // broda z warkoczami
+      G2.Q(c, [[x - 11, y + 1], [x - 6, y + 9, x - 9, y + 7], [x + 6, y + 9, x, y + 11], [x + 11, y + 1, x + 9, y + 7], [x + 11.5, y + 9], [x + 4, y + 19, x + 10, y + 17], [x - 4, y + 19, x, y + 21], [x - 11.5, y + 9, x - 10, y + 17]], G2.L(c, 0, y, 0, y + 21, [[0, '#ee7a3a'], [.6, '#c24e1e'], [1, '#7a2a0e']]));
+      for (let k = -3; k <= 3; k++) G2.ln(c, [[x + k * 2.6, y + 10], [x + k * 2.3, y + 18]], 'rgba(120,40,10,.5)', .8);
+      G2.Q(c, [[x - 6, y + 7], [x, y + 5.2, x - 3, y + 5], [x + 6, y + 7, x + 3, y + 5], [x + 3, y + 8.6], [x, y + 7.6, x + 1.5, y + 8], [x - 3, y + 8.6, x - 1.5, y + 8]], '#d0582a');
+      for (const s of [-1, 1]) { G2.limb(c, [x + s * 3, y + 18], [x + s * 3.4, y + 25], 1.9, 1.6, '#ee7a3a', '#c24e1e', '#8a3010'); G2.E(c, x + s * 3.4, y + 24, 2.2, 1.4, '#c8ccd8'); } }
+    if (v === 'side') { eyes(c, H, v, '#4a90e0', {blink: P.blink}); brows(c, H, v, '#7a2a0e', .4, -3, 2.2);
+      G2.Q(c, [[x + 1, y + 2], [x + 12, y + 6, x + 8, y + 4], [x + 11, y + 16, x + 14, y + 12], [x + 3, y + 21, x + 9, y + 21], [x - 3, y + 8, x - 2, y + 15]], G2.L(c, 0, y, 0, y + 21, [[0, '#ee7a3a'], [.6, '#c24e1e'], [1, '#7a2a0e']]));
+      G2.limb(c, [x + 6, y + 18], [x + 6.5, y + 25], 1.9, 1.6, '#ee7a3a', '#c24e1e', '#8a3010'); G2.E(c, x + 6.5, y + 24, 2.2, 1.4, '#c8ccd8'); G2.ln(c, [[x + 7, y + 6], [x + 12.5, y + 7.5]], '#d0582a', 1.8); }
+    // hełm z rogami
+    const hg = G2.L(c, x - 12, y - 14, x + 12, y - 2, [[0, '#f4f8ff'], [.4, '#aab4c4'], [1, '#4e5664']]);
+    if (v === 'side') { G2.Q(c, [[x - 12, y - 1], [x + 1, y - 16, x - 13, y - 15], [x + 12.5, y - 2, x + 13, y - 13], [x + 11, y - 3.5], [x - 12, y - 1]], hg); G2.P(c, [[x - 12.4, y - 4.6], [x + 12.6, y - 5], [x + 12.4, y - 1.6], [x - 12.6, y - 1.2]], G2.L(c, 0, y - 5, 0, y - 1, [[0, '#f0c460'], [1, '#8a5a14']])); G2.P(c, [[x + 8, y - 3], [x + 10, y - 3], [x + 10.5, y + 5], [x + 8.8, y + 6]], '#7a8494');
+      G2.Q(c, [[x - 4, y - 11], [x - 18, y - 16, x - 12, y - 10], [x - 15, y - 30, x - 22, y - 24], [x - 9, y - 15, x - 12, y - 22]], G2.L(c, x - 4, y - 11, x - 16, y - 30, [[0, '#d8c8a0'], [.7, '#f8f0dc'], [1, '#8a7a5a']])); }
+    else { G2.Q(c, [[x - 13.6, y - 2], [x, y - 17.5, x - 14.5, y - 15], [x + 13.6, y - 2, x + 14.5, y - 15]], hg); G2.P(c, [[x - 14, y - 5.4], [x + 14, y - 5.4], [x + 14, y - 1.8], [x - 14, y - 1.8]], G2.L(c, 0, y - 5.4, 0, y - 1.8, [[0, '#f0c460'], [1, '#8a5a14']])); for (let k = -5; k <= 5; k += 2) G2.E(c, x + k * 2.4, y - 3.6, .8, .8, '#fff4c0');
+      if (v === 'down') { G2.P(c, [[x - 1.3, y - 4], [x + 1.3, y - 4], [x + 1.1, y + 4], [x - 1.1, y + 4]], '#8a94a4'); G2.shine(c, x - 6, y - 11, 3.2, .6); }
+      G2.P(c, [[x - 1.2, y - 17], [x + 1.2, y - 17], [x + 1.2, y - 6], [x - 1.2, y - 6]], '#7a8494');
+      for (const s of [-1, 1]) G2.Q(c, [[x + s * 11, y - 10], [x + s * 21, y - 12, x + s * 18, y - 9], [x + s * 22, y - 28, x + s * 25, y - 18], [x + s * 15, y - 16, x + s * 17, y - 20], [x + s * 8, y - 14]], G2.L(c, x + s * 10, y - 10, x + s * 20, y - 28, [[0, '#cbbb94'], [.65, '#f8f0dc'], [1, '#7a6a4a']])); }
+  },
+  cape(c, v, J, P) { const [a, b] = [J.sh[0], J.sh[1]], [px, py] = J.pelvis, sw = P.cape;
+    if (v === 'side') { G2.Q(c, [[J.top[0] - 2, J.top[1] - 1], [px - 12 + sw, py + 6, px - 12, J.top[1] + 18], [px - 15 + sw * 1.5, py + 10], [px - 4, py + 4]], G2.L(c, 0, J.top[1], 0, py + 10, [[0, '#8a1e1a'], [1, '#3a0808']])); return; }
+    const l = Math.min(a[0], b[0]), r = Math.max(a[0], b[0]); G2.Q(c, [[l - 2, a[1] - 1], [r + 2, b[1] - 1], [r + 4 + sw, py + 12], [px + 3, py + 9.5 + sw * .5], [px - 2, py + 13], [l - 4 + sw, py + 11]], G2.L(c, 0, a[1], 0, py + 12, [[0, v === 'up' ? '#a82622' : '#6a1414'], [1, '#3a0808']]));
+    if (v === 'up') { G2.ln(c, [[px - 4, J.top[1] + 4], [px - 5 + sw, py + 10]], 'rgba(0,0,0,.25)', 1.2); G2.ln(c, [[px + 4, J.top[1] + 4], [px + 5 + sw, py + 10]], 'rgba(0,0,0,.25)', 1.2); for (let k = 0; k < 9; k++) G2.E(c, l - 1 + k * (r - l + 2) / 8, a[1] - .5 + Math.sin(k * 1.7), 3.2, 2.6, k % 2 ? '#8a7656' : '#a8906c'); }
+  },
+  weapon(c, v, J, P, hand, dir) { smear(c, J, P, 34, '255,200,140');
+    chWeapon(c, J, hand, dir, (c, k) => { G2.P(c, [[-8, -1.6], [32, -1.6], [32, 1.6], [-8, 1.6]], G2.L(c, 0, -2, 0, 2, [[0, '#a8744a'], [.5, '#6a4428'], [1, '#3a2414']])); for (let q = 0; q < 4; q++) G2.P(c, [[-4 + q * 3.2, -1.9], [-2.8 + q * 3.2, -1.9], [-2.2 + q * 3.2, 1.9], [-3.4 + q * 3.2, 1.9]], '#2a1a0e');
+      for (const s of [-1, 1]) { G2.Q(c, [[26, s * 1.5], [28, s * 11, 23, s * 6], [36, s * 13, 33, s * 13.5], [36, s * 1.5, 38, s * 6]], G2.L(c, 26, 0, 37, s * 13, [[0, '#5a6270'], [.5, '#c8d0dc'], [1, '#f4f8ff']])); G2.ln(c, [[35.6, s * 1.5], [36.2, s * 12.5]], 'rgba(255,255,255,.85)', 1); }
+      G2.P(c, [[25, -2.6], [33, -2.6], [33, 2.6], [25, 2.6]], '#4a505c'); G2.P(c, [[27.6, -2.9], [29.2, -2.9], [29.2, 2.9], [27.6, 2.9]], '#d8a840'); G2.P(c, [[33, -1.4], [37, 0], [33, 1.4]], '#9aa2ae'); }); },
+};
+// ================= ALCHEMIK =================
+CH_ART.alchemik = {hero: true, type: 'flask', dims: {sw: 11.5, hw: 7},
+  leg: stdLeg({pant: '#6a4a32', boot: '#3e2818', bootTop: .5}),
+  arm: stdArm({sleeve: '#2f8a40', fore: '#2f8a40', hand: '#8a5a32', cuff: '#e0b850', w1: 4.4, w2: 3.9, w3: 3.5}),
+  torso(c, v, J, P) { const [tx, ty] = J.top, [px, py] = J.pelvis, sway = (P.legs[0][0] - P.legs[1][0]) * 2;
+    // płaszcz z połami
+    torsoPath(c, v, J, {w: 1, chest: 7, back: 7, belly: 6, len: 13}); fillPath(c, bodyGrad(c, J, '#2f8a40'));
+    if (v !== 'side') { G2.ln(c, [[J.hip[0][0] - 2 * (v === 'down' ? -1 : 1), py + 2], [px + sway * .4 - 9, py + 15]], 'rgba(0,0,0,.2)', 1); G2.ln(c, [[px - 10 + sway * .2, py + 15.5], [px + 10 + sway * .2, py + 15.5]], '#e0b850', 1.4); }
+    else G2.ln(c, [[px - 7, py + 15.5], [px + 7, py + 15.5]], '#e0b850', 1.4);
+    if (v === 'down') { // fartuch, pas z fiolkami
+      G2.Q(c, [[tx - 5, ty + 5], [tx + 5, ty + 5], [px + 6.5, py + 12, px + 7, py], [px - 6.5, py + 12], [tx - 5, ty + 5, px - 7, py]], G2.L(c, 0, ty, 0, py + 12, [[0, '#c89058'], [1, '#7a4e28']]));
+      G2.P(c, [[px - 3, py + 1], [px + 3, py + 1], [px + 3, py + 6], [px - 3, py + 6]], '#9a6a3a'); G2.E(c, px - 2.5, py - 9, 1.6, 1.1, 'rgba(90,230,80,.7)'); G2.E(c, px + 3, py + 8, 1.2, .9, 'rgba(255,90,150,.6)');
+      G2.ln(c, [[J.sh[1][0] - 1, J.sh[1][1] + 2], [J.hip[0][0] + 1, py - 4]], '#3a2410', 3); G2.ln(c, [[tx - 6, ty + 1], [tx + 6, ty + 1]], '#e0b850', 1.2);
+      [['#ff5a9a', .2], ['#5ae8ff', .4], ['#ffe14a', .6], ['#b47aff', .8]].forEach(([k, t]) => { const q = G2.lerp2([J.sh[1][0] - 1, J.sh[1][1] + 2], [J.hip[0][0] + 1, py - 4], t); G2.E(c, q[0], q[1] + 1.5, 4.5, 4.5, k.replace(')', '') && G2.R(c, q[0], q[1] + 1.5, 0, 5, [[0, k + 'aa'], [1, k + '00']])); G2.P(c, [[q[0] - 1.5, q[1] - 2], [q[0] + 1.5, q[1] - 2], [q[0] + 1.6, q[1] + 3.6], [q[0] - 1.6, q[1] + 3.6]], k); G2.P(c, [[q[0] - 1, q[1] - 3.4], [q[0] + 1, q[1] - 3.4], [q[0] + 1, q[1] - 2], [q[0] - 1, q[1] - 2]], '#c8a06a'); G2.E(c, q[0] - .6, q[1], .5, 1.2, 'rgba(255,255,255,.8)'); });
+      G2.P(c, [[J.hip[0][0] - 1, py - 1], [J.hip[0][0] + 5, py - 1], [J.hip[0][0] + 5, py + 6], [J.hip[0][0] - 1, py + 6]], '#7a4a24'); }
+    if (v === 'up') { G2.P(c, [[tx - 9, ty + 1], [tx + 9, ty + 1], [tx + 7, ty + 5], [tx - 7, ty + 5]], '#246a30'); G2.ln(c, [[J.sh[0][0] - 1, J.sh[0][1] + 2], [J.hip[1][0], py - 3]], '#3a2410', 3); }
+    if (v === 'side') { G2.Q(c, [[tx + 3, ty + 4], [px + 6, py], [px + 7, py + 11], [px + 2, py + 11], [tx + 1, ty + 5, px + 2, py]], G2.L(c, 0, ty, 0, py + 11, [[0, '#c89058'], [1, '#7a4e28']])); G2.E(c, px + 1, py - 3, 2, 3, '#ffe14a'); G2.E(c, px - 2, py - 2, 2, 3, '#5ae8ff'); G2.P(c, [[px - 6, py - 1], [px - 1, py - 1], [px - 1, py + 6], [px - 6, py + 6]], '#7a4a24'); }
+    G2.P(c, [[px - (v === 'side' ? 6.5 : 9.5), py - 5], [px + (v === 'side' ? 7 : 9.5), py - 5], [px + (v === 'side' ? 7 : 9.5), py - 2.6], [px - (v === 'side' ? 6.5 : 9.5), py - 2.6]], '#4a2e18');
+  },
+  head(c, v, J, P) { const H = J.head, [x, y] = H; faceBase(c, H, v, '#f2c49c');
+    const hairG = G2.L(c, 0, y - 16, 0, y + 4, [[0, '#d8743a'], [1, '#8a3e18']]), tufts = v === 'side' ? [[-11, -2, 6], [-8, -9, 7], [-1, -13, 7], [6, -12, 6], [-12, 5, 5]] : [[-11, -3, 6], [-7, -10, 7], [0, -13, 7.5], [7, -10, 7], [11, -3, 6], [-12, 4, 4.5], [12, 4, 4.5]];
+    if (v === 'up') { for (const [dx, dy, r] of [...tufts, [-6, 2, 7], [6, 2, 7], [0, 4, 8]]) G2.E(c, x + dx, y + dy, r, r * .85, hairG); }
+    if (v === 'down') { for (let k = 0; k < 7; k++) G2.E(c, x - 5 + k * 1.7 + (k % 2) * .8, y + 5.5 + (k % 3) * .8, .5, .5, '#c8784a'); eyes(c, H, v, '#3a9a4a', {blink: P.blink}); brows(c, H, v, '#8a3e18', -.1, -3.8, 1.4); mouth(c, H, v, '#7a3020', 1); }
+    if (v === 'side') { eyes(c, H, v, '#3a9a4a', {blink: P.blink}); brows(c, H, v, '#8a3e18', -.1, -3.6, 1.4); mouth(c, H, v, '#7a3020', 1); }
+    if (v !== 'up') for (const [dx, dy, r] of tufts) G2.E(c, x + dx, y + dy, r, r * .82, hairG);
+    // gogle na czole
+    if (v === 'down') { G2.ln(c, [[x - 13, y - 7], [x + 13, y - 7]], '#4a2e18', 2.6); for (const s of [-1, 1]) { G2.E(c, x + s * 5.4, y - 7.5, 4.6, 4.1, G2.L(c, 0, y - 12, 0, y - 3, [[0, '#f0d070'], [1, '#8a6a1a']])); G2.E(c, x + s * 5.4, y - 7.5, 3, 2.7, G2.R(c, x + s * 5.4 - 1, y - 8.5, .3, 3.5, [[0, '#e8fffc'], [.4, '#5ae8e0'], [1, '#147a7a']])); G2.E(c, x + s * 5.4 - 1, y - 8.6, .9, .7, '#fff'); } }
+    else if (v === 'side') { G2.ln(c, [[x - 12, y - 6], [x + 9, y - 8]], '#4a2e18', 2.6); G2.E(c, x + 8, y - 8.3, 3.4, 4.1, G2.L(c, 0, y - 12, 0, y - 4, [[0, '#f0d070'], [1, '#8a6a1a']])); G2.E(c, x + 9, y - 8.3, 1.8, 2.8, G2.R(c, x + 9, y - 9, .3, 3, [[0, '#e8fffc'], [1, '#147a7a']])); }
+    else G2.ln(c, [[x - 13, y - 6], [x + 13, y - 6]], '#4a2e18', 2.8);
+  },
+  cape: null,
+  weapon(c, v, J, P, hand, dir) { const [hx, hy] = J.arm[hand].h, t = (P.i || 0) * .8;
+    G2.E(c, hx, hy - 6, 7, 7, G2.R(c, hx, hy - 6, 0, 8, [[0, 'rgba(120,255,110,.45)'], [1, 'rgba(120,255,110,0)']]));
+    G2.Q(c, [[hx - 1.6, hy - 9], [hx + 1.6, hy - 9], [hx + 1.8, hy - 6.5], [hx + 4.6, hy - 3, hx + 5, hy - 5.5], [hx, hy + 1, hx + 4, hy + 1], [hx - 4.6, hy - 3, hx - 4, hy + 1], [hx - 1.8, hy - 6.5, hx - 5, hy - 5.5]], 'rgba(200,240,255,.55)');
+    G2.Q(c, [[hx - 4.4, hy - 3.4], [hx + 4.4, hy - 3.4], [hx, hy + .6, hx + 4, hy + .6], [hx - 4.4, hy - 3.4, hx - 4, hy + .6]], G2.L(c, 0, hy - 4, 0, hy + 1, [[0, '#9aff7a'], [1, '#2a9a2a']]));
+    G2.E(c, hx - 1.5 + Math.sin(t) * .5, hy - 2.4, .7, .7, '#eaffd8'); G2.E(c, hx + 1.4, hy - 1.3, .5, .5, '#eaffd8'); G2.P(c, [[hx - 1.4, hy - 11], [hx + 1.4, hy - 11], [hx + 1.3, hy - 9], [hx - 1.3, hy - 9]], '#b88a52'); G2.E(c, hx - 2.2, hy - 4.5, .7, 1.8, 'rgba(255,255,255,.7)'); },
+};
+// ================= CIEŃ =================
+const cienDagger = (c, J, hand, dir, P) => chWeapon(c, J, hand, dir, (c) => { G2.P(c, [[-4.5, -1.3], [2.5, -1.3], [2.5, 1.3], [-4.5, 1.3]], '#2a1a30'); G2.P(c, [[2.2, -3.4], [3.6, -3.4], [3.6, 3.4], [2.2, 3.4]], '#a890c8');
+  G2.Q(c, [[3.4, -1.8], [17, -.4, 11, -2.6], [19.5, 0], [3.4, 1.6, 12, 1.8]], G2.L(c, 0, -2, 0, 2, [[0, '#ffffff'], [.5, '#b8c0d8'], [1, '#5a6080']])); G2.ln(c, [[4, -.6], [16, -.1]], 'rgba(200,160,255,.9)', .6); });
+CH_ART.cien = {hero: true, type: 'dagger', dims: {sw: 11.5, hw: 7},
+  leg: stdLeg({pant: '#3c325c', boot: '#1e1830', bootTop: .35, cuff: '#5a4a80'}),
+  arm: stdArm({sleeve: '#3c325c', fore: '#2a2244', hand: '#463c66', cuff: '#5a4a80', w1: 4.2, w2: 3.8, w3: 3.3, hr: 3.6}),
+  torso(c, v, J, P) { const [tx, ty] = J.top, [px, py] = J.pelvis; torsoPath(c, v, J, {w: .95, chest: 7, back: 6.5, belly: 5.5}); fillPath(c, bodyGrad(c, J, '#4a3e70'));
+    if (v !== 'side') { for (let k = 0; k < 3; k++) G2.P(c, [[tx - 7 + k * .6, ty + 6 + k * 5], [tx + 7 - k * .6, ty + 6 + k * 5], [tx + 7 - k * .6, ty + 8.6 + k * 5], [tx - 7 + k * .6, ty + 8.6 + k * 5]], k % 2 ? '#3a2e5a' : '#5a4c88'); G2.ln(c, [[tx, ty + 3], [px, py - 4]], 'rgba(0,0,0,.3)', .9); }
+    else for (let k = 0; k < 3; k++) G2.ln(c, [[tx - 5, ty + 7 + k * 5], [tx + 6, ty + 6 + k * 5]], '#2a2244', 1.6);
+    const bw = v === 'side' ? 7 : 10; G2.P(c, [[px - bw, py - 5], [px + bw, py - 5], [px + bw, py - 1.6], [px - bw, py - 1.6]], '#1c1428');
+    if (v === 'down') { for (let k = 0; k < 4; k++) G2.P(c, [[px - 7 + k * 4.6, py - 5], [px - 5.6 + k * 4.6, py - 5], [px - 6.3 + k * 4.6, py - 11]], '#d8dcea'); G2.E(c, px, py - 3.3, 2, 2, G2.R(c, px - .5, py - 3.8, .2, 2.4, [[0, '#f0c8ff'], [1, '#8a3ae8']])); }
+    // szal
+    if (v === 'down') G2.Q(c, [[tx - 9, ty], [tx + 9, ty], [tx + 6, ty + 6, tx + 8, ty + 4], [tx - 6, ty + 6, tx, ty + 8]], '#6a3aa8');
+    if (v === 'side') { G2.Q(c, [[tx - 5, ty - 1], [tx + 6, ty - 1], [tx + 3, ty + 5], [tx - 4, ty + 4]], '#6a3aa8'); }
+  },
+  head(c, v, J, P) { const H = J.head, [x, y] = H, hood = G2.L(c, x - 14, y - 10, x + 14, y + 10, [[0, '#6a58a8'], [.5, '#3e3270'], [1, '#1e1838']]);
+    if (v === 'side') { G2.Q(c, [[x - 13, y + 10], [x - 2, y - 18, x - 16, y - 12], [x + 13, y - 1, x + 12, y - 14], [x + 11, y + 9], [x - 13, y + 10, x, y + 13]], hood); G2.Q(c, [[x + 2, y - 6], [x + 12, y - 4, x + 9, y - 9], [x + 11.5, y + 9], [x + 2, y + 9]], '#0c0816');
+      G2.E(c, x + 8, y - 1, 5, 4, G2.R(c, x + 8, y - 1, 0, 5, [[0, 'rgba(200,150,255,.7)'], [1, 'rgba(200,150,255,0)']])); if (!P.blink) G2.E(c, x + 8.4, y - 1, 2.2, 1.1, '#f4e8ff'); G2.Q(c, [[x + 3, y + 3], [x + 12, y + 3], [x + 11, y + 10], [x + 3, y + 10]], '#2a2244'); G2.ln(c, [[x + 4, y + 6], [x + 11, y + 6]], '#5a4a80', .8);
+      G2.Q(c, [[x - 12, y + 6], [x - 22 + P.cape * 2, y + 14], [x - 18 + P.cape * 2, y + 4]], '#3e3270'); return; }
+    G2.Q(c, [[x - 14, y + 9], [x, y - 20, x - 16, y - 13], [x + 14, y + 9, x + 16, y - 13], [x, y + 13]], hood);
+    if (v === 'up') { G2.ln(c, [[x, y - 17], [x, y + 10]], 'rgba(0,0,0,.35)', 1.2); G2.ln(c, [[x - 7, y - 12], [x - 10, y + 8]], 'rgba(255,255,255,.1)', 2); return; }
+    G2.E(c, x, y + 1, 10, 10.5, G2.R(c, x, y - 3, 1, 12, [[0, '#241a36'], [1, '#08060e']]));
+    for (const s of [-1, 1]) { G2.E(c, x + s * 4.5, y - 1, 5, 4, G2.R(c, x + s * 4.5, y - 1, 0, 5, [[0, 'rgba(200,150,255,.75)'], [1, 'rgba(200,150,255,0)']])); if (P.blink) G2.ln(c, [[x + s * 4.5 - 2, y - 1], [x + s * 4.5 + 2, y - 1]], '#e8d8ff', 1); else G2.E(c, x + s * 4.5, y - 1, 2.4, 1.2, '#f4e8ff', s * .25); }
+    G2.Q(c, [[x - 9, y + 3], [x, y + 1.6, x - 4, y + 1.5], [x + 9, y + 3, x + 4, y + 1.5], [x + 8, y + 9], [x, y + 11.5, x + 4, y + 11], [x - 8, y + 9, x - 4, y + 11]], G2.L(c, 0, y + 2, 0, y + 11, [[0, '#4a3e6a'], [1, '#1e1830']]));
+    for (let k = 0; k < 3; k++) G2.ln(c, [[x - 6 + k, y + 5 + k * 1.8], [x + 6 - k, y + 5 + k * 1.8]], 'rgba(120,100,170,.6)', .7);
+    G2.ln(c, [[x - 13, y + 7], [x, y + 13], [x + 13, y + 7]], '#8a5cff', 1.3);
+  },
+  cape(c, v, J, P) { const [a, b] = [J.sh[0], J.sh[1]], [px, py] = J.pelvis, sw = P.cape, g = G2.L(c, 0, a[1], 0, py + 26, [[0, '#2e2650'], [1, '#100c1c']]);
+    if (v === 'side') { G2.P(c, [[J.top[0] - 3, J.top[1]], [px - 10 + sw, py + 8], [px - 14 + sw * 1.6, py + 22], [px - 9 + sw, py + 17], [px - 7 + sw * 1.3, py + 25], [px - 3, py + 14], [px - 2, py]], g); return; }
+    const l = Math.min(a[0], b[0]), r = Math.max(a[0], b[0]); const pts = [[l - 2, a[1]], [r + 2, b[1]]]; for (let k = 0; k <= 6; k++) { const x = r + 3 - k * (r - l + 6) / 6, y = py + 18 + (k % 2 ? -5 : 4) + Math.sin(k + sw) * 2; pts.push([x + sw * (1 - k / 6) * .8, y]); } G2.P(c, pts, g);
+  },
+  weapon(c, v, J, P, hand, dir) { smear(c, J, P, 20, '200,160,255'); cienDagger(c, J, hand, dir, P); },
+  weapon2(c, v, J, P, hand, dir) { cienDagger(c, J, hand, dir, P); },
+};
+// ================= ŁOWCZYNI =================
+function bowDraw(c, v, J, P, col = ['#c8925a', '#8a5a2a', '#4a2c12'], size = 23) { // łuk w lewej dłoni, cięciwa do prawej
+  const g = J.arm[1].h3, f = Math.cos(P.lean) > 0 ? 1 : 1, up = [0, -1, 0], fw = [0, 0, 1], pt = (a, b, cc) => chProj(J.v, [g[0] + up[0] * a + fw[0] * b, g[1] + up[1] * a + fw[1] * b + (cc || 0), g[2] + up[2] * a + fw[2] * b]);
+  const t1 = pt(size, -5), t2 = pt(-size, -5), m1 = pt(size * .55, 3), m2 = pt(-size * .55, 3), gr = pt(0, 2.5);
+  const nock = P.draw > 0 ? G2.lerp2(pt(0, -5), J.arm[0].h, P.draw) : pt(0, -5);
+  G2.ln(c, [t1, nock, t2], 'rgba(240,235,220,.95)', .8);
+  if (P.draw > 0) { const tip = pt(0, 12); G2.ln(c, [nock, tip], '#7a5a34', 1.4); G2.P(c, [[tip[0] - 1.6, tip[1] - 1.6], [tip[0] + (tip[0] - nock[0]) * .15, tip[1] + (tip[1] - nock[1]) * .15], [tip[0] + 1.6, tip[1] + 1.6]], '#d8dce8'); G2.E(c, nock[0], nock[1], 1.8, 1.4, '#e84a3a'); }
+  c.lineCap = 'round'; for (const [w, k] of [[3.8, col[2]], [2.6, col[1]], [1, col[0]]]) { c.strokeStyle = k; c.lineWidth = w; c.beginPath(); c.moveTo(t1[0], t1[1]); c.quadraticCurveTo(m1[0] + (m1[0] - gr[0]) * .2, m1[1], gr[0], gr[1]); c.quadraticCurveTo(m2[0] + (m2[0] - gr[0]) * .2, m2[1], t2[0], t2[1]); c.stroke(); }
+  G2.E(c, gr[0], gr[1], 2.2, 3.2, '#4a2c12'); G2.E(c, t1[0], t1[1], 1.2, 1.2, '#e8d8b0'); G2.E(c, t2[0], t2[1], 1.2, 1.2, '#e8d8b0');
+}
+CH_ART.lowczyni = {hero: true, type: 'bow', dims: {sw: 11, hw: 6.8, headR: 13},
+  leg: stdLeg({pant: '#3e5c36', boot: '#6a4428', cuff: '#9a6a3c', bootTop: .1}),
+  arm: stdArm({sleeve: '#3e6a3a', fore: '#f4caa4', hand: '#f0c49c', cuff: '#6a4428', w1: 4, w2: 3.5, w3: 3.1, hr: 3.4}),
+  torso(c, v, J, P) { const [tx, ty] = J.top, [px, py] = J.pelvis; torsoPath(c, v, J, {w: .9, chest: 7.5, back: 6, belly: 5, len: 4}); fillPath(c, bodyGrad(c, J, '#8a5a32'));
+    if (v === 'down') { G2.ln(c, [[tx, ty + 4], [px, py - 2]], 'rgba(40,20,8,.55)', 1); for (let k = 0; k < 4; k++) G2.ln(c, [[tx - 2, ty + 8 + k * 4], [tx + 2, ty + 10 + k * 4]], '#e8d0a0', .8); G2.ln(c, [[J.sh[1][0], J.sh[1][1] + 1], [J.hip[0][0], py - 5]], '#4a2e18', 2.4); }
+    if (v === 'up') { G2.ln(c, [[J.sh[0][0], J.sh[0][1] + 1], [J.hip[1][0], py - 5]], '#4a2e18', 2.4); }
+    if (v === 'side') G2.ln(c, [[tx - 3, ty + 2], [px + 4, py - 5]], '#4a2e18', 2.4);
+    const bw = v === 'side' ? 6.5 : 9; G2.P(c, [[px - bw, py - 5], [px + bw, py - 5], [px + bw, py - 2], [px - bw, py - 2]], '#5a3a20'); if (v !== 'up') G2.E(c, v === 'side' ? px + 4 : px, py - 3.5, 1.8, 1.8, '#e8c060');
+    // pelerynka z kapturem na ramionach
+    if (v === 'side') G2.Q(c, [[tx - 7, ty - 1], [tx + 5, ty - 2], [tx + 4, ty + 7], [tx - 8, ty + 8]], '#2e5e34');
+    else { const l = Math.min(J.sh[0][0], J.sh[1][0]), r = Math.max(J.sh[0][0], J.sh[1][0]); G2.Q(c, [[l - 3, ty + 1], [tx, ty - 4, l, ty - 3], [r + 3, ty + 1, r, ty - 3], [r + 1, ty + 8], [tx, ty + 11, r - 2, ty + 11], [l - 1, ty + 8, l + 2, ty + 11]], G2.L(c, 0, ty - 4, 0, ty + 11, [[0, '#4a8a4a'], [1, '#24502a']])); G2.ln(c, [[l, ty + 8], [tx, ty + 10.5], [r, ty + 8]], '#a8d070', .8); }
+  },
+  head(c, v, J, P) { const H = J.head, [x, y] = H, hair = G2.L(c, 0, y - 12, 0, y + 14, [[0, '#d8643a'], [1, '#8a3418']]), hood = G2.L(c, x - 14, y - 14, x + 14, y + 8, [[0, '#56a058'], [.5, '#2e6a36'], [1, '#18401e']]);
+    if (v === 'up') { G2.Q(c, [[x - 13, y + 6], [x, y - 18, x - 15, y - 12], [x + 13, y + 6, x + 15, y - 12], [x, y + 12]], hood); G2.limb(c, [x + 2, y + 4], [x + 3, y + 22], 2.8, 2.2, '#e8743a', '#b84a22', '#7a2a10'); for (let k = 0; k < 4; k++) G2.ln(c, [[x, y + 7 + k * 4], [x + 5, y + 8.5 + k * 4]], 'rgba(80,20,5,.5)', .7); G2.E(c, x + 3, y + 22, 2.2, 1.6, '#3e7a3e');
+      G2.ln(c, [[x + 6, y - 12], [x + 13, y - 22]], '#f4f0e0', 2); G2.ln(c, [[x + 7, y - 13], [x + 12, y - 21]], '#e84a3a', 1); return; }
+    if (v === 'side') { G2.Q(c, [[x - 13, y + 8], [x - 2, y - 18, x - 15, y - 13], [x + 12, y - 4, x + 11, y - 15], [x + 9, y + 1], [x - 13, y + 8, x - 4, y + 9]], hood); faceBase(c, [x + 1, y + 1], v, '#f4caa4', {r: 12.5, noEar: true});
+      G2.Q(c, [[x - 2, y - 9], [x + 9, y - 8, x + 4, y - 11], [x + 2, y - 4]], hair); eyes(c, [x + 1, y + 1], v, '#3a8a3a', {blink: P.blink}); mouth(c, [x + 1, y + 1], v, '#a84a3a', .8);
+      G2.Q(c, [[x - 13, y + 8], [x - 2, y - 18, x - 15, y - 13], [x + 12, y - 4, x + 11, y - 15], [x + 6, y - 6, x + 8, y - 9], [x - 4, y + 4, x - 2, y - 4]], hood); G2.limb(c, [x - 6, y + 6], [x - 8, y + 20], 2.6, 2.1, '#e8743a', '#b84a22', '#7a2a10'); G2.ln(c, [[x - 6, y - 14], [x - 15, y - 21]], '#f4f0e0', 2); G2.ln(c, [[x - 7, y - 14], [x - 14, y - 20]], '#e84a3a', 1); return; }
+    G2.Q(c, [[x - 14, y + 8], [x, y - 19, x - 16, y - 13], [x + 14, y + 8, x + 16, y - 13], [x + 10, y + 12], [x, y + 13, x + 5, y + 14], [x - 10, y + 12, x - 5, y + 14]], hood);
+    faceBase(c, [x, y + 1], v, '#f4caa4', {r: 12, noEar: true}); for (let k = 0; k < 6; k++) G2.E(c, x - 4.5 + k * 1.8, y + 6 + (k % 2) * .8, .45, .45, '#c8784a');
+    eyes(c, [x, y + 1], v, '#3a8a3a', {blink: P.blink, sp: 4.8}); mouth(c, [x, y + 1], v, '#a84a3a', .9); G2.ln(c, [[x - 7, y - 3], [x - 2.5, y - 2.4]], '#7a3418', 1.1); G2.ln(c, [[x + 7, y - 3], [x + 2.5, y - 2.4]], '#7a3418', 1.1);
+    G2.Q(c, [[x - 11, y - 3], [x - 3, y - 10, x - 9, y - 10], [x + 1, y - 7], [x + 8, y - 10, x + 5, y - 11], [x + 11, y - 3, x + 11, y - 9], [x + 9, y - 5], [x - 9, y - 5]], hair);
+    G2.limb(c, [x - 9, y + 6], [x - 10, y + 22], 2.8, 2.3, '#e8743a', '#b84a22', '#7a2a10'); for (let k = 0; k < 4; k++) G2.ln(c, [[x - 12, y + 9 + k * 3.6], [x - 7.6, y + 10.4 + k * 3.6]], 'rgba(80,20,5,.5)', .7); G2.E(c, x - 10, y + 22, 2.2, 1.5, '#3e7a3e');
+    G2.ln(c, [[x + 8, y - 12], [x + 14, y - 24]], '#f4f0e0', 2); G2.ln(c, [[x + 9, y - 13], [x + 13.4, y - 22.5]], '#e84a3a', 1); G2.shine(c, x - 7, y - 10, 2.6, .25);
+  },
+  cape(c, v, J, P) { const [px, py] = J.pelvis, sw = P.cape, g = G2.L(c, 0, J.top[1], 0, py + 8, [[0, '#2e6a36'], [1, '#143018']]);
+    if (v === 'side') { G2.Q(c, [[J.top[0] - 4, J.top[1]], [px - 10 + sw, py + 4, px - 10, J.top[1] + 14], [px - 7 + sw * 1.4, py + 8], [px - 2, py]], g); return; }
+    const l = Math.min(J.sh[0][0], J.sh[1][0]), r = Math.max(J.sh[0][0], J.sh[1][0]); G2.Q(c, [[l - 2, J.top[1] + 2], [r + 2, J.top[1] + 2], [r + 3 + sw, py + 6], [px, py + 9, r - 3, py + 9], [l - 3 + sw, py + 6, l + 3, py + 9]], g);
+  },
+  extras(c, v, J, P, it, armZ) { // kołczan na plecach
+    const q = (cx, cy, ang, n) => { c.save(); c.translate(cx, cy); c.rotate(ang); for (let k = 0; k < n; k++) { G2.ln(c, [[-3 + k * 2, -2], [-3 + k * 2, -9]], '#7a5a34', 1); G2.P(c, [[-4.2 + k * 2, -9], [-1.8 + k * 2, -9], [-3 + k * 2, -13]], ['#f4f0e0', '#e84a3a', '#f4f0e0', '#5ab8e8'][k]); }
+      G2.P(c, [[-5, -2], [4, -2], [3.4, 18], [-4.4, 18]], G2.L(c, -5, 0, 4, 0, [[0, '#a8744a'], [1, '#5a3618']])); G2.P(c, [[-5.2, -2.6], [4.2, -2.6], [4.2, .6], [-5.2, .6]], '#4a2c14'); G2.P(c, [[-5, 12], [4, 12], [3.8, 14], [-4.8, 14]], '#d8a840'); c.restore(); };
+    const s = J.sh[0], [tx, ty] = J.top;
+    if (v === 'down') it.push({z: -2.6, f: () => q(s[0] + 3, ty + 4, .45, 4)}); else if (v === 'up') it.push({z: 1.2, f: () => q(J.sh[0][0] - 3, ty + 4, -.45, 4)}); else it.push({z: -2.4, f: () => q(tx - 8, ty + 3, -.75, 4)});
+  },
+  weapon(c, v, J, P) { bowDraw(c, v, J, P); },
+};
+// ================= PALADYN =================
+const STEEL = '#9eaabe';
+CH_ART.paladyn = {hero: true, type: 'sword', dims: {sw: 13, hw: 7.8},
+  leg: stdLeg({pant: '#97a3b6', boot: '#7a8698', knee: '#e8c25a', bootTop: .5}),
+  arm: stdArm({sleeve: '#9eaabe', fore: '#94a0b4', hand: '#aeb8c8', cuff: '#d8a840', w1: 4.8, w2: 4.2, w3: 3.8, hr: 4.1,
+    pad: (c, v, A, i, far) => { const s = A.s, k = far ? .6 : 1; G2.Q(c, [[s[0] - 7, s[1] + 3], [s[0], s[1] - 8, s[0] - 7.5, s[1] - 6], [s[0] + 7, s[1] + 3, s[0] + 7.5, s[1] - 6], [s[0] + 5, s[1] + 5], [s[0] - 5, s[1] + 5]], G2.L(c, s[0] - 6, s[1] - 6, s[0] + 6, s[1] + 5, [[0, shadeHex('#f4f8ff', k)], [.5, shadeHex(STEEL, k)], [1, shadeHex('#5a6678', k)]]));
+      G2.ln(c, [[s[0] - 6.6, s[1] + 2.6], [s[0] - 3, s[1] - 4.6], [s[0] + 3, s[1] - 4.6], [s[0] + 6.6, s[1] + 2.6]], shadeHex('#e8c25a', k), 1.2); } }),
+  torso(c, v, J, P) { const [tx, ty] = J.top, [px, py] = J.pelvis, sway = (P.legs[0][0] - P.legs[1][0]) * 2;
+    torsoPath(c, v, J, {w: 1.1, chest: 9, back: 7, belly: 6.5}); fillPath(c, G2.L(c, tx - 14, ty, px + 12, py, [[0, '#e4eaf4'], [.35, STEEL], [1, '#444e64']]));
+    if (v === 'down') { G2.ln(c, [[tx, ty + 2], [tx, ty + 16]], 'rgba(255,255,255,.6)', 1.2); G2.ln(c, [[tx - 9, ty + 12], [tx, ty + 15], [tx + 9, ty + 12]], 'rgba(60,70,90,.6)', 1);
+      G2.Q(c, [[tx - 7, ty + 14], [tx + 7, ty + 14], [px + 6 + sway * .3, py + 12], [px + sway * .3, py + 15], [px - 6 + sway * .3, py + 12]], G2.L(c, 0, ty + 14, 0, py + 15, [[0, '#f0ebe0'], [1, '#b0a694']]));
+      G2.E(c, px + sway * .1, py + 3, 3.6, 3.6, G2.R(c, px, py + 2, .4, 4.4, [[0, '#fff4b0'], [1, '#c8901a']])); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; G2.ln(c, [[px + Math.cos(a) * 4.4, py + 3 + Math.sin(a) * 4.4], [px + Math.cos(a) * 6.4, py + 3 + Math.sin(a) * 6.4]], '#d8a840', 1); }
+      G2.ln(c, [[px - 6, py + 12], [px, py + 15], [px + 6, py + 12]], '#d8a840', 1); }
+    if (v === 'up') { G2.ln(c, [[tx, ty + 3], [px, py - 3]], 'rgba(50,60,80,.4)', 1.2); }
+    if (v === 'side') { G2.ln(c, [[tx + 4, ty + 3], [px + 6, py - 4]], 'rgba(255,255,255,.5)', 1.2); G2.Q(c, [[px + 2, py - 2], [px + 7, py - 2], [px + 7 + sway * .2, py + 13], [px + 2, py + 12]], '#f4f0e8'); }
+    const bw = v === 'side' ? 7 : 10.5; G2.P(c, [[px - bw, py - 5], [px + bw, py - 5], [px + bw, py - 2], [px - bw, py - 2]], '#6a3e1e'); if (v !== 'up') G2.P(c, [[(v === 'side' ? px + 4 : px) - 2, py - 5.6], [(v === 'side' ? px + 4 : px) + 2, py - 5.6], [(v === 'side' ? px + 4 : px) + 2, py - 1.4], [(v === 'side' ? px + 4 : px) - 2, py - 1.4]], '#e8c25a');
+  },
+  head(c, v, J, P) { const H = J.head, [x, y] = H, hg = G2.L(c, x - 13, y - 14, x + 12, y + 8, [[0, '#eef2f8'], [.4, STEEL], [1, '#3e4a60']]);
+    const plume = (bx, by, dirx) => { for (let k = 0; k < 5; k++) { const a = -1.3 + k * .18; c.save(); c.translate(bx, by); c.rotate(a * dirx + (dirx ? .9 * Math.sign(dirx) : 0)); G2.Q(c, [[-1.6, 0], [0, -14 - k, -5, -9], [1.6, 0, 4, -9]], k % 2 ? '#f4f0ea' : '#ffffff'); c.restore(); } };
+    if (v === 'up') { G2.Q(c, [[x - 13, y + 8], [x, y - 17, x - 14, y - 13], [x + 13, y + 8, x + 14, y - 13], [x, y + 12]], hg); G2.ln(c, [[x - 13, y], [x + 13, y]], '#d8a840', 2.2); G2.ln(c, [[x, y - 16], [x, y + 10]], 'rgba(255,255,255,.5)', 1.2); plume(x, y - 14, 0); return; }
+    if (v === 'side') { faceBase(c, [x + 1, y + 1], v, '#f2c4a0', {r: 12, noEar: true}); eyes(c, [x + 1, y + 1], v, '#3a6ad8', {blink: P.blink}); brows(c, [x + 1, y + 1], v, '#a87a30', .1, -3.4, 1.4); mouth(c, [x + 1, y + 1], v, '#a8503a', .4);
+      G2.Q(c, [[x - 13, y + 9], [x - 2, y - 18, x - 15, y - 13], [x + 13, y - 3, x + 12, y - 14], [x + 11.5, y - 2.5], [x + 4, y - 3], [x + 3, y + 9], [x - 13, y + 9]], hg); G2.ln(c, [[x - 13, y - 4], [x + 12, y - 6]], '#d8a840', 2); G2.P(c, [[x + 3, y - 3], [x + 6, y - 3], [x + 6, y + 9], [x + 3, y + 10]], '#9aa6b8'); plume(x - 2, y - 14, -1); return; }
+    faceBase(c, [x, y + 1.5], v, '#f2c4a0', {r: 11.5, noEar: true}); eyes(c, [x, y + 1.5], v, '#3a6ad8', {blink: P.blink, sp: 4.6}); brows(c, [x, y + 1.5], v, '#a87a30', .05, -3.4, 1.3); mouth(c, [x, y + 1.5], v, '#a8503a', .5);
+    G2.Q(c, [[x - 7, y - 4], [x - 1, y - 7, x - 4, y - 7], [x + 2, y - 5], [x + 7, y - 7, x + 5, y - 8], [x + 8, y - 3], [x - 8, y - 3]], '#f0c860');
+    G2.Q(c, [[x - 14, y + 10], [x, y - 19, x - 15, y - 14], [x + 14, y + 10, x + 15, y - 14], [x + 9, y + 11], [x + 9, y - 4], [x, y - 7, x + 6, y - 7], [x - 9, y - 4, x - 6, y - 7], [x - 9, y + 11]], hg);
+    G2.ln(c, [[x - 13, y - 4], [x, y - 7.5], [x + 13, y - 4]], '#d8a840', 2.2); G2.P(c, [[x - 1, y - 8], [x + 1, y - 8], [x + 1, y - 17], [x - 1, y - 17]], '#d8a840'); G2.shine(c, x - 6, y - 11, 3, .7); plume(x, y - 16, 0);
+  },
+  cape(c, v, J, P) { const [px, py] = J.pelvis, sw = P.cape, g = G2.L(c, 0, J.top[1], 0, py + 14, [[0, v === 'up' ? '#3a6ae8' : '#22449a'], [1, '#101e50']]);
+    if (v === 'side') { G2.Q(c, [[J.top[0] - 4, J.top[1]], [px - 12 + sw, py + 8, px - 12, J.top[1] + 16], [px - 13 + sw * 1.5, py + 14], [px - 3, py + 8]], g); return; }
+    const l = Math.min(J.sh[0][0], J.sh[1][0]), r = Math.max(J.sh[0][0], J.sh[1][0]); G2.Q(c, [[l - 3, J.top[1] + 1], [r + 3, J.top[1] + 1], [r + 5 + sw, py + 13], [px, py + 16 + sw * .4, r - 4, py + 16], [l - 5 + sw, py + 13, l + 4, py + 16]], g);
+    if (v === 'up') { G2.ln(c, [[l - 4 + sw, py + 12], [px, py + 15.4], [r + 4 + sw, py + 12]], '#d8a840', 1.4); for (const k of [-4, 4]) G2.ln(c, [[px + k, J.top[1] + 6], [px + k * 1.4 + sw, py + 12]], 'rgba(0,0,0,.2)', 1.2); }
+  },
+  extras(c, v, J, P, it, armZ) { const h = J.arm[1].h; it.push({z: armZ(1) + .03, f: () => { const [x, y] = h;
+    if (v === 'side') { G2.Q(c, [[x - 2, y - 13], [x + 3.2, y - 12], [x + 3, y + 8], [x, y + 14, x + 2, y + 13], [x - 2.4, y + 7]], G2.L(c, x - 3, 0, x + 3, 0, [[0, '#7a5a30'], [1, '#d8a840']])); return; }
+    if (v === 'up') { G2.Q(c, [[x - 10, y - 12], [x + 10, y - 12], [x + 9, y + 3], [x, y + 15, x + 7, y + 11], [x - 9, y + 3, x - 7, y + 11]], G2.L(c, 0, y - 12, 0, y + 15, [[0, '#8a6038'], [1, '#4a2e14']])); G2.ln(c, [[x - 6, y - 4], [x + 6, y - 4]], '#3a2410', 2); return; }
+    G2.Q(c, [[x - 11, y - 13], [x, y - 15, x - 5, y - 15], [x + 11, y - 13, x + 5, y - 15], [x + 10, y + 3], [x, y + 16, x + 8, y + 12], [x - 10, y + 3, x - 8, y + 12]], G2.L(c, x - 10, y - 13, x + 10, y + 14, [[0, '#4a7ae8'], [.6, '#22449a'], [1, '#14286a']]));
+    G2.ln(c, [[x - 9.4, y - 12], [x, y - 13.8], [x + 9.4, y - 12], [x + 8.6, y + 3], [x, y + 14.4], [x - 8.6, y + 3], [x - 9.4, y - 12]], '#e8c25a', 1.6);
+    G2.ln(c, [[x, y - 10], [x, y + 10]], '#f4d26a', 2.4); G2.ln(c, [[x - 6, y - 3], [x + 6, y - 3]], '#f4d26a', 2.4); G2.E(c, x, y - 3, 2.2, 2.2, '#fff4c0'); G2.shine(c, x - 5, y - 9, 2.4, .45); }}); },
+  weapon(c, v, J, P, hand, dir) { chWeapon(c, J, hand, dir, (c) => { G2.P(c, [[-7, -1.4], [0, -1.4], [0, 1.4], [-7, 1.4]], '#6a3e1e'); G2.E(c, -8, 0, 2, 2, '#e8c25a'); G2.P(c, [[-.6, -6], [1.6, -6], [1.6, 6], [-.6, 6]], G2.L(c, 0, -6, 0, 6, [[0, '#fff0a0'], [1, '#a8700c']]));
+    G2.P(c, [[1.6, -2.2], [29, -1.6], [33, 0], [29, 1.6], [1.6, 2.2]], G2.L(c, 0, -2.2, 0, 2.2, [[0, '#ffffff'], [.45, '#d8e0ec'], [1, '#7a8698']])); G2.ln(c, [[3, 0], [27, 0]], 'rgba(120,135,160,.8)', .7); }); },
+};
+// ================= NEKROMANTA =================
+CH_ART.nekromanta = {hero: true, type: 'staff', dims: {sw: 11.5, hw: 6.5},
+  leg: stdLeg({pant: '#1e1a26', boot: '#14101a', bootTop: .3}),
+  arm: stdArm({sleeve: '#2e2a3a', fore: '#2a2634', hand: '#c8d0c4', w1: 4.6, w2: 4.6, w3: 5.6, hr: 3.4}),
+  torso(c, v, J, P) { const [tx, ty] = J.top, [px, py] = J.pelvis, a = J.leg[0].a, b = J.leg[1].a;
+    // długa szata do kostek, dół podąża za stopami
+    const l = Math.min(J.sh[0][0], J.sh[1][0]), r = Math.max(J.sh[0][0], J.sh[1][0]), fl = Math.min(a[0], b[0]), fr = Math.max(a[0], b[0]), hemY = Math.max(a[1], b[1]) - 4;
+    const g = G2.L(c, tx - 14, 0, tx + 14, 0, [[0, '#4a4458'], [.4, '#2a2634'], [1, '#100c16']]);
+    if (v === 'side') { G2.Q(c, [[tx + 3, ty - 1], [px + 8, G2.mix(ty, py, .5), tx + 9, ty + 8], [fr + 6, hemY - 1, px + 9, py + 10], [fr + 3, hemY + 2], [fl - 3, hemY + 2], [fl - 6, hemY - 2], [px - 8, py, px - 9, py + 14], [tx - 6, ty + 1, px - 8, ty + 10]], g); }
+    else { G2.Q(c, [[l - 3, ty + 1], [r + 3, ty + 1, tx, ty - 4], [fr + 7, hemY, r + 5, py], [fr + 3, hemY + 2.5], [G2.mix(fl, fr, .5), hemY - 1], [fl - 3, hemY + 2.5], [fl - 7, hemY], [l - 3, ty + 1, l - 5, py]], g);
+      for (let k = 0; k < 5; k++) { const x0 = G2.mix(fl - 6, fr + 6, k / 4); G2.ln(c, [[G2.mix(tx, x0, .4), py], [x0, hemY]], 'rgba(0,0,0,.3)', .9); } }
+    if (v !== 'up') { const cx = v === 'side' ? px + 6 : tx; G2.ln(c, [[cx, ty + 4], [cx, hemY - 2]], 'rgba(60,255,170,.85)', 1.4); c.save(); c.globalCompositeOperation = 'lighter'; G2.ln(c, [[cx, ty + 4], [cx, hemY - 2]], 'rgba(60,255,170,.25)', 4); c.restore();
+      for (let k = 0; k < 3; k++) { const yy = py - 8 + k * 9; G2.ln(c, [[cx - 3, yy], [cx - 1, yy - 2.5], [cx + 1.5, yy + 1]], '#5affb8', .9); } }
+    const bw = v === 'side' ? 7 : 9.5; G2.P(c, [[px - bw, py - 5], [px + bw, py - 5], [px + bw, py - 2.4], [px - bw, py - 2.4]], '#3a2a30');
+    if (v === 'down') for (let k = -1; k <= 1; k++) { G2.E(c, px + k * 5.5, py + 1.5, 2.3, 2.3, '#e8e2cc'); G2.E(c, px + k * 5.5 - .8, py + 1.2, .5, .6, '#1a0e14'); G2.E(c, px + k * 5.5 + .8, py + 1.2, .5, .6, '#1a0e14'); }
+    // kościane naramienniki
+    for (const i of [0, 1]) { const s = J.sh[i], far = isFar(v, i); if (v === 'side' && far) continue; G2.E(c, s[0], s[1] - 1, 5.8, 4.4, G2.R(c, s[0] - 1, s[1] - 2.5, .5, 6, [[0, '#fffbe8'], [1, far ? '#7a7464' : '#b8b09a']])); if (v !== 'up') { G2.E(c, s[0] - 1.6, s[1] - 1, 1.1, 1.3, '#1a0e14'); G2.E(c, s[0] + 1.6, s[1] - 1, 1.1, 1.3, '#1a0e14'); G2.E(c, s[0], s[1] - 1, 1.3, 1, 'rgba(60,255,170,.5)'); } }
+  },
+  head(c, v, J, P) { const H = J.head, [x, y] = H, hood = G2.L(c, x - 14, y - 12, x + 14, y + 10, [[0, '#4a4458'], [.5, '#262230'], [1, '#0c0a10']]);
+    if (v === 'up') { G2.Q(c, [[x - 14, y + 10], [x, y - 20, x - 16, y - 13], [x + 14, y + 10, x + 16, y - 13], [x, y + 14]], hood); G2.ln(c, [[x, y - 17], [x, y + 11]], 'rgba(0,0,0,.4)', 1.2); return; }
+    if (v === 'side') { G2.Q(c, [[x - 13, y + 10], [x - 2, y - 19, x - 15, y - 13], [x + 13, y - 2, x + 12, y - 15], [x + 11, y + 10], [x - 13, y + 10, x, y + 13]], hood); faceBase(c, [x + 2, y + 1], v, '#b8c0b0', {r: 10.5, noEar: true}); G2.E(c, x + 8, y, 2.6, 2.2, '#141014');
+      G2.E(c, x + 8, y, 4, 3.4, G2.R(c, x + 8, y, 0, 4, [[0, 'rgba(80,255,170,.8)'], [1, 'rgba(80,255,170,0)']])); if (!P.blink) G2.E(c, x + 8.3, y, 1.3, 1.1, '#e0fff0'); G2.ln(c, [[x + 7, y + 7], [x + 11.4, y + 6.6]], '#3a4038', 1);
+      G2.Q(c, [[x - 13, y + 10], [x - 2, y - 19, x - 15, y - 13], [x + 13, y - 2, x + 12, y - 15], [x + 4, y - 7, x + 9, y - 9], [x - 2, y + 9, x - 1, y - 2]], hood); return; }
+    G2.Q(c, [[x - 15, y + 10], [x, y - 21, x - 17, y - 14], [x + 15, y + 10, x + 17, y - 14], [x, y + 15]], hood);
+    G2.E(c, x, y + 1.5, 10, 11, '#0a080e'); faceBase(c, [x, y + 2], v, '#b8c0b0', {r: 9.5, noEar: true});
+    G2.E(c, x, y - 6, 9.5, 4, 'rgba(10,8,14,.75)');
+    for (const s of [-1, 1]) { G2.E(c, x + s * 3.8, y + 1, 2.6, 2.2, '#141014'); G2.E(c, x + s * 3.8, y + 1, 4.4, 3.6, G2.R(c, x + s * 3.8, y + 1, 0, 4.4, [[0, 'rgba(80,255,170,.85)'], [1, 'rgba(80,255,170,0)']])); if (!P.blink) G2.E(c, x + s * 3.8, y + 1, 1.3, 1.2, '#e0fff0'); }
+    G2.ln(c, [[x - 3, y + 8], [x + 3, y + 8]], '#3a4038', 1); for (let k = -2; k <= 2; k++) G2.ln(c, [[x + k * 1.4, y + 7], [x + k * 1.4, y + 9]], '#3a4038', .6);
+    G2.ln(c, [[x - 13, y + 8], [x, y + 13], [x + 13, y + 8]], '#3ae8a0', 1);
+  },
+  cape: null,
+  weapon(c, v, J, P, hand, dir) { const gl = P.glow || 0;
+    chWeapon(c, J, hand, dir, (c) => { G2.P(c, [[-50, -1.8], [36, -1.6], [36, 1.6], [-50, 1.8]], G2.L(c, 0, -2, 0, 2, [[0, '#8a6a44'], [.5, '#4a3020'], [1, '#22140c']])); for (const q of [-30, -8, 16]) G2.P(c, [[q, -2.3], [q + 2, -2.3], [q + 2, 2.3], [q, 2.3]], '#6a5a44');
+      G2.ln(c, [[36, -1], [42, -6], [46, -5]], '#5a4630', 1.6); G2.ln(c, [[36, 1], [42, 6], [46, 5]], '#5a4630', 1.6); });
+    const top = chProj(J.v, v3(J.arm[hand].h3, J.wdir, 43)), [tx, ty] = top;
+    c.save(); c.globalCompositeOperation = 'lighter'; G2.E(c, tx, ty, 9 + gl * 7, 9 + gl * 7, G2.R(c, tx, ty, 0, 9 + gl * 7, [[0, `rgba(90,255,170,${.55 + gl * .25})`], [1, 'rgba(90,255,170,0)']])); c.restore();
+    G2.E(c, tx, ty, 4.6, 4.4, G2.R(c, tx - 1, ty - 1.5, .5, 5, [[0, '#fffbe8'], [1, '#a8a088']])); G2.P(c, [[tx - 2.6, ty + 2.6], [tx + 2.6, ty + 2.6], [tx + 2.2, ty + 5], [tx - 2.2, ty + 5]], '#c8c0a8');
+    G2.E(c, tx - 1.7, ty, 1.2, 1.4, '#0a1a10'); G2.E(c, tx + 1.7, ty, 1.2, 1.4, '#0a1a10'); G2.E(c, tx - 1.7, ty, .6, .6, '#6affc0'); G2.E(c, tx + 1.7, ty, .6, .6, '#6affc0');
+    const fl = 1 + gl * .6; for (let k = 0; k < 3; k++) { const s = (1 - k * .3) * fl, w = Math.sin((P.i || 0) * 1.7 + k) * 1.4; G2.Q(c, [[tx - 3.6 * s, ty - 3], [tx + w, ty - 13 * s - 2, tx - 4 * s, ty - 9 * s], [tx + 3.6 * s, ty - 3, tx + 4 * s, ty - 9 * s]], ['rgba(40,160,90,.9)', 'rgba(90,240,160,.9)', 'rgba(220,255,235,.95)'][k]); }
+  },
+};
+
+CH_ART.kaplanka = Object.assign({}, CH_ART.nekromanta); // zapasowy rysunek 2D, gdy brak WebGL (normalnie postać jest z Blendera)

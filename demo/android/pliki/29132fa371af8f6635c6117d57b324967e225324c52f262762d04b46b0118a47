@@ -1,0 +1,41 @@
+// ===== Zadania: łańcuch coraz trudniejszych questów w trakcie wyprawy =====
+const KIND_PL = {slime: ['szlam', 'szlamów'], skeleton: ['szkielet', 'szkieletów'], bat: ['nietoperz', 'nietoperzy'], archer: ['goblina łucznika', 'goblinów łuczników']};
+function makeQuest(q, floor, sc) { // q = ile zadań już wykonano
+  const r = Math.random(), lvl = q + Math.floor(floor / 2), opts = [
+    () => ({type: 'kill', need: Math.min(90, 8 + lvl * 3), text: n => `Zabij ${n} potworów`}),
+    () => { const k = mobFor(['slime', 'skeleton', 'bat', 'archer'][Math.floor(Math.random() * (floor >= 2 ? 4 : 2))], floor); return {type: 'killk', kind: k, need: Math.min(26, 4 + lvl * 2), text: n => `Zabij ${n} ${KIND_PL[k][1]}`}; },
+    () => ({type: 'break', need: Math.min(14, 3 + Math.ceil(lvl * .8)), text: n => `Rozbij ${n} beczek lub skrzyń`}),
+    () => ({type: 'chest', need: Math.min(4, 1 + Math.floor(lvl / 3)), text: n => `Otwórz ${n} ${n === 1 ? 'skrzynię' : 'skrzynie'} ze skarbem`}),
+    () => ({type: 'gold', need: nice(Math.max(40 + lvl * 25, goldUnit(floor) * 5)), text: n => `Zbierz ${n} złota`}),
+    () => ({type: 'clean', need: Math.min(12, 3 + lvl), text: n => `Zabij ${n} potworów bez otrzymania obrażeń`}),
+    () => ({type: 'floor', need: 1, target: floor + Math.min(3, 1 + Math.floor(lvl / 4)), text: () => `Zejdź na piętro ${floor + Math.min(3, 1 + Math.floor(lvl / 4))}`}),
+  ];
+  if (sc && sc.lq && !sc.lq.done) opts.push(() => ({type: 'tale', need: 1, text: () => 'Wykonaj zadanie opowieści krainy'}));
+  const sl = sc && sc.seals ? sc.seals.filter(x => x.st !== 'done' && x.st !== 'gift').length : 0; if (sl) opts.push(() => ({type: 'seal', need: Math.min(sl, 1 + Math.floor(lvl / 6)), text: n => `Złam ${n} ${n === 1 ? 'Krwawą Pieczęć' : n < 5 ? 'Krwawe Pieczęcie' : 'Krwawych Pieczęci'}`}));
+  if (floor >= 5) opts.push(() => ({type: 'burst', need: 5 + Math.min(10, lvl), text: n => `Zabij ${n} potworów w 20 sekund`}));
+  if (floor >= 2) opts.push(() => ({type: 'elite', need: Math.min(4, 1 + Math.floor(lvl / 3)), text: n => `Pokonaj ${n} ${n === 1 ? 'elitarnego potwora' : 'elitarne potwory'}`}));
+  const qq = opts[Math.floor(r * opts.length)](); qq.have = 0; qq.n = q + 1; qq.stars = Math.min(5, 1 + Math.floor(lvl / 2));
+  qq.gold = nice(Math.max(20 + lvl * 14, goldUnit(floor) * 1.5)); qq.xp = 10 + lvl * 8; qq.relic = (q + 1) % 3 === 0 ? Math.min(3, Math.floor(lvl / 3)) : -1; qq.title = qq.text(qq.need); return qq;
+}
+Object.assign(GameScene.prototype, {
+  setupQuests() {
+    const p = this.player; if (!p.quest) p.quest = makeQuest(p.qdone || 0, this.floor, this);
+    this.events.on('gold', n => this.questEvent('gold', n)); this.questEvent('floor', this.floor);
+  },
+  questEvent(type, d) {
+    const p = this.player, q = p && p.quest; if (!q || q.done) return; let inc = 0;
+    if (type === 'kill' && q.type === 'burst') { const t = this.time.now; q.ts = (q.ts || []).filter(x => t - x < 20000 && x <= t); q.ts.push(t); q.have = Math.min(q.need, q.ts.length); this.events.emit('quest'); if (q.have >= q.need) this.questDone(); return; }
+    if (type === 'kill') { if (q.type === 'kill' || q.type === 'clean' || (q.type === 'killk' && (d.kind === q.kind || d.ai === (ENEMIES[q.kind] || {}).ai)) || (q.type === 'elite' && d.elite)) inc = 1; }
+    else if (type === 'hurt' && q.type === 'clean') { if (q.have > 0) { q.have = 0; this.events.emit('quest'); } }
+    else if (type === q.type) inc = type === 'gold' ? d : type === 'floor' ? (d >= q.target ? 1 : 0) : 1;
+    if (!inc) return; q.have = Math.min(q.need, q.have + inc); this.events.emit('quest');
+    if (q.have >= q.need) this.questDone();
+  },
+  questDone() {
+    const p = this.player, q = p.quest; q.done = true; p.qdone = (p.qdone || 0) + 1; SFX.play('quest');
+    p.gold += q.gold; this.events.emit('gold', 0); p.xp += q.xp; while (p.xp >= xpNeed(p.lvl)) { p.xp -= xpNeed(p.lvl); p.lvl++; p.sp++; this.levelUp(); }
+    if (q.relic >= 0) this.dropRelic(p.x, p.y + 40, q.relic, true);
+    this.events.emit('questdone', q);
+    this.time.delayedCall(3200, () => { if (!this.dead && p.quest === q) { p.quest = makeQuest(p.qdone, this.floor, this); this.events.emit('quest', true); } });
+  },
+});

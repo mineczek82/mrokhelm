@@ -1,0 +1,60 @@
+// ===== Ekwipunek widoczny na postaci: przekolorowanie części stroju wg rzadkości, amulet na piersi, poświata broni i aura =====
+let GEAR = null, GEAR_PART = null; const GEAR_CACHE = new Map();
+// kolory, których NIE zmieniamy (skóra, włosy, oczy, usta)
+const GEAR_EXCL = {
+  berserker: ['#dc9a6c', '#e2a072', '#ee7a3a', '#c24e1e', '#7a2a0e', '#d8642e', '#8a2e10', '#e8743a', '#c0501e', '#8a3010', '#d0582a', '#4a90e0', '#c8ccd8'],
+  alchemik: ['#f2c49c', '#d8743a', '#8a3e18', '#c8784a', '#3a9a4a', '#7a3020'],
+  cien: ['#f4e8ff', '#e8d8ff'],
+  lowczyni: ['#d8643a', '#8a3418', '#e8743a', '#b84a22', '#7a2a10', '#7a3418', '#f4caa4', '#f0c49c', '#3a8a3a', '#a84a3a', '#c8784a'],
+  paladyn: ['#f2c4a0', '#3a6ad8', '#a87a30', '#a8503a'],
+  nekromanta: ['#b8c0b0', '#e0fff0', '#141014', '#3a4038', '#c8d0c4'],
+  kaplanka: ['#f8d4b8', '#ffcf6a', '#e8a23e', '#f4c04a'],
+};
+const GEAR_GLOVE = {berserker: ['#5a3820'], alchemik: ['#8a5a32', '#e0b850'], cien: ['#463c66'], lowczyni: ['#6a4428'], paladyn: ['#aeb8c8'], nekromanta: []};
+const GEAR_EXTRA = {lowczyni: 'weapon', paladyn: 'weapon'};
+const GEAR_SETS = {}; for (const k in GEAR_EXCL) GEAR_SETS[k] = {ex: new Set(GEAR_EXCL[k]), gl: new Set(GEAR_GLOVE[k] || [])};
+// styl rzadkości: docelowy odcień i siła, nasycenie, jasność
+const GEAR_STYLE = [{h: 0, a: 0, sm: .55, sa: 0, lm: .9, la: 0}, {h: 212, a: .85, sm: .9, sa: .12, lm: 1, la: 0}, {h: 43, a: .85, sm: .9, sa: .3, lm: 1.02, la: .01}, {h: 268, a: .85, sm: .85, sa: .12, lm: .84, la: 0}, {h: 30, a: .9, sm: .8, sa: .45, lm: 1.04, la: .03}];
+function gearSlot(cls, part, hex) { const S = GEAR_SETS[cls]; if (!S || S.ex.has(hex)) return null;
+  switch (part) { case 'leg': return 'boots'; case 'torso': case 'cape': return 'armor'; case 'head': return 'helmet'; case 'arm': return S.gl.has(hex) ? 'gloves' : 'armor'; case 'weapon': return 'weapon'; case 'extras': return GEAR_EXTRA[cls] || 'armor'; default: return null; } }
+function recolorHex(h, r) {
+  const R = parseInt(h.slice(1, 3), 16) / 255, G = parseInt(h.slice(3, 5), 16) / 255, B = parseInt(h.slice(5, 7), 16) / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B); let l = (mx + mn) / 2, hh = 0, s = 0;
+  if (mx !== mn) { const d = mx - mn; s = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); hh = (mx === R ? (G - B) / d + (G < B ? 6 : 0) : mx === G ? (B - R) / d + 2 : (R - G) / d + 4) * 60; }
+  const T = GEAR_STYLE[r] || GEAR_STYLE[0]; if (T.a) { const dh = ((T.h - hh + 540) % 360) - 180; hh = (hh + dh * T.a + 360) % 360; }
+  s = clamp(s * T.sm + T.sa * (1 - Math.abs(2 * l - 1)), 0, 1); l = clamp(l * T.lm + T.la, 0, 1);
+  const q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q, f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+  const x = v => Math.round(clamp(v, 0, 1) * 255).toString(16).padStart(2, '0'); return '#' + x(f(hh / 360 + 1 / 3)) + x(f(hh / 360)) + x(f(hh / 360 - 1 / 3));
+}
+let MOBMAP = null;
+function gmap(h) { if (MOBMAP && typeof h === 'string' && h[0] === '#') { const m = MOBMAP[h.toLowerCase()]; if (m) return m; } if (!GEAR || typeof h !== 'string' || h.length !== 7 || h[0] !== '#') return h; const lo = h.toLowerCase(), slot = gearSlot(GEAR.cls, GEAR_PART, lo); if (!slot) return h; const r = GEAR.eq[slot]; if (r === undefined) return h;
+  const key = lo + r; let v = GEAR_CACHE.get(key); if (!v) { v = recolorHex(lo, r); GEAR_CACHE.set(key, v); } return v; }
+// kolory przez gradienty i fillStyle/strokeStyle kontekstu wypalania
+{ const acs = CanvasGradient.prototype.addColorStop; CanvasGradient.prototype.addColorStop = function (o, col) { return acs.call(this, o, GEAR || MOBMAP ? gmap(col) : col); }; }
+function gearCtx(c) { if (c.__gear) return; c.__gear = 1; const P = CanvasRenderingContext2D.prototype;
+  for (const k of ['fillStyle', 'strokeStyle']) { const d = Object.getOwnPropertyDescriptor(P, k); Object.defineProperty(c, k, {get() { return d.get.call(this); }, set(v) { d.set.call(this, GEAR || MOBMAP ? gmap(v) : v); }, configurable: true}); } }
+const GEM_COL = [['#e8eeee', '#8a9a9a', '#38403f'], ['#e6f4ff', '#3a8cff', '#0a2470'], ['#ffe8e8', '#ff3a4a', '#6a0614'], ['#fae6ff', '#c45cff', '#40087e'], ['#fffad2', '#ff7a1a', '#8a1600']];
+function gearAmulet(c, v, J, r) { const [cx, cy] = J.chest, g = GEM_COL[r] || GEM_COL[0], gold = r >= 2 ? '#e8b440' : '#b8c0c8', saved = GEAR; GEAR = null;
+  if (v === 'down') { const [nx, ny] = J.neck; G2.ln(c, [[nx - 5, ny + 1], [cx, cy - 3], [nx + 5, ny + 1]], gold, 1); G2.E(c, cx, cy - 1.5, 3, 3.6, gold); G2.E(c, cx, cy - 1.5, 2.2, 2.8, G2.R(c, cx - .8, cy - 2.6, .3, 3, [[0, g[0]], [.5, g[1]], [1, g[2]]])); G2.E(c, cx - .7, cy - 2.6, .7, .6, '#fff'); }
+  else { G2.E(c, cx + 5.5, cy - 2, 2, 2.6, gold); G2.E(c, cx + 5.5, cy - 2, 1.4, 1.9, g[1]); }
+  GEAR = saved; }
+function gearOf(cls) { if (typeof INV !== 'function' || !SAVE || !SAVE.data) return {}; const eq = INV(cls).eq, o = {}; for (const s of SLOTS) if (eq[s]) o[s] = eq[s].bset ? 10 + eq[s].bset : eq[s].rar; return o; }
+const HERO_DIRTY = {};
+function bakeHero(scene, cls, which = 'both') { const D = CH_ART[cls]; if (!D) return; GEAR = {cls, eq: gearOf(cls)};
+  try { if (which !== 'menu') { const list = []; for (const dir of CHR.DIRS) for (const [a, n] of (D.anims || CHR.ANIMS)) list.push([dir, a, n]); chSheet(scene, 'ch_' + cls, D, list); HERO_DIRTY[cls] = false; } else HERO_DIRTY[cls] = true;
+    if (which !== 'game') chSheet(scene, 'chM_' + cls, D, menuAnims(D), 2); } finally { GEAR = null; } }
+// ---------- w grze: poświata broni i aura z przedmiotów epickich/legendarnych ----------
+Object.assign(Player.prototype, {
+  gearFx() { const sc = this.sc; for (const o of [this.wGlow, this.wPart, this.aura, this.auraGl]) if (o) o.destroy(); this.wGlow = this.wPart = this.aura = this.auraGl = null;
+    const eq = INV(this.cls).eq, wb = eq.weapon && eq.weapon.bset, w = eq.weapon ? Math.max(eq.weapon.rar, wb ? 3 : 0) : -1; let best = -1, bcol = 0; for (const s of SLOTS) if (s !== 'weapon' && eq[s]) best = Math.max(best, eq[s].rar);
+    const sc2 = setCounts(eq); for (const t in sc2) if (sc2[t] >= 4) { best = Math.max(best, 3); bcol = BSET[t].hex; }
+    if (w >= 2) { const col = wb ? BSET[wb].hex : IRAR[w].hex; this.wCol = col; this.wR = w; this.wGlow = sc.add.image(this.x, this.y, 'glow').setBlendMode('ADD').setTint(col).setScale([0, 0, .32, .42, .55][w]).setAlpha(.5);
+      if (w >= 3) this.wPart = sc.add.particles(0, 0, 'dot', {lifespan: {min: 350, max: 700}, speed: {min: 8, max: 34}, scale: {start: w === 4 ? .16 : .12, end: 0}, alpha: {start: .95, end: 0}, blendMode: 'ADD', tint: col, frequency: w === 4 ? 45 : 80, emitZone: {type: 'random', source: new Phaser.Geom.Circle(0, 0, 8)}}); }
+    if (best >= 3) { const col = bcol || IRAR[best].hex; this.aura = sc.add.particles(0, 0, 'dot', {lifespan: {min: 700, max: 1300}, speedY: {min: -55, max: -20}, speedX: {min: -10, max: 10}, scale: {start: best === 4 ? .15 : .11, end: 0}, alpha: {start: .9, end: 0}, blendMode: 'ADD', tint: [col, 0xffffff], frequency: best === 4 ? 70 : 130, emitZone: {type: 'random', source: new Phaser.Geom.Ellipse(0, 0, 34, 50)}});
+      this.auraGl = sc.add.image(this.x, this.y, 'glow').setBlendMode('ADD').setTint(col).setScale(.9, .32).setAlpha(.3); }
+  },
+  updGearFx(t) { const s = this.spr; if (!s) return; const vis = s.visible && this.alive !== false;
+    if (this.wGlow) { const wp = (CH_WPOS['ch_' + this.cls] || [])[s.frame.name] || [0, -40], x = s.x + (s.flipX ? -wp[0] : wp[0]) * s.scaleX, y = s.y + wp[1] * s.scaleY;
+      this.wGlow.setPosition(x, y).setDepth(s.depth + 1).setAlpha(vis ? .35 + .15 * Math.sin(t * 5) + this.wR * .05 : 0); if (this.wPart) { this.wPart.setPosition(x, y).setDepth(s.depth + 2); this.wPart.emitting = vis; } }
+    if (this.aura) { this.aura.setPosition(s.x, s.y - 34).setDepth(s.depth + 2); this.aura.emitting = vis; this.auraGl.setPosition(s.x, s.y + 2).setDepth(-390).setAlpha(vis ? .22 + .1 * Math.sin(t * 2.4) : 0); }
+  },
+});

@@ -1,0 +1,100 @@
+// ===== Dane gry: klasy, potwory, ulepszenia =====
+const CLASSES = {
+  berserker: {
+    name: 'Berserker', color: '#d8432f', desc: 'Topór i szał bitewny. Im mniej życia, tym mocniej bije.',
+    hp: 150, speed: 215, dashCd: 5,
+    attack: {name: 'Cios toporem', cd: .48, dmg: 24, range: 78, arc: 1.95},
+    skill: {name: 'Wir stali', cd: 6, dmg: 42, range: 105, desc: 'obrót z toporem, rani wszystko dookoła'},
+    passive: 'Szał: poniżej 40% życia +35% obrażeń',
+  },
+  alchemik: {
+    name: 'Alchemik', color: '#52c46a', desc: 'Rzuca fiolkami, które wybuchają i trują wrogów.',
+    hp: 100, speed: 205, dashCd: 5,
+    attack: {name: 'Fiolka', cd: .55, dmg: 18, radius: 62, speed: 560},
+    skill: {name: 'Kwaśny kocioł', cd: 8, dmg: 9, radius: 118, desc: 'kałuża kwasu rani wszystkich w środku przez 4 s'},
+    passive: 'Trucizna: trafieni tracą życie jeszcze przez 3 s',
+  },
+  cien: {
+    name: 'Cień', color: '#8a5cff', desc: 'Szybki zabójca ze sztyletami. Krytyczne ciosy i skoki przez wrogów.',
+    hp: 105, speed: 250, dashCd: 5,
+    attack: {name: 'Pchnięcie', cd: .24, dmg: 13, range: 60, arc: 1.3},
+    skill: {name: 'Krok cienia', cd: 4, dmg: 34, range: 240, desc: 'teleport przez wrogów, rani po drodze, następny cios krytyczny'},
+    passive: 'Zabójca: 20% szansy na cios krytyczny x2',
+  },
+  lowczyni: {
+    name: 'Łowczyni', color: '#5ac85a', desc: 'Strzela z łuku z daleka. Strzały przebijają wrogów.', weapon: 'w_longbow',
+    hp: 95, speed: 232, dashCd: 5,
+    attack: {name: 'Strzała', cd: .36, dmg: 15, speed: 950},
+    skill: {name: 'Deszcz strzał', cd: 7, dmg: 14, radius: 125, desc: '12 strzał spada z nieba na wskazane miejsce'},
+    passive: 'Celne oko: +30% obrażeń z daleka',
+    unlock: {stat: 'kills', need: 60, text: 'Pokonaj 60 potworów'},
+  },
+  paladyn: {
+    name: 'Paladyn', color: '#f2c84a', desc: 'Rycerz w zbroi z tarczą i świętym mieczem. Wytrzymały i leczy się.', weapon: 'w_holy',
+    hp: 170, speed: 198, dashCd: 5,
+    attack: {name: 'Cięcie mieczem', cd: .5, dmg: 21, range: 76, arc: 1.7},
+    skill: {name: 'Święte światło', cd: 9, dmg: 36, range: 140, desc: 'fala światła rani wrogów i leczy 15% życia'},
+    passive: 'Tarcza: otrzymujesz 20% mniej obrażeń',
+    unlock: {stat: 'bosses', need: 1, text: 'Pokonaj Króla Szlamów'},
+  },
+  nekromanta: {
+    name: 'Nekromanta', color: '#3ae8a0', desc: 'Władca kości. Wysyła pociski dusz i przywołuje szkielety.', weapon: 'w_staff',
+    hp: 105, speed: 205, dashCd: 5,
+    attack: {name: 'Pocisk dusz', cd: .55, dmg: 15, speed: 470},
+    skill: {name: 'Armia kości', cd: 12, dmg: 9, desc: 'przywołuje 3 szkielety walczące u twojego boku przez 14 s'},
+    passive: 'Żniwa: pokonany wróg czasem wstaje jako twój sługa',
+    unlock: {stat: 'deepest', need: 5, text: 'Dotrzyj do piętra 5'},
+  },
+  kaplanka: {
+    name: 'Kapłanka', color: '#5ae8dc', desc: 'Leczy i wzmacnia siebie oraz drużynę, a wrogów razi światłem.', weapon: 'w_staff',
+    hp: 105, speed: 212, dashCd: 5,
+    attack: {name: 'Iskra życia', cd: .5, dmg: 15, speed: 540},
+    skill: {name: 'Krąg uzdrowienia', cd: 11, dmg: 8, radius: 120, desc: 'przez 6 s leczy drużynę w środku i rani wrogów'},
+    passive: 'Aura: ty i koledzy obok bijecie o 8% mocniej i dostajecie 6% mniej obrażeń',
+  },
+};
+for (const id of ['berserker', 'alchemik', 'cien']) CLASSES[id].weapon = {berserker: 'w_axe', alchemik: 'w_flask', cien: 'w_dagger'}[id];
+// statystyki do zadań (zapisywane między grami)
+SAVE.data.stats = Object.assign({kills: 0, bosses: 0, chests: 0, barrels: 0, deepest: 1}, SAVE.data.stats || {});
+const isUnlocked = id => !CLASSES[id].unlock || SAVE.data.unlocked[id] || SAVE.data.stats[CLASSES[id].unlock.stat] >= CLASSES[id].unlock.need;
+function stat(key, v, max) { // dodaje (albo podnosi do max) i zwraca nowo odblokowane klasy
+  const s = SAVE.data.stats, before = Object.keys(CLASSES).filter(isUnlocked);
+  if (max) s[key] = Math.max(s[key] || 0, v); else s[key] = (s[key] || 0) + v;
+  const now = Object.keys(CLASSES).filter(isUnlocked).filter(id => !before.includes(id));
+  now.forEach(id => SAVE.data.unlocked[id] = true); if (now.length) SAVE.save();
+  return now;
+}
+
+// potwory: hp na 1. piętrze, rośnie z piętrem
+const ENEMIES = {
+  slime:    {name: 'Szlam', hp: 30, speed: 75, r: 17, dmg: 8, gold: [1, 2], xp: 1},
+  bat:      {name: 'Nietoperz', hp: 14, speed: 165, r: 13, dmg: 6, gold: [0, 1], xp: 1, flying: true},
+  skeleton: {name: 'Szkielet', hp: 46, speed: 88, r: 17, dmg: 15, gold: [1, 3], xp: 2},
+  archer:   {name: 'Goblin łucznik', hp: 28, speed: 100, r: 16, dmg: 11, gold: [2, 3], xp: 2},
+  boss:     {name: 'Król Szlamów', hp: 640, speed: 70, r: 50, dmg: 22, gold: [25, 35], xp: 20, boss: true},
+};
+// poziomy trudności: liczba potworów, życie, obrażenia (i ich wzrost z piętrem), elity, tempo ataków, boss
+const DIFFS = {
+  normalna: {name: 'Normalna', cnt: 1, max: 9, cap: 110, patrol: 0, nest: 0, hp: 1.18, hpf: .016, dmg: 1.28, dmgf: 0, spd: 1, cd: .95, el: 1, boss: 1, alert: 0},
+  trudna: {name: 'Trudna', cnt: 1.6, max: 15, cap: 140, patrol: 4, nest: .2, hp: 1.42, hpf: .044, dmg: 1.62, dmgf: .028, spd: 1.07, cd: .8, el: 1.8, boss: 1.6, alert: 230},
+  koszmar: {name: 'Koszmar', cnt: 2.1, max: 20, cap: 180, patrol: 7, nest: .35, hp: 1.7, hpf: .088, dmg: 1.95, dmgf: .068, spd: 1.14, cd: .66, el: 2.8, boss: 2.05, alert: 320},
+};
+const curDiff = () => typeof OPT !== 'undefined' && DIFFS[OPT.diff] ? OPT.diff : 'trudna';
+const FLOOR_MIX = f => f <= 1 ? {slime: 5, bat: 3, skeleton: 1}
+  : f === 2 ? {slime: 4, bat: 3, skeleton: 3, archer: 2}
+  : f <= 4 ? {slime: 3, bat: 3, skeleton: 4, archer: 3}
+  : {slime: 2, bat: 3, skeleton: 5, archer: 4};
+
+// ulepszenia do wyboru po zejściu piętro niżej
+const PERKS = [
+  {id: 'dmg', icon: '⚔', name: 'Ostrzejsza broń', desc: '+8% obrażeń', apply: p => p.dmgMult *= 1.08},
+  {id: 'hp', icon: '❤', name: 'Twarda skóra', desc: '+20 maks. życia i leczenie', apply: p => { p.maxHp += 20; p.hp = Math.min(p.hp + 60, p.maxHp); }},
+  {id: 'spd', icon: '➜', name: 'Lekkie buty', desc: '+4% szybkości', apply: p => p.speed *= 1.04},
+  {id: 'cd', icon: '⏳', name: 'Skupienie', desc: 'umiejętność odnawia się 8% szybciej', apply: p => p.cdMult *= .92},
+  {id: 'crit', icon: '✦', name: 'Oko zabójcy', desc: '+4% szansy na krytyka', apply: p => p.crit += .04},
+  {id: 'leech', icon: '🩸', name: 'Wampiryzm', desc: 'każde zabójstwo leczy 2 życia', apply: p => p.leech += 2},
+  {id: 'atkspd', icon: '⚡', name: 'Szybka ręka', desc: 'ataki 5% szybciej', apply: p => p.atkMult *= .95},
+  {id: 'dash', icon: '💨', name: 'Wichura', desc: 'zryw rani wrogów na drodze', apply: p => p.dashDmg += 20},
+  {id: 'gold', icon: '🪙', name: 'Szczęście', desc: '+15% złota', apply: p => p.goldMult *= 1.15},
+  {id: 'potion', icon: '🧪', name: 'Zapasy', desc: '+2 mikstury leczenia', apply: p => p.potions = Math.min(p.potions + 2, 5 + (p.potMax || 0))},
+];

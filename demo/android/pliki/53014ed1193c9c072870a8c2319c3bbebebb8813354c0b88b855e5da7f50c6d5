@@ -1,0 +1,2 @@
+// Dźwięki Krwawych Pieczęci i kuźni (tools/seal_audio.py)
+Object.assign(AUDIO_B64, {"seal_heart": "a/f3131e8d3fe90f7a.bin:0:5275", "seal_blood": "a/f3131e8d3fe90f7a.bin:5275:9257", "seal_open": "a/f3131e8d3fe90f7a.bin:14532:33509", "seal_break": "a/f3131e8d3fe90f7a.bin:48041:26850", "seal_erupt": "a/f3131e8d3fe90f7a.bin:74891:9487", "seal_blade": "a/f3131e8d3fe90f7a.bin:84378:7874", "anvil": "a/f3131e8d3fe90f7a.bin:92252:10105"});

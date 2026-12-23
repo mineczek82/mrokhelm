@@ -1,0 +1,2 @@
+// nowe efekty dźwiękowe (tools/sfx7.py)
+Object.assign(AUDIO_B64, {"gong": "a/f60a9704c0eda66c.bin:0:21552", "kibice": "a/f60a9704c0eda66c.bin:21552:31619", "fanfara": "a/f60a9704c0eda66c.bin:53171:35413"});
