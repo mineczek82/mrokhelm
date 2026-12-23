@@ -1,7 +1,7 @@
 {
-"v": 5700,
+"v": 5800,
 "shell": 1,
-"opis": "Krainy na dziesięć pięter i hersztowie • Każda kraina ma teraz 10 pięter zamiast 3, a Otchłań za ostatnią krainą nie ma końca¦Ten-floor lands and chieftains • Every land now has 10 floors instead of 3, and the Abyss beyond the last land never ends",
+"opis": "Aleja Domów otwarta dla wszystkich • Brama w Alei Domów jest zawsze otwarta: przejdziesz przez wszystkie cztery ulice, także gdy w Przystani nikogo nie ma¦House Avenue open to everyone • The gate on House Avenue is always open: you can walk all four streets even when the Haven is empty",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/00c210fe502c1a9e.webp": [
@@ -1533,7 +1533,7 @@
 5294
 ],
 "src/report.js": [
-"fd0004fb18a02e5c315946922824a21421d97fed30eb4d88e2aa4bf01603c14d",
+"0cf5700e15b185ff1399c8dcb44f6db176afcb6e1e61b91a5878551d9bde9146",
 10747
 ],
 "src/runsave.js": [
@@ -1645,8 +1645,8 @@
 60633
 ],
 "src/ulica.js": [
-"54fabb971cfbb27f24c20e015c7e80a35929418b659799de03f49f54bb81e4d0",
-22405
+"931d97e5b2b9475620c2a53f183f256f6f2dd9e11cadd4ee63374b0630d82de4",
+22403
 ],
 "src/ulica_art.js": [
 "2ad68dd1aceeec4e40ac3bd89dfb4bc4f09de8d544e947bc738e1a261cfcf1a1",
