@@ -291,7 +291,7 @@ class GameScene extends Phaser.Scene {
     this.updateFeatures(dt, time, inp); this.updateSeals(dt, time, inp); if (this.town) this.updateTown(dt, inp); this.updateAmbience(dt, time); if (!this.town) this.updateBiome(dt, time); this.updateRecall(dt, inp); this.updatePortals(dt);
     // skrzynie i schody (E albo podejście)
     for (const c of this.chests) if (!c.open && dist(c.x, c.y, p.x, p.y) < 60 && (inp.use || dist(c.x, c.y, p.x, p.y) < 50)) this.openChest(c);
-    if (this.stairsOpen && p.alive && dist(this.stairs.x, this.stairs.y, p.x, p.y) < 34 && !this.won) this.descend();
+    this.stairsClear(); this.stairsStep(inp);
     this.saveT = (this.saveT ?? 12) - dt; if (this.saveT <= 0 && p.alive && !this.won) { this.saveT = 12; this.autosaveRun(); }
     this.ambT -= dt; if (this.ambT <= 0) { this.ambT = 3 + Math.random() * 5; SFX.ambient(); }
     this.hurtOverlay = Math.max(this.hurtOverlay - dt * 2, 0);

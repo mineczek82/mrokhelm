@@ -36,6 +36,7 @@
 <script src="src/audio7.js"></script>
 <script src="src/audio8.js"></script>
 <script src="src/audio9.js"></script>
+<script src="src/audio10.js"></script>
 <script src="src/sound.js"></script>
 <script src="src/mob0.js"></script>
 <script src="src/gfx.js"></script>
@@ -119,6 +120,7 @@
 <script src="src/wboss.js"></script>
 <script src="src/back.js"></script>
 <script src="src/dropit.js"></script>
+<script src="src/schody.js"></script>
 <script src="src/zoom.js"></script>
 <script src="src/craft_art.js"></script>
 <script src="src/craft.js"></script>
@@ -155,6 +157,8 @@
 <script src="src/promien.js"></script>
 <script src="src/demo_art.js"></script>
 <script src="src/demo.js"></script>
+<script src="src/konwoj_art.js"></script>
+<script src="src/konwoj.js"></script>
 <script src="src/paladyn.js"></script>
 <script src="src/portale.js"></script>
 <script src="src/jezyk_ui.js"></script>
