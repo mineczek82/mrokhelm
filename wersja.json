@@ -1,7 +1,7 @@
 {
-"v": 42,
+"v": 43,
 "shell": 2,
-"opis": "Dom część druga: gabloty, manekiny, posągi, ogród i wywary, księga gości, prezenty, 18 rzadkich mebli z lochów. Przystań prosto z menu, wybór łatwiejszego piętra przy portalu, spokojniejsze światło i nowe ceny domów.",
+"opis": "Dwanaście animowanych wyglądów skrzyni: za złoto i za zadania. Dwa własne serwery połączeń ze zwykłymi polami do wpisania.",
 "files": {
 "fonts/cinzel-decorative-latin-900-normal.woff2": [
 "30318b42fd7fdb8436bdf2e4a10c90e8064f911e303a481196c1772a381c53e0",
@@ -28,8 +28,8 @@
 8056
 ],
 "index.html": [
-"a8b1c6aaa2ec27fc91fb2b761ce182d6017e9f2e71e7f5cb38f70ef246ecf7f9",
-7280
+"b17942deb1bbd8533472328a3ee46637ec863b75dad5ddc1bcaffc2845e9ffee",
+7355
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -44,8 +44,8 @@
 752427
 ],
 "src/ach.js": [
-"f1c2bdadaebc1b33854d9a61fc55a8ef3227e1d5aecdd1c31b1c5c5d4d575e1b",
-23267
+"beec28251238169cbdb6802878478b82c574e0536a86edfde0180f6bf2b6959e",
+23478
 ],
 "src/ach_art.js": [
 "d7f71cfc75306cd65f663a5162c06f01ddf1d928575972bbc2688bd69ff158be",
@@ -208,8 +208,8 @@
 36467
 ],
 "src/dom2.js": [
-"8fb812a4c9d652fb2e13c800fd57a2c059c70cadf731fb05e3b735da2e6e720a",
-33758
+"9f6faff8e89808f9c1b8eaf6f64365f45d788e9b45ed918bbf3e40315e47f9f4",
+33852
 ],
 "src/dom3.js": [
 "ec0d43bcb8d73373f4b7847eaaa4cf9676bfcdfa2a76088fdce9343f9dc8d654",
@@ -536,7 +536,7 @@
 5266
 ],
 "src/report.js": [
-"e252f2ebb5db5ec8b8a1b0b13572658cd4df62e0829f9db0332e68ca419be90a",
+"b99cb216d06a7f763c48ee8d9c15f81b45a64c177337c3853ad3a368383b298e",
 10448
 ],
 "src/runsave.js": [
@@ -551,13 +551,21 @@
 "6b15c39ab24dbdc253e9b5a07ddc4394a51434bb10b7e5067e675b8d7791f9e2",
 32944
 ],
+"src/skr_art.js": [
+"65fb56775e120388dd5cba110ab51bb8e645eb7a1cac22e023259bff92e7f003",
+1829003
+],
+"src/skrz.js": [
+"e8cb5e4a198ea1d7ca2c9d14a432aad249dcebf61ec036e8585f25dfec4d607d",
+11442
+],
 "src/sound.js": [
 "f8d8c5756e56d4bf4e190c4bcd047b260d0f725512621dcc131f20cadda11372",
 7078
 ],
 "src/team.js": [
-"d4a8c96c11282c4d4840b021109f09296a280de864d2b1a3ce6689743c831c31",
-25397
+"e01e8b3ed7a35431c083cb3d3828412352a6f1874b84833c9fcc8ae23b1cccdc",
+25508
 ],
 "src/tex.js": [
 "66c08ce2b261c69373af686a1fab1bda1b017fd1a825b8e6636968d580e8a0e0",
@@ -604,8 +612,8 @@
 619412
 ],
 "src/turn.js": [
-"9e0e1ff87f6e5806edcb00493684a9977ec1980ace60d0e5e90079401bc25e95",
-8802
+"acd3c0c7c9b2a1d9ba08f3c525bab7b2e4ded9cf0d63a66691305d3e1f5bc9a2",
+14468
 ],
 "src/ui.js": [
 "3636a71c548ebc9ab2f64abeb0cb85c10a262c61e020cf532fc13e0e6ebd06ae",

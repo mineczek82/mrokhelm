@@ -143,6 +143,8 @@
 <script src="src/dom3.js"></script>
 <script src="src/update.js"></script>
 <script src="src/title.js"></script>
+<script src="src/skr_art.js"></script>
+<script src="src/skrz.js"></script>
 <script src="src/port.js"></script>
 <script src="src/light.js"></script>
 <script src="src/main.js"></script>
