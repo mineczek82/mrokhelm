@@ -18,7 +18,6 @@
 </head>
 <body>
 <div id="game"></div>
-<script src="src/app_and.js"></script>
 <script src="src/intro.js"></script>
 <script src="lib/phaser.min.js"></script>
 <script src="lib/peerjs.min.js"></script>
@@ -138,6 +137,8 @@
 <script src="src/ach_look.js"></script>
 <script src="src/stroje_glb.js"></script>
 <script src="src/stroje.js"></script>
+<script src="src/ramki_art.js"></script>
+<script src="src/ramki.js"></script>
 <script src="src/ach_ui.js"></script>
 <script src="src/pet_art.js"></script>
 <script src="src/pets.js"></script>
