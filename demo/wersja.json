@@ -1,7 +1,7 @@
 {
-"v": 50,
+"v": 51,
 "shell": 2,
-"opis": "Gra sama powie o nowej wersji • Gdy pojawi się aktualizacja, zobaczysz w grze komunikat z listą nowości • Klawisz [U] zapisuje wyprawę i od razu uruchamia nową wersję",
+"opis": "Ewolucje zwierzaków • Każdy zwierzak ewoluuje trzy razy: rośnie i dostaje nowy, coraz bardziej epicki wygląd¦Pet evolutions • Every pet evolves three times into a bigger, more epic form • Evolved pets give you bonuses and fight by your side • Evolution Runes drop from bosses, elites and chests",
 "files": {
 "fonts/cinzel-decorative-latin-900-normal.woff2": [
 "30318b42fd7fdb8436bdf2e4a10c90e8064f911e303a481196c1772a381c53e0",
@@ -28,8 +28,8 @@
 8056
 ],
 "index.html": [
-"c7faef4b5aa0459499abd7e70f21a5f55fd2c34816e070518957a2e90267907f",
-8166
+"07b05d666f01e228b60f3373bfb409a34ed38645824db9533cc164116c1f61dd",
+8278
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -44,8 +44,8 @@
 752427
 ],
 "src/ach.js": [
-"6154f00c7de7b4e03b646485ebf294c2da58945ea4ff3453636da062748a02f5",
-24147
+"c9ed6730440a04df85bcf7a527c3691f7e9e4e2a71b0c946c75c9fd8a5dcb8f2",
+24707
 ],
 "src/ach_art.js": [
 "d7f71cfc75306cd65f663a5162c06f01ddf1d928575972bbc2688bd69ff158be",
@@ -136,8 +136,8 @@
 5944
 ],
 "src/balance.js": [
-"cebd091f22d19840d0d376c181cc76afbcbf2ab5f3a579629ab710af30a36c60",
-2953
+"b1d4929b2cb418613c6dbb6a82d0633d9f4b2f40097a8574744ac96c39549b8c",
+3139
 ],
 "src/biome_art.js": [
 "ea2aa02e4ff72c39685ebf99902243d57e6f40ac00acd70a494e5ce830d2039f",
@@ -224,12 +224,12 @@
 116343
 ],
 "src/dom.js": [
-"ff906b1f69440a3e0bd1519072ea55b659dda0a6ba42d416e7a0cfaf06c13cec",
-38058
+"c0120eb6a7f2c6d8f14edd9b976d06b70268cda656b8f4f8e37b4eed9dde201c",
+38125
 ],
 "src/dom2.js": [
-"ea272034ce2e5435925e7e8dcd9a1d162295e662f3b8dafd72642a3d77393945",
-34843
+"462568373df2f77d24b5dbe3fe2ff3c2e4db6aa602888ee7c93bee8670f70d9e",
+35230
 ],
 "src/dom3.js": [
 "52d4d063fbcb14449cc12bf2727bc053fb748d1e4524738bdad9a3de9509ffe9",
@@ -263,6 +263,14 @@
 "1202ada0b06e35497b3b39679ed7000591711045ad00ecde95f982e8ece848ee",
 47511
 ],
+"src/evo.js": [
+"30b3adbe0afd13bd0c0cd48c5c6de030b725e923d4306ed4ae1d8d9b0c8285eb",
+23385
+],
+"src/evo_ui.js": [
+"8d795ec576e51c98e79fba70a84c10de4724062a4681b45e9bf6c196352ef506",
+17742
+],
 "src/features.js": [
 "5116c3b203c2b7ecc8abe55a82e9d895336575db1061ed13866abc1b54ef6eaa",
 20418
@@ -276,8 +284,8 @@
 14466
 ],
 "src/game.js": [
-"ed458c44384217a9e376cab19e62deed04107c40edcd93601d872abe35106324",
-45656
+"17d6ccb358c2da9f1f75a21d0a6e1adf5e6ae76537bf8961fcae9d67ef5230f8",
+45771
 ],
 "src/gear.js": [
 "f448639ef2024f41493561a4f4d3a47772045fc1d79b05b56d17cae16b02554d",
@@ -320,16 +328,16 @@
 37027
 ],
 "src/items.js": [
-"ac7501dab420eaf861a8ce170468e4421d52433468c9816c042a0551fbf36c60",
-15670
+"8a49ee20bdbe55579bf1052bd403976eae5b2418da4b8c92260f487c2c834f59",
+15696
 ],
 "src/items_art.js": [
 "bba253e786f96977f421376eb1fb4654c4202a406836c1d325689eea244eec16",
 766784
 ],
 "src/items_biome.js": [
-"0b070944c83da0f6e4681477f9a07e8f39cd8ba0e6f84424ce8105515cbf35d2",
-15673
+"b1f4ddbbe744125dac3c4c7796d2c7540a5820971fb61de4776f451e23fef973",
+15699
 ],
 "src/items_biome2.js": [
 "6a103e686e294b2925c2ba6477885ca2f382be43202f9405c99623e04fe8fdc0",
@@ -356,8 +364,8 @@
 4574
 ],
 "src/konwoj.js": [
-"5326205bf99d9825ace1b3284f8cff6cac2b36ae70a8c52592289e27f325d147",
-27665
+"4f5af59beddc0af7bdf4ec326bf88445136a301214fd087c7d2eac066fc99cc4",
+27744
 ],
 "src/konwoj_art.js": [
 "596652eb0a3f64d65ba5932d9f89f864f527bf19e660c8ae87fd4b44e536592a",
@@ -372,8 +380,8 @@
 42232
 ],
 "src/lang_en.js": [
-"e2390d780393d634d5a93017baef422a17f3366cf864333687c827ea21eb496a",
-172254
+"285b0a72c8b6b2e0f65e4fd6a75e3deacf15deab5bf1e3c64b48596c865d1bb8",
+180186
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -508,8 +516,12 @@
 1362276
 ],
 "src/pets.js": [
-"de564ed3d60189129a74bf9dd4c5c62c889c2b9dc2b0d81ed3baa018ae8bd11e",
-24656
+"c4de8be4ed47791d0519b6f7247127120abbc29c227d9cfa8a6a9086545eac7b",
+20823
+],
+"src/pev_art.js": [
+"f502f8c3e47049150835b07aa176b627bc865ee6b3f837df74756131ec9fc475",
+20063212
 ],
 "src/port.js": [
 "096e7d303c9b37f5f36b8d21acb310662379e5e198a81cea8ecc55c05c6646eb",
@@ -548,7 +560,7 @@
 5266
 ],
 "src/report.js": [
-"314ac3174ba42b517eb9713a9f617fc76456338a5943c325cc607a231d109568",
+"40bf88d35d2ee8323876b90717d14163b2b8d83a41b5996f7266be1a88ab8ae6",
 10747
 ],
 "src/runsave.js": [
@@ -556,8 +568,8 @@
 5178
 ],
 "src/schody.js": [
-"3c5c256a59992ac0db2de5abb75047ba8b70117141aa92f1b500854f5a64984a",
-2892
+"dccc173d17779abec241684e24088c37df4c427ac33496403fa7e809150da67e",
+2901
 ],
 "src/seal.js": [
 "1f729476b0991e91f02aa0b360c3d40c9694e11174f4d4f0af2c43be00dee990",
@@ -579,6 +591,14 @@
 "f8d8c5756e56d4bf4e190c4bcd047b260d0f725512621dcc131f20cadda11372",
 7078
 ],
+"src/stroje.js": [
+"4e207958492a3930988f055da350039c27b58ffbc561a64c64df3454c1d80f47",
+7265
+],
+"src/stroje_glb.js": [
+"62a398e17afefbb72c415264938be53b49589f5fe8964d75ce0e3c450b0585ab",
+1453738
+],
 "src/team.js": [
 "f635c29d8709cfe1794483a61783c3720d64d9c80be929f495b41483a1dcc29c",
 25584
@@ -596,8 +616,8 @@
 454091
 ],
 "src/town.js": [
-"afcc5d0ce0730c30e53de20337398eaa5329b1cdf7bbceebc7cba4de512001a9",
-15782
+"40bc3b4f814382577c47dc32a79814999142b5e4d9cd82c74d68dc6c0f4f959b",
+15790
 ],
 "src/trap_art.js": [
 "de340cf0ef8b0728fc38bc87e58fee42fe64d90ef70cda4737208d076fd0f35a",
@@ -612,8 +632,8 @@
 13526
 ],
 "src/tree2.js": [
-"2f02a5ffaac90e0bdbc6ad8e4fc407f6be373658a94d1316a6d1e2d162f82b37",
-44524
+"5a7d0a06b528bebaeac770b60ef891d120cbe3fca96b9651ea0b1394174ef263",
+44546
 ],
 "src/tree3.js": [
 "a97c00fbccef0ff407fc77e13569ee35daf619b7cff5dce827cb7b9964e6889b",
