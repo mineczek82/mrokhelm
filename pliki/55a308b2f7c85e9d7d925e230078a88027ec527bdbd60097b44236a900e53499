@@ -1,0 +1,80 @@
+// ===== Efekty przedmiotów: słupy światła łupu, promienie, animowane komórki plecaka =====
+function makeLootFX(scene) {
+  if (scene.textures.exists('fx_beam')) return;
+  cv(scene, 'fx_beam', 64, 256, c => { // pionowy słup światła: jasny u dołu, gaśnie ku górze
+    const h = c.createLinearGradient(0, 0, 64, 0); h.addColorStop(0, 'rgba(255,255,255,0)'); h.addColorStop(.35, 'rgba(255,255,255,.35)'); h.addColorStop(.5, 'rgba(255,255,255,1)'); h.addColorStop(.65, 'rgba(255,255,255,.35)'); h.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = h; c.fillRect(0, 0, 64, 256); c.globalCompositeOperation = 'destination-in';
+    const v = c.createLinearGradient(0, 0, 0, 256); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(.55, 'rgba(0,0,0,.35)'); v.addColorStop(.92, 'rgba(0,0,0,1)'); v.addColorStop(1, 'rgba(0,0,0,.2)'); c.fillStyle = v; c.fillRect(0, 0, 64, 256); });
+  cv(scene, 'fx_rays', 256, 256, c => { // promienie wokół legend
+    c.translate(128, 128); for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, w = i % 2 ? .07 : .12, L = i % 2 ? 100 : 126; c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(a - w) * L, Math.sin(a - w) * L); c.lineTo(Math.cos(a + w) * L, Math.sin(a + w) * L); c.closePath(); c.fillStyle = 'rgba(255,255,255,' + (i % 2 ? .5 : .85) + ')'; c.fill(); }
+    c.globalCompositeOperation = 'destination-in'; const g = c.createRadialGradient(0, 0, 6, 0, 0, 128); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.5, 'rgba(0,0,0,.5)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(-128, -128, 256, 256); });
+}
+// ---------- łup na ziemi ----------
+Object.assign(GameScene.prototype, {
+  dropItem(x, y, bias = 0, minR = 0, slot, given, quiet) {
+    const p = this.player, it = given || makeItem(ilv(this.floor) + (Math.random() < .25 ? 1 : 0), rollRarity(bias + dep(this.floor) * .04, p ? (p.findMult || 1) : 1, minR), slot, undefined, this.town ? 0 : biomeOf(this.floor)), R = it.rar, col = IRAR[R].hex;
+    const spr = this.add.image(x, y, itemIcon(it)).setScale(.31), gl = this.add.image(x, y, 'glow').setBlendMode('ADD').setTint(col).setScale(.45 + R * .1).setDepth(30000);
+    const a = Math.random() * 6.28, k = {x, y, kind: 'item', item: it, spr, gl, sh: this.add.image(x, y, 'shadow').setDepth(-400).setAlpha(.6), ss: .4, t: 0, ph: Math.random() * 6, z: 4, vz: 470, vx: Math.cos(a) * 90, vy: Math.sin(a) * 60, noMagnet: true, spin: (Math.random() < .5 ? -1 : 1) * (7 + R * 1.5), land: -1};
+    k.ring = this.add.image(x, y, 'ring').setBlendMode('ADD').setTint(col).setDepth(-390).setAlpha(0);
+    if (R >= 1) k.bm = this.add.image(x, y, 'fx_beam').setOrigin(.5, 1).setBlendMode('ADD').setTint(col).setAlpha(0);
+    if (R >= 3) k.rays = this.add.image(x, y, 'fx_rays').setBlendMode('ADD').setTint(col).setAlpha(0);
+    k.lbl = txt(this, x, y, itemFullName(it), R >= 3 ? 13 : 12, rarOf(it).col, FONT_S, {strokeThickness: 4}).setOrigin(.5, 1).setDepth(30001).setAlpha(0);
+    k.fxu = (k, time, dt, bob, d) => this.lootFx(k, time, dt, bob, d); k.fxd = k => { for (const o of [k.ring, k.bm, k.rays, k.lbl]) if (o) o.destroy(); };
+    this.pickups.push(k);
+    if (quiet) return; if (R >= 3) { SFX.play('relic', .3); this.fx.flashLight(x, y, col, 280, 600); } else if (R >= 2) SFX.play('coin', .1, {rate: .7});
+  },
+  lootFx(k, time, dt, bob, d) {
+    const R = k.item.rar, col = rarOf(k.item).hex, t = k.t, landed = k.z === 0 && k.vz === 0, s = Math.sin(t * 3 + k.ph);
+    if (!landed) k.spr.rotation += k.spin * dt;
+    else { if (k.land < 0) { k.land = t; this.lootLand(k); } k.spr.rotation += (Math.sin(t * 2 + k.ph) * .08 - k.spr.rotation) * Math.min(1, dt * 10); }
+    const a = landed ? Math.min(1, (t - k.land) * 2.5) : 0, y0 = k.y - 8 - k.z - bob;
+    k.spr.setScale(.31 * (1 + (R >= 3 ? .04 * s : 0)));
+    k.ring.setPosition(k.x, k.y + 3).setScale(.42 + .05 * s + R * .03, (.42 + .05 * s + R * .03) * .42).setAlpha(a * (.35 + .1 * R + .15 * s));
+    if (k.bm) k.bm.setPosition(k.x, k.y + 4).setDepth(k.y - 2).setScale(.5 + .12 * R, (.7 + R * .4) * (1 + .06 * Math.sin(t * 2.2 + k.ph))).setAlpha(a * (.3 + .1 * R) * (.85 + .15 * s));
+    if (k.rays) k.rays.setPosition(k.spr.x, k.spr.y).setDepth(k.y - 1).setRotation(t * .7).setScale(.34 + .06 * (R - 3) + .03 * s).setAlpha(a * (.5 + .15 * s));
+    const near = d < 300 || R >= 3; k.lbl.setPosition(k.x, y0 - 26).setAlpha(Phaser.Math.Linear(k.lbl.alpha, near && landed ? 1 : 0, Math.min(1, dt * 6)));
+    if (R >= 2 && landed && Math.random() < dt * (R - 1) * 2.2) { const an = Math.random() * 6.28, r = 10 + Math.random() * 14; this.fx.sparks.setParticleTint(col); this.fx.sparks.emitParticleAt(k.x + Math.cos(an) * r, y0 + Math.sin(an) * r * .6, 1); }
+  },
+  lootLand(k) { const R = k.item.rar, col = rarOf(k.item).hex; if (R < 1) return;
+    const rg = this.add.image(k.x, k.y + 3, 'ring').setBlendMode('ADD').setTint(col).setDepth(-380).setScale(.2, .09).setAlpha(.9); this.tweens.add({targets: rg, scaleX: .9 + R * .2, scaleY: (.9 + R * .2) * .42, alpha: 0, duration: 520, ease: 'Cubic.easeOut', onComplete: () => rg.destroy()});
+    if (R >= 2) { this.fx.sparks.setParticleTint(col); this.fx.sparks.emitParticleAt(k.x, k.y - 6, 6 + R * 3); }
+    if (R >= 3) { this.fx.flashLight(k.x, k.y - 10, col, 200, 500); SFX.play('holy', .15, {vol: .5}); } },
+});
+// ---------- animowane komórki plecaka ----------
+const ICELLS = [];
+function cellBox(sc, x, y, s, it, sel, sk, lock) {
+  const parts = [], R = it ? it.rar : -1;
+  const halo = sk === 'arkana' && it && R >= 1 ? sc.add.image(x, y, 'glow').setBlendMode('ADD').setTint(IRAR[R].hex).setScale(s / 50).setAlpha(.2) : null; if (halo) parts.push(halo);
+  const fr = sc.add.image(x, y, sk ? 'ivsl_' + sk + '_' + (lock ? 'lock' : R + 1) : 'it_slot_' + (R + 1)).setDisplaySize(s, s); parts.push(fr); if (lock) fr.setAlpha(.75);
+  if (sel) { const g = sc.add.graphics(); g.lineStyle(6, 0xffffff, .25).strokeRoundedRect(x - s / 2 - 4, y - s / 2 - 4, s + 8, s + 8, 12); g.lineStyle(2.5, 0xffffff, 1).strokeRoundedRect(x - s / 2 - 3, y - s / 2 - 3, s + 6, s + 6, 11); parts.push(g); }
+  if (!it) return parts;
+  const col = IRAR[R].hex, rec = {x, y, s, R, ph: Math.random() * 6, hv: 0, halo, fr};
+  if (R >= 3) { rec.rays = sc.add.image(x, y, 'fx_rays').setBlendMode('ADD').setTint(col).setDisplaySize(s * .98, s * .98).setAlpha(.4); parts.push(rec.rays); }
+  if (R >= 1) { rec.gl = sc.add.image(x, y, 'glow').setBlendMode('ADD').setTint(col).setScale(s / 92).setAlpha(.25); parts.push(rec.gl); }
+  rec.k = s / 144 * .98; rec.img = sc.add.image(x, y, itemIcon(it)).setScale(rec.k); parts.push(rec.img);
+  if (R >= 2 && rec.img.preFX) { try { rec.img.preFX.padding = 4; rec.img.preFX.addShine(R === 4 ? .7 : R === 3 ? .55 : .4, .22, 5); } catch (e) { } }
+  if (it.fresh) { const g = sc.add.graphics(), bx = x - s / 2 + 11, by = y - s / 2 + 11; g.fillStyle(0x2a1404, 1).fillCircle(bx, by, 9).lineStyle(2, 0xffb04a, 1).strokeCircle(bx, by, 9); parts.push(g, txt(sc, bx, by + 1, '!', 13, '#ffc870', FONT_S).setOrigin(.5)); }
+  if (it.upg) { const t = txt(sc, x + s / 2 - 7, y + s / 2 - 5, '+' + it.upg, it.upg >= 10 ? 15 : 13, it.upg >= 10 ? '#ffd84a' : '#9affb8', FONT_S, {strokeThickness: 4}).setOrigin(1, 1); parts.push(t); }
+  ICELLS.push(rec); return parts;
+}
+function cellsTick(sc, sp) {
+  const t = sc.time.now / 1000, ptr = sc.input.activePointer, px = ptr.x / RS, py = ptr.y / RS;
+  for (let i = ICELLS.length - 1; i >= 0; i--) { const r = ICELLS[i]; if (!r.img.scene) { ICELLS.splice(i, 1); continue; } if (r.img.scene !== sc) continue;
+    const hov = Math.abs(px - r.x) < r.s / 2 && Math.abs(py - r.y) < r.s / 2; r.hv += ((hov ? 1 : 0) - r.hv) * .3;
+    r.img.setScale(r.k * (1 + .12 * r.hv + (r.R >= 3 ? .025 * Math.sin(t * 2.4 + r.ph) : 0))).setY(r.y - 3 * r.hv).setAngle(r.hv * Math.sin(t * 9) * 3);
+    if (r.gl) r.gl.setAlpha(.14 + .07 * r.R + .1 * Math.sin(t * 2.6 + r.ph) + .3 * r.hv);
+    if (r.halo) { r.halo.setAlpha(.12 + .05 * r.R + .07 * Math.sin(t * 1.9 + r.ph) + .35 * r.hv).setScale(r.s / 50 * (1 + .08 * r.hv)); r.fr.setDisplaySize(r.s * (1 + .05 * r.hv), r.s * (1 + .05 * r.hv)); }
+    if (r.rays) r.rays.setRotation(t * (r.R === 4 ? .6 : .35) + r.ph).setAlpha(.28 + .12 * Math.sin(t * 1.8 + r.ph) + .2 * r.hv);
+    if (sp && r.R >= 3 && Math.random() < .05 * (r.R - 2) + .1 * r.hv) { sp.setParticleTint(IRAR[r.R].hex); sp.emitParticleAt(r.x + (Math.random() - .5) * r.s * .7, r.y + (Math.random() - .3) * r.s * .5, 1); }
+  }
+}
+function cellSparks(sc) { return sc.add.particles(0, 0, 'dot', {emitting: false, lifespan: {min: 600, max: 1100}, speedY: {min: -38, max: -14}, speedX: {min: -8, max: 8}, scale: {start: .14, end: 0}, alpha: {start: 1, end: 0}, blendMode: 'ADD'}); }
+// ---------- nagłówek karty przedmiotu (ikona w ramce) ----------
+function itemHeader(sc, it) {
+  const R = rarOf(it), c = sc.add.container(0, 0), parts = [];
+  parts.push(sc.add.image(28, 28, 'it_slot_' + (it.rar + 1)).setDisplaySize(60, 60));
+  if (it.rar >= 1) parts.push(sc.add.image(28, 28, 'glow').setBlendMode('ADD').setTint(R.hex).setScale(.7).setAlpha(.5));
+  parts.push(sc.add.image(28, 28, itemIcon(it)).setScale(60 / 144));
+  const n = txt(sc, 70, 2, itemFullName(it), 20, R.col, FONT, {strokeThickness: 4}), r = txt(sc, 70, 30, `${R.name} • ${SLOT_PL[it.slot]} • poziom ${it.ilvl}`, 13, '#b8a88a', FONT_S);
+  parts.push(n, r); c.add(parts); c.w = Math.max(n.width, r.width) + 70; c.h = 60; return c;
+}

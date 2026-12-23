@@ -1,0 +1,63 @@
+const MUS_F = {"mus_boss": "a/1ef5bcd12dae9cb8.ogg", "mus_boss2": "a/532d92df861badb5.ogg", "mus_death": "a/06c889e516b2774b.ogg", "mus_l0": "a/b1efd5bc43b5aef7.ogg", "mus_l1": "a/f6c67aefe89f80d8.ogg", "mus_l10": "a/21a8b5d856ce2c04.ogg", "mus_l11": "a/a2c20ef23b56eaad.ogg", "mus_l12": "a/9f0cf27a23f4b5c5.ogg", "mus_l13": "a/a3c144812b33c81a.ogg", "mus_l14": "a/74f01baf383ce060.ogg", "mus_l15": "a/71461443201650e4.ogg", "mus_l16": "a/8bacb3a7e6d3046d.ogg", "mus_l17": "a/d725f0fba7ccef57.ogg", "mus_l2": "a/75fe4ed957386f30.ogg", "mus_l3": "a/e2a35f2b3128b4ad.ogg", "mus_l4": "a/14ea1fab27b6021e.ogg", "mus_l5": "a/3adafcc0bdd11f3e.ogg", "mus_l6": "a/2bb1fdbb26dc180c.ogg", "mus_l7": "a/444aa00d404ca051.ogg", "mus_l8": "a/90473d14a0f10810.ogg", "mus_l9": "a/983b6169f35e2448.ogg", "mus_menu": "a/73b5f63c9ccd2913.ogg", "mus_town": "a/c3b508a501d60cd4.ogg", "mus_wb": "a/23bc3cffd9fadb35.ogg"};
+// ===== Dźwięk: próbki OGG (audio.js), muzyka z płynnym przejściem, głosy postaci i potworów =====
+SAVE.data.opt = Object.assign({master: .8, music: .55, sfx: .85, voice: .8, quality: 'wysoka', res: 'okno', shake: true, nums: true, fps: false, grade: true, shadows: true, refl: true, intro: true}, SAVE.data.opt || {});
+const OPT = SAVE.data.opt;
+const MUS_B64 = {}; // tu trafiają na chwilę pliki muzyki
+const SFX = (() => {
+  let ac = null, master, musBus, sfxBus, voxBus, buf = {}, last = {}, cur = null, curName = null, ready = false, want = null;
+  function init() {
+    if (ac) return;
+    try {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      master = ac.createGain(); master.connect(ac.destination);
+      const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(master);
+      musBus = ac.createGain(); musBus.connect(master); sfxBus = ac.createGain(); sfxBus.connect(comp); voxBus = ac.createGain(); voxBus.connect(comp);
+      apply();
+      if (want) music(want, true); const names = Object.keys(AUDIO_B64); let left = names.length;
+      for (const n of names) {
+        const [pf, po, pl] = AUDIO_B64[n].split(':'), P = init.p ||= {}; (P[pf] ||= fetch(pf).then(r => r.arrayBuffer())).then(q => ac.decodeAudioData(q.slice(+po, +po + +pl), b => { buf[n] = b; if (--left === 0) { ready = true; init.p = {}; } }, () => { --left; })).catch(() => { --left; });
+      }
+    } catch (e) { ac = null; }
+  }
+  function apply() { if (!ac) return; const m = SAVE.data.sound === false ? 0 : OPT.master; master.gain.value = m; musBus.gain.value = OPT.music * .85; sfxBus.gain.value = OPT.sfx; voxBus.gain.value = OPT.voice; }
+  const on = () => ac && ac.state === 'running' && SAVE.data.sound !== false;
+  function raw(name, vol = 1, rate = 1, bus = sfxBus, pan = 0) {
+    const vn = VARN[name]; if (NEWV[name]) vol *= NEWV[name]; if (vn) name = vn[Math.floor(Math.random() * vn.length)]; const b = buf[name]; if (!b) return null; const s = ac.createBufferSource(); s.buffer = b; s.playbackRate.value = rate;
+    const g = ac.createGain(); g.gain.value = vol; s.connect(g);
+    if (pan && ac.createStereoPanner) { const p = ac.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); p.connect(bus); } else g.connect(bus);
+    s.start(); return {s, g};
+  }
+  // muzyka: każda kraina ma swój utwór w osobnym pliku (src/music/), wczytywany dopiero, gdy jest potrzebny
+  const mload = {}, morder = []; let land = 0, floor = 1, coinN = 0, coinT = -9;
+  const track = n => n === 'mus_explore' ? 'mus_l' + land : n === 'mus_boss' ? (segOf(floor) % 2 ? 'mus_boss2' : 'mus_boss') : n;
+  function mget(n) { if (buf[n]) return Promise.resolve(buf[n]); if (!ac) return Promise.reject('brak dźwięku'); return mload[n] ||= new Promise((ok, bad) => { fetch(MUS_F[n]).then(r => r.arrayBuffer()).then(q => ac.decodeAudioData(q, b => { buf[n] = b; morder.push(n); while (morder.length > 4) { const k = morder.find(k => k !== n && k !== curName && k !== want2()); if (!k) break; morder.splice(morder.indexOf(k), 1); delete buf[k]; } ok(b); }, bad)).catch(bad); }).finally(() => { delete mload[n]; }); }
+  const want2 = () => want && track(want);
+  function music(name, force) {
+    want = name; if (!ac) return; const n = name && track(name); if (curName === n && !force) return; if (curName === n && cur) return;
+    const stop = (q = 1.6) => { if (!cur) return; const o = cur, t = ac.currentTime; cur = null; o.g.gain.cancelScheduledValues(t); o.g.gain.setValueAtTime(o.g.gain.value, t); o.g.gain.linearRampToValueAtTime(0, t + q); setTimeout(() => { try { o.s.stop(); } catch (e) {} }, q * 1000 + 200); };
+    if (!n) { curName = null; stop(); return; }
+    mget(n).then(b => { if (want2() !== n || curName === n && cur) return; const boss = /boss|_wb|death/.test(n); stop(boss ? .7 : 2.2); curName = n; const t = ac.currentTime, s = ac.createBufferSource(); s.buffer = b; s.loop = n !== 'mus_death'; const g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + (boss ? .5 : 2.4)); s.connect(g); g.connect(musBus); s.start(); cur = {s, g}; }).catch(e => console.warn('muzyka', e));
+  }
+  const NEWV = {swing: 1.22, hit: 1.11, heavy: .8, break: .7, coin: 1.3, explode: 1.2, dash: 1.1, spikes: .5, footstep: .85, potion: .66, chest: .62, levelup: .66, quest: .75, perk: .72, relic: .78, win: .8, holy: .75, souls: 1.2, st_woda: .7, st_piach: .7, st_snieg: .75, st_trawa: .65, st_drewno: .8, st_metal: .9};
+  const VARN = {}; for (const k in AUDIO_B64) { const m = /^(.+)~\d$/.exec(k); if (m) (VARN[m[1]] ||= [m[1]]).push(k); }
+  const VOL = {swing: .5, heavy: .7, hit: .75, crit: .8, hurt: .6, die: .55, slime: .4, footstep: .22, drip: .25, coin: .35, arrow: .4, click: .5, spikes: .6, skel_rattle: .5, bat_screech: .35, gob_laugh: .5, break: .7};
+  return {
+    init, apply, music, get ready() { return ready; }, get track() { return curName; }, get ctx() { return ac; }, get musicOut() { return musBus; }, land(t, f) { land = t; floor = f; }, get theme() { return land; },
+    resume() { init(); if (ac && ac.state !== 'running') ac.resume().then(() => want && !cur && music(want, true)); },
+    play(name, minGap = .04, opts = {}) {
+      if (!on()) return; const t = ac.currentTime; if (name === 'coin') minGap = Math.max(minGap, .1); if (t - (last[name] || -1) < minGap) return; last[name] = t;
+      if (name === 'coin') { coinN = t - coinT < .7 ? coinN + 1 : 0; coinT = t; opts = {...opts, vol: (opts.vol || 1) * Math.max(.3, 1 / (1 + coinN * .3))}; } // garść monet cichnie zamiast brzęczeć
+      try { raw(name, (VOL[name] || .7) * (opts.vol || 1), (opts.rate || 1) * (.94 + Math.random() * .12), sfxBus, opts.pan || 0); } catch (e) {}
+    },
+    at(name, x, y, sc, minGap = .05, vol = 1) { // dźwięk w przestrzeni: ciszej daleko, panorama
+      if (!sc || !sc.player) return this.play(name, minGap, {vol}); const p = sc.player, d = dist(x, y, p.x, p.y); if (d > 900) return;
+      this.play(name, minGap, {vol: vol * clamp(1.15 - d / 800, .15, 1), pan: (x - p.x) / 700});
+    },
+    voice(cls, kind, minGap = .35) { // głos bohatera: atk / skill / hurt / die
+      if (!on()) return; const t = ac.currentTime, key = 'v_' + kind; if (t - (last[key] || -1) < minGap) return; last[key] = t;
+      const v = {atk: ['_atk1', '_atk2', '_atk3'], hurt: ['_hurt1', '_hurt2'], skill: ['_skill'], die: ['_die']}[kind]; if (!v) return;
+      raw(cls + v[Math.floor(Math.random() * v.length)], kind === 'atk' ? .55 : .8, .95 + Math.random() * .1, voxBus);
+    },
+    ambient() { if (on() && [0, 1, 3, 4, 6, 9].includes(land) && Math.random() < .7) this.play('drip', .5, {vol: .5 + Math.random() * .4, rate: .8 + Math.random() * .5, pan: Math.random() * 1.6 - .8}); },
+  };
+})();
