@@ -25,11 +25,12 @@ function ramBg(c, T, i, W) { // tło portretu, klatka i z 16 (pętla)
 }
 class RamPort { // rysuje 16 klatek po jednej, żeby gra nie przycięła
   constructor(cls, T) { this.cls = cls; this.T = T; this.cv = document.createElement('canvas'); this.cv.width = this.cv.height = RAM_P.W * 4; this.c = this.cv.getContext('2d'); this.i = 0; this.v = 0; this.sig = ''; this.tm = document.createElement('canvas'); this.tm.width = this.tm.height = 288; }
-  sg() { const M = R3G.models[this.cls]; return M ? JSON.stringify(r3dSel(this.cls)) + this.T : 'por' + this.T; }
+  sg() { const M = R3G.models[this.cls]; return M ? JSON.stringify(this.sel()) + this.T : 'por' + this.T; }
+  sel() { return r3dSel(this.cls); }
   check() { const s = this.sg(); if (s !== this.sig) { this.sig = s; this.i = 0; } }
   step(sc) { // true: przybyła klatka
     if (this.i >= RAM_P.N) return false; const {W, N} = RAM_P, i = this.i++, c = this.c, x = i % 4 * W, y = (i >> 2) * W, M = R3G.models[this.cls]; c.save(); c.clearRect(x, y, W, W); c.beginPath(); c.arc(x + W / 2, y + W / 2, W / 2 - 1, 0, 7); c.clip(); c.translate(x, y); ramBg(c, this.T, i, W);
-    try { if (!M) throw 0; if (i % 2 === 0) { const G = R3G.gl, k = G.cam, o = [k.left, k.right, k.top, k.bottom], q = this.tm.getContext('2d'); q.clearRect(0, 0, 288, 288); r3dApply(M, r3dSel(this.cls)); r3gPose(M, 'down', 1 + (i >> 1), 14); [k.left, k.right, k.top, k.bottom] = [-28.5, 28.5, 117, 60]; k.updateProjectionMatrix(); try { r3gRender(M, q, 0, 0, 288, 288); } finally { [k.left, k.right, k.top, k.bottom] = o; k.updateProjectionMatrix(); } } c.imageSmoothingQuality = 'high'; c.shadowColor = '#' + RAM_C[this.T].toString(16).padStart(6, '0'); c.shadowBlur = 12; c.drawImage(this.tm, 0, 0, W, W); c.shadowBlur = 0; }
+    try { if (!M) throw 0; if (i % 2 === 0) { const G = R3G.gl, k = G.cam, o = [k.left, k.right, k.top, k.bottom], q = this.tm.getContext('2d'); q.clearRect(0, 0, 288, 288); r3dApply(M, this.sel()); r3gPose(M, 'down', 1 + (i >> 1), 14); [k.left, k.right, k.top, k.bottom] = [-28.5, 28.5, 117, 60]; k.updateProjectionMatrix(); try { r3gRender(M, q, 0, 0, 288, 288); } finally { [k.left, k.right, k.top, k.bottom] = o; k.updateProjectionMatrix(); } } c.imageSmoothingQuality = 'high'; c.shadowColor = '#' + RAM_C[this.T].toString(16).padStart(6, '0'); c.shadowBlur = 12; c.drawImage(this.tm, 0, 0, W, W); c.shadowBlur = 0; }
     catch (e) { if (e) console.warn('portret', e); if (sc && sc.textures.exists('por_' + this.cls)) c.drawImage(sc.textures.get('por_' + this.cls).getSourceImage(), W * .04, W * .04, W * .92, W * .92); }
     const g = c.createRadialGradient(W / 2, W / 2, W * .33, W / 2, W / 2, W / 2); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.62)'); c.fillStyle = g; c.fillRect(0, 0, W, W); c.restore(); this.v++; return true; }
 }

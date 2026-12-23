@@ -172,6 +172,9 @@
 <script src="src/evo.js"></script>
 <script src="src/evo_ui.js"></script>
 <script src="src/runy_it.js"></script>
+<script src="src/przystan.js"></script>
+<script src="src/ulica_art.js"></script>
+<script src="src/ulica.js"></script>
 <script src="src/portale.js"></script>
 <script src="src/jezyk_ui.js"></script>
 <script src="src/light.js"></script>
