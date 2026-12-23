@@ -1,6 +1,0 @@
-// ===== Przybliżenie obrazu klawiszem Z: normalnie → ×1,25 → ×1,55 → normalnie (zostaje na kolejnych piętrach) =====
-{ const ZL = [1, 1.25, 1.55], base = () => 1.2 * RS, cur = () => ZL[OPT.zoom | 0] || 1, G = GameScene.prototype, _c = G.create;
-  G.create = function (...a) { const r = _c.apply(this, a); if (MOBIL) try { makeNumFont(this); for (const id in CLASSES) { const t = id !== this.cls && this.textures.exists('chM_' + id) ? this.textures.get('chM_' + id) : null; if (t && t._gk) MGL.slim(t); } MGL.warm(); } catch (e) { console.warn('rozgrzewka', e); } const cam = this.cameras.main; if (cur() !== 1) cam.setZoom(base() * cur()); this.input.keyboard.on('keydown-Z', e => { if (e.repeat) return; this.zoomKey(); }); return r; };
-  G.zoomKey = function () { const U = this.scene.get('UI'), cam = this.cameras.main; if (this.leaving || this.won || this.dead || this.paused || !U || U.overlay || U.invO || U.treeO || U.lobO || U.optOpen) return;
-    OPT.zoom = ((OPT.zoom | 0) + 1) % ZL.length; cam.zoomTo(base() * cur(), 260, 'Sine.easeInOut', true); SFX.play('click', .05, {vol: .4}); const p = NET.on ? NET.hero || this.player : this.player; if (p) this.fx.num(p.x, p.y - 84, cur() === 1 ? 'Widok normalny' : 'Przybliżenie ×' + String(cur()).replace('.', ','), '#cfe6ff', 15); SAVE.save(); };
-}

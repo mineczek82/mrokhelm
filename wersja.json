@@ -1,7 +1,7 @@
 {
-"v": 43,
+"v": 44,
 "shell": 2,
-"opis": "Dwanaście animowanych wyglądów skrzyni: za złoto i za zadania. Dwa własne serwery połączeń ze zwykłymi polami do wpisania.",
+"opis": "Naprawione wejście do Vorrakha: szczelina znów prowadzi na jego arenę i nie zawiesza gry",
 "files": {
 "fonts/cinzel-decorative-latin-900-normal.woff2": [
 "30318b42fd7fdb8436bdf2e4a10c90e8064f911e303a481196c1772a381c53e0",
@@ -228,8 +228,8 @@
 4554
 ],
 "src/duel.js": [
-"4836c38552a8d8c2eb56793118458cf6493146b9ed24ace1fcca58927de8b979",
-30837
+"b5aaa12bc694345343a7dbede95eedb78fb5e9b2342836621b18ded3adadd2ed",
+30839
 ],
 "src/dungeon.js": [
 "9fd85dc0577519c7bdce71166a12a1eaf22e1977eb940d65652a362c8acbe37c",
@@ -536,7 +536,7 @@
 5266
 ],
 "src/report.js": [
-"b99cb216d06a7f763c48ee8d9c15f81b45a64c177337c3853ad3a368383b298e",
+"df0c94f6f838a0a4095fe959b72230fde10a51a924a9cef9f7916ba46da6d0ba",
 10448
 ],
 "src/runsave.js": [
@@ -648,8 +648,8 @@
 15426
 ],
 "src/zoom.js": [
-"fbfb7e3e30b8788c14aa917671a044e227b3b05e1afb5372002f20527b5bec27",
-1053
+"7cb78e3651269effda2c1e39b93cc3aa3f27d02ddd617b9f702d085d4fe275c3",
+1082
 ],
 "video/intro.webm": [
 "dc1a1ca340462b106d7b65e460541629cbc48ae8c7c7a797b332d8c51846720e",
