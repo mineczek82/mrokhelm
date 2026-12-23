@@ -1,7 +1,7 @@
 {
-"v": 5100,
+"v": 5200,
 "shell": 1,
-"opis": "Ewolucje zwierzaków • Każdy zwierzak ewoluuje trzy razy: rośnie i dostaje nowy, coraz bardziej epicki wygląd¦Pet evolutions • Every pet evolves three times into a bigger, more epic form • Evolved pets give you bonuses and fight by your side • Evolution Runes drop from bosses, elites and chests",
+"opis": "Dziewięć epickich strojów • Wyglądy bohaterów to już nie kolory, ale prawdziwe stroje: zbroje, hełmy, korony, peleryny i ruchome skrzydła • Pasują każdej postaci, a broń dostaje barwy stroju¦Nine epic outfits • Hero looks are now real outfits with armour, crowns, capes and moving wings • They fit every hero and your weapon takes on their colours",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/00c210fe502c1a9e.webp": [
@@ -816,6 +816,10 @@
 "aada2e79d9a1b5c40f254e44033824240cd7fe8a843213789cf47ea319f46021",
 94918
 ],
+"a/ac23e6ca681825d1.glb": [
+"ac23e6ca681825d194fe2c58f0c3ed48d87e9eac58ff8391badbaa4823a2fd79",
+1180012
+],
 "a/ac315718b630cccf.webp": [
 "ac315718b630cccf82ae3b0f6ff5b2ca05e3b53e207d81d7b6e5f04afebc5dd4",
 266300
@@ -1233,8 +1237,8 @@
 8056
 ],
 "index.html": [
-"fd3b089d63dcdb19c060fef2f48cc8faed45b4859690032318c77db87965b5df",
-8241
+"8d4ef877e23ff0b2f269168d01c1ce69fa87a6b93c5142bb5f9893d69a294e02",
+8321
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -1261,8 +1265,8 @@
 19155
 ],
 "src/ach_ui.js": [
-"d7267b93955960d05b4c38ad6d17bd62f9e7ba5d51df4e0a2c67a3095fcd14b6",
-15964
+"0370e6ce32703851fd7b3534d8a9f7bac8dc3241237f5a2b520e752a05e65fa2",
+16385
 ],
 "src/aktin.js": [
 "277188ba2395e40237d347adb77d75776ccb5563ae6bf4a652d0f1479dda9229",
@@ -1577,8 +1581,8 @@
 42232
 ],
 "src/lang_en.js": [
-"285b0a72c8b6b2e0f65e4fd6a75e3deacf15deab5bf1e3c64b48596c865d1bb8",
-180186
+"5e00f4849248cd0d6cbf66dba1f244672ae2a998e73d9107dec2b7ed4c6bcf24",
+181359
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -1725,7 +1729,7 @@
 5266
 ],
 "src/report.js": [
-"e637d98beec19730aa92422ad31b8f026a648cea0a5d17eac7f526e456cb0773",
+"5abb2d02e6078b2c27e73b6b774d620ecba895ccfa804ffb75df986fd87331ea",
 10742
 ],
 "src/runsave.js": [
@@ -1755,6 +1759,14 @@
 "src/sound.js": [
 "ab9325d1a5017a88946cb0c60696cdc8a131b2b10ffb03090796af4d67520dcd",
 7718
+],
+"src/stroje.js": [
+"e29ef803ceb94595073f9e6f4bb587ee8f6dd94c091a8aca5aa3264b523c64c6",
+10341
+],
+"src/stroje_glb.js": [
+"c8c8553616be736d4963d6cad7c68799010521826438f2725682860761a608c9",
+154
 ],
 "src/team.js": [
 "f635c29d8709cfe1794483a61783c3720d64d9c80be929f495b41483a1dcc29c",
