@@ -272,3 +272,10 @@ button{font:inherit;color:inherit}
 
 @media(max-width:600px){.kino .wlacz span{width:68px;height:68px}.kino .wlacz svg{width:30px;height:30px;margin-left:5px}}
 .pobierz:not(:has(.paczki)) .paszcza{opacity:.24}
+
+.wyglad{margin-top:clamp(56px,7vw,100px)}
+.wyglad .stroje{margin-top:clamp(24px,3vw,40px);margin-bottom:clamp(36px,4vw,60px)}
+.wyglad .stroje img{height:clamp(96px,12.4vw,190px)}
+.ramki{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:clamp(8px,2vw,28px);margin-top:clamp(20px,3vw,36px)}
+.ramki img{width:100%;height:auto}
+@media(max-width:820px){.wyglad .stroje img{height:150px}.ramki{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--rama)*-1);padding-inline:var(--rama);scrollbar-width:none}.ramki li{flex:none;width:44vw;scroll-snap-align:center}}
