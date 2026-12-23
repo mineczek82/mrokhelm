@@ -3,7 +3,7 @@
 const RS = (() => { const m = {'540p': .75, '720p': 1, '900p': 1.25, '1080p': 1.5, '1440p': 2}[OPT.rs]; if (m) return m;
   const s = window.screen || {width: 1280, height: 720}, d = window.devicePixelRatio || 1; return clamp(Math.round(Math.min(s.width * d / VIEW_W, s.height * d / VIEW_H) * 4) / 4, 1, 1.5); })();
 { const f = Phaser.GameObjects.GameObjectFactory.prototype, t0 = f.text; f.text = function (...a) { const t = t0.apply(this, a); t.setResolution(RS); return t; };
-  const C = Phaser.Cameras.Scene2D.Camera.prototype, sh = C.shake; C.shake = function (...a) { return OPT.shake ? sh.apply(this, a) : this; }; }
+  const C = Phaser.Cameras.Scene2D.Camera.prototype, sh = C.shake; C.shake = function (...a) { if (MOBIL) { if (a[0] <= 100) return this; a[1] = (a[1] ?? .05) * .6; } return OPT.shake ? sh.apply(this, a) : this; }; }
 function uiCam(sc) { sc.cameras.main.setOrigin(0, 0).setZoom(RS); return sc.cameras.main; }
 window.GAME = new Phaser.Game({
   type: Phaser.WEBGL,

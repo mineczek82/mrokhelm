@@ -1,7 +1,7 @@
 {
-"v": 4303,
+"v": 4304,
 "shell": 1,
-"opis": "Płynniejsza gra i duże ekrany na telefon",
+"opis": "Bez przycięć przy walce mieczem, płynne drzewko, celowanie z pomocą (zmienisz w opcjach) i poprawione menu",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/00fd53845e8e2b19.webp": [
@@ -1133,8 +1133,8 @@
 180336
 ],
 "src/dom_ui.js": [
-"3b152c0714bebe92fd32f69de9c05c9c92f064592cfb15321e4d780c33971bd3",
-28985
+"40328d69dd391f264d0f36287777746043b7b10c6c1b44b7a618b37e8251d469",
+29209
 ],
 "src/dropit.js": [
 "ba497e83c35b7cf6ed462e11680189524efa66683cdd6b26cd34d2e40aa57d9f",
@@ -1169,8 +1169,8 @@
 14466
 ],
 "src/game.js": [
-"de48d724a4bf9ca240e70432869509ecc167ae1f92616d9c6be803293af84078",
-45030
+"7466ffc22dd9ea6729645615bd9cbd5c6a6943ff315cba62b36a826af793aae4",
+45657
 ],
 "src/gear.js": [
 "f448639ef2024f41493561a4f4d3a47772045fc1d79b05b56d17cae16b02554d",
@@ -1261,8 +1261,8 @@
 28653
 ],
 "src/main.js": [
-"f9d2943a3c37951329471a8146ec5008b4ab001e40bdf9d8cf4ea7dff7627ec0",
-2503
+"2025acabc9062e76e093182d288f4b7510dc7947819c2665152406ded2ef366d",
+2575
 ],
 "src/meble2_art.js": [
 "3fddd59abefedf0517f15a4c1830752b1f87e727f5994369d83caee872598f03",
@@ -1289,7 +1289,7 @@
 199
 ],
 "src/mob0.js": [
-"c61a8ee2264eeae7be92d4d0599ed252378d101ed1d104308499bc55cd73f8b1",
+"26d453cedd567769524b7b2bceecdf9ffb43302f2a1b02fbf6cb5be0d7d7800c",
 1020
 ],
 "src/mob_art.js": [
@@ -1297,20 +1297,20 @@
 6541
 ],
 "src/mobgl.js": [
-"94c5dae23f5d113f06295230ca32d0a46fa085864b94981e5702bdfd4c04b86d",
-16564
+"0152684951443c2ba9d38dfa374056ec17b292d95d2a48c27bf0d7bfcb3efb7a",
+16860
 ],
 "src/mobil.js": [
-"2d87eb842eaed36d51c952b4a16625fb44a0ca3a2115a73244bccdc2e4c85385",
-25308
+"3b5ab8592b12e30737fd737fe234aa75f2ff871fe15e5acfc0eb3c4d447c61bc",
+28483
 ],
 "src/mobs3d.js": [
 "de9c29bf717307b5b5c42ee1b80c22a8f9d78c57bbf1274442263fd05293ca97",
 27151
 ],
 "src/mobui.js": [
-"947dbf516cbc626139e8150647a9a20b4f4a63aab2c7a9ffb70c3b722f987da1",
-54375
+"b28921c91a9202a6c0f3675540b9cda02c88605ae02dbce0432ed2fd125daafd",
+55662
 ],
 "src/monsters.js": [
 "ff74f5634997b496eb39a6e0082ff31a05ea64a61d93b626634bee38bcae21e8",
@@ -1377,8 +1377,8 @@
 5178
 ],
 "src/seal.js": [
-"181c6e392db609882f57c735d5318d0a9463130c4472d7083c919771630fc6d6",
-6143
+"1f729476b0991e91f02aa0b360c3d40c9694e11174f4d4f0af2c43be00dee990",
+6618
 ],
 "src/seals.js": [
 "6b15c39ab24dbdc253e9b5a07ddc4394a51434bb10b7e5067e675b8d7791f9e2",
@@ -1429,8 +1429,8 @@
 13526
 ],
 "src/tree2.js": [
-"a0ec22deffd6f0c45ec6489b7db5fd369bfcc8e90fe35fdb924769bfeabb0a0d",
-38857
+"f42110167652d02deea75c7a7ebf0ad95d9617247062e7d748d9e241a4803787",
+43295
 ],
 "src/tree3.js": [
 "674496fa2b9b452d3c7b557cce87998d296453055c346a05bd8b59d96c5d3916",
@@ -1481,8 +1481,8 @@
 15426
 ],
 "src/zoom.js": [
-"fbfb7e3e30b8788c14aa917671a044e227b3b05e1afb5372002f20527b5bec27",
-1053
+"ddea0a56e232a48e3cbe3866106b73a923bff38ee59ea5b5882b0b5e731f3ab5",
+1110
 ],
 "video/intro.webm": [
 "745e69319b6a8c0be50bccc9269e2399e45fd9fa5f694308c1e979d55ab2127f",

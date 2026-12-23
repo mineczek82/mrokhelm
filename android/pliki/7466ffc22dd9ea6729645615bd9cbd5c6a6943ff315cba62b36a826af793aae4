@@ -94,6 +94,7 @@ class FX { // efekty wizualne
   }
 }
 
+let FOVT = null; const fovTab = R => { const D = [], V = []; for (let i = 0; i < 360; i += 1.2) { const a = i * Math.PI / 180; D.push(Math.cos(a) * .25, Math.sin(a) * .25); } for (let s = 1; s <= R * 4; s++) V.push(Math.round(250 * (1 - clamp((s * .25 - R * .55) / (R * .45), 0, 1)) + 1)); return {D, V}; }; // promienie wzroku: kierunki i jasność na każdym kroku
 class GameScene extends Phaser.Scene {
   constructor() { super('Game'); }
   create() { // błąd przy wczytywaniu zapisu: najpierw próba od wejścia na piętro, potem powrót do menu (nigdy ciemny ekran)
@@ -202,20 +203,21 @@ class GameScene extends Phaser.Scene {
     const L = this.L, p = this.player, R = 11, px = p.x / T, py = p.y / T, ptx = Math.floor(px), pty = Math.floor(py);
     if (!force && ptx === this.lastFx && pty === this.lastFy) return; this.lastFx = ptx; this.lastFy = pty;
     this.vis.fill(0); this.computeFlow(ptx, pty);
-    for (let i = 0; i < 360; i += 1.2) {
-      const a = i * Math.PI / 180, dx = Math.cos(a) * .25, dy = Math.sin(a) * .25; let x = px, y = py;
-      for (let s = 0; s < R * 4; s++) { x += dx; y += dy; const tx = Math.floor(x), ty = Math.floor(y); if (tx < 0 || ty < 0 || tx >= L.W || ty >= L.H) break; const id = ty * L.W + tx, dd = Math.hypot(x - px, y - py); this.vis[id] = Math.max(this.vis[id], Math.round(250 * (1 - clamp((dd - R * .55) / (R * .45), 0, 1)) + 1)); this.seen[id] = 1; if (!L.at(tx, ty)) break; }
+    const {D, V} = FOVT ||= fovTab(R), W = L.W, HH = L.H, vis = this.vis, seen = this.seen;
+    for (let i = 0; i < D.length; i += 2) { const dx = D[i], dy = D[i + 1]; let x = px, y = py;
+      for (let s = 0; s < V.length; s++) { x += dx; y += dy; const tx = Math.floor(x), ty = Math.floor(y); if (tx < 0 || ty < 0 || tx >= W || ty >= HH) break; const id = ty * W + tx; if (vis[id] < V[s]) vis[id] = V[s]; seen[id] = 1; if (!L.at(tx, ty)) break; }
     }
     this.vis[pty * L.W + ptx] = 251; this.seen[pty * L.W + ptx] = 1;
     const d = this.fogData.data;
-    for (let i = 0; i < L.W * L.H; i++) { const v = this.vis[i], s = this.seen[i]; d[i * 4] = 4; d[i * 4 + 1] = 3; d[i * 4 + 2] = 10; d[i * 4 + 3] = v ? clamp(150 - v, 0, 150) * .9 : s ? 165 : 255; }
+    if (d[0] !== 4 || d[2] !== 10) for (let i = 0; i < d.length; i += 4) { d[i] = 4; d[i + 1] = 3; d[i + 2] = 10; }
+    for (let i = 0, n = L.W * L.H; i < n; i++) { const v = vis[i]; d[i * 4 + 3] = v ? (v < 150 ? (150 - v) * .9 : 0) : seen[i] ? 165 : 255; }
     this.fogTex.getContext().putImageData(this.fogData, 0, 0); this.fogTex.refresh();
     this.minimapDirty = true;
   }
   computeFlow(sx, sy) { // mapa odległości od bohatera: potwory obchodzą ściany
-    const L = this.L, f = this.flow && this.flow.length === L.W * L.H ? this.flow : (this.flow = new Int16Array(L.W * L.H)); f.fill(-1); const q = [sy * L.W + sx]; f[q[0]] = 0;
-    for (let i = 0; i < q.length; i++) { const c = q[i], x = c % L.W, y = (c / L.W) | 0; if (f[c] > 45) continue;
-      for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) { const n = ny * L.W + nx; if (f[n] < 0 && !this.solid(nx, ny)) { f[n] = f[c] + 1; q.push(n); } } }
+    const L = this.L, f = this.flow && this.flow.length === L.W * L.H ? this.flow : (this.flow = new Int16Array(L.W * L.H)); f.fill(-1); const W = L.W, q = this.flowQ && this.flowQ.length === f.length ? this.flowQ : (this.flowQ = new Int32Array(f.length)); let e = 1; q[0] = sy * W + sx; f[q[0]] = 0;
+    for (let i = 0; i < e; i++) { const c = q[i], x = c % W, y = (c / W) | 0, v = f[c] + 1; if (v > 46) continue;
+      if (f[c + 1] < 0 && !this.solid(x + 1, y)) { f[c + 1] = v; q[e++] = c + 1; } if (f[c - 1] < 0 && !this.solid(x - 1, y)) { f[c - 1] = v; q[e++] = c - 1; } if (f[c + W] < 0 && !this.solid(x, y + 1)) { f[c + W] = v; q[e++] = c + W; } if (f[c - W] < 0 && !this.solid(x, y - 1)) { f[c - W] = v; q[e++] = c - W; } }
   }
   chaseAngle(e, direct) { // prosto, gdy widać bohatera; inaczej po mapie odległości
     const p = this.player; if (this.lineOfSight(e.x, e.y, p.x, p.y) && (e.ai === 'bat' || this.lineOfSight(e.x + e.r * .8, e.y, p.x, p.y) && this.lineOfSight(e.x - e.r * .8, e.y, p.x, p.y))) return direct;
@@ -232,7 +234,7 @@ class GameScene extends Phaser.Scene {
   }
   update(time, delta) {
     setCursorMode(this.paused || this.won || this.dead || this.town ? 'arrow' : 'aim');
-    if (this.paused && !NET.on) return; if (NET.on) this.hitStop = 0; const gst = NET.on && NET.guest && this.coopD; // we wspólnej grze świat nie staje, gdy ktoś otworzy okno
+    if (this.paused && !NET.on) return; if (NET.on || MOBIL) this.hitStop = 0; const gst = NET.on && NET.guest && this.coopD; // we wspólnej grze świat nie staje, gdy ktoś otworzy okno
     const dt = this.dt = Math.min(delta / 1000, .05);
     const p = this.player, inp = this.botInput ? this.botInput(this) : this.paused ? {dx: 0, dy: 0, mx: this.player.x + Math.cos(this.player.aim || 0) * 90, my: this.player.y + Math.sin(this.player.aim || 0) * 90} : this.input2();
     if (this.hitStop > 0) { this.hitStop -= dt; this.fx.trails(p.trail && p.trail.pts.length ? [p.trail] : []); return; } // krótkie zamrożenie przy mocnym trafieniu

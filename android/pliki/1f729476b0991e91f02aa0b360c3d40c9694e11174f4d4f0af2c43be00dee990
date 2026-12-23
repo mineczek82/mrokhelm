@@ -31,4 +31,5 @@ const SAVEBOX = (() => { const A = window.lochyApp || {}, get = k => { try { ret
         if (main) put('mrok-save-zly', main); if (!q) { note = any ? 'zly' : null; let o = {}; try { o = JSON.parse(get('lochy-save')) || {}; } catch (e) {} return o; } note = 'kopia'; }
       seq = q.n || 0; copy(raw); if (raw !== main) put('mrok-save', raw); return q.d; },
     save(d) { if (!APPX) { localStorage.setItem('lochy-save', JSON.stringify(d)); return; } const raw = SEAL.seal({n: ++seq, t: Date.now(), d}); put('mrok-save', raw); const o = JSON.stringify({opt: d.opt || {}, sound: d.sound}); if (o !== optS) put('mrok-opt', optS = o); if (Date.now() - lastCopy > 600000) copy(raw); }};
+  B.next = d => ({n: ++seq, s: JSON.stringify({n: seq, t: Date.now(), d})}); let got = 0; B.put = (n, raw, d) => { if (n < got || n < seq - 50) return; got = n; if (n < B.sync) return; put('mrok-save', raw); const o = JSON.stringify({opt: d.opt || {}, sound: d.sound}); if (o !== optS) put('mrok-opt', optS = o); if (Date.now() - lastCopy > 600000) copy(raw); }; B.sync = 0; const sv = B.save; B.save = d => { sv(d); B.sync = seq; }; // telefon: szyfrowanie w osobnym wątku
   return B; })();
