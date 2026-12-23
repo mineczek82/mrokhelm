@@ -213,10 +213,11 @@ class UIScene extends Phaser.Scene {
     o.add(txt(this, VIEW_W / 2, 150, NET.on ? 'MENU GRY' : 'PAUZA', 52, '#ffe9b0', FONT_T).setOrigin(.5));
     this.button(o, VIEW_W / 2, 232, 300, 'Wznów', () => this.togglePause()); this.button(o, VIEW_W / 2, 290, 300, NET.on ? 'Drużyna i kod gry' : 'Wspólna gra', () => { this.optOpen = true; coopPanel(this, () => { this.optOpen = false; }); });
     this.button(o, VIEW_W / 2, 348, 300, 'Opcje', () => { this.optOpen = true; openOptions(this, () => { this.optOpen = false; }); });
-    this.button(o, VIEW_W / 2, 464, 300, 'Zgłoś błąd', () => this.report());
-    this.button(o, VIEW_W / 2, 522, 300, 'Wyjdź z gry', () => { this.optOpen = true; G.autosaveRun(); quitGame(this, () => { this.optOpen = false; }); });
-    this.button(o, VIEW_W / 2, 406, 300, 'Zapisz i wyjdź do menu', () => { G.paused = false; G.autosaveRun(); coopToMenu(); this.scene.stop('Game'); this.scene.start('Menu'); });
-    o.add(txt(this, VIEW_W / 2, 600, 'Wyprawa zapisuje się sama — możesz ją potem kontynuować z menu (w tym samym miejscu).\nŁup zabezpieczasz w Przystani kupców: użyj zwoju portalu [R] — zwoje wypadają z potworów, elit, bossów i skrzyń.\nŚmierć cofa cię o 2 piętra i zabiera nowe przedmioty z wyprawy oraz połowę złota.', 14, '#c8b89a', FONT_S, {align: 'center', lineSpacing: 4}).setOrigin(.5));
+    this.button(o, VIEW_W / 2, 406, 300, 'Osiągnięcia', () => this.openAch());
+    this.button(o, VIEW_W / 2, 522, 300, 'Zgłoś błąd', () => this.report());
+    this.button(o, VIEW_W / 2, 580, 300, 'Wyjdź z gry', () => { this.optOpen = true; G.autosaveRun(); quitGame(this, () => { this.optOpen = false; }); });
+    this.button(o, VIEW_W / 2, 464, 300, 'Zapisz i wyjdź do menu', () => { G.paused = false; G.autosaveRun(); coopToMenu(); this.scene.stop('Game'); this.scene.start('Menu'); });
+    o.add(txt(this, VIEW_W / 2, 650, 'Wyprawa zapisuje się sama — możesz ją potem kontynuować z menu (w tym samym miejscu).\nŁup zabezpieczasz w Przystani kupców: użyj zwoju portalu [R] — zwoje wypadają z potworów, elit, bossów i skrzyń.\nŚmierć cofa cię o 2 piętra i zabiera nowe przedmioty z wyprawy oraz połowę złota.', 14, '#c8b89a', FONT_S, {align: 'center', lineSpacing: 4}).setOrigin(.5));
   }
   perkScreen(carry) {
     const G = this.G; SFX.play('perk');

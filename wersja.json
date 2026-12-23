@@ -1,7 +1,7 @@
 {
-"v": 38,
+"v": 39,
 "shell": 2,
-"opis": "Arena i pojedynki w Przystani.",
+"opis": "Osiągnięcia: medale, tytuły, aury i wyglądy bohatera.",
 "files": {
 "fonts/cinzel-decorative-latin-900-normal.woff2": [
 "30318b42fd7fdb8436bdf2e4a10c90e8064f911e303a481196c1772a381c53e0",
@@ -28,8 +28,8 @@
 8056
 ],
 "index.html": [
-"011e2e2810527f7a094a3adcd3f776089cb1ce9619fdc432e644e22c0c7b1c7d",
-6595
+"ddc463d8ed20fc5109869bad7424faab39c5e7d05b2a880293a324b1ad13b16e",
+6747
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -42,6 +42,22 @@
 "lib/three.min.js": [
 "5ed5ceb8994bed1e9aa5f43fecef321a01f418680df68fb93aaf679b95569060",
 752427
+],
+"src/ach.js": [
+"e3aa6dbfe19f49ac2d1f8b07acf3dc31b4a0b9c3bd5bdd6e7eae963644585f8a",
+22091
+],
+"src/ach_art.js": [
+"536975b0ede527d08a584182b4678103a896a57d490a080c57bf0543a97fce0d",
+391017
+],
+"src/ach_look.js": [
+"26655f097f450b345cf202111291686efaa96a9d6ad0a3c88fc1c06920f62fb1",
+19155
+],
+"src/ach_ui.js": [
+"fb131fd8bb97028b0ca4cfe01ea415007a39ee4ad2b257cc08afb2dae76ef4c4",
+15803
 ],
 "src/arena_art.js": [
 "0e6d2ea3cd5690d42618eb4bea72bb82c04f7d1a78cd09f8a2bac2731836daa4",
@@ -152,16 +168,16 @@
 16560
 ],
 "src/coop.js": [
-"863bff32583b2e1f687fe16177c5a47914aa9ebc8473c1b428361ec90a97665a",
-47798
+"1f016f6fc3acb2a382e1008ae2c54d651d6f92345d648ee0f368633fdf8b161f",
+47836
 ],
 "src/coop_ui.js": [
 "25529af213f8dbcc0b00741a50bec2d8cf5ac584c3be3db54647989570cca9c2",
 14983
 ],
 "src/craft.js": [
-"eff4ecd5a65b8a7c3ac0e8ceeabb5156e7db44dfb107f6056122037c8a0c9e03",
-13729
+"ed5dd4149237a22b9fe20c8a2bcabe0d9096d5f012185cafc2f342f286503b0b",
+13816
 ],
 "src/craft_art.js": [
 "99faa866ed28202b73cc198e3bae54cf9bdb2bcaac8bf4d4d001763474006a61",
@@ -304,12 +320,12 @@
 2420
 ],
 "src/menu.js": [
-"f5325a45fd95ff0ba03e66294442ba6da6223ffcf55e03df7a0ece5d04b3b16b",
-36446
+"5fe4fa75d14c5be48b1bc1ef685dd0e20474678bfe60192f1aab85c886b9610e",
+36487
 ],
 "src/menu2.js": [
-"e527dd2dc400f52e2c974647330777dce0f398f02a8c283bdd6e13328d5787a6",
-25300
+"35bac5be42664da36d9c6a32a163673991f0f2caad2adb4717c83cc83fb5afb0",
+25463
 ],
 "src/menu_art.js": [
 "3e0b23e2eb648d0d3800ef2568b23b893a2eb1ee41c78b8eb0da6b6ae1228f65",
@@ -464,7 +480,7 @@
 5266
 ],
 "src/report.js": [
-"83945aea1cbea47c7271169a22c7cc1256c3f46ef9f79018b77a869e2ba6f075",
+"32fb9e19ac0f0a80476da4ab28d286595c8b1cb1c0dc7596ce2966f3c68616c2",
 10448
 ],
 "src/runsave.js": [
@@ -536,8 +552,8 @@
 8802
 ],
 "src/ui.js": [
-"20bb44531ed454bad4e52d088a9156434378ea8496800c7518aaef555fcca0e1",
-31937
+"cb4f976bd3d69353308de8a5bfa19a94daeb2b7e86bf88f539918aca0b6c626f",
+32018
 ],
 "src/ui_art.js": [
 "bcaa0f034a7f13321fe3616867194ae454b6a4d78d2e292dd30b8a711f4bf4b1",
