@@ -1,6 +1,6 @@
 // ===== Sala Sław: ranking graczy. Wyniki roznoszą sobie gracze, którzy mają włączoną grę: każdy pamięta najlepszych i podaje ich dalej. Gdy podany jest adres serwera (SLA_URL), dochodzi wspólna lista wszystkich =====
 const SLA_URL = 'https://mrokhelm-ranking.mineczek82.workers.dev'; // adres serwera rankingu (katalog serwer/); pusty = tylko wymiana między graczami
-const WYZ_XY = [7.6, 17], SLA_XY = [26.5, 10.3]; // tablica wyzwań przy lewej ścianie, Posąg Rekordzisty w prawym górnym rogu (kafelki)
+const WYZ_XY = [7.6, 17], SLA_XY = [17, 14.5]; // tablica wyzwań przy lewej ścianie, Posąg Rekordzisty na skrzyżowaniu dywanów (kafelki)
 const SLK = [['Najgłębiej', 'piętro', 3], ['Najwyższy poziom', 'poziom', 2], ['Pogromcy bossów', 'pokonani bossowie', 4], ['Osiągnięcia', 'zdobyte medale', 5], ['Najpiękniejsze domy', 'serca od gości', 6]];
 const SLA = { // wpis: [imię, klasa, poziom, piętro, bossowie, medale, serca domu, czas]
   d() { const D = SAVE.data; if (!D.slawa || typeof D.slawa !== 'object') D.slawa = {}; return D.slawa; }, id: () => PRZ.me ? PRZ.me.id : LobK.k ? LobK.k.id : SAVE.data.slawaId || 'JA', // „JA”: własny wynik widać zawsze, także bez połączenia
