@@ -1,0 +1,97 @@
+// ===== Przedmioty z biomów: zestawy (tylko z danego biomu), premie za zestaw, legendy biomów i ich efekty =====
+const BSET = [null,
+  {id: 'top', name: 'Topielca', col: '#3ae0d0', hex: 0x3ae0d0, k: 1.15, imp: ['regen', .6, 1], s2: [['hp', 15]], s4: [['regen', 1.5], ['leech', 2]], s6: [['tide', 1]], style: {h: 175, a: .85, sm: .9, sa: .15, lm: 1, la: 0}, gem: ['#ffffff', '#7af0e8', '#0a5a6a']},
+  {id: 'mag', name: 'Magmy', col: '#ff7a3a', hex: 0xff6a2a, k: 1.3, imp: ['burnHit', .08, .12], s2: [['dmg', .08]], s4: [['burnHit', .12], ['thorns', .15]], s6: [['nova', 1]], style: {h: 16, a: .9, sm: .95, sa: .25, lm: .82, la: 0}, gem: ['#fffad2', '#ff7a1a', '#8a1600']},
+  {id: 'lod', name: 'Mrozu', col: '#9ae4ff', hex: 0x8ae0ff, k: 1.45, imp: ['chill', .1, .15], s2: [['armor', .05]], s4: [['hp', 35], ['chill', .12]], s6: [['iceShield', 1]], style: {h: 200, a: .9, sm: .75, sa: .1, lm: 1.12, la: .04}, gem: ['#ffffff', '#5ac8ff', '#0a3a7a']},
+  {id: 'grz', name: 'Grzybni', col: '#c48aff', hex: 0xb07aff, k: 1.6, imp: ['venomHit', .1, .16], s2: [['regen', 1.2]], s4: [['cd', .12], ['venomHit', .15]], s6: [['sporeKill', 1]], style: {h: 276, a: .88, sm: .95, sa: .2, lm: .95, la: 0}, gem: ['#e0fff4', '#5affc8', '#0a5a4a']},
+  {id: 'far', name: 'Faraona', col: '#ffd84a', hex: 0xffd84a, k: 1.75, imp: ['crit', .03, .05], s2: [['gold', .2], ['find', .15]], s4: [['crit', .07], ['critx', .3]], s6: [['sandstorm', 1]], style: {h: 45, a: .92, sm: 1, sa: .35, lm: 1.06, la: .03}, gem: ['#e8fff8', '#3ad8c0', '#0a4a40']},
+  {id: 'pus', name: 'Pustki', col: '#c08aff', hex: 0xb06aff, k: 1.9, imp: ['critx', .15, .25], s2: [['leech', 4]], s4: [['dmg', .15], ['cd', .12]], s6: [['rift', 1]], style: {h: 272, a: .9, sm: .9, sa: .15, lm: .62, la: 0}, gem: ['#ffffff', '#c86aff', '#2a0a5a']},
+];
+BSET.forEach((B, t) => { if (!B) return; GEAR_STYLE[10 + t] = B.style; GEM_COL[10 + t] = B.gem; });
+// nowe statystyki
+for (const k of ['burnHit', 'chill', 'venomHit', 'tide', 'nova', 'iceShield', 'sporeKill', 'sandstorm', 'rift']) { NOSCALE.add(k); GS[k] = (p, v, s) => p[k] = (p[k] || 0) + v * s; }
+Object.assign(IDESC, {burnHit: v => `${pct(v)}% szansy na podpalenie wroga`, chill: v => `${pct(v)}% szansy na zamrożenie wroga`, venomHit: v => `${pct(v)}% szansy na zatrucie wroga`,
+  tide: () => 'Przypływ: co 8 s leczy 10% życia i odpycha wrogów', nova: () => 'Zabici wrogowie wybuchają ogniem', iceShield: () => 'Lodowa tarcza: co 10 s pochłania cały cios',
+  sporeKill: () => 'Zabici wrogowie zatruwają wszystkich wokół', sandstorm: () => 'Krytyki wzniecają burzę piasku wokół celu', rift: () => 'Co 5. zabójstwo otwiera wyrwę pustki'});
+// legendy biomów (adapt = przybiera rodzaj broni/zbroi Twojej klasy)
+LEG.push(
+  {id: 'lewiatan', bio: 1, slot: 'weapon', adapt: true, name: 'Gniew Lewiatana', st: [['dmg', .16], ['leech', 3], ['regen', 1]], fx: 'Siła głębin: obrażenia, leczenie za zabójstwa i regeneracja'},
+  {id: 'rafa', bio: 1, slot: 'armor', adapt: true, name: 'Pancerz Rafy', st: [['hp', 30], ['armor', .07], ['thorns', .2]], fx: 'Koralowe kolce odbijają 20% obrażeń'},
+  {id: 'perla', bio: 1, slot: 'amulet', v: 1, name: 'Perła Topielicy', st: [['hp', 18], ['regen', 1.4], ['tide', 1]], fx: 'Przypływ: co 8 s leczy i odpycha wrogów'},
+  {id: 'wulkan', bio: 2, slot: 'weapon', adapt: true, name: 'Serce Wulkanu', st: [['dmg', .2], ['burnHit', .25]], fx: 'Co czwarty cios podpala wroga'},
+  {id: 'obsydian', bio: 2, slot: 'armor', adapt: true, name: 'Obsydianowa Skorupa', st: [['hp', 28], ['armor', .1], ['thorns', .35]], fx: 'Odbija 35% obrażeń w napastnika'},
+  {id: 'zar', bio: 2, slot: 'ring', v: 0, name: 'Pierścień Żaru', st: [['dmg', .1], ['nova', 1]], fx: 'Zabici wrogowie wybuchają ogniem, raniąc sąsiadów'},
+  {id: 'zamiec', bio: 3, slot: 'weapon', adapt: true, name: 'Kieł Zamieci', st: [['crit', .08], ['chill', .3], ['critx', .35]], fx: 'Mróz spowalnia wrogów, krytyki tną głębiej'},
+  {id: 'lodowiec', bio: 3, slot: 'armor', adapt: true, name: 'Serce Lodowca', st: [['hp', 40], ['armor', .09], ['iceShield', 1]], fx: 'Lodowa tarcza pochłania cały cios co 10 s'},
+  {id: 'lza', bio: 3, slot: 'amulet', v: 0, name: 'Łza Zimy', st: [['cd', .15], ['chill', .15], ['spd', .06]], fx: 'Szybsze umiejętności i mroźny dotyk'},
+  {id: 'zadlo', bio: 4, slot: 'weapon', adapt: true, name: 'Żądło Grzybni', st: [['as', .12], ['venomHit', .35], ['dmg', .12]], fx: 'Co trzeci cios zatruwa wroga'},
+  {id: 'zarodnia', bio: 4, slot: 'armor', adapt: true, name: 'Płaszcz Zarodni', st: [['hp', 36], ['regen', 2], ['sporeKill', 1]], fx: 'Zabici wrogowie wybuchają chmurą trucizny'},
+  {id: 'rozklad', bio: 4, slot: 'ring', v: 2, name: 'Pierścień Rozkładu', st: [['leech', 4], ['venomHit', .2], ['cd', .1]], fx: 'Rozkład karmi Cię życiem wrogów'},
+  {id: 'faraon', bio: 5, slot: 'weapon', adapt: true, name: 'Gniew Faraona', st: [['dmg', .22], ['crit', .08], ['sandstorm', 1]], fx: 'Krytyki wzniecają burzę piasku'},
+  {id: 'calun', bio: 5, slot: 'armor', adapt: true, name: 'Całun Faraona', st: [['hp', 45], ['armor', .12], ['gold', .3]], fx: 'Święte płótno chroni i przyciąga złoto'},
+  {id: 'skarab', bio: 5, slot: 'amulet', v: 2, name: 'Skarabeusz Wieczności', st: [['hp', 22], ['find', .35], ['phoenix', 1]], fx: 'Raz na piętro powstajesz z martwych'},
+  {id: 'kres', bio: 6, slot: 'weapon', adapt: true, name: 'Kres Gwiazd', st: [['dmg', .28], ['critx', .6], ['rift', 1]], fx: 'Co 5. zabójstwo rozdziera przestrzeń wyrwą pustki'},
+  {id: 'nicosc', bio: 6, slot: 'armor', adapt: true, name: 'Płaszcz Nicości', st: [['hp', 50], ['leech', 4], ['cd', .12], ['dash', .5]], fx: 'Zryw przez pustkę: szybszy zryw i odnawianie'},
+  {id: 'pustka', bio: 6, slot: 'ring', v: 1, name: 'Pierścień Pustki', st: [['crit', .1], ['critHeal', 5], ['as', .1]], fx: 'Krytyki leczą 5 życia'},
+);
+const LEG_BY = {}; for (const L of LEG) LEG_BY[L.id] = L;
+// ---------- tworzenie ----------
+const BIO_CH = .4; // szansa, że magiczny+ łup w biomie będzie z zestawu biomu
+function makeBiomeItem(lv, r, slot, cls, t) { const B = BSET[t]; slot = slot || SLOTS[Math.floor(Math.random() * SLOTS.length)];
+  const vb = basesFor(cls, slot), v = vb[Math.floor(Math.random() * vb.length)];
+  const imp = IMPL[slot].map(([s, a, b]) => [s, (x => FLAT.has(s) ? Math.max(1, Math.round(x)) : Math.round(x * 1000) / 1000)(rollStat(s, a, b, lv, r) * B.k)]);
+  const [ik, ia, ib] = B.imp; imp.push([ik, NOSCALE.has(ik) ? Math.round((ia + Math.random() * (ib - ia)) * (1 + r * .1) * 100) / 100 : Math.round(rollStat(ik, ia, ib, lv, r) * 1000) / 1000]);
+  const n = [0, 1 + (Math.random() < .5 ? 1 : 0), 3, 4][r], aff = []; while (aff.length < n) { const a = AFF[Math.floor(Math.random() * AFF.length)]; if (!aff.some(e => e[0] === a[0]) && !imp.some(e => e[0] === a[0])) aff.push([a[0], rollStat(a[0], a[1], a[2], lv, r)]); }
+  return {id: ++ITEM_SEQ, slot, v, rar: r, ilvl: lv, bset: t, name: IBASE[slot][v] + ' ' + B.name, imp, aff, upg: 0, cls}; }
+function makeBiomeLeg(lv, cls, t, slot) { const pool = LEG.filter(L => L.bio === t && legOk(L, cls)), src = pool.filter(L => !slot || L.slot === slot), L = (src.length ? src : pool)[Math.floor(Math.random() * (src.length ? src : pool).length)]; if (!L) return null;
+  const k = ilvlK(lv, 4) * .8 * (1 + btier(t) * .06), st = L.st.map(([s, v]) => [s, NOSCALE.has(s) ? v : FLAT.has(s) ? Math.round(v * k) : Math.round(v * k * 1000) / 1000]);
+  const extra = []; while (extra.length < 2) { const a = AFF[Math.floor(Math.random() * AFF.length)]; if (!extra.some(e => e[0] === a[0]) && !st.some(e => e[0] === a[0])) extra.push([a[0], rollStat(a[0], a[1], a[2], lv, 3)]); }
+  const vb = basesFor(cls, L.slot), v = L.adapt ? vb[Math.floor(Math.random() * vb.length)] : L.v;
+  return {id: ++ITEM_SEQ, slot: L.slot, v, rar: 4, ilvl: lv, leg: L.id, bset: t, name: L.name, imp: st, aff: extra, upg: 0, cls}; }
+// ---------- zestawy ----------
+function setCounts(eq) { const n = {}; for (const s of SLOTS) { const it = eq && eq[s]; if (it && it.bset) n[it.bset] = (n[it.bset] || 0) + 1; } return n; }
+function setStats(eq) { const out = [], n = setCounts(eq); for (const t in n) { const B = BSET[t]; if (!B) continue; if (n[t] >= 2) out.push(...B.s2); if (n[t] >= 4) out.push(...B.s4); if (n[t] >= 6) out.push(...B.s6); } return out; }
+const applySet = (p, list, s) => { for (const [k, v] of list) GS[k] && GS[k](p, v, s); };
+{ const _ag = applyGear; applyGear = function (p) { _ag(p); applySet(p, setStats(INV(p.cls).eq), 1); };
+  const _eq = equipItem; equipItem = function (it, player) { const before = setStats(INV().eq); _eq(it, player); if (player) { applySet(player, before, -1); applySet(player, setStats(INV().eq), 1); } };
+  const _un = unequipItem; unequipItem = function (slot, player) { const before = setStats(INV().eq), ok = _un(slot, player); if (ok && player) { applySet(player, before, -1); applySet(player, setStats(INV().eq), 1); } return ok; }; }
+// ---------- efekty w walce ----------
+class VoidRift { // wyrwa pustki: wciąga i rani
+  constructor(sc, x, y, dmg) { Object.assign(this, {sc, x, y, dmg, t: 2.6, tick: 0, done: false}); this.a = sc.add.image(x, y, 'fx_vortex').setBlendMode('ADD').setTint(0xb06aff).setScale(.1).setDepth(-300); this.b = sc.add.image(x, y, 'glow').setBlendMode('ADD').setTint(0x6a2aff).setScale(.2).setAlpha(.8).setDepth(-299);
+    sc.tweens.add({targets: this.a, scale: .75, duration: 300, ease: 'Back.out'}); sc.tweens.add({targets: this.b, scale: 2.2, duration: 300}); SFX.play('relic', .1, {rate: .6, vol: .6}); }
+  update(dt) { const sc = this.sc; this.t -= dt; this.tick -= dt; this.a.rotation -= dt * 5; if (Math.random() < .8) { sc.fx.sparks.setParticleTint(0xc88aff); sc.fx.sparks.emitParticleAt(this.x + (Math.random() - .5) * 120, this.y + (Math.random() - .5) * 80, 1); }
+    for (const e of sc.enemies) { if (!e.alive || e.D.boss) continue; const d = dist(e.x, e.y, this.x, this.y); if (d < 170 && d > 8) { const k = Math.min(1, 120 * dt / d); e.move((this.x - e.x) * k, (this.y - e.y) * k); } }
+    if (this.tick <= 0) { this.tick = .45; for (const e of sc.enemies) if (e.alive && dist(e.x, e.y, this.x, this.y) < 110) e.hurt(this.dmg, sc.player, false, 0); }
+    if (this.t <= 0) { this.done = true; sc.tweens.add({targets: [this.a, this.b], alpha: 0, scale: 0, duration: 250, onComplete: () => { this.a.destroy(); this.b.destroy(); }}); } }
+}
+const baseHit = p => Math.round(p.C.attack.dmg * dmgOf(p));
+{ const _oh = Player.prototype.onHit; Player.prototype.onHit = function (e, soul) { _oh.call(this, e, soul); if (!e || !e.alive) return; const sc = this.sc;
+    if (this.burnHit && Math.random() < Math.min(.6, this.burnHit)) { e.burnD = {t: 3, dps: Math.max(4, baseHit(this) * .3), acc: 0}; sc.fx.burst(e.x, e.y - 20, 0xff7a2a, 6); }
+    if (this.chill && Math.random() < Math.min(.6, this.chill)) { e.slow = Math.max(e.slow || 0, 2.2); e.chillT = 2.2; sc.fx.burst(e.x, e.y - 20, 0x9ae4ff, 6); }
+    if (this.venomHit && Math.random() < Math.min(.6, this.venomHit)) this.poisonOn(e, 3.5, 1.3); }; }
+{ const _ph = Player.prototype.hurt; Player.prototype.hurt = function (n, from) {
+    if (this.iceShield > 0 && !(this.isT > 0) && !(this.inv > 0) && this.alive && !this.sc.won) { this.isT = 10; this.inv = .35; const sc = this.sc; sc.fx.num(this.x, this.y - 70, 'Lodowa tarcza!', '#bfefff', 17); sc.fx.shock(this.x, this.y - 10, 80, 0x9ae4ff); sc.fx.burst(this.x, this.y - 24, 0xdff6ff, 16); SFX.play('hit', .1, {rate: 1.8, vol: .7}); return; }
+    return _ph.call(this, n, from); }; }
+{ const _tc = Player.prototype.tickCl; Player.prototype.tickCl = function (dt) { _tc.call(this, dt); const sc = this.sc; if (sc.town) return;
+    if (this.isT > 0) this.isT -= dt;
+    if (this.iceShield > 0) { if (!this.isRing) this.isRing = sc.add.image(this.x, this.y, 'glow').setBlendMode('ADD').setTint(0x9ae4ff).setScale(1, .4); this.isRing.setPosition(this.x, this.y + 2).setDepth(-389).setAlpha(this.isT > 0 || !this.alive ? 0 : .35 + .1 * Math.sin(sc.time.now / 200)); }
+    if (this.tide > 0 && this.alive) { this.tideT = (this.tideT ?? 8) - dt; if (this.tideT <= 0) { this.tideT = 8; const h = Math.round(this.maxHp * .1); this.hp = Math.min(this.maxHp, this.hp + h); sc.fx.num(this.x, this.y - 70, '+' + h + ' Przypływ', '#7affe8', 16); sc.fx.shock(this.x, this.y, 140, 0x3ae0d0);
+      for (const e of sc.enemies) if (e.alive && dist(e.x, e.y, this.x, this.y) < 150) e.hurt(Math.round(baseHit(this) * .4), this, false, 420); } } }; }
+{ const _eu = Enemy.prototype.update; Enemy.prototype.update = function (dt) { _eu.call(this, dt); const b = this.burnD; if (!b || !this.alive) return;
+    b.t -= dt; b.acc += b.dps * dt; if (Math.random() < dt * 14) { this.sc.fx.sparks.setParticleTint(Math.random() < .5 ? 0xff7a2a : 0xffd27a); this.sc.fx.sparks.emitParticleAt(this.x + (Math.random() - .5) * this.r, this.y - 10 - Math.random() * 30, 1); }
+    if (b.acc >= 6 || (b.t <= 0 && b.acc >= 1)) { const n = Math.floor(b.acc); b.acc -= n; this.hurt(n, null, false, 0); } if (b.t <= 0) this.burnD = null; };
+  const _eh = Enemy.prototype.hurt; let SB = false; Enemy.prototype.hurt = function (n, from, crit, kb) { const r = _eh.call(this, n, from, crit, kb), sc = this.sc, p = sc.player;
+    if (crit && !SB && p && p.sandstorm > 0 && (from === p || (from && from.owner === p)) && Math.random() < .35) { SB = true; try { sc.fx.shock(this.x, this.y, 90, 0xffd84a); for (let i = 0; i < 14; i++) { sc.fx.sparks.setParticleTint(i % 2 ? 0xe8c070 : 0xffe8a0); sc.fx.sparks.emitParticleAt(this.x + (Math.random() - .5) * 120, this.y + (Math.random() - .5) * 80, 1); }
+        for (const e of sc.enemies) if (e !== this && e.alive && dist(e.x, e.y, this.x, this.y) < 100) e.hurt(Math.round(n * .5), p, false, 200); } finally { SB = false; } }
+    return r; }; }
+{ const _ed = GameScene.prototype.enemyDied; let ND = 0; GameScene.prototype.enemyDied = function (e) { _ed.call(this, e); const p = this.player; if (!p || this.town || NET.assist) return;
+    if (p.nova > 0 && ND < 2) { ND++; try { this.fx.shock(e.x, e.y, 95, 0xff7a2a); this.fx.flashLight(e.x, e.y - 10, 0xff8a3a, 220, 300); for (const o of this.enemies) if (o !== e && o.alive && dist(o.x, o.y, e.x, e.y) < 100) { o.hurt(Math.round(baseHit(p) * .6), p, false, 260); o.burnD = {t: 2, dps: Math.max(4, baseHit(p) * .2), acc: 0}; } } finally { ND--; } }
+    if (p.sporeKill > 0) { this.fx.burst(e.x, e.y - 10, 0x7aff8a, 14); for (const o of this.enemies) if (o !== e && o.alive && dist(o.x, o.y, e.x, e.y) < 110) p.poisonOn(o, 4, 1.4); }
+    if (p.rift > 0) { p.riftN = (p.riftN || 0) + 1; if (p.riftN >= 5) { p.riftN = 0; this.pools.push(new VoidRift(this, e.x, e.y, Math.round(baseHit(p) * .35))); } } }; }
+// ---------- łup w lochu ----------
+GameScene.prototype.lootRoll = function (e) { const p = this.player, f = (p.findMult || 1) * (1 + petM(p, 'find')), t = this.town ? 0 : lootLand(this.floor), lv = ilv(this.floor);
+  if (e.D.chief) { this.dropItem(e.x - 20, e.y, 1.1, 1); if (t && Math.random() < .5) this.dropItem(e.x + 20, e.y + 14, 1.2, 1, null, makeBiomeItem(lv, Math.max(1, rollRarity(1.2, f, 1)), null, CUR_CLS, t)); return; }
+  if (e.D.boss) { this.dropItem(e.x - 20, e.y, 1.6, 2); if (t && Math.random() < .6) { const L = Math.random() < .08 ? makeBiomeLeg(lv + 1, CUR_CLS, t) : null; this.dropItem(e.x, e.y + 24, 1.6, 2, null, L || makeBiomeItem(lv + 1, Math.max(2, rollRarity(1.6, f, 2)), null, CUR_CLS, t)); } else if (!t && Math.random() < .5) this.dropItem(e.x, e.y + 20, 1.6, 2); return; }
+  if (e.elite) { if (Math.random() > .34 * TEMPO.el) return; if (t && Math.random() < .5) this.dropItem(e.x, e.y, .8, 1, null, makeBiomeItem(lv, Math.max(1, rollRarity(.8 + lv * .04, f, 1)), null, CUR_CLS, t)); else this.dropItem(e.x, e.y, .8, 1); return; }
+  if (Math.random() < TEMPO.it * (.02 + Math.min(dep(this.floor), 30) * .0005) * soft(f, 1.25, 1.9) / Math.pow(DIFFS[this.diff].cnt, .55)) this.dropItem(e.x, e.y, 0);
+};
