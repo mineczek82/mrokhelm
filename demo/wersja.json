@@ -1,7 +1,7 @@
 {
-"v": 60,
+"v": 61,
 "shell": 2,
-"opis": "Pięć nowych języków • Gra mówi teraz także po niemiecku, hiszpańsku, portugalsku, rosyjsku i chińsku. Język zmienisz w prawym górnym rogu menu, a na telefonie na dole¦Five new languages • The game now also speaks German, Spanish, Portuguese, Russian and Chinese. Change the language in the top right corner of the menu, or at the bottom on phones",
+"opis": "Dom w stylu nowych krain • Dziesięć nowych stylów urządzania domu, od Cukrowego Królestwa po Księżyc: meble, podłogi i ściany z każdej nowej krainy¦Your house in the style of the new lands • Ten new house styles, from the Candy Kingdom to the Moon: furniture, floors and walls from every new land",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -40,8 +40,8 @@
 309476
 ],
 "index.html": [
-"10ea6858651310631b0e07df245ddd19ed70a0bf72fc88f320acbfb4cfa0517e",
-10922
+"4c11edd488013c6b13147647591afc930f4985764b2e89ccbc5acf9556ee7c0d",
+11001
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -56,8 +56,8 @@
 752427
 ],
 "src/ach.js": [
-"d713d92106c46f4ffe7983f8c9d7e113e2f24fa141edc9a06b2dc0669099a7ea",
-24743
+"9c4ce3af1f3fbfddf8f992eddf104b6cd35b63048e7f5713e2b3e6fe7067c84a",
+24767
 ],
 "src/ach_art.js": [
 "d7f71cfc75306cd65f663a5162c06f01ddf1d928575972bbc2688bd69ff158be",
@@ -176,8 +176,8 @@
 22491
 ],
 "src/brama.js": [
-"422b961a22733cb9f05c6c24cdb11357667bda22fc125c60fa22af3007f5d851",
-8592
+"da773a676a5d6a6f29d4d6059e4d6de9ccf3acbb0c97445d560266eef866533a",
+8594
 ],
 "src/brama_art.js": [
 "64eb6019f61f14605961dcb0b4318738f040de016a3bdd9029b49dffd59addf7",
@@ -248,23 +248,27 @@
 116343
 ],
 "src/dom.js": [
-"e6dc6e823ec0292f851f0c147d9c0719f2deca136ee219981eefa84e55ca4f43",
-38229
+"aa21ec169cf0d926c98e6bbf90377495d940e15a9af991fd33304c3073c6c9cc",
+39340
 ],
 "src/dom2.js": [
 "999c59dbe78c7f088b20786ba6937ce15ab3175f9f8babb8aa762a2ec8e9ded6",
 25690
 ],
 "src/dom3.js": [
-"028b4863646e89b36b8b19dfe1f9ecd22e95a5953839bff92377d2903917470a",
-36449
+"452a62836c58c496297a149f9965cd691835701e767c2e6531b55c22d030a1ad",
+36917
+],
+"src/dom5.js": [
+"5e22e9c692ce21b8511ebca90ca725e96b2dce7ffb217781d938677b02f3a946",
+14502
 ],
 "src/dom_art.js": [
 "49cbeb548ba0e719124158ae7fbd0a488ac66c26a7fc63da623d4837c8513614",
 591696
 ],
 "src/dom_ui.js": [
-"0601a57c82253b22d6a15c9af4e9a504af5f96cbb904ab336df9aa980104dde8",
+"a43f84908d091cbb71de3cee247c538f7ebd696c13818bd638404b2c17fd6b6f",
 31780
 ],
 "src/dropit.js": [
@@ -407,6 +411,10 @@
 "596652eb0a3f64d65ba5932d9f89f864f527bf19e660c8ae87fd4b44e536592a",
 1460753
 ],
+"src/kr4_dom_art.js": [
+"68318043a57740cc3f381d4931aaed7c2d011fad6bf83d270e6dcf5a3c6a3272",
+1149812
+],
 "src/kr4_misc.js": [
 "7293f6b3e9c859f34c805fda2e033247f4544b46d670f0407ec6a9639e347ee7",
 700
@@ -464,28 +472,28 @@
 48516
 ],
 "src/lang_de.js": [
-"23a3f75d95e43da9e663c04c9796ecfd950825e221663975a8e833e4c4183de3",
-226127
+"1877dce19797756eade2554397ef12acc0e1ffe06516c7da74443c120adf74c2",
+226626
 ],
 "src/lang_en.js": [
-"b0041918dbae33b6f399464dca33f1596279e37bc18948e504debc15412e23a0",
-214627
+"0caa33d292f16a78519bcd378e3f0de09874317624d4457dde56552889691f19",
+215107
 ],
 "src/lang_es.js": [
-"a2a8d789b5e4608e9016ac37b89f0845c2bf7e8007f44819806601ee09282183",
-226225
+"6389923420abb878b7f840865c5bf48e43ff7e1509a68f18709c765e7ff96976",
+226752
 ],
 "src/lang_pt.js": [
-"7e08b514b60d7a591b156053df591ce7eeacf246ccc341f9f02f2f67e6a75ae4",
-223756
+"69052e62f851737f27362cd074c69fe677539ad13eed5246644c94dbb58791ff",
+224277
 ],
 "src/lang_ru.js": [
-"25dd93cbd7259b6a7a20fbdeeef6063f251a2ac75643f25005166ba2b7975533",
-286445
+"1c0f39206f07f46a3e15f279faaa1bcc8e22d4327ce6264a0440de61f8b591d2",
+287143
 ],
 "src/lang_zh.js": [
-"733a4950def30c6e80e7cc5a2ef22ab18d9d0a8c5a0e1ad5fa8b2e4ceac6b041",
-206598
+"e2640a67c698bb6487743c009ee8dcf9ec58a741481cb1e0e51af6ac23e38234",
+207066
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -620,8 +628,8 @@
 13960
 ],
 "src/otchlan.js": [
-"85d0077104d50b9919370457bdc77dc667124757e3daf0c8232084b188792ad9",
-17698
+"252344517c06de4838ce5a482b67e50ff7ddf515b3c5b2623e91ae364398fd40",
+17799
 ],
 "src/otchlan2.js": [
 "0af10ea3f9d1f3fd816237e28c034eced28b71cce9c5647b7434d581b6605fd4",
@@ -700,7 +708,7 @@
 5294
 ],
 "src/report.js": [
-"aba65e22b2bd9062f68b3690a2db82a4bca625d58e954a75869c137e98bb6a48",
+"245b42517315d3e18814fa336d9c4d0875def8503dbddc554e8e2957778c012c",
 10747
 ],
 "src/runsave.js": [
@@ -728,8 +736,8 @@
 1829003
 ],
 "src/skrz.js": [
-"e8cb5e4a198ea1d7ca2c9d14a432aad249dcebf61ec036e8585f25dfec4d607d",
-11442
+"1b39d89b875ed923b0f5cbfef79b4aa401e6c406cfe98573c951711cbd157dda",
+11445
 ],
 "src/skrzl.js": [
 "6bda4c124730776b1bad1cdf808913a14f6865fef91dace8304176ae860c9e8f",
