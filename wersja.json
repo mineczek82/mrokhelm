@@ -1,7 +1,7 @@
 {
-"v": 65,
+"v": 67,
 "shell": 2,
-"opis": "Ranking zapełnia się szybciej • Wyniki do Sali Sław wymieniają teraz wszyscy, którzy mają w tej chwili włączoną grę, także w menu i w lochu. Nie trzeba już spotkać się w Przystani¦The ranking fills up faster • Everyone who has the game running now shares results for the Hall of Fame, also in the menu and in the dungeon. You no longer have to meet in the Harbour",
+"opis": "Jeden ranking dla wszystkich graczy • Sala Sław pokazuje teraz wspólny ranking wszystkich graczy, także tych, których nigdy nie spotkałeś. Telefon i komputer widzą tę samą listę¦One ranking for all players • The Hall of Fame now shows a shared ranking of all players, including those you have never met. Phone and computer see the same list",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -812,7 +812,7 @@
 5294
 ],
 "src/report.js": [
-"33eb1a60218cfec6c0fed89566ed0c4e7daf5229b7fb24ed1612a482b2925c42",
+"ffa04d15898520fca7c32735378729885352e50ccebcc2556e000999cec46e9c",
 10742
 ],
 "src/runsave.js": [
@@ -852,8 +852,8 @@
 610466
 ],
 "src/slawa.js": [
-"c7d6aa964b87520752e583df2f2dba470d9c0bdfe5c8fae059d5076825ea0cb4",
-10703
+"5005851783135cd021b64f5b0eef110e1ee1d05b23dc26de6e49b2a71d35d6fc",
+10750
 ],
 "src/sound.js": [
 "6d9e54b29f63e294d97a538418f38b895164f9c60620887a0ba7e8b85656478a",

@@ -1,5 +1,5 @@
 // ===== Sala Sław: ranking graczy. Wyniki roznoszą sobie gracze, którzy mają włączoną grę: każdy pamięta najlepszych i podaje ich dalej. Gdy podany jest adres serwera (SLA_URL), dochodzi wspólna lista wszystkich =====
-const SLA_URL = ''; // adres serwera rankingu (katalog serwer/); pusty = tylko wymiana między graczami
+const SLA_URL = 'https://mrokhelm-ranking.mineczek82.workers.dev'; // adres serwera rankingu (katalog serwer/); pusty = tylko wymiana między graczami
 const WYZ_XY = [13.6, 12.5], SLA_XY = [20.7, 12.5]; // tablica wyzwań i podium po obu stronach posągu (kafelki)
 const SLK = [['Najgłębiej', 'piętro', 3], ['Najwyższy poziom', 'poziom', 2], ['Pogromcy bossów', 'pokonani bossowie', 4], ['Osiągnięcia', 'zdobyte medale', 5], ['Najpiękniejsze domy', 'serca od gości', 6]];
 const SLA = { // wpis: [imię, klasa, poziom, piętro, bossowie, medale, serca domu, czas]
