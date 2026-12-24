@@ -7,7 +7,7 @@ class BootScene extends Phaser.Scene {
     this.time.delayedCall(30, () => Promise.all([r3dBoot().catch(() => {}), loadMobImgs()]).finally(() => { // modele 3D bohaterów muszą być gotowe przed wypaleniem arkuszy
       makeItems(this); makeArt(this); makeArt2(this); makeArt3(this); makeFX2(this); makeChars(this); makeMobSheets(this); makeItemIcons(this); makeScrollIcon(this); makeNpcArt(this); makeSealArt(this); makeTreeTex(this); makeProps(this); applyPropArt(this); makeBiome2Art(this);
       const fonts = ['900 40px "Cinzel Decorative"', '900 20px Cinzel', '700 20px Cinzel'];
-      Promise.all(fonts.map(f => document.fonts.load(f, 'ĄŁÓŻ'))).catch(() => {}).finally(() => { t.destroy(); window.BOOTED = true; if (window.onBooted) window.onBooted(); this.scene.start(window.START_SCENE || 'Menu', window.START_DATA || {}); });
+      Promise.all(fonts.map(f => document.fonts.load(f, 'ĄŁÓŻ' + ({ru: 'Жщ', zh: '深渊'}[LANG] || '')))).catch(() => {}).finally(() => { t.destroy(); window.BOOTED = true; if (window.onBooted) window.onBooted(); this.scene.start(window.START_SCENE || 'Menu', window.START_DATA || {}); });
     }));
   }
 }

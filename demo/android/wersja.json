@@ -1,7 +1,7 @@
 {
-"v": 5900,
+"v": 6000,
 "shell": 1,
-"opis": "Dziesięć nowych krain i prawdziwa Otchłań¦Ten new lands and the true Abyss",
+"opis": "Pięć nowych języków • Gra mówi teraz także po niemiecku, hiszpańsku, portugalsku, rosyjsku i chińsku. Język zmienisz w prawym górnym rogu menu, a na telefonie na dole¦Five new languages • The game now also speaks German, Spanish, Portuguese, Russian and Chinese. Change the language in the top right corner of the menu, or at the bottom on phones",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/00c210fe502c1a9e.webp": [
@@ -1032,6 +1032,14 @@
 "ffce2620ab696cce547211946855decca9e22c45e80209882b11efd60b284a8e",
 430842
 ],
+"fonts/alegreya-sc-cyrillic-700-normal.woff2": [
+"95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
+17844
+],
+"fonts/alegreya-sc-cyrillic-900-normal.woff2": [
+"3f2525645b71dbeeda3be79af10437721ce402a458299a7a61ae9e55c43dc433",
+17216
+],
 "fonts/cinzel-decorative-latin-900-normal.woff2": [
 "30318b42fd7fdb8436bdf2e4a10c90e8064f911e303a481196c1772a381c53e0",
 14568
@@ -1056,9 +1064,13 @@
 "96cdb80df96f798e6708ac565112de97adb3b187d94cad8938073f1e249642e0",
 8056
 ],
+"fonts/noto-serif-sc-mrok-900-normal.woff2": [
+"59798cf5e107dac2f8cfdade4ce829f02ea3642492ec1ddf8109929345411236",
+309476
+],
 "index.html": [
-"bb6a7b19721ba47c71b6fd91ce6065f5007339ca2b5f99eb121fae3b01d525dd",
-9805
+"868852a7762c8a1cb629a6120ce444e6fae10c894ff8ca55579023601c5aeb72",
+10961
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -1085,8 +1097,8 @@
 19155
 ],
 "src/ach_ui.js": [
-"0370e6ce32703851fd7b3534d8a9f7bac8dc3241237f5a2b520e752a05e65fa2",
-16385
+"842197e58e79c998e2bcf99f80d1d18491b77fccdfcc72ca136e419104e5ece0",
+16517
 ],
 "src/aktin.js": [
 "277188ba2395e40237d347adb77d75776ccb5563ae6bf4a652d0f1479dda9229",
@@ -1405,8 +1417,8 @@
 9415
 ],
 "src/jezyk.js": [
-"2581feb72b2eb998a1f8d644f216d1911d500cdb64d345e19041da0788ec871a",
-8473
+"ade26e798225caf950aff10f9563078cc9566564ed2eedc3c722697b0dd56955",
+9310
 ],
 "src/jezyk_ui.js": [
 "11cd3026627298b907479f3be2da182530849ee75459a4fc07fee2742a484a28",
@@ -1480,9 +1492,29 @@
 "019fdbf18e3f81f9fb2b282151aa358468fbc06d1acc621474fd9783c00fc7b8",
 48516
 ],
+"src/lang_de.js": [
+"23a3f75d95e43da9e663c04c9796ecfd950825e221663975a8e833e4c4183de3",
+226127
+],
 "src/lang_en.js": [
-"52c87e163e3d5d8e9b13659d44dfe17d2d97224f2dd1a4f5417015daf59d114e",
-214528
+"b0041918dbae33b6f399464dca33f1596279e37bc18948e504debc15412e23a0",
+214627
+],
+"src/lang_es.js": [
+"a2a8d789b5e4608e9016ac37b89f0845c2bf7e8007f44819806601ee09282183",
+226225
+],
+"src/lang_pt.js": [
+"7e08b514b60d7a591b156053df591ce7eeacf246ccc341f9f02f2f67e6a75ae4",
+223756
+],
+"src/lang_ru.js": [
+"25dd93cbd7259b6a7a20fbdeeef6063f251a2ac75643f25005166ba2b7975533",
+286445
+],
+"src/lang_zh.js": [
+"733a4950def30c6e80e7cc5a2ef22ab18d9d0a8c5a0e1ad5fa8b2e4ceac6b041",
+206598
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -1529,8 +1561,8 @@
 1454737
 ],
 "src/menu.js": [
-"49d778d62da68114f408c1b0b74391bcd0de66c2f4db5c3e417ba31da7ee5cac",
-36632
+"c83d5beba79e285323c97650ce1901158576f2c714c7696cc661251b67aae937",
+36675
 ],
 "src/menu2.js": [
 "6c1c272b59b43b26708c3edfea13c6dfd5d1c849eadee0cb0dec1c12a9f15e94",
@@ -1665,7 +1697,7 @@
 5294
 ],
 "src/report.js": [
-"548ae682094eac35bf3def58816bc0994e05f1f8423f29580d54badaa3f7df6a",
+"aba65e22b2bd9062f68b3690a2db82a4bca625d58e954a75869c137e98bb6a48",
 10747
 ],
 "src/runsave.js": [
