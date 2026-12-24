@@ -50,6 +50,13 @@ const ACHS = [
   ['pet3', 'dom', 'Ostateczna forma', 'pet3', [1, 3, 6, 12, 20], n => `Doprowadź ${N_(n)} ${PLN(n, 'zwierzaka', 'zwierzaki', 'zwierzaków')} do trzeciej ewolucji`, {0: ['t:Pan legend'], 4: ['t:Król bestii']}],
   ['runy', 'wyprawa', 'Pradawne znaki', 'runy', [5, 25, 80, 200, 500], n => `Znajdź ${N_(n)} ${PLN(n, 'runę', 'runy', 'run')} ewolucji`, {2: ['t:Czytający runy']}],
   ['petn', 'dom', 'Opiekun zwierząt', 'petn', [1, 3, 6, 9, 12], n => `Miej ${N_(n)} ${PLN(n, 'zwierzaka', 'zwierzaki', 'zwierzaków')}`, {1: ['t:Opiekun zwierząt'], 4: ['t:Władca zwierząt']}],
+  // dalekie krainy i nowości Przystani (wersja 63)
+  ['deep2', 'wyprawa', 'Bez dna', 'deep', [190, 220, 250, 280, 330], n => `Dotrzyj na piętro ${N_(n)}`, {1: ['t:Nurek głębin'], 4: ['t:Ten, Który Nie Wraca']}],
+  ['lands2', 'wyprawa', 'Na krańce świata', 'lands', [14, 18, 22, 26, 29], n => `Odwiedź ${N_(n)} ${PLN(n, 'krainę', 'krainy', 'krain')}`, {2: ['t:Obieżyświat'], 4: ['t:Kartograf Otchłani']}],
+  ['bkind2', 'boss', 'Pełna galeria', 'bkind', [16, 18, 21, 24, 26], n => `Pokonaj ${N_(n)} różnych bossów`, {2: ['t:Łowca tytanów'], 4: ['t:Koszmar bossów']}],
+  ['wyz', 'bohater', 'Codzienny wojownik', 'wyz', [3, 15, 50, 150, 400], n => `Odbierz nagrody za ${N_(n)} wyzwań`, {1: ['t:Niezmordowany'], 4: ['t:Człowiek ze stali']}],
+  ['kram', 'druzyna', 'Kupiec z Przystani', 'kram', [1, 10, 40, 120, 300], n => `Sprzedaj ${N_(n)} ${PLN(n, 'przedmiot', 'przedmioty', 'przedmiotów')} w swoim kramie`, {1: ['t:Kramarz'], 3: ['t:Król targu']}],
+  ['petn2', 'dom', 'Arka', 'petn', [15, 18, 22, 26, 30], n => `Miej ${N_(n)} ${PLN(n, 'zwierzaka', 'zwierzaki', 'zwierzaków')}`, {2: ['t:Zaklinacz zwierząt'], 4: ['t:Kapitan arki']}],
   // tajne: jeden stopień, do odkrycia widać tylko podpowiedź
   ['x_konw', 'tajne', 'Królewski dostawca', 'x_konw', [1], () => 'Dowieź królewski złoty wóz, tracąc najwyżej 20% ładunku', {0: ['t:Królewski dostawca']}, 'Najcenniejszy ładunek nie lubi rys.'],
   ['x_noc', 'tajne', 'Nocny marek', 'x_noc', [1], () => 'Walcz w lochu po północy', {0: ['t:Nocny marek']}, 'Potwory nie śpią. Ty też nie musisz.'],
