@@ -13,7 +13,7 @@ function generateTown() {
   const braziers = [{x: 14, y: 19}, {x: 19, y: 19}, {x: 14, y: 9}, {x: 19, y: 9}, {x: 7, y: 32}, {x: 26, y: 32}, {x: 9, y: 41}, {x: 24, y: 41}];
   const crystals = [{x: 14, y: 4, col: 1}, {x: 19, y: 4, col: 1}];
   const props = [{x: 6, y: 8, kind: 'web', flip: false}, {x: 27, y: 8, kind: 'web', flip: true}, {x: 7, y: 18, kind: 'moss', rot: 1, s: 1}, {x: 26, y: 18, kind: 'moss', rot: 2, s: 1}, {x: 11, y: 15, kind: 'crack', rot: .5, s: .8}];
-  return {town: true, shop: null, shrine: null, spikes: [], bossKind: null, W, H, grid, at, rooms, start: {x: 17, y: 16}, stairs: {x: 17, y: 18}, stairsRoom: hall, torches, props, chests: [], spawns: [], pillars, carpets, banners, braziers, crystals, theme: 0, isBoss: false, floor: 0, seed: 1,
+  return {town: true, shop: null, shrine: null, spikes: [], bossKind: null, W, H, grid, at, rooms, start: {x: 17, y: 17}, stairs: {x: 17, y: 18}, stairsRoom: hall, torches, props, chests: [], spawns: [], pillars, carpets, banners, braziers, crystals, theme: 0, isBoss: false, floor: 0, seed: 1,
     npcs: {shop: {x: 10.7, y: 9}, smith: {x: 21.9, y: 9.3}, solid: [[8, 8], [9, 8], [10, 8], [11, 8], [12, 8], [13, 8], [9, 9], [10, 9], [11, 9], [12, 9], [13, 9], [20, 8], [21, 8], [22, 8], [23, 8], [24, 8], [20, 9], [21, 9], [22, 9], [23, 9], [6, 8], [7, 8], [6, 9], [7, 9]], chest: {x: 6.5, y: 9}, statue: {x: 26, y: 9}}, portal: {x: 17, y: 5}};
 }
 // ---------- portal ----------

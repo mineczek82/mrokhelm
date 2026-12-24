@@ -1,7 +1,7 @@
 {
-"v": 7100,
+"v": 7200,
 "shell": 1,
-"opis": "Nowy pasek, większe sale i porządek w Przystani • Zupełnie nowy dolny pasek: kula życia z falującym płynem, medaliony umiejętności z płonącym odliczaniem i wirujący portal. Na telefonie też¦New action bar, bigger halls and a tidy Harbour",
+"opis": "Posąg Rekordzisty na środku placu • Posąg Rekordzisty stoi teraz na środku Przystani, na skrzyżowaniu dywanów. Kto zajdzie najgłębiej, tego widzą wszyscy¦The Record Holder Statue takes centre stage • The Record Holder Statue now stands in the middle of the Harbour, where the carpets cross. Get the deepest and everyone will see you",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/00c210fe502c1a9e.webp": [
@@ -1729,8 +1729,8 @@
 2649
 ],
 "src/posag.js": [
-"2f6ce00ef975d1459a47029f4a64221e2d470d1af21cb67d169a0def0d6f50ee",
-3459
+"a6afd74acdd2826a46b86d79fa5689c172ab98a84cd13d36455bed5a0ad7e22a",
+3749
 ],
 "src/promien.js": [
 "ba8b43e153cfda9726b66e750281f3f71b0790d1c2329215c7f331cb1a8b52b4",
@@ -1777,7 +1777,7 @@
 5294
 ],
 "src/report.js": [
-"c2402885df8fb526b6a46d7aaafb170c0c86692b20aafb70b108966c7dc10212",
+"ffc63c48abdcddb88e390258f08511d50e00f910217de2f9d8b2dcc9fb8987a7",
 10747
 ],
 "src/runsave.js": [
@@ -1825,8 +1825,8 @@
 538
 ],
 "src/slawa.js": [
-"d1a46262a8d9b2a2e9cd3c06c5d8b4e822ddef4135e9e35f9b87ba515166a65c",
-10784
+"31fa7c15383ffcb72b6bbf2ef5b168ae55973b9bf9960a95121c53e10690f421",
+10786
 ],
 "src/sound.js": [
 "8c8dcd260b400b66718f8d75c2c03b6c0e1ae3b50eaf41329708b35e37f49110",
@@ -1869,7 +1869,7 @@
 919
 ],
 "src/town.js": [
-"4378f4fb05ac45f62f9edf211cad346d7037efc6c6307e562080f9cf76ec61cd",
+"5d0d736f9d6332bb26b9dcc6ffaefc547c2a02a88f3867a0f2441dca5bdfaf28",
 15526
 ],
 "src/trap_art.js": [
