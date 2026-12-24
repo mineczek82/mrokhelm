@@ -1,7 +1,7 @@
 {
-"v": 69,
+"v": 70,
 "shell": 2,
-"opis": "Głodny ołtarz • W lochach (od piętra 4) czeka kamienna paszcza. Nakarm ją trzema rzeczami z plecaka, a wypluje jedną lepszą¦Hungry Altar • A stone maw waits in the dungeons (from floor 4). Feed it three items from your bag and it spits out one better item",
+"opis": "Ciosy, które czuć • Potwory giną zależnie od tego, co je zabiło: spalone sypią się w popiół, zamrożone pękają na kawałki, otrute rozpływają się w kałuży, a porażone piorunem błyskają na czarno i biało¦Hits you can feel",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -40,8 +40,8 @@
 314708
 ],
 "index.html": [
-"b22bfe9d6d5fb12af0ec51ebf68c7a1bfb13693935851d0c3f0d70647642a58f",
-11205
+"400913a5c7de03868377fdddb068eb1d70f522ca8dc40c27181dac6bb8673295",
+11242
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -207,6 +207,10 @@
 "dfaa85e4a8a8b4e10cfbb1b3a0f2f05daa957f139c4271604e7262daba8724f5",
 13854
 ],
+"src/ciosy.js": [
+"d6d9b4a79f07c392e2acaee06fe2a18fc58f5883ca2ca99fd3dfb9e3f07e1e51",
+18531
+],
 "src/classtree.js": [
 "e0ef8b4c2db45a78ce2e1d510330bbf8f960d40809cf8ae0b4b3625c93be5435",
 16568
@@ -240,12 +244,12 @@
 7010
 ],
 "src/dom.js": [
-"47b7180ce50efeddd81ebe89181ef5099e513a6b9e29b0bcafb3f49482b9272c",
+"24fc4c49d9b96eafa4a2ab6cf444284e671953aefa9a49119a26efb89a9e475a",
 39454
 ],
 "src/dom2.js": [
-"212bafbb56c3af31e42c8f0903783ab74416f98aca4cb3a472fe25428ab17ef7",
-26713
+"f4ef8c6d2855f832f9ab28f56f09ab472fd7681dc374c3d88cd47ecd47b034a3",
+27025
 ],
 "src/dom3.js": [
 "49cf2d59f4097ddec23e7b41b4adee5e79de260093298aaa31df5af8f8e74f9d",
@@ -304,8 +308,8 @@
 14466
 ],
 "src/game.js": [
-"1c243c97b7aaf0de37030e129280c665c3751e396789207c4d3def1a2239d081",
-45971
+"ba48f85a8bcc2516aae3bedf7f722706d922c75f7f603450f6ebfbdf4e3c9b05",
+46347
 ],
 "src/gear.js": [
 "f448639ef2024f41493561a4f4d3a47772045fc1d79b05b56d17cae16b02554d",
@@ -820,7 +824,7 @@
 5294
 ],
 "src/report.js": [
-"867bc82d047b6b09c0ae661fc8b365f9be6d023bee95e7290e5268997789b972",
+"866e8b7d5dafeaa4db04f0858121fecf994d126c92dee81bef1d037d8586ca5f",
 10742
 ],
 "src/runsave.js": [

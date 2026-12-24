@@ -214,6 +214,7 @@
 <script src="src/wyzwania.js"></script>
 <script src="src/slawa.js"></script>
 <script src="src/kram.js"></script>
+<script src="src/ciosy.js"></script>
 <script src="src/jezyk_ui.js"></script>
 <script src="src/light.js"></script>
 <script src="src/mobgl.js"></script>
