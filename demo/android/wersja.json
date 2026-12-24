@@ -1,7 +1,7 @@
 {
-"v": 6400,
+"v": 6500,
 "shell": 1,
-"opis": "Świąteczna Przystań • W Przystani stoi wielka choinka z migającymi lampkami i prezentami, a na ścianach wiszą girlandy i wieńce¦Christmas in the Harbour • A huge Christmas tree with twinkling lights and presents stands in the Harbour, with garlands and wreaths on the walls",
+"opis": "Ranking zapełnia się szybciej • Wyniki do Sali Sław wymieniają teraz wszyscy, którzy mają w tej chwili włączoną grę, także w menu i w lochu. Nie trzeba już spotkać się w Przystani¦The ranking fills up faster • Everyone who has the game running now shares results for the Hall of Fame, also in the menu and in the dungeon. You no longer have to meet in the Harbour",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/00c210fe502c1a9e.webp": [
@@ -1521,28 +1521,28 @@
 17829
 ],
 "src/lang_de.js": [
-"4f96492fabf74b4683758147332da40ecb9ceaab14bfa737575b8ea217d70bd4",
-230087
+"8168d7e25dd420df18393b9b392e6b5edb4b5baf07b4045e72296ab308ad3781",
+230448
 ],
 "src/lang_en.js": [
-"64b11938713e70cad34d2fcdf198e73deb3284b1880980b467b5c6243a901e3e",
-218372
+"6cc9080d2642e0f104bd4b9ae4e79e0ee14b38233fa22e1970c0364a41166f8d",
+218721
 ],
 "src/lang_es.js": [
-"14c3e0ed6430ada9c25fca997f04003fa41f41e9f0f2777a16089f1bfc680f0b",
-230223
+"11f36168c0230d351530a2ba8e40b19943a485d461c0fe771c9e9e9b9a6dc3e0",
+230606
 ],
 "src/lang_pt.js": [
-"7be7ab1691404d911d7d9d22a3e65e912889188f8ef98ba105d919e18297af59",
-227700
+"f3dfb40382a23b1acfdb206eb86e66e86e3b68de882371ebe57bbd972939c44f",
+228060
 ],
 "src/lang_ru.js": [
-"0da9a00ebd8d0701868fa2803952217841fcfec15c965cb88fdf83c1d435e13e",
-291609
+"e714ed84250734b647a35ba84582250b96c2f4cf0f47f459a1c6c2a18344f18e",
+292060
 ],
 "src/lang_zh.js": [
-"a70c1a254c5b57e7439597b80cbd7be767f185b9f09542598f8b8ae45f5bad66",
-210121
+"ad780fcd48d01d1eb54d96f9213ed0fdc72a698fa23f13b129a7f48f3ae6c717",
+210440
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -1725,7 +1725,7 @@
 5294
 ],
 "src/report.js": [
-"9238b975e5b1055dbbd1b7d1b7af1f059f199377cacca7d05a4be94d69f02554",
+"15856af01fcc527d05cc76191199817da53017a3cfd4c92b36bee34edf4ee89d",
 10747
 ],
 "src/runsave.js": [
@@ -1765,8 +1765,8 @@
 538
 ],
 "src/slawa.js": [
-"a6e90127883c1ad58ca368f70c4d4f32c26a10dc6aa971461b79b3896a7d4fda",
-6199
+"c7d6aa964b87520752e583df2f2dba470d9c0bdfe5c8fae059d5076825ea0cb4",
+10703
 ],
 "src/sound.js": [
 "8c8dcd260b400b66718f8d75c2c03b6c0e1ae3b50eaf41329708b35e37f49110",
