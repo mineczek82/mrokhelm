@@ -1,7 +1,7 @@
 {
-"v": 6200,
+"v": 6300,
 "shell": 1,
-"opis": "Zatopiona Atlantyda • Nowa kraina na piętrach 271–280: podwodne miasto z trytonami, syrenami, meduzami i rozdymkami. Otchłań zaczyna się teraz od piętra 281¦Sunken Atlantis • A new land on floors 271–280: an underwater city with tritons, sirens, jellyfish and pufferfish. The Abyss now starts at floor 281",
+"opis": "Nowe osiągnięcia i ważna poprawka • Naprawione: w wersji 62 gra potrafiła stanąć, gdy herszt krainy ruszał do szarży¦New achievements and an important fix • Fixed: in version 62 the game could freeze when a land chieftain started its charge",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/00c210fe502c1a9e.webp": [
@@ -1077,8 +1077,8 @@
 8056
 ],
 "fonts/noto-serif-sc-mrok-900-normal.woff2": [
-"5f09010df22b7c98fbec6c39b0a87074ba2cad77334cb4e5e8702fc29d98936a",
-312284
+"de7e113cb911458b675eddd609d92051a6fd48d80776256d07b37f55454a5815",
+313356
 ],
 "index.html": [
 "b62463e6110bdd66987484ab7e2e276083620080d0a5f8862b239fe23a932eca",
@@ -1097,8 +1097,8 @@
 752427
 ],
 "src/ach.js": [
-"9c4ce3af1f3fbfddf8f992eddf104b6cd35b63048e7f5713e2b3e6fe7067c84a",
-24767
+"22fbcc85742d61ef7a01fb01fe7f973598babd575437e862ce7286cff5645e3a",
+25924
 ],
 "src/ach_art.js": [
 "8fb892e59ec8f4da498f821be4def39abb1265fe9481478760f8f7ab201846f4",
@@ -1109,8 +1109,8 @@
 19155
 ],
 "src/ach_ui.js": [
-"842197e58e79c998e2bcf99f80d1d18491b77fccdfcc72ca136e419104e5ece0",
-16517
+"e40cf895058d60557aa2c5988bc53491b3f188e85bb8423e075302152b0b2a3c",
+17004
 ],
 "src/aktin.js": [
 "277188ba2395e40237d347adb77d75776ccb5563ae6bf4a652d0f1479dda9229",
@@ -1513,32 +1513,32 @@
 48516
 ],
 "src/lands5.js": [
-"f99c743ba74fb52decceffa7ec2ce9dea72c3f1d0fe18ff4cbe4b86224c3dc22",
-17811
+"d06d9eec18e039a2932019aa11ab2cdfa33b08073d3bd787249e5bb54e765e3f",
+17829
 ],
 "src/lang_de.js": [
-"ce59c4cf371c7ee7034ad5132bfbd1425741013d91682b76707ac4763ff11849",
-229195
+"f0a0eafe98428f2fd7bcfc43213e3bdaefe51e6e9b07e338316570502ef56477",
+229994
 ],
 "src/lang_en.js": [
-"7b8a16926b359537a84c77d94f6b4e436c48ecec466678bd5707da7ea9dcf67b",
-217518
+"d3c9ba43736d475e60a67874fd648c3c161c84ff4d7400567da6f92e540d00a5",
+218284
 ],
 "src/lang_es.js": [
-"5546f4fc3e74bf185caf8e8217cb2cdd0cad385756e135f9c3708ba059feca24",
-229335
+"cc25ef8029ecf3ee87861cd6670070df51d013bfd750a5c03b4790d7a2d06608",
+230131
 ],
 "src/lang_pt.js": [
-"9bf92cb5a13d338625fcefa2a41c1d573d616089a93ab2a566ae0c6954c4f824",
-226812
+"af5a0bcf21a0ab65189097e28fca484e9be86f527a1b293f932350cd79cc6640",
+227616
 ],
 "src/lang_ru.js": [
-"863385767a849d03c0b613b833a4ef9ed0e3f848619daccb8cae72a9dba81a2e",
-290470
+"ade3275d39bf634b77a3013eb3dbd17329d1a9c8734d653793681aae916ff713",
+291503
 ],
 "src/lang_zh.js": [
-"c2811d01007819bbf446ac323a02b85ba47c569f4d7c63cd0e4778c8d3cd7a99",
-209318
+"e0beed76a561ddde989764f8596b0655df815f7872c7f7be7975b79f8b1e5c8a",
+210034
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -1721,7 +1721,7 @@
 5294
 ],
 "src/report.js": [
-"ef9e0ebe6cce9b8c7a9bec46b36ba87b7d9706a20456423d9a220939998dc2c5",
+"031d75abb8eae19e109229966ceee0d325d72943a34a4bbb57146a01a5a027f8",
 10747
 ],
 "src/runsave.js": [
