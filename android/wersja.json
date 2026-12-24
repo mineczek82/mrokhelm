@@ -1,7 +1,7 @@
 {
-"v": 6300,
+"v": 6400,
 "shell": 1,
-"opis": "Nowe osiągnięcia i ważna poprawka • Naprawione: w wersji 62 gra potrafiła stanąć, gdy herszt krainy ruszał do szarży¦New achievements and an important fix • Fixed: in version 62 the game could freeze when a land chieftain started its charge",
+"opis": "Świąteczna Przystań • W Przystani stoi wielka choinka z migającymi lampkami i prezentami, a na ścianach wiszą girlandy i wieńce¦Christmas in the Harbour • A huge Christmas tree with twinkling lights and presents stands in the Harbour, with garlands and wreaths on the walls",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/006e7b153ed640b9.webp": [
@@ -1532,6 +1532,10 @@
 "d5719c62bab535a0cedcc2f985aa9b490fe74e160a60737a20882bc1eb23b5d2",
 35254
 ],
+"a/d5c2e9e9a8e20b91.webp": [
+"d5c2e9e9a8e20b91b1acd67b13929c3d692af012bad6e94ef22293cc7ba7ae9d",
+27030
+],
 "a/d725f0fba7ccef57.ogg": [
 "d725f0fba7ccef57a861ce9b1b353e18dd34dde3b553a6ae023d098e785aed29",
 872226
@@ -1905,8 +1909,8 @@
 313356
 ],
 "index.html": [
-"bc98e790ed4428860de3f32bae8ffec02aac5b9ba1e748d07ec257ad9bb8a318",
-11002
+"7641bb00f5b1353d9dc57d9d776d87b171b34353b37166ec351f59c5988d8d30",
+11082
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -1941,8 +1945,8 @@
 5862
 ],
 "src/app_and.js": [
-"40c88de78e58a91e67c7f1813402e1c9f0d521fc4ac3ef4afb3be804d6831130",
-1109
+"80348b9f84cfd5138785a31ed2b06735919d6c91f7be40fab25cd5243c317488",
+1150
 ],
 "src/arena_art.js": [
 "09b3239840e8abec2a4da4d0e1fe2f8e87bc27108e8e5685f863b1d90db4bf2c",
@@ -2109,12 +2113,12 @@
 39454
 ],
 "src/dom2.js": [
-"999c59dbe78c7f088b20786ba6937ce15ab3175f9f8babb8aa762a2ec8e9ded6",
-25690
+"212bafbb56c3af31e42c8f0903783ab74416f98aca4cb3a472fe25428ab17ef7",
+26713
 ],
 "src/dom3.js": [
-"e7b356227ccf3e7c2782b1a4ea8619e87e040ba107dd6f74bf2e53d9a78e5d52",
-36962
+"49cf2d59f4097ddec23e7b41b4adee5e79de260093298aaa31df5af8f8e74f9d",
+37099
 ],
 "src/dom5.js": [
 "aeb0ef31d37c4c02951a7d64c8119416b93520a87a677b215805f4d287e5e449",
@@ -2137,8 +2141,8 @@
 30839
 ],
 "src/dungeon.js": [
-"99b81599ef77ef9c0287de673842e1f305a3f37bbb2231a8b5668e7abbb34b8f",
-14333
+"6e63be33773536b70e1bd449412a8ec3ca594b9781daaf8641efdf9e6c3ae34a",
+14850
 ],
 "src/economy.js": [
 "e1c156cf902dcba470ec29aa0c67aea7c384cc55475b7974a8cf9161f721e80a",
@@ -2333,28 +2337,28 @@
 17829
 ],
 "src/lang_de.js": [
-"f0a0eafe98428f2fd7bcfc43213e3bdaefe51e6e9b07e338316570502ef56477",
-229994
+"4f96492fabf74b4683758147332da40ecb9ceaab14bfa737575b8ea217d70bd4",
+230087
 ],
 "src/lang_en.js": [
-"d3c9ba43736d475e60a67874fd648c3c161c84ff4d7400567da6f92e540d00a5",
-218284
+"64b11938713e70cad34d2fcdf198e73deb3284b1880980b467b5c6243a901e3e",
+218372
 ],
 "src/lang_es.js": [
-"cc25ef8029ecf3ee87861cd6670070df51d013bfd750a5c03b4790d7a2d06608",
-230131
+"14c3e0ed6430ada9c25fca997f04003fa41f41e9f0f2777a16089f1bfc680f0b",
+230223
 ],
 "src/lang_pt.js": [
-"af5a0bcf21a0ab65189097e28fca484e9be86f527a1b293f932350cd79cc6640",
-227616
+"7be7ab1691404d911d7d9d22a3e65e912889188f8ef98ba105d919e18297af59",
+227700
 ],
 "src/lang_ru.js": [
-"ade3275d39bf634b77a3013eb3dbd17329d1a9c8734d653793681aae916ff713",
-291503
+"0da9a00ebd8d0701868fa2803952217841fcfec15c965cb88fdf83c1d435e13e",
+291609
 ],
 "src/lang_zh.js": [
-"e0beed76a561ddde989764f8596b0655df815f7872c7f7be7975b79f8b1e5c8a",
-210034
+"a70c1a254c5b57e7439597b80cbd7be767f185b9f09542598f8b8ae45f5bad66",
+210121
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -2373,8 +2377,8 @@
 28770
 ],
 "src/main.js": [
-"2025acabc9062e76e093182d288f4b7510dc7947819c2665152406ded2ef366d",
-2575
+"72674766d350cefd68c412022bcd5b21d0d22ee1e33340416d2436a8dc169282",
+2596
 ],
 "src/mapa.js": [
 "0935930119d23d214f9e9013a97890b19a5a24047f7f03900914d8565ea91db7",
@@ -2425,8 +2429,8 @@
 19053
 ],
 "src/mobil.js": [
-"2748fdca28976948aea1479ec74cc0a69f47acebdf1191d2469f18c5ebb06fbc",
-28696
+"535a48e3f7ac544ec700f320be8b08d207c10e7f8880c8713521d85bc1ba2f13",
+28755
 ],
 "src/mobs3d.js": [
 "de9c29bf717307b5b5c42ee1b80c22a8f9d78c57bbf1274442263fd05293ca97",
@@ -2537,7 +2541,7 @@
 5294
 ],
 "src/report.js": [
-"76cd18ed59dd1e469971f8aa66e1a36c60f2d59035a1936b0a155f81fdebb184",
+"545184b84916884fb4bbaecd90b5092b1369f1d677f5baee421c9afecb8d48ef",
 10742
 ],
 "src/runsave.js": [
@@ -2581,8 +2585,8 @@
 6199
 ],
 "src/sound.js": [
-"0ac73de904f1683a91ea5ab5c0f139f4aaf40ea0790742a1bbf88c40b7013eb7",
-8110
+"e19a139669918ba38206c20bad2f4011079946fa67405b297d344eff2dcfd28e",
+8124
 ],
 "src/stroje.js": [
 "e29ef803ceb94595073f9e6f4bb587ee8f6dd94c091a8aca5aa3264b523c64c6",
@@ -2591,6 +2595,14 @@
 "src/stroje_glb.js": [
 "c8c8553616be736d4963d6cad7c68799010521826438f2725682860761a608c9",
 154
+],
+"src/swieta.js": [
+"b303038b64668b9388915138745c920ff5ce5e1cc00d6fdf9eb17a7db7610619",
+7789
+],
+"src/swieta_art.js": [
+"fcfccbb48d3caacd8d32b8d463646b59a4a4bebf0e4ee8c25280ab6e984ac8eb",
+71859
 ],
 "src/tablice_art.js": [
 "e1f1afb7116fbad65cd14dd36a08c1d91e51c41fbe1cba2f131051a199bbcd04",
@@ -2657,8 +2669,8 @@
 60633
 ],
 "src/ulica.js": [
-"931d97e5b2b9475620c2a53f183f256f6f2dd9e11cadd4ee63374b0630d82de4",
-22403
+"b0e04b0738e1722ccf25364e0a852875fd32df809371c2501ff283a3ea4107fc",
+22719
 ],
 "src/ulica_art.js": [
 "2ad68dd1aceeec4e40ac3bd89dfb4bc4f09de8d544e947bc738e1a261cfcf1a1",
