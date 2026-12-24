@@ -1,7 +1,7 @@
 {
-"v": 68,
+"v": 69,
 "shell": 2,
-"opis": "Tajne komnaty i wybuchowe beczki • Na niektórych ścianach widać pęknięcia, przez które sączy się światło. Rozbij taką ścianę, a odkryjesz tajną komnatę ze skarbem, strażnika albo skrót¦Secret chambers and explosive barrels • Some walls have cracks with light seeping through. Break such a wall to find a secret chamber with treasure, a guardian or a shortcut",
+"opis": "Głodny ołtarz • W lochach (od piętra 4) czeka kamienna paszcza. Nakarm ją trzema rzeczami z plecaka, a wypluje jedną lepszą¦Hungry Altar • A stone maw waits in the dungeons (from floor 4). Feed it three items from your bag and it spits out one better item",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -36,12 +36,12 @@
 8056
 ],
 "fonts/noto-serif-sc-mrok-900-normal.woff2": [
-"207fdbf50a33d6050cda7f22707204ada076106befd9dba6c0303a677742f7e2",
-313640
+"68f6063ba404578d2c6d9aa73dce95263a666924ff4de03a5008aecc935375ea",
+314708
 ],
 "index.html": [
-"76933473a8fa8c98a56745eb53e10f95e8ce7138845960ed5ffa3b287249c19d",
-11201
+"958f6bfd322b114ffc11093df9136e623b225a6211c9dfa6ae1ff6318fddfd19",
+11281
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -56,8 +56,8 @@
 752427
 ],
 "src/ach.js": [
-"1a3e2cdb57b71acca7763ac50bc2c9e66f3739499e4add87ee4f14a9aaa3863a",
-26531
+"ac188c5bf356e21f371d58fd69b1aa4711658fd9324c15fb920027b694717a6e",
+26717
 ],
 "src/ach_art.js": [
 "d7f71cfc75306cd65f663a5162c06f01ddf1d928575972bbc2688bd69ff158be",
@@ -476,28 +476,28 @@
 17829
 ],
 "src/lang_de.js": [
-"e864978b6a783d16b699fdfad432c30343efd3a8fcc1381f514b78aed815275d",
-231670
+"02d68db2c55ca0948801d364a2caa7c5edfcc37f0ec620294a5027c450991ce9",
+233339
 ],
 "src/lang_en.js": [
-"1421e86bc968e0559fa536a00eeca4569548d0a6f61e786a516a862f1ee31504",
-219942
+"bc4d784588a21a803fc7eafc2e7183a8873ab7870a6abe5bebd6ad1ea4499a5c",
+221526
 ],
 "src/lang_es.js": [
-"b3041c8dcdb8a4904e0cfc61afe5f7f3af21afc73bed5a8b8ff3b083801aa009",
-231865
+"f3e85ede60a023d268e9a5b100dc4249ab011dd502b18ccb01a73f984421ed10",
+233499
 ],
 "src/lang_pt.js": [
-"86182c4341ac2ffea90ad452c1231798eb0bdab866224d9abec562a84cff9395",
-229298
+"c45bc2c05d853412714ebc4f3fe27eabb71d4b41a1802d10cdb58aa8867f1d56",
+230932
 ],
 "src/lang_ru.js": [
-"64ef1fbdf0f12a52168ff816990a52ea2717b1c1b5ea3c47333e7e7f0c91f54c",
-293643
+"a2223e5c34d5ac8848998559a583cefbd676369f38f7e30ef32fb50fadcd9d2a",
+295718
 ],
 "src/lang_zh.js": [
-"262db415f2e66617a809fe0981d2318741bcf06dda69e9d515c1d24d587b10af",
-211526
+"5fbd4af8700293fc4a498676a0ddf9d9a5ea729ece5fb381606cc04cdf6c4114",
+213077
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -627,6 +627,14 @@
 "74bef9057d2878b6f16a9a23a2f991be382772fd4aa675866a70cbd35b18d37c",
 799807
 ],
+"src/oltarz.js": [
+"e134b196b86f39f1bf94e1f8fb0712c555902bc31402d30d9b1365a7ca587019",
+10825
+],
+"src/oltarz_art.js": [
+"cbb7180fc8cd344df5d35a07e84225958e6f1944abe715490fc931a70d028e9b",
+46641
+],
 "src/options.js": [
 "63b357f165c564ac196a11c6c683069cf6078e13561b3bffe72535b4dec2135b",
 13995
@@ -712,7 +720,7 @@
 5294
 ],
 "src/report.js": [
-"02c2358c7619698d27dd05be0805ded98d83837bb86a02a4703a79fac92f31af",
+"410cea892c061f388938d71679a42d0f358023234df5ea4a022042861603a2aa",
 10747
 ],
 "src/runsave.js": [

@@ -25,6 +25,7 @@ const ACHS = [
   ['chests', 'skarb', 'Poszukiwacz skarbów', 'chests', [10, 100, 400, 1200, 4000], n => `Otwórz ${N_(n)} skrzyń`, {2: ['t:Poszukiwacz skarbów']}],
   ['sekr', 'skarb', 'Poszukiwacz tajemnic', 'sekr', [1, 10, 40, 120, 300], n => `Odkryj ${N_(n)} ${PLN(n, 'tajną komnatę', 'tajne komnaty', 'tajnych komnat')}`, {1: ['t:Poszukiwacz tajemnic'], 3: ['t:Burzyciel murów']}],
   ['bomb', 'skarb', 'Mały pirotechnik', 'bomb', [5, 25, 100, 400, 1200], n => `Wysadź ${N_(n)} ${PLN(n, 'wybuchową beczkę', 'wybuchowe beczki', 'wybuchowych beczek')}`, {1: ['t:Saper'], 3: ['t:Chodzący fajerwerk']}],
+  ['olt', 'skarb', 'Karmiciel', 'olt', [1, 10, 40, 120, 300], n => `Nakarm Głodny ołtarz ${N_(n)} ${PLN(n, 'raz', 'razy', 'razy')}`, {1: ['t:Karmiciel'], 3: ['t:Kucharz potworów']}],
   ['barrels', 'skarb', 'Postrach beczek', 'barrels', [50, 300, 1000, 4000, 12000], n => `Rozbij ${N_(n)} beczek`, {1: ['t:Postrach beczek']}],
   ['leg', 'skarb', 'Żywa legenda', 'leg', [1, 10, 40, 120, 300], n => `Znajdź ${N_(n)} ${PLN(n, 'legendarny przedmiot', 'legendarne przedmioty', 'legendarnych przedmiotów')}`, {2: ['t:Żywa legenda']}],
   ['world', 'skarb', 'Pamiątki z podróży', 'world', [1, 10, 30, 80, 200], n => `Znajdź ${N_(n)} ${PLN(n, 'przedmiot z zestawu krainy', 'przedmioty z zestawów krain', 'przedmiotów z zestawów krain')}`, {3: ['t:Kolekcjoner krain']}],
