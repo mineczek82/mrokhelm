@@ -1,0 +1,9 @@
+// ===== Mikstura życia: zawsze przy bohaterze, po wypiciu ładuje się sama (jak portal). Butelki nie wypadają już z potworów ani skrzyń =====
+const POT = {t: 0, max: 30, baza: 30, min: 12}; // t: ile sekund do naładowania
+const potCd = p => Math.max(POT.min, POT.baza * Math.pow(.9, p.potMax || 0) * (p.x_potRegen > 0 ? .7 : 1));
+{ const P = Player.prototype, _u = P.update; P.update = function (dt, i) { if (this.rp || this !== (NET.on ? NET.hero || this.sc.player : this.sc.player)) return _u.call(this, dt, i);
+    const b = POT.t; POT.t = Math.max(0, POT.t - dt); this.potions = POT.t <= 0 ? 1 : 0; if (b > 0 && POT.t <= 0) this.sc.events.emit('potrdy');
+    if (i && i.potion) { const sc = this.sc; if (!this.potions) { sc.events.emit('potno'); if (!(this.ptN > sc.time.now)) { this.ptN = sc.time.now + 900; sc.fx.num(this.x, this.y - 70, `Mikstura za ${Math.ceil(POT.t)} s`, '#ff9ab0', 15); SFX.play('click'); } i.potion = false; } else if (this.hp >= this.maxHp) { sc.events.emit('potno'); if (!(this.ptN > sc.time.now)) { this.ptN = sc.time.now + 900; sc.fx.num(this.x, this.y - 70, 'Masz pełne życie', '#ffd0d8', 15); } i.potion = false; } }
+    const n = this.potions, r = _u.call(this, dt, i); if (this.potions < n) { POT.max = POT.t = potCd(this); this.potions = 0; this.sc.events.emit('potuse'); } return r; }; }
+{ const G = GameScene.prototype, _d = G.drop; G.drop = function (x, y, kind, ...a) { if (kind === 'potion') return; return _d.call(this, x, y, kind, ...a); }; }
+function potEliksir(sc, p) { p.potEff = Math.min(2.5, (p.potEff || 1) + .15); POT.t = 0; sc.events.emit('potion'); sc.fx.num(p.x, p.y - 72, 'Mikstura leczy o 15% mocniej do końca wyprawy', '#ff9ab0', 15); }

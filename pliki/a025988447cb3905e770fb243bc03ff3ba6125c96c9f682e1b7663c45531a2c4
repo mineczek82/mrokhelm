@@ -1,0 +1,27 @@
+// ===== Paski życia nad potworami: zaokrąglone, ze szklanym połyskiem, jasnym śladem po ciosie i ramką zależną od rangi =====
+const HPB = {W: [36, 50, 70, 104], H: 14, y: {bat: 42, slime: 40, archer: 58, skeleton: 70}};
+function hpbTex(sc) { // jeden wspólny obrazek z klatkami: r = ramka zwykła, z = złota (elita), h = krwawa (herszt), p = płyn, s = ślad
+  if (sc.textures.exists('hpb')) return; const K = 2, P = 4, rows = ['r', 'z', 'h', 'p', 's'], RH = (HPB.H + 10) * K, X = []; let TW = 0; for (const w of HPB.W) { X.push(TW); TW += (w + 22) * K + P; }
+  const t = sc.textures.createCanvas('hpb', TW, RH * rows.length), c = t.getContext(); c.scale(K, K); const rr = (x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+  rows.forEach((k, j) => HPB.W.forEach((w, i) => { const x0 = X[i] / K, y0 = j * RH / K, x = x0 + 11, y = y0 + 8, h = 7, L = (a, ...q) => { const g = c.createLinearGradient(0, y - 2, 0, y + h + 2); q.forEach((v, n) => g.addColorStop(n / (q.length - 1), v)); return g; };
+    if (k === 'p' || k === 's') { rr(x, y, w, h, h / 2); c.fillStyle = k === 's' ? '#ffffff' : L(0, '#ffffff', '#f0f0f0', '#b4b4b4', '#8c8c8c'); c.fill(); if (k === 'p') { rr(x + 2, y + 1, w - 4, 2, 1); c.fillStyle = 'rgba(255,255,255,.85)'; c.fill(); } }
+    else { c.shadowColor = 'rgba(0,0,0,.7)'; c.shadowBlur = 3 * K; rr(x - 2.6, y - 2.6, w + 5.2, h + 5.2, h / 2 + 2.6); c.fillStyle = k === 'r' ? L(0, '#7a6a78', '#3a2c3c', '#1c1420') : k === 'z' ? L(0, '#fff2b0', '#e0a030', '#7a4a10') : L(0, '#ffb0a0', '#c0222c', '#4a0810'); c.fill(); c.shadowBlur = 0; rr(x - 1.1, y - 1.1, w + 2.2, h + 2.2, h / 2 + 1.1); c.fillStyle = '#0c060e'; c.fill();
+      if (k !== 'r') for (const s of [-1, 1]) { const q = s < 0 ? x - 3 : x + w + 3, m = y + h / 2; c.beginPath(); c.moveTo(q + s * 6, m); c.lineTo(q, m - 5.4); c.lineTo(q - s * 3, m); c.lineTo(q, m + 5.4); c.closePath(); c.fillStyle = k === 'z' ? L(0, '#fff6c8', '#ffc030', '#8a5210') : L(0, '#ffc8b0', '#e0303a', '#5a0a14'); c.strokeStyle = '#1a0c08'; c.lineWidth = 1; c.fill(); c.stroke(); } }
+    t.add(k + i, 0, X[i], j * RH, (w + 22) * K, RH); }));
+  t.refresh(); }
+class HpPasek {
+  constructor(sc) { this.sc = sc; this.on = false; this.sl = 1; this.st = 0; this.v = 1; this.w = 0; this.al = 1; }
+  zrob(e) { hpbTex(this.sc); const w = e.r * 2.4 * (e.D.chief ? 1.35 : 1); let i = 0, b = 1e9; HPB.W.forEach((q, n) => { const d = Math.abs(Math.log(q / w)); if (d < b) { b = d; i = n; } }); const k = e.D.chief ? 'h' : e.elite ? 'z' : 'r', im = (f, d) => this.sc.add.image(0, 0, 'hpb', f + i).setDepth(40000 + d); this.i = i; this.W = HPB.W[i]; this.s = clamp(w / this.W, .85, 1.15) * .5; this.ra = k; this.bg = im(k, 0); this.sd = im('s', .1).setTint(0xfff0c0); this.pl = im('p', .2); this.wy = 0; }
+  rysuj(e, vis) { // co klatkę, z update() potwora
+    if (!vis || e.hp >= e.maxHp || e.D.boss || !e.alive) { if (e.hp >= e.maxHp) this.v = this.sl = 1; if (this.on) this.pokaz(false); return; }
+    if (!this.bg) this.zrob(e); const dt = Math.min(.05, this.sc.dt || .016), h = clamp(e.hp / e.maxHp, 0, 1); if (h < this.v - .001) { this.st = .28; this.tr = .22; this.tk = Math.min(1, (this.v - h) * 5 + .35); } else if (h > this.sl) this.sl = h; this.v = h; if (this.st > 0) this.st -= dt; else if (this.sl > h) this.sl = Math.max(h, this.sl - dt * Math.max(.5, (this.sl - h) * 5)); if (this.tr > 0) this.tr -= dt;
+    this.wy = Math.min(1, this.wy + dt * 7); const t = this.sc.time.now / 1000, dr = this.tr > 0 ? Math.sin(this.tr * 70) * 3.2 * this.tk * (this.tr / .22) : 0, pop = 1 + (1 - this.wy) * .5 + (this.tr > 0 ? .1 * this.tk * this.tr / .22 : 0), X = e.x + dr, Y = e.y - (HPB.y[e.ai] || 66) * (e.D.big || 1) - e.z + 2, S = this.s * pop, F = this.pl.frame.realWidth, pad = 22, bar = this.W * 2;
+    if (!this.on) this.pokaz(true); this.bg.setPosition(X, Y).setScale(S); this.pl.setPosition(X, Y).setScale(S).setCrop(0, 0, pad + bar * h, 99); this.sd.setPosition(X, Y).setScale(S).setCrop(0, 0, pad + bar * this.sl, 99).setAlpha(this.sl > h + .004 ? .95 : 0);
+    const kol = e.burnD ? 0xff9a2a : e.chillT > 0 ? 0x5ac8ff : e.poison ? 0x7af04a : e.stun > 0 && e.stun < 50 ? 0xffd84a : 0xff3a4a, kk = h < .25 && Math.sin(t * 11) > .2 ? 0xffb0a8 : kol; if (kk !== this.kol) { this.kol = kk; this.pl.setTint(kk); } }
+  pokaz(v) { this.on = v; if (this.bg) for (const q of [this.bg, this.sd, this.pl]) q.setVisible(v); if (!v) this.wy = 0; }
+  clear() { if (this.on) this.pokaz(false); if (this.g) this.g.clear(); return this; }
+  setVisible(v) { if (!v && this.on) this.pokaz(false); if (this.g) this.g.setVisible(v); return this; }
+  fillStyle(...a) { (this.g ||= this.sc.add.graphics().setDepth(40000)).fillStyle(...a); return this; }
+  fillRect(...a) { this.g && this.g.fillRect(...a); return this; }
+  destroy() { for (const q of [this.bg, this.sd, this.pl, this.g]) if (q && q.scene) q.destroy(); this.bg = this.g = null; this.on = false; }
+}
