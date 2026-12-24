@@ -1,7 +1,7 @@
 {
-"v": 6500,
+"v": 6700,
 "shell": 1,
-"opis": "Ranking zapełnia się szybciej • Wyniki do Sali Sław wymieniają teraz wszyscy, którzy mają w tej chwili włączoną grę, także w menu i w lochu. Nie trzeba już spotkać się w Przystani¦The ranking fills up faster • Everyone who has the game running now shares results for the Hall of Fame, also in the menu and in the dungeon. You no longer have to meet in the Harbour",
+"opis": "Jeden ranking dla wszystkich graczy • Sala Sław pokazuje teraz wspólny ranking wszystkich graczy, także tych, których nigdy nie spotkałeś. Telefon i komputer widzą tę samą listę¦One ranking for all players • The Hall of Fame now shows a shared ranking of all players, including those you have never met. Phone and computer see the same list",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/00c210fe502c1a9e.webp": [
@@ -1725,7 +1725,7 @@
 5294
 ],
 "src/report.js": [
-"15856af01fcc527d05cc76191199817da53017a3cfd4c92b36bee34edf4ee89d",
+"8c0912f0f0a6a6c29adaeffcb4503c0434f964059ee1482124589c13ca1461fd",
 10747
 ],
 "src/runsave.js": [
@@ -1765,8 +1765,8 @@
 538
 ],
 "src/slawa.js": [
-"c7d6aa964b87520752e583df2f2dba470d9c0bdfe5c8fae059d5076825ea0cb4",
-10703
+"5005851783135cd021b64f5b0eef110e1ee1d05b23dc26de6e49b2a71d35d6fc",
+10750
 ],
 "src/sound.js": [
 "8c8dcd260b400b66718f8d75c2c03b6c0e1ae3b50eaf41329708b35e37f49110",
