@@ -203,6 +203,8 @@
 <script src="src/otchlan_art.js"></script>
 <script src="src/otchlan.js"></script>
 <script src="src/otchlan2.js"></script>
+<script src="src/sekrety_art.js"></script>
+<script src="src/sekrety.js"></script>
 <script src="src/przenos.js"></script>
 <script src="src/brama_art.js"></script>
 <script src="src/brama.js"></script>

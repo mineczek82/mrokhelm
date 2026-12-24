@@ -1,7 +1,7 @@
 {
-"v": 6700,
+"v": 6800,
 "shell": 1,
-"opis": "Jeden ranking dla wszystkich graczy • Sala Sław pokazuje teraz wspólny ranking wszystkich graczy, także tych, których nigdy nie spotkałeś. Telefon i komputer widzą tę samą listę¦One ranking for all players • The Hall of Fame now shows a shared ranking of all players, including those you have never met. Phone and computer see the same list",
+"opis": "Tajne komnaty i wybuchowe beczki • Na niektórych ścianach widać pęknięcia, przez które sączy się światło. Rozbij taką ścianę, a odkryjesz tajną komnatę ze skarbem, strażnika albo skrót¦Secret chambers and explosive barrels • Some walls have cracks with light seeping through. Break such a wall to find a secret chamber with treasure, a guardian or a shortcut",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/006e7b153ed640b9.webp": [
@@ -1905,12 +1905,12 @@
 8056
 ],
 "fonts/noto-serif-sc-mrok-900-normal.woff2": [
-"de7e113cb911458b675eddd609d92051a6fd48d80776256d07b37f55454a5815",
-313356
+"207fdbf50a33d6050cda7f22707204ada076106befd9dba6c0303a677742f7e2",
+313640
 ],
 "index.html": [
-"7641bb00f5b1353d9dc57d9d776d87b171b34353b37166ec351f59c5988d8d30",
-11082
+"ea4fff05a8378b67d5f86457a0e29f3b0adf85700021e33dce7ef93b339742bc",
+11164
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -1925,8 +1925,8 @@
 752427
 ],
 "src/ach.js": [
-"22fbcc85742d61ef7a01fb01fe7f973598babd575437e862ce7286cff5645e3a",
-25924
+"1a3e2cdb57b71acca7763ac50bc2c9e66f3739499e4add87ee4f14a9aaa3863a",
+26531
 ],
 "src/ach_art.js": [
 "8fb892e59ec8f4da498f821be4def39abb1265fe9481478760f8f7ab201846f4",
@@ -2173,8 +2173,8 @@
 14466
 ],
 "src/game.js": [
-"1d2330350a10336e783b3a971636db245d75d2efe871d53d295d918ece25bca0",
-45856
+"1c243c97b7aaf0de37030e129280c665c3751e396789207c4d3def1a2239d081",
+45971
 ],
 "src/gear.js": [
 "f448639ef2024f41493561a4f4d3a47772045fc1d79b05b56d17cae16b02554d",
@@ -2337,36 +2337,36 @@
 17829
 ],
 "src/lang_de.js": [
-"8168d7e25dd420df18393b9b392e6b5edb4b5baf07b4045e72296ab308ad3781",
-230448
+"e864978b6a783d16b699fdfad432c30343efd3a8fcc1381f514b78aed815275d",
+231670
 ],
 "src/lang_en.js": [
-"6cc9080d2642e0f104bd4b9ae4e79e0ee14b38233fa22e1970c0364a41166f8d",
-218721
+"1421e86bc968e0559fa536a00eeca4569548d0a6f61e786a516a862f1ee31504",
+219942
 ],
 "src/lang_es.js": [
-"11f36168c0230d351530a2ba8e40b19943a485d461c0fe771c9e9e9b9a6dc3e0",
-230606
+"b3041c8dcdb8a4904e0cfc61afe5f7f3af21afc73bed5a8b8ff3b083801aa009",
+231865
 ],
 "src/lang_pt.js": [
-"f3dfb40382a23b1acfdb206eb86e66e86e3b68de882371ebe57bbd972939c44f",
-228060
+"86182c4341ac2ffea90ad452c1231798eb0bdab866224d9abec562a84cff9395",
+229298
 ],
 "src/lang_ru.js": [
-"e714ed84250734b647a35ba84582250b96c2f4cf0f47f459a1c6c2a18344f18e",
-292060
+"64ef1fbdf0f12a52168ff816990a52ea2717b1c1b5ea3c47333e7e7f0c91f54c",
+293643
 ],
 "src/lang_zh.js": [
-"ad780fcd48d01d1eb54d96f9213ed0fdc72a698fa23f13b129a7f48f3ae6c717",
-210440
+"262db415f2e66617a809fe0981d2318741bcf06dda69e9d515c1d24d587b10af",
+211526
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
 1377
 ],
 "src/level.js": [
-"46b4a9599c400fb2c47b49bdd9a32d116f924097b871e9ef8522b02721452fba",
-23140
+"c96248bb4a09df2f819d1de2061898ece9a80bb7675dd43e3bfe182279ae9341",
+23379
 ],
 "src/light.js": [
 "05139670c57b75dbea3204fed032d9b4791630436911faa3d180682c5a86f91a",
@@ -2521,8 +2521,8 @@
 4212
 ],
 "src/quests2.js": [
-"cf3e1b4f8257fbf2073012254f09eba28bbf891b9b66178b8047f8d13f9fa6f7",
-15088
+"138e00b83c93597c90a3c37565cc9e13a3f1d284bd56129ab591dbf5d082cb0e",
+15098
 ],
 "src/r3dgl.js": [
 "0f52b1e53426af541cc555da30262b6616a6113c16fa7b1d59a35d3bb1c6ff08",
@@ -2541,7 +2541,7 @@
 5294
 ],
 "src/report.js": [
-"ffa04d15898520fca7c32735378729885352e50ccebcc2556e000999cec46e9c",
+"7a8b674b564e5e69023b8a25a07f7414e7276517df219964affb01f4b20d25bd",
 10742
 ],
 "src/runsave.js": [
@@ -2563,6 +2563,14 @@
 "src/seals.js": [
 "cd4e84e72aadaef44af7830cf3e7590b25ca6450b4d225ed9dcbdd4c8782787a",
 32988
+],
+"src/sekrety.js": [
+"7361ba7668604f65a105c988b5fa4b19cf616a5173a27267d22be6d7b843f803",
+22262
+],
+"src/sekrety_art.js": [
+"a001d0219ab05710a11898b776f59ba283d2e0159f6fe0fca4d74145b57b6f2c",
+11583
 ],
 "src/skr_art.js": [
 "6d75186b98e9ba31faa04d7cb8804380dbb795873300ece25c1918ff6e263116",
@@ -2685,8 +2693,8 @@
 1645
 ],
 "src/wboss.js": [
-"1391496d62b3beda5353f7b6b64d8080126b0cb703497847354e3e47ed78acd9",
-52667
+"6753044a58cde45400f19fe314c835e6d7582d1de31d4b6097a137cead19581f",
+52679
 ],
 "src/wboss_art.js": [
 "23341c9ef0c28687b6db29deba5de4a86280efab3a4b89d473c431c4f4a12d02",

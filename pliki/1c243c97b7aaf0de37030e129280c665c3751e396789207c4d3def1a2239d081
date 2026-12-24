@@ -143,7 +143,7 @@ class GameScene extends Phaser.Scene {
     this.planks = this.add.particles(0, 0, 'plank', {emitting: false, lifespan: {min: 600, max: 1100}, speed: {min: 120, max: 340}, angle: {min: 190, max: 350}, gravityY: 900, rotate: {min: 0, max: 360}, scale: {start: 1, end: .6}, alpha: {start: 1, end: 0}}).setDepth(36000);
     this.breakables = L.props.filter(p => p.kind === 'barrel' || p.kind === 'crate').map(p => { const x = p.x * T + T / 2, y = p.y * T + T / 2 + 16;
       return {tx: p.x, ty: p.y, x, y: y - 16, kind: p.kind, hp: p.kind === 'barrel' ? 2 : 1, broken: false, spr: this.add.image(x, y, p.kind + '2').setOrigin(.5, PORG[p.kind]).setScale(.5).setDepth(y).setPipeline('Light2D')}; });
-    this.calcReach();
+    secInit(this); this.calcReach();
     // mgła w części sal
     this.fogs = [];
     for (const r of L.rooms) if (r.fog) for (let i = 0; i < Math.ceil(r.w * r.h / (MOBIL ? 26 : 14)); i++) { const x = (r.x + Math.random() * r.w) * T, y = (r.y + Math.random() * r.h) * T, low = i % 3 !== 0;
@@ -309,6 +309,7 @@ class GameScene extends Phaser.Scene {
     this.pickups.push({x, y, kind, v: kind === 'gem' ? 10 : v, spr, gl, sh: this.add.image(x, y, 'shadow').setDepth(-400).setAlpha(.6), ss: kind === 'coin' ? .3 : .4, t: 0, ph: Math.random() * 6, z: 4, vz: 380 + Math.random() * 260 * power, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * .7});
   }
   hitBreakable(b) {
+    if (b.kind === 'mur') return secMur(this, b); if (b.kind === 'bomba') return secBomba(this, b);
     if (b.broken) return; b.hp--; SFX.play('hit', .03); this.fx.puffs.emitParticleAt(b.x, b.y, 2); this.planks.emitParticleAt(b.x, b.y - 10, 2);
     this.tweens.add({targets: b.spr, scaleX: .56, scaleY: .44, duration: 60, yoyo: true});
     if (b.hp > 0) return;

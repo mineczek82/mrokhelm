@@ -6,16 +6,17 @@ const THEMES = [
   {name: 'Ogniste głębiny', fH: [4, 20], fS: 11, fL: [25, 32], grout: '#140a08', bH: [0, 16], bS: 20, bL: [22, 29], top: ['#2a1818', '#160a0c'], moss: 0, lava: true, rim: 'rgba(255,130,70,.28)', ambient: 0x8a6e70},
 ];
 function hashRng(seed, x, y, salt) { return makeRng(((seed * 31 + x * 73856093) ^ (y * 19349663) ^ (salt * 83492791)) >>> 0 || 7); }
-function buildLevel(scene, L) {
+function buildLevel(scene, L, part) { // part: {x, y, w, h, key} dorysowuje tylko wskazany prostokąt (odsłonięta komnata)
   const TH = THEMES[L.theme], at = L.at, W = L.W, H = L.H;
   const near = (x, y) => { for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (at(x + dx, y + dy)) return true; return false; };
   const carpetAt = new Map(); L.carpets.forEach((cp, i) => { for (let y = cp.y; y < cp.y + cp.h; y++) for (let x = cp.x; x < cp.x + cp.w; x++) if (at(x, y)) carpetAt.set(y * W + x, {cp, i}); });
   const bannerAt = new Map(L.banners.map(b => [b.y * W + b.x, b]));
   const torchAt = new Set(L.torches.map(t => t.y * W + t.x));
   const out = [];
-  for (let cy = 0; cy < H; cy += CH) for (let cx = 0; cx < W; cx += CH) {
-    const key = 'lvl_' + cx + '_' + cy, pw = Math.min(CH, W - cx) * T, ph = Math.min(CH, H - cy) * T;
-    let any = false; for (let y = cy; y < cy + CH && !any; y++) for (let x = cx; x < cx + CH; x++) if (near(x, y)) { any = true; break; }
+  const PC = []; if (part) PC.push([part.x, part.y, part.w, part.h, part.key]); else for (let cy = 0; cy < H; cy += CH) for (let cx = 0; cx < W; cx += CH) PC.push([cx, cy, CH, CH, 'lvl_' + cx + '_' + cy]);
+  for (const [cx, cy, cw, ch, key] of PC) {
+    const pw = Math.min(cw, W - cx) * T, ph = Math.min(ch, H - cy) * T;
+    let any = false; for (let y = cy; y < cy + ch && !any; y++) for (let x = cx; x < cx + cw; x++) if (near(x, y)) { any = true; break; }
     if (!any) continue;
     if (scene.textures.exists(key)) scene.textures.remove(key);
     const tex = scene.textures.createCanvas(key, Math.ceil(pw * RES), Math.ceil(ph * RES)), c = tex.getContext();
@@ -24,7 +25,7 @@ function buildLevel(scene, L) {
     for (const [ctx, k] of [[c, RES], [h, RES * .5], [e, RES]]) { ctx.setTransform(k, 0, 0, k, -cx * T * k, -cy * T * k); ctx.lineJoin = ctx.lineCap = 'round'; }
     c.fillStyle = '#07060c'; c.fillRect(cx * T, cy * T, pw, ph); h.fillStyle = '#000'; h.fillRect(cx * T, cy * T, pw, ph);
     const HV = v => `rgb(${v},${v},${v})`;
-    const x0 = cx - 1, x1 = cx + CH + 1, y0 = cy - 1, y1 = cy + CH + 1;
+    const x0 = cx - 1, x1 = cx + cw + 1, y0 = cy - 1, y1 = cy + ch + 1;
     // ----- podłoga -----
     for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
       if (!at(x, y)) continue;
