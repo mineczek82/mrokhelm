@@ -1,0 +1,2 @@
+// ===== Moce przedmiotów i zestawów przechodzą z piętra na piętro (ładowane po wszystkich plikach z przedmiotami) =====
+const FXK2 = (() => { const base = new Set(['maxHp', 'hp', 'speed', 'dmgMult', 'crit', 'cdMult', 'atkMult', 'leech', 'dashDmg', 'goldMult', 'armor', 'regen', 'xpMult', 'findMult', 'critMul', 'thorns', 'dashMult', 'phoenix', 'critHeal', 'skMult', 'skCd', ...CL_KEYS]), out = [...NOSCALE].filter(k => !base.has(k) && GS[k] && /p\[k\]/.test(GS[k].toString())); CL_KEYS.push(...out); for (const k of out) CL_DEF[k] ??= 0; return out; })();

@@ -1,0 +1,135 @@
+// ===== Bohaterowie 3D w grze: modele z Blendera (GLB) renderowane przez three.js z kreskówkowym cieniowaniem jak w blender/toon.py =====
+// Klatki animacji (dół/góra/bok × spoczynek/chód/atak + 24 obroty) powstają w grze, więc każdy zestaw ekwipunku zmienia kształt postaci.
+const R3G = {gl: null, models: {}, FW: 288, SS: 2, ELEV: 22, FPS: 24};
+R3G.LIST = (() => { const L = [], FR = {idle: [1, 8], walk: [11, 16], atk: [31, 12]};
+  for (const dr of ['down', 'up', 'side']) for (const a of ['idle', 'walk', 'atk']) for (let i = 0; i < FR[a][1]; i++) L.push([dr, a, i, FR[a][0] + i]);
+  for (let k = 0; k < 24; k++) L.push(['rot', 'idle', k, 1]); return L; })();
+
+function r3gInit() {
+  if (R3G.gl !== null) return R3G.gl || null;
+  const T = window.THREE; if (!T) { R3G.gl = false; return null; }
+  T.ColorManagement.enabled = false;
+  const cv = document.createElement('canvas'); cv.width = cv.height = R3G.FW;
+  let renderer; try { renderer = new T.WebGLRenderer({canvas: cv, alpha: true, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: true}); } catch (e) { console.warn('r3g: brak WebGL', e); R3G.gl = false; return null; }
+  renderer.outputColorSpace = T.LinearSRGBColorSpace; renderer.setPixelRatio(1); renderer.setClearColor(0x000000, 0); renderer.autoClear = false;
+  const cam = new T.OrthographicCamera(-72, 72, 128, -16, 1, 3000), e = R3G.ELEV * Math.PI / 180;
+  cam.position.set(0, 600 * Math.sin(e), 600 * Math.cos(e)); cam.lookAt(0, 0, 0); cam.updateMatrixWorld();
+  const quad = new T.Mesh(new T.PlaneGeometry(2, 2)), qs = new T.Scene(), qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); qs.add(quad); quad.frustumCulled = false;
+  const vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }';
+  const toon = new T.ShaderMaterial({uniforms: {tCol: {value: null}, tNrm: {value: null}, tId: {value: null}, px: {value: new T.Vector2()}, R: {value: 4}, E: {value: 2}}, vertexShader: vs, depthTest: false, depthWrite: false, fragmentShader: `
+    uniform sampler2D tCol, tNrm, tId; uniform vec2 px; uniform float R, E; varying vec2 vUv;
+    const vec3 OC = vec3(18., 10., 14.) / 255.;
+    float ss(float a, float b, float x) { float t = clamp((x - a) / (b - a), 0., 1.); return t * t * (3. - 2. * t); }
+    vec3 Nr(vec2 uv) { vec3 n = normalize(texture2D(tNrm, uv).xyz * 2. - 1.); return vec3(n.xy, -n.z); } // ta sama konwencja co toon.py (Blender)
+    void main() {
+      vec4 c = texture2D(tCol, vUv);
+      if (c.a < .5) { // kontur zewnętrzny: pogrubiona sylwetka
+        float d = 0.;
+        for (int i = -5; i <= 5; i++) for (int j = -5; j <= 5; j++) { float r = length(vec2(float(i), float(j))); if (r > R + .6) continue;
+          float a = texture2D(tCol, vUv + vec2(float(i), float(j)) * px).a; d = max(d, a * clamp(R + .6 - r, 0., 1.)); }
+        gl_FragColor = vec4(OC * d, d); return; }
+      vec3 n = Nr(vUv); vec4 id = texture2D(tId, vUv);
+      float metal = step(.6, id.g), glow = step(.25, id.g) * (1. - metal);
+      vec3 L = normalize(vec3(-.5, .48, .72)), H = normalize(L + vec3(0., 0., 1.));
+      float nl = dot(n, L), k = .64 + .18 * ss(-.2, -.1, nl) + .18 * ss(.3, .38, nl);
+      vec3 o = c.rgb * k * vec3(.86 + .14 * k, .84 + .16 * k, 1.);
+      float nh = clamp(dot(n, H), 0., 1.), spec = ss(.88, .91, nh) * .62 + ss(.74, .8, nh) * .16, sky = pow(clamp(n.y, 0., 1.), 2.) * .12;
+      o += metal * (spec + sky) * vec3(1., .98, .95);
+      o += ss(.55, .8, 1. - abs(n.z)) * clamp(-n.x * .6 + n.y * .4 + .3, 0., 1.) * .18 * vec3(.7, .85, 1.);
+      o = mix(clamp(o, 0., 1.), clamp(c.rgb * 1.12 + .08, 0., 1.), glow);
+      vec2 dx = vec2(px.x * E, 0.), dy = vec2(0., px.y * E); float e = 0., dn = 0.;
+      for (int s = 0; s < 2; s++) { vec2 o2 = s == 0 ? dx : dy; vec4 j = texture2D(tId, vUv + o2); float a2 = texture2D(tCol, vUv + o2).a;
+        if (a2 > .5) { if (abs(j.b - id.b) > .5 / 255.) e = 1.; dn = max(dn, 1. - dot(n, Nr(vUv + o2))); } }
+      float lw = max(e * .55, ss(.35, .6, dn) * .35);
+      gl_FragColor = vec4(mix(o, OC, lw), 1.); }`});
+  const down = new T.ShaderMaterial({uniforms: {t: {value: null}, px: {value: new T.Vector2()}}, vertexShader: vs, depthTest: false, depthWrite: false,
+    fragmentShader: 'uniform sampler2D t; uniform vec2 px; varying vec2 vUv; void main(){ vec4 s = vec4(0.); for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) s += texture2D(t, vUv + (vec2(float(i), float(j)) - .5) * px); gl_FragColor = s * .25; }'});
+  const sets = {}; // zestawy celów renderu dla rozmiaru wyjścia (288: menu/ekwipunek, 144: loch)
+  const mk = out => { const S = out * 2, rt = (lin, dep) => new T.WebGLRenderTarget(S, S, {minFilter: lin ? T.LinearFilter : T.NearestFilter, magFilter: lin ? T.LinearFilter : T.NearestFilter, depthBuffer: dep, colorSpace: T.NoColorSpace});
+    return {S, out, rCol: rt(0, 1), rNrm: rt(0, 1), rId: rt(0, 1), comp: rt(1, 0), R: out >= 288 ? 4 : 2, E: out >= 288 ? 2 : 1}; };
+  R3G.gl = {T, renderer, cv, cam, quad, qs, qc, toon, down, sets, mk, nrmMat: new T.MeshNormalMaterial({side: T.DoubleSide})};
+  return R3G.gl;
+}
+
+const r3gPass = (T, m, x, d = 0) => { const hex = x.pal_col || '#' + m.color.getHexString(), slot = x.pal_slot | 0, metal = x.pal_metal ? 200 : x.pal_glow ? 100 : 0, idx = (x.pal_idx | 0) + d; return {slot, hex, col: new T.MeshBasicMaterial({color: new T.Color(hex), side: T.DoubleSide}), id: new T.MeshBasicMaterial({color: new T.Color(slot * 40 / 255, metal / 255, (idx % 254 + 1) / 255), side: T.DoubleSide})}; };
+const R3G_X = {}; // doczytane zestawy krain 18–27: 'w' w trakcie, 'ok' gotowe
+function r3gExtra(id) { const M = R3G.models[id], src = typeof R3G_GLB2 !== 'undefined' && R3G_GLB2[id], T = R3G.gl && R3G.gl.T; if (!M || !src || R3G_X[id]) return; R3G_X[id] = 'w';
+  (src.startsWith('data:') ? Promise.resolve(r3gB64(src)) : fetch(src).then(r => r.arrayBuffer())).then(buf => new Promise((ok, bad) => { const ld = new T.GLTFLoader(); if (T.MeshoptDecoder) ld.setMeshoptDecoder(T.MeshoptDecoder); ld.parse(buf, '', ok, bad); })).then(g => {
+    const X = [], tips = []; g.scene.updateMatrixWorld(true); g.scene.traverse(o => { const u = o.userData || {}; if (o.isMesh) { o.userData.pass = r3gPass(T, o.material, o.material.userData || {}, 120); X.push(o); } else if (u.g && /^G_tip/.test(o.name)) tips.push([o, u.g]); });
+    for (const [o, tg] of tips) { let an = o.parent; while (an && !M.mv.has(an.name)) an = an.parent; const m = /^(\w+)(?:\.(\w+))?(?:\+r(\d))?$/.exec(tg); if (!an || !m || !M.byName[an.name]) continue; const t = new T.Object3D(); an.matrixWorld.clone().invert().multiply(o.matrixWorld).decompose(t.position, t.quaternion, t.scale); M.byName[an.name].add(t); M.tips[m[1] + '.' + m[2]] = t; M.tagged.push([t, m[1], m[2] || '', m[3] ? +m[3] : 0]); }
+    r3gMerge(M, g, X); for (const [, sl, v] of M.tagged) if (M.vars[sl] && v) M.vars[sl].add(v); R3G_GLB2[id] = ''; R3G_X[id] = 'ok'; r3dNew(id); }).catch(e => { console.warn('zestawy', id, e); R3G_X[id] = 'zle'; }); }
+function r3gB64(b64) { const s = atob(b64.slice(b64.indexOf(',') + 1)), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }
+function r3gLoad(id, b64) { // GLB z Blendera → gotowy model (szkielet, akcja, materiały przebiegów)
+  const G = r3gInit(); if (!G) return Promise.reject('no gl'); if (R3G.models[id]) return Promise.resolve(R3G.models[id]);
+  const T = G.T;
+  return new Promise((ok, bad) => (() => { const ld = new T.GLTFLoader(); if (T.MeshoptDecoder) ld.setMeshoptDecoder(T.MeshoptDecoder); return ld; })().parse(r3gB64(b64), '', g => {
+    const root = new T.Group(), sc = new T.Scene(); root.add(g.scene); sc.add(root);
+    const mixer = new T.AnimationMixer(g.scene), act = g.animations[0] ? mixer.clipAction(g.animations[0]) : null;
+    if (act) { act.setLoop(T.LoopOnce); act.clampWhenFinished = true; act.play(); }
+    const meshes = [], hid = [], byName = {}, tagged = [], tips = {}; let wtip = null;
+    g.scene.traverse(o => { if (o.name) byName[o.name] = o; const u = o.userData || {}; if (u.wtip) wtip = u.wtip; if (u.hid) hid.push([o, new Set(u.hid)]);
+      if (u.g) { const m = /^(\w+)(?:\.(\w+))?(?:\+r(\d))?$/.exec(u.g); if (m) { tagged.push([o, m[1], m[2] || '', m[3] ? +m[3] : 0]); if (/^G_tip/.test(o.name)) tips[m[1] + '.' + m[2]] = o; } }
+      if (o.isMesh) { const m = o.material, x = m.userData || {}; o.frustumCulled = false;
+        o.userData.pass = r3gPass(T, m, x);
+        meshes.push(o); } });
+    const vars = {helmet: new Set(), armor: new Set(), weapon: new Set(), gloves: new Set(), boots: new Set(), amulet: new Set()}; for (const [, sl, v] of tagged) if (vars[sl] && v) vars[sl].add(v);
+    const M = {id, sc, root, mixer, act, meshes, hid, byName, wtip, tagged, tips, vars, sel: null}; r3gMerge(M, g); R3G.models[id] = M; r3gEquip(M, {}); ok(M);
+  }, bad));
+}
+function r3gMerge(M, g, X) { // łączy części przypięte do tej samej kości i wariantu w jedną siatkę (kilka razy mniej wywołań rysowania)
+  const T = R3G.gl.T, moving = X ? M.mv : M.mv = new Set(); for (const a of X ? [] : g.animations) for (const tr of a.tracks) moving.add(tr.name.slice(0, tr.name.lastIndexOf('.'))); // X: części doczytane później
+  g.scene.updateMatrixWorld(true); const groups = new Map(), keep = [], v = new T.Vector3(), nm = new T.Matrix3(), rel = new T.Matrix4();
+  for (const o of X || M.meshes) { let q = o, tg = '', hd = null, an = null; while (q) { const u = q.userData || {}; if (!tg && u.g) tg = u.g; if (!hd && u.hid) hd = u.hid; if (!an && moving.has(q.name)) an = q; q = q.parent; } an = an || g.scene;
+    const P = o.userData.pass; P.own = !!tg && !/^(body|hair|bare)/.test(tg); if (o.isSkinnedMesh) { keep.push(o); continue; }
+    const key = an.uuid + '|' + tg + '|' + (hd || ''); let G = groups.get(key); if (!G) groups.set(key, G = {an, tg, hd, pos: [], nor: [], id: [], ix: [], parts: [], n: 0});
+    const geo = o.geometry, p = geo.attributes.position, n = geo.attributes.normal, c = P.id.color, base = G.n; rel.copy(an.matrixWorld).invert().multiply(o.matrixWorld); nm.getNormalMatrix(rel); const flip = rel.determinant() < 0;
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(rel); G.pos.push(v.x, v.y, v.z); v.fromBufferAttribute(n, i).applyMatrix3(nm).normalize(); G.nor.push(v.x, v.y, v.z); G.id.push(c.r, c.g, c.b); }
+    const cnt = geo.index ? geo.index.count : p.count, at = i => base + (geo.index ? geo.index.getX(i) : i); for (let i = 0; i < cnt; i += 3) flip ? G.ix.push(at(i), at(i + 2), at(i + 1)) : G.ix.push(at(i), at(i + 1), at(i + 2));
+    G.parts.push([base, p.count, P]); G.n += p.count; o.parent.remove(o); }
+  if (!X) { M.meshes = keep; M.tagged = M.tagged.filter(([o]) => o.isSkinnedMesh || /^G_tip/.test(o.name)); M.hid = M.hid.filter(([o]) => o.isSkinnedMesh);
+  for (const o of keep) if (!M.tagged.some(t => t[0] === o)) { let q = o, tg = ''; while (q && !tg) { tg = (q.userData || {}).g || ''; q = q.parent; } const m = /^(\w+)(?:\.(\w+))?(?:\+r(\d))?$/.exec(tg); if (m) M.tagged.push([o, m[1], m[2] || '', m[3] ? +m[3] : 0]); } }
+  const vc = M.vc ||= new T.MeshBasicMaterial({vertexColors: true, side: T.DoubleSide}), vid = M.vid ||= new T.ShaderMaterial({side: T.DoubleSide, vertexShader: 'attribute vec3 aId; varying vec3 vI; void main(){ vI = aId; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec3 vI; void main(){ gl_FragColor = vec4(vI, 1.); }'});
+  for (const G of groups.values()) { const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(new Float32Array(G.pos), 3)); geo.setAttribute('normal', new T.BufferAttribute(Int8Array.from(G.nor, q => Math.round(q * 127)), 3, true)); geo.setAttribute('aId', new T.BufferAttribute(Uint8Array.from(G.id, q => Math.round(q * 255)), 3, true)); G.pos = G.nor = G.id = null; // normalne i identyfikatory w bajtach: połowa pamięci
+    geo.setAttribute('color', new T.BufferAttribute(new Uint8Array(G.n * 3), 3, true)); geo.setIndex(new T.BufferAttribute(G.n > 65535 ? new Uint32Array(G.ix) : new Uint16Array(G.ix), 1)); G.ix = null;
+    const o = new T.Mesh(geo, vc); o.frustumCulled = false; o.userData = {pass: {col: vc, id: vid}, parts: G.parts}; (X ? M.byName[G.an.name] || M.root : G.an).add(o); M.meshes.push(o);
+    const m = /^(\w+)(?:\.(\w+))?(?:\+r(\d))?$/.exec(G.tg); if (m) M.tagged.push([o, m[1], m[2] || '', m[3] ? +m[3] : 0]); if (G.hd) M.hid.push([o, new Set(G.hd)]); }
+}
+function r3gEquip(M, sel) { // które warianty widać: sel = {helmet: 'h0'|'s3'|null, armor, weapon: 'w0'|'w4s2', hair: bool, rar: {helmet, armor, weapon}}
+  M.sel = sel; const rar = sel.rar || {};
+  for (const [o, sl, v, rmin] of M.tagged) o.visible = sl === 'body' ? true : sl === 'bare' ? !sel.armor || sel.armor === 'a1' : sl === 'hair' ? sel.hair !== false : sel[sl] === v && (rar[sl] || 0) >= rmin;
+  for (const [o, s] of M.hid) if (o.visible === false) s.off = true; else s.off = false;
+}
+function r3gPose(M, dir, frame, deg) { // ustawia klatkę animacji i kierunek
+  const e = R3G.ELEV * Math.PI / 180;
+  M.root.rotation.y = (deg !== undefined ? deg : {down: 0, up: 180, side: 90}[dir]) * Math.PI / 180; M.root.scale.set(1, 1 / Math.cos(e), 1);
+  if (M.act) M.mixer.setTime(frame / R3G.FPS);
+  for (const [o, s] of M.hid) if (!s.off) o.visible = !s.has(frame);
+  M.sc.updateMatrixWorld(true);
+}
+function r3gStyle(M, style, raw = {}, gem) { // kolory materiałów wg założonych przedmiotów (część → styl rzadkości); raw: części zestawów zostają we własnych barwach
+  const memo = new Map(), colOf = P => { const own = raw[P.slot] && P.own, k = P.hex + P.slot + own; let c = memo.get(k); if (c) return c; const h = P.slot === 6 && gem && P.hex.toLowerCase() === '#3a8cff' ? gem : P.hex, t = own ? null : style && style[P.slot];
+    c = [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; if (t) c = r3dRecolor(c[0], c[1], c[2], t); memo.set(k, c); return c; };
+  for (const o of M.meshes) { const U = o.userData;
+    if (!U.parts) { const c = colOf(U.pass); U.pass.col.color.setRGB(c[0] / 255, c[1] / 255, c[2] / 255); continue; }
+    if (!o.visible && !M.hid.some(h => h[0] === o)) continue; const A = o.geometry.attributes.color, d = A.array;
+    for (const [base, n, P] of U.parts) { const c = colOf(P); for (let i = base * 3, e = (base + n) * 3; i < e; i += 3) { d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; } } A.needsUpdate = true; }
+}
+function r3gRender(M, ctx, x, y, w = R3G.FW, h = w) { // jedna klatka (po r3gPose) prosto z płótna WebGL do kontekstu 2D
+  const G = R3G.gl, R = G.renderer, out = w > 160 ? 288 : 144, P = G.sets[out] || (G.sets[out] = G.mk(out));
+  for (const [pass, rt] of [['col', P.rCol], ['nrm', P.rNrm], ['id', P.rId]]) {
+    for (const o of M.meshes) o.material = pass === 'nrm' ? G.nrmMat : o.userData.pass[pass];
+    R.setRenderTarget(rt); R.setClearColor(0x000000, 0); R.clear(); R.render(M.sc, G.cam); }
+  const U = G.toon.uniforms; U.tCol.value = P.rCol.texture; U.tNrm.value = P.rNrm.texture; U.tId.value = P.rId.texture; U.px.value.set(1 / P.S, 1 / P.S); U.R.value = P.R; U.E.value = P.E;
+  G.quad.material = G.toon; R.setRenderTarget(P.comp); R.clear(); R.render(G.qs, G.qc);
+  if (G.cv.width !== out) R.setSize(out, out, false);
+  G.quad.material = G.down; G.down.uniforms.t.value = P.comp.texture; G.down.uniforms.px.value.set(1 / P.S, 1 / P.S);
+  R.setRenderTarget(null); R.clear(); R.render(G.qs, G.qc);
+  ctx.drawImage(G.cv, 0, 0, out, out, x, y, w, h);
+}
+function r3gTip(M) { // czubek broni i dłoń w klatce gry (144 px, względem stóp) — do poświaty i efektów broni; łuk: oba końce
+  const G = R3G.gl, T = G.T, w = M.sel && M.sel.weapon, t = w && M.tips['weapon.' + w], out = v => { v.project(G.cam); return [Math.round(((v.x + 1) / 2 * 144 - 72) * 10) / 10, Math.round(((1 - (v.y + 1) / 2) * 144 - 128) * 10) / 10]; }; let v, o = null, p = [0, 0, 0];
+  if (!t) { if (!M.wtip) return [0, -40, 0, -40]; o = M.byName[M.wtip[0]]; if (!o) return [0, -40, 0, -40]; p = M.wtip[1]; }
+  const at = (x, y, z) => t ? new T.Vector3(x, y, z).applyMatrix4(t.matrixWorld) : new T.Vector3(p[0] + x, p[2] + y, -p[1] + z).applyMatrix4(o.matrixWorld);
+  if (M.id === 'lowczyni') return [...out(at(0, 0, 25)), ...out(at(0, 0, -25))];
+  const h = M.byName.handR || M.byName['hand.R'] || M.byName.hand_R; v = at(0, 0, 0); return [...out(v), ...(h ? out(new T.Vector3().setFromMatrixPosition(h.matrixWorld)) : [0, -34])];
+}
