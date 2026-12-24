@@ -1,5 +1,5 @@
 // ===== Zgłaszanie błędów: krótki opis gracza + dane o grze + zdjęcie ekranu. Zapisuje się plik, treść można skopiować; nic nie wysyła się samo =====
-const GAME_VER = '69', SUPPORT = {mail: '', git: 'mineczek82/mrokhelm'}; // mail: adres twórcy; gdy pusty, nie ma przycisku wysyłania
+const GAME_VER = '70', SUPPORT = {mail: '', git: 'mineczek82/mrokhelm'}; // mail: adres twórcy; gdy pusty, nie ma przycisku wysyłania
 const ERRLOG = []; { const T0 = performance.now(), put = s => { s = String(s).slice(0, 600); const l = ERRLOG[ERRLOG.length - 1]; if (l && l.s === s) { l.n++; return; } ERRLOG.push({t: Math.round((performance.now() - T0) / 1000), s, n: 1}); if (ERRLOG.length > 25) ERRLOG.shift(); };
   window.addEventListener('error', e => put((e.message || 'błąd') + ' @ ' + String(e.filename || '').split('/').pop() + ':' + e.lineno + ':' + e.colno + (e.error && e.error.stack ? '\n' + e.error.stack.split('\n').slice(1, 5).map(x => x.trim().replace(/\(?(file|https?):.*\/(src|lib)\//, '(')).join('\n') : ''))); window.addEventListener('unhandledrejection', e => put('promise: ' + (e.reason && e.reason.message || e.reason)));
   const w = console.warn; console.warn = function (...a) { try { put('uwaga: ' + a.map(x => x && x.message || (typeof x === 'object' ? '' : x)).join(' ')); } catch (e) {} return w.apply(this, a); }; }
