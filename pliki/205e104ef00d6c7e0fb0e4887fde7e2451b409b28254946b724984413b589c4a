@@ -1,0 +1,16 @@
+// ===== Drzewko ogólne: 6 gałązek w szczelinach między sektorami, które skracają ładowanie mikstury w kuli życia =====
+const KULA = [ // szczelina s = między sektorem s i s + 1
+  ['Twarda krew', [['potS', 2], ['hp', 15]]], ['Krwawe żniwo', [['potKill', 1]]], ['Zryw życia', [['potDash', 1]]],
+  ['Celna krew', [['potCrit', 1]]], ['Wieczne źródło', [['potS', 3]]], ['Ostatnia kropla', [['potLow', 1]]]];
+{ const D3 = {potS: ['', v => `Mikstura w kuli życia ładuje się o ${v} s krócej`], potKill: ['orb', () => 'Każde zabójstwo skraca ładowanie mikstury o 0,4 s'], potDash: ['dashhit', () => 'Każdy zryw skraca ładowanie mikstury o 0,5 s'],
+    potCrit: ['goldcrit', () => 'Krytyk skraca ładowanie mikstury o 0,2 s (do 3 razy na sekundę)'], potLow: ['lifesteal', () => 'Gdy masz mniej niż 35% życia, mikstura ładuje się 2 razy szybciej']};
+  for (const [k, [ic, d]] of Object.entries(D3)) { if (ic) T3_ICON[k] = 'ti_' + ic; else CL_ICON[k] = 'pot'; DESC[k] = d; const q = 'x_' + k; CL_DEF[q] = 0; CL_KEYS.push(q); ST2[k] = (p, v) => { p[q] = (p[q] || 0) + v; }; } }
+{ const _bt = buildTree; buildTree = function (cls) { const N = _bt(cls), D = Math.PI / 180, link = (a, b) => { if (N[a] && N[b] && !N[a].links.includes(b)) { N[a].links.push(b); N[b].links.push(a); } };
+    for (let s = 0; s < 6; s++) { const g = -90 + s * 60 + 30, [nm, fx] = KULA[s], put = (id, r, t, f, name) => { const n = N[id] = {id, x: Math.cos(g * D) * r, y: Math.sin(g * D) * r, t, sec: s, fx: f, name, links: [], col: 0xff5a70, css: '#ff9aa8'}; n.desc = f.map(([k, v]) => fxDesc(k, v)).join('\n'); };
+      put('h' + s, 326, 's', [['potS', 1]]); put('H' + s, 384, 'n', fx, nm); N['H' + s].up = s % 3 === 1; /* podpis nad węzłem, bo pod spodem stoi podpis węzła klasy */ link(`m${s}a`, 'h' + s); link(`m${s}b`, 'h' + s); link('h' + s, 'H' + s); }
+    return N; }; for (const k in TREES) delete TREES[k]; }
+// ---------- skracanie w walce: nigdy szybciej niż POT.min sekund od wypicia ----------
+function potSkr(sc, s) { if (!(POT.t > 0)) return; const t = Math.max(.01, Math.min(POT.t, Math.max(POT.t - s, POT.min - (POT.u || 0)))); if (POT.t - t > .15) sc.events.emit('potskr'); POT.t = t; }
+{ const _ed = GameScene.prototype.enemyDied; GameScene.prototype.enemyDied = function (e) { const r = _ed.call(this, e), p = this.player; if (p && p.alive && !p.rp && p.x_potKill > 0 && !this.town && !NET.assist) potSkr(this, .4 * p.x_potKill); return r; };
+  const _eh = Enemy.prototype.hurt; Enemy.prototype.hurt = function (n, from, crit, kb) { const r = _eh.call(this, n, from, crit, kb), sc = this.sc, p = sc.player; if (crit && p && p.alive && !p.rp && p.x_potCrit > 0 && mineOf(p, from) && !(p.pcN > sc.time.now)) { p.pcN = sc.time.now + 333; potSkr(sc, .2); } return r; };
+  const _ds = Player.prototype.dashStart; Player.prototype.dashStart = function () { _ds.call(this); if (!this.rp && this.x_potDash > 0 && !this.sc.town) potSkr(this.sc, .5); }; }
