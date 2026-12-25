@@ -1,7 +1,7 @@
 {
-"v": 79,
+"v": 80,
 "shell": 2,
-"opis": "Przebudzenie klasy: 14 nowych dróg, każda z własnym wyglądem i umiejętnością • Od poziomu 50 w Przystani czeka Kamień Przebudzenia. Przejdź krótką próbę i wybierz jedną z dwóch dróg swojej klasy¦Class awakening: 14 new paths, each with its own look and skill • From level 50 the Awakening Stone waits in the Harbour. Pass a short trial and choose one of two paths for your class",
+"opis": "Nabrzeże budowane wspólnie przez wszystkich graczy i Krwawe Pieczęcie od nowa¦A waterfront built together by all players and brand new Blood Seals",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -40,8 +40,8 @@
 321904
 ],
 "index.html": [
-"c454c2f46767d02ec270d019134c8006949f59de607e46de2a8058dab747079f",
-13328
+"44f7036111221e05fce1ff408932dfdbb360b7c02f122398163ece9324e5f8b3",
+13457
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -228,8 +228,8 @@
 64162
 ],
 "src/coop.js": [
-"e5f87120d9dc6ff4eb7aeea93be801fe525772d20532749eb9519520a42e2b67",
-48696
+"680117a4c1d9078b53961025fedd6b8cfcfa422b7d6dae87e92dddd44c7553ba",
+48603
 ],
 "src/coop_ui.js": [
 "3b997227b3c1359534fbcc39bc9b2a4af58fc7b3b2fabee9d37cb48df67ddd61",
@@ -532,28 +532,28 @@
 17829
 ],
 "src/lang_de.js": [
-"e9f48a5bb9ea1dbe4eeecf09e725ec39a2ad997acf9d29ca9a2e9c5973f5fe80",
-254007
+"625426bba96611b6abd10ee074f711b1cce1f2f0f8fbff43a816ac7a4b808d3c",
+254092
 ],
 "src/lang_en.js": [
-"ccb6aac51e758bea088f6afc8788463f7f1f3c8da151ad3bff59829a597a3d76",
-241491
+"d9002309d508bddc76d41beddade5fa8e0abb87ebd77c81a0349744e8b2eaff4",
+241574
 ],
 "src/lang_es.js": [
-"26dda8097be967ecb15c721e99d1c690599f85c92f712d5a0c05569dd072f48c",
-254272
+"d3645dd16d8cf18c91a4ad79d843a3d917235752575611aea26ef09108b4eb10",
+254360
 ],
 "src/lang_pt.js": [
-"34c5cace1c474f79c7fec67d6d0333607d36f2474e2ea5404e0bbba00679cdf2",
-251481
+"8985e36bf247baec31f7bcc065c0cd75c3a936588dfdafb8572818d154cb54b3",
+251569
 ],
 "src/lang_ru.js": [
-"f10006f880215c8b9ca2e87de08365a9fb1fd74b6543372550095ceb6f56b158",
-322309
+"0c331b9abb70f9a4a2a80fe3740b65a3854915926c1c010ce7582fe3d1556c56",
+322422
 ],
 "src/lang_zh.js": [
-"9e88dd51bb8ba55b41b39a99911626e1c7b378fbb6d19d56e80d5b0f864f3e0e",
-232058
+"b968fdd3dc6b52efb7148b8738d0ad30271522cb7e96866145b2e7a692bbeb7d",
+232146
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -695,6 +695,14 @@
 "686b3888bededb3b840ab434212503b4298ad28a3b722e51214341d48631205f",
 917223
 ],
+"src/nabrzeze.js": [
+"0eb4dc5e323af437a56b55abbfc7c2da2ffd84f4a5e77bc831dfd5b245f9a676",
+23525
+],
+"src/nabrzeze_art.js": [
+"86ba15840908e2c5ed06c11d9a740e04833ad0d61fd2bb0cd000c3abe0394e83",
+990840
+],
 "src/nagrody_wb.js": [
 "f1f9b09ec9ef13dd04e49b93777db1d97db9e865add3d773f6e8e4197ac2b956",
 5527
@@ -708,8 +716,8 @@
 7184
 ],
 "src/npc_art.js": [
-"00f56268c5dbcb773395deea20b99dea228e02b35bd32654a609be3a080295d2",
-1429676
+"577038820340b215a79b8e2a3b23bcaf8db21a8b7bb6c3aa3caaece623b371b3",
+1337977
 ],
 "src/oltarz.js": [
 "e134b196b86f39f1bf94e1f8fb0712c555902bc31402d30d9b1365a7ca587019",
@@ -770,6 +778,10 @@
 "src/pev_art.js": [
 "f502f8c3e47049150835b07aa176b627bc865ee6b3f837df74756131ec9fc475",
 20063212
+],
+"src/pieczecie_art.js": [
+"70e89fb2c5aa062c0fcc3d043a875acc256efe70a42cf6329c2a6aec27e466c4",
+723289
 ],
 "src/plyny.js": [
 "fd9c80f895e5a99c698f57bb82c9451280b43e6dd2392033e048eb24bd19e14b",
@@ -864,7 +876,7 @@
 5294
 ],
 "src/report.js": [
-"4b26db49217ce5579ae3da6a52fe6784c5d5c61cb894e7f83edc74d91f062ecb",
+"24fca1b895880e5c0202cf6eb2e80602e9ee1e9105ad00d19126531a153d5348",
 10747
 ],
 "src/runsave.js": [
@@ -892,8 +904,8 @@
 6618
 ],
 "src/seals.js": [
-"cd4e84e72aadaef44af7830cf3e7590b25ca6450b4d225ed9dcbdd4c8782787a",
-32988
+"400daa0242e87946e1f43f9b7e0ea3fa03f7cb6ec1faa6b50d302debe3116d7a",
+41091
 ],
 "src/sekrety.js": [
 "8f52cbc20ea1c119793d16b26bf22546f341d619efe573819fd2f43cca31203c",
@@ -1012,16 +1024,16 @@
 14468
 ],
 "src/ui.js": [
-"7ebde95580a909b3b7b2557a8e546035362bdba6473240648f54f33193107d71",
-31569
+"00ab77070a9c73ee280c2faf5538bf827027a79903b8d1e843a09951e7519ff7",
+31896
 ],
 "src/ui_art.js": [
 "bcaa0f034a7f13321fe3616867194ae454b6a4d78d2e292dd30b8a711f4bf4b1",
 112885
 ],
 "src/ulica.js": [
-"8131df08040c6d995b378fcb129094514b2664a0eac2ef3fef9e936643a39f3a",
-22891
+"373f7c7aa8a0d111c1f5b9a47e332e600c97349b245eac293ecf8917b027f6f7",
+22892
 ],
 "src/ulica_art.js": [
 "148bdc2f9f8e1709466c1f606f3495ff2d474f3039420598ba6b09da4bc9f29d",
