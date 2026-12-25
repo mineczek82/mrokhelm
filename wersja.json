@@ -1,7 +1,7 @@
 {
-"v": 75,
+"v": 76,
 "shell": 2,
-"opis": "Nowi bohaterowie, nowe potwory i skrzydła, które żyją • Cała siódemka bohaterów ma nowe ciała, twarze, włosy i zbroje. Nowe światło pokazuje na nich każdy szczegół¦New heroes, new monsters and wings that come alive • All seven heroes have new bodies, faces, hair and armour. New lighting shows every detail on them",
+"opis": "Nowe ściany we wszystkich krainach • Każda z 29 krain ma własne ściany: regały z książkami w Bibliotece, witraże w Katedrze, rury i zębatki w Kuźni, cieknący lukier w Cukrowym Królestwie¦New walls in every land",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -40,8 +40,8 @@
 315780
 ],
 "index.html": [
-"8c6b46180b84e60858a4b9d5c264b3fdf012d1717abf08bbf112939176f25f33",
-12468
+"3da8f629d88e64fae5f8254268f0947284df611c8848651686bbe69df4660caa",
+12544
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -532,8 +532,8 @@
 1377
 ],
 "src/level.js": [
-"57d22bc0e17a29a9f31158af2fd4baa0e8da310b42d8fdc3df886fd29bde6af0",
-24126
+"9b8f9fabd73b2e733427d96d32e6978f17576ee79c9c887f917fbcac8ec6e405",
+23948
 ],
 "src/light.js": [
 "cd5773d9c203dc0c17d5ff5cb9c5a1051e2064b1877ab45fcf3cf1af16fb0238",
@@ -626,6 +626,14 @@
 "src/monsters.js": [
 "2d112df1ab99b44af4002cb353c85bb470d80b2cc3a243129678d71dd3907602",
 37391
+],
+"src/mury.js": [
+"b19e9003cebba6c8618a79e7cf9c0a8c5f8aed322d92c543675e8852a6406bcd",
+4908
+],
+"src/mury_art.js": [
+"25b809f77c24ef2f4157217aa775eb7c755b8afcdae242b1608f776aabf444cd",
+2020931
 ],
 "src/music/mus_boss.js": [
 "5d8879a10bfb1b02107fc42b319d2f25ea388e1c755b6ae9ed4c2a3f77011720",
@@ -908,7 +916,7 @@
 5294
 ],
 "src/report.js": [
-"af7d23c2e7dc839d2e3e8480db1900f71f60c2660332884a0e01b9ede547136b",
+"3356f71389d2b102fb7df2b753149663f22b7e61d690ab790107dcd8d136e478",
 10742
 ],
 "src/runsave.js": [
@@ -1016,8 +1024,8 @@
 7280
 ],
 "src/title_art.js": [
-"91cf87d3c3e9b4b387ea4c6087ce373d103264ba141f50c54798205e2e67b209",
-359048
+"3d03c3e9e546fe7e36c0f6954712504a59648acc9b723c88937ffc887695a51a",
+425496
 ],
 "src/town.js": [
 "0099a97bccc5600725ada7eaa8483a2f0467a91b23e98815b15ae9ec4b9cba19",
