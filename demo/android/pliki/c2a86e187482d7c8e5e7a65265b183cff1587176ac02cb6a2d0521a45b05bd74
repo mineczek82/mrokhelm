@@ -1,0 +1,2 @@
+// Gniazda potworów z Blendera (blender/gniazdo.py, tools/r3d/pack_gniazda.py)
+const GNIAZDA_ART = {"0": "a/405eca223abc8896.webp", "1": "a/5adc5a4cb44bb440.webp", "2": "a/026b19d471866b82.webp", "3": "a/0c01ea298fe5450f.webp"};
