@@ -1,12 +1,16 @@
 {
-"v": 7800,
+"v": 7900,
 "shell": 1,
-"opis": "Gniazda potworów, wróżka, piętra pod wodą i ukryty cmentarz bohaterów¦Monster nests, a fortune teller, underwater floors and a hidden heroes' graveyard",
+"opis": "Przebudzenie klasy: 14 nowych dróg, każda z własnym wyglądem i umiejętnością • Od poziomu 50 w Przystani czeka Kamień Przebudzenia. Przejdź krótką próbę i wybierz jedną z dwóch dróg swojej klasy¦Class awakening: 14 new paths, each with its own look and skill • From level 50 the Awakening Stone waits in the Harbour. Pass a short trial and choose one of two paths for your class",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/006e7b153ed640b9.webp": [
 "006e7b153ed640b97c8b41642a3fe1f319366de0c4dba1f218c1939e443e1207",
 76478
+],
+"a/008de487386436f7.webp": [
+"008de487386436f700fe36571d0a8de24cd35081d2034805cd40fddc045e8c41",
+87394
 ],
 "a/00c210fe502c1a9e.webp": [
 "00c210fe502c1a9e26a065182d861ced870a2ec49ede8b61c3df2fac7b8d2d3f",
@@ -1684,6 +1688,10 @@
 "a67037614bb2a90e86b2924edf1681b68113f883f86f91f91ca377b2c02adcc6",
 3589330
 ],
+"a/a6e8c142c74221b8.webp": [
+"a6e8c142c74221b8740303afeb794dfef24b1c2b68f8cacfbaed773a51fe6d41",
+65044
+],
 "a/a7a0dd08807cfce7.webp": [
 "a7a0dd08807cfce7605372648ad96ebbd736da8e96e0ebbb32299c1868a9d7fb",
 20420
@@ -1728,9 +1736,17 @@
 "aafed77010a3a4400e894e05663a71869db6ac93f0090182b68d4e7d0ec6765f",
 13940
 ],
+"a/aaff5c9ae75fadae.webp": [
+"aaff5c9ae75fadae35a10b2c5b4895e932a7d0510ce6e2ffc1bd0e61eb8e2917",
+72694
+],
 "a/ab19eb425aa97aa5.ogg": [
 "ab19eb425aa97aa5cebe0ace8c4a29d02b4706f33420564bdb595f0f3d2505fe",
 469123
+],
+"a/ab5e1601abb615b1.webp": [
+"ab5e1601abb615b1d504787793477778d7a12a7bc3fe11e4f517cfc289dc5a3b",
+12538
 ],
 "a/ac315718b630cccf.webp": [
 "ac315718b630cccf82ae3b0f6ff5b2ca05e3b53e207d81d7b6e5f04afebc5dd4",
@@ -1807,6 +1823,10 @@
 "a/b54c4b20d8bba317.webp": [
 "b54c4b20d8bba31733752bea4805e90128f3949bb2dac49dcb5af674e71bf5c3",
 14416
+],
+"a/b555878464ed31c9.webp": [
+"b555878464ed31c97047f5a31c1336168aff8b4e9eb282150429618bb47ed15d",
+54336
 ],
 "a/b57b1ef99aedf8c5.glb": [
 "b57b1ef99aedf8c5b918edb5b386208865fb81cbd49093ff38e5d11d2ac24b92",
@@ -1920,6 +1940,10 @@
 "bd28d5e22c8835a8c30587791cdf5fa0630e56ba097af3cc12f2e9ba5b0f3f1f",
 102480
 ],
+"a/bd58e4843f017403.webp": [
+"bd58e4843f017403833fdcc735aef167d8f1cdef6b39a288fe0c6912a2358bb8",
+41412
+],
 "a/bde439132af1519e.ogg": [
 "bde439132af1519e1f37f87890d1f9cb724af522ddfd904930ab75326042ec67",
 1650659
@@ -1991,6 +2015,10 @@
 "a/c299e267e161de90.webp": [
 "c299e267e161de90273896ce5faac61bd893bed212ca8cf8def93eb6cb38ddca",
 13470
+],
+"a/c2e31e1ee09db817.webp": [
+"c2e31e1ee09db8178ce3696330f4c1de81063e8206d61fc30a24449192d14a6f",
+106970
 ],
 "a/c3b508a501d60cd4.ogg": [
 "c3b508a501d60cd4c35e7b1020c46ff70ef6094c530b9d93ae83074f407b58c1",
@@ -2232,6 +2260,10 @@
 "e429f83b9439fb8a37e111f967dbe86cbbe82aff3961c4ad477b15bd2be2d790",
 28428
 ],
+"a/e47685779f8e647e.webp": [
+"e47685779f8e647ed804e749808b6041fffb11b8b84514486cf6a5b3ca42f89f",
+88006
+],
 "a/e4bc724f916910b5.webp": [
 "e4bc724f916910b57c0e854e07a80da2798a652eedfa4acc9bb0db14148bb893",
 410968
@@ -2359,6 +2391,10 @@
 "a/f12c72d6c64eadd9.png": [
 "f12c72d6c64eadd94b0743a2e30d62f78df7da65c545d37c210f780a8eb5d411",
 30415
+],
+"a/f12f487da6b52967.webp": [
+"f12f487da6b52967c0f4f1f6a248bfa4591517761c66c06ae2a8fa286c523d29",
+102886
 ],
 "a/f134c0fb6f11d48f.webp": [
 "f134c0fb6f11d48f155909e174bb5f9c4aff572cb490ec88a9ef7f2653ac262f",
@@ -2557,12 +2593,12 @@
 8056
 ],
 "fonts/noto-serif-sc-mrok-900-normal.woff2": [
-"2fddcb3d5ab8d1c4882d431c93cd714dff0cf4de8cba012938a1b7d53c0169a3",
-320948
+"a8f13d50829bf67e3854bbe1ea3553e256fd5cc1291a722de1be8ee022215c2c",
+321904
 ],
 "index.html": [
-"a9ea532339dc1c608351c6868b5701d42d5266aee763870c632be00020490782",
-13156
+"138dd093b4cc06df2ed6c1ffae17532128730d8b805e8e37efe12f4045aac3ed",
+13291
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -2577,8 +2613,8 @@
 752427
 ],
 "src/ach.js": [
-"9f621e81c317c421606bcc0841bc58312ce56bcc7cee021da8acf927cc824d9e",
-26901
+"e8090599f1491d1351f1d8dd39613f14686892b19b08c35d7f37c9455fc16063",
+27072
 ],
 "src/ach_art.js": [
 "8fb892e59ec8f4da498f821be4def39abb1265fe9481478760f8f7ab201846f4",
@@ -2749,8 +2785,8 @@
 64162
 ],
 "src/coop.js": [
-"24e4929a7b94ce330c2c95cead3290f5c986602a124f42d16ebc331959be0b84",
-48728
+"e5f87120d9dc6ff4eb7aeea93be801fe525772d20532749eb9519520a42e2b67",
+48696
 ],
 "src/coop_ui.js": [
 "3b997227b3c1359534fbcc39bc9b2a4af58fc7b3b2fabee9d37cb48df67ddd61",
@@ -2785,8 +2821,8 @@
 39454
 ],
 "src/dom2.js": [
-"f4ef8c6d2855f832f9ab28f56f09ab472fd7681dc374c3d88cd47ecd47b034a3",
-27025
+"90ee88a0cedb9f141277942d3cdd7dbd36ce759aeccf66003845d812641f4ddd",
+27039
 ],
 "src/dom3.js": [
 "49cf2d59f4097ddec23e7b41b4adee5e79de260093298aaa31df5af8f8e74f9d",
@@ -2921,8 +2957,8 @@
 38701
 ],
 "src/items.js": [
-"0ef76e6862d96b64d372b23667d409086c7915759d80a847f1e72264d898845d",
-16225
+"f6ea13ef6dafd7dbd24506b63b73bb30e9bd5c87167d55527857456b500fc296",
+16279
 ],
 "src/items_art.js": [
 "76fd010633a6b703255662281a9c81707bec43ce1544c5afb7d9a65f490052c9",
@@ -3045,28 +3081,28 @@
 17829
 ],
 "src/lang_de.js": [
-"d159aabbc1b4025380bd140f7aa5ab8932b0182c3d19ecbfc61a6cec06b9d504",
-250816
+"e9f48a5bb9ea1dbe4eeecf09e725ec39a2ad997acf9d29ca9a2e9c5973f5fe80",
+254007
 ],
 "src/lang_en.js": [
-"22e27eec7114a37c0600b3951d8aca30b55281d6549b3cff5609851e964fc520",
-238364
+"ccb6aac51e758bea088f6afc8788463f7f1f3c8da151ad3bff59829a597a3d76",
+241491
 ],
 "src/lang_es.js": [
-"8c536618700c6a230350051a0d1f2c403be495aec4e17c2171fbe1162533ded5",
-251083
+"26dda8097be967ecb15c721e99d1c690599f85c92f712d5a0c05569dd072f48c",
+254272
 ],
 "src/lang_pt.js": [
-"4cf1d1a0bd992b69e5da66065cd1ef2d5b0dfb674bd9f924c1806b85c3cc182f",
-248303
+"34c5cace1c474f79c7fec67d6d0333607d36f2474e2ea5404e0bbba00679cdf2",
+251481
 ],
 "src/lang_ru.js": [
-"7c3044d7171c7a5f158dc38827f10e817aa0d73e06be15f3287b345342451f81",
-318159
+"f10006f880215c8b9ca2e87de08365a9fb1fd74b6543372550095ceb6f56b158",
+322309
 ],
 "src/lang_zh.js": [
-"b03b9f0fffbfbe6fb0cbe76cbaa45b52592b1a02e40cd159d982c3ffbe223727",
-229040
+"9e88dd51bb8ba55b41b39a99911626e1c7b378fbb6d19d56e80d5b0f864f3e0e",
+232058
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -3296,6 +3332,18 @@
 "bf7146efa31cd29732176131d8824b3faa3e4061d5375b8332b5b5b6dd7bea3f",
 486773
 ],
+"src/przebudz_ui.js": [
+"16244286f2caf0ec2879bb88decc7eae33525e127640da85e5cea1a66a295413",
+13568
+],
+"src/przebudzenie.js": [
+"ab034b12ce931369f14ea8125f5d425555f57488599ec3ea661f44191c533409",
+41167
+],
+"src/przebudzenie_art.js": [
+"21badc68c677410b583cee2e0fa9bdfad38f6626d118fde47abfdcfc0502f8e5",
+23389
+],
 "src/przenos.js": [
 "cca539962a633ad7a21661ef347122c34d09895594d9d6d1e7b2ade55ea84892",
 563
@@ -3333,7 +3381,7 @@
 5294
 ],
 "src/report.js": [
-"27c12d5ef08548a5dfc1669a91b0ece7419224eb5565a124e469f5fa8acd342e",
+"e41bb016651407096c326c94b554644e1f0239144aed6206fd02a07e388b7d37",
 10742
 ],
 "src/runsave.js": [
@@ -3413,8 +3461,8 @@
 154
 ],
 "src/swieta.js": [
-"5e9a9efc2c71cb20663255fc0257229bf74cab291d18bd62fadcf21d11cfddb2",
-7810
+"d49cbd65d12d6872ac41295b194c663303b0a34d7811ab6449cff3fabd5d27d6",
+7804
 ],
 "src/swieta_art.js": [
 "fcfccbb48d3caacd8d32b8d463646b59a4a4bebf0e4ee8c25280ab6e984ac8eb",
@@ -3489,16 +3537,16 @@
 60633
 ],
 "src/ulica.js": [
-"3cdf5880bc3f3827f445f395bb9bcc9ac03da7dae7ab3ba3a03cb6cf7e65c38b",
-22756
+"8131df08040c6d995b378fcb129094514b2664a0eac2ef3fef9e936643a39f3a",
+22891
 ],
 "src/ulica_art.js": [
 "2ad68dd1aceeec4e40ac3bd89dfb4bc4f09de8d544e947bc738e1a261cfcf1a1",
 8914
 ],
 "src/ulica_gr.js": [
-"40d0e3e9d601b5a3a3051504ac9c2271722ae81eea257ab802d478db0a2466f4",
-8040
+"88cf48745669ea980146b9e0f86c674258ed4b8a62432a1f65ad60984f1cbaeb",
+8027
 ],
 "src/ulica_gr_art.js": [
 "cfee199a0d53c23c5752a6f65d168089bb56602a20522445e88850f548b1b6d8",
