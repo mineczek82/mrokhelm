@@ -1,0 +1,2 @@
+// Wygenerowane przez tools/r3d/build_glb2.py — zestawy krain 18–27 na bohaterach (doczytywane, gdy ktoś je założy)
+const R3G_GLB2 = {"paladyn": "a/ba3b1761c06c6482.glb", "berserker": "a/ae283128441519d1.glb", "alchemik": "a/b815786bc918c285.glb", "cien": "a/62ad9cb3277cd568.glb", "lowczyni": "a/9f18172c08c93a80.glb", "nekromanta": "a/a299e65f8799facf.glb", "kaplanka": "a/a8e4adea83cbb74f.glb"};

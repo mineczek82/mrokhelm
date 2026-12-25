@@ -1,0 +1,8 @@
+// ===== Światło bez prześwietleń: jasne rzeczy (marmur, piasek, śnieg) zachowują kolor i rysunek nawet tam, gdzie nakłada się kilka świateł =====
+{ const A = 'gl_FragColor = color * vec4(colorOutput.rgb * colorOutput.a, colorOutput.a);', B = `vec4 lit = color * vec4(colorOutput.rgb, 1.0);
+    float pk = max(lit.r, max(lit.g, lit.b)) / max(color.a, 0.004);
+    if (pk > 0.68) lit.rgb *= (0.68 + 0.3 * (1.0 - exp(-(pk - 0.68) / 0.55))) / pk;
+    gl_FragColor = lit;`;
+  for (const C of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) if (C) { const f = C.prototype.shaderSource; C.prototype.shaderSource = function (s, t) { return f.call(this, s, typeof t === 'string' && t.includes('PHASER_LIGHT_FS') ? t.replace(A, B) : t); }; } }
+// ===== Blaski na komputerze: nakładane tak, że kolejne tylko dobijają do pełnej jasności i nie zlewają się w białą plamę (wiele poświat czempionów, wybuchy, zaklęcia) =====
+if (typeof MOBIL === 'undefined' || !MOBIL) { const W = Phaser.Renderer.WebGL.WebGLRenderer.prototype, _i = W.init; W.init = function (...a) { const r = _i.apply(this, a), gl = this.gl; this.blendModes[1].func = [gl.ONE, gl.ONE_MINUS_SRC_COLOR]; return r; }; }

@@ -1,0 +1,26 @@
+// ===== Cienie w kształcie postaci: sylwetka z bieżącej klatki kładzie się na podłodze od strony światła (pochodnie, paleniska, światło bohatera). Kolumny, skrzynie i beczki też rzucają cień =====
+class CienPost extends Phaser.GameObjects.Image {
+  constructor(sc, dp = -495) { super(sc, 0, 0, 'shadow'); this.mt = new Phaser.GameObjects.Components.TransformMatrix(); sc.sys.displayList.add(this); this.setDepth(dp).setTintFill(0x04020a); }
+  renderWebGL(r, src, cam) { cam.addToRenderList(src); src.pipeline.batchSprite(src, cam, src.mt); }
+  renderCanvas() {}
+  rzuc(spr, x, y, z, lx, ly, len, al, sz = .92) { // spr: czyj kształt; lx, ly: skąd pada światło
+    const g = Math.atan2((y - ly) / .62, x - lx), c = Math.cos(g), s = Math.sin(g); let wx = -s * sz, wy = c * .62 * sz; if (wx < 0) { wx = -wx; wy = -wy; }
+    if (Math.abs(wx) < .22) wx = .22; const m = this.mt.matrix; m[0] = wx; m[1] = wy; m[2] = -c * len; m[3] = -s * .62 * len; m[4] = x; m[5] = y;
+    this.texture = spr.texture; this.frame = spr.frame; this.width = spr.width; this.height = spr.height; this._displayOriginX = spr.displayOriginX; this._displayOriginY = spr.displayOriginY; this.setPosition(0, -z); this.setScale(spr.scaleX, spr.scaleY); this.rotation = spr.rotation; this.flipX = spr.flipX; this.isCropped = false; this.setAlpha(al * .42, al * .42, al, al).setVisible(true); return this; }
+}
+const CIENI = {maxP: 460};
+function cieLampy(sc, x, y, me) { // dwa najmocniejsze światła w pobliżu: [odległość, x, y, zasięg]
+  const o = []; for (const l of sc.lightSrc) { const dx = x - l.x, dy = y - l.y; if (Math.abs(dx) > l.r || Math.abs(dy) > l.r) continue; const d = Math.sqrt(dx * dx + dy * dy); if (d < l.r && d > 8) o.push([d, l.x, l.y, l.r, 1]); }
+  const p = sc.player; if (p && p !== me && !sc.town) { const d = Math.hypot(x - p.x, y - p.y); if (d < CIENI.maxP && d > 14) o.push([d, p.x, p.y, CIENI.maxP, .72]); }
+  return o.sort((a, b) => a[0] / a[3] / a[4] - b[0] / b[3] / b[4]); }
+function cienieAkt(sc, actors, q) {
+  const on = OPT.shadows && q >= 1, wv = sc.cameras.main.worldView, vis = (x, y, m = 130) => x > wv.x - m && x < wv.right + m && y > wv.y - m && y < wv.bottom + m;
+  for (const a of actors) { let sh = sc.shadowsMap.get(a); const s = a.spr; if (!a.alive || !s || !s.active || !on) { if (sh) { sh.forEach(k => k.destroy()); sc.shadowsMap.delete(a); } continue; }
+    if (!s.visible || s.alpha < .25 || !vis(a.x, a.y)) { if (sh) sh.forEach(k => k.setVisible(false)); continue; } if (!sh) sc.shadowsMap.set(a, sh = [0, 1].map(() => new CienPost(sc)));
+    const L = cieLampy(sc, a.x, a.y, a); sh.forEach((k, i) => { const e = L[i]; if (!e) { k.setVisible(false); return; } const f = (1 - e[0] / e[3]) * e[4]; k.rzuc(s, a.x, a.y + 1, a.z || 0, e[1], e[2], clamp(.46 + e[0] / 300, .5, 1.2), Math.min(.66, f * 1.25) * (i ? .55 : 1) * s.alpha); }); }
+  // rzeczy stojące: liczone tylko, gdy są na ekranie
+  if (!sc.cieS) { sc.cieS = []; const R = /^(pillar|chest|barrel|crate|brazier|statue|deco|pr_)/; for (const o of sc.children.list) if (o.type === 'Image' || o.type === 'Sprite') { const k = o.texture && o.texture.key; if (!k || !R.test(k) || o instanceof CienPost || o.depth <= 0 || o.depth > 30000 || Math.abs(o.depth - o.y) > 30 || o.displayHeight < 26 || o.displayHeight > 210) continue; sc.cieS.push({o, k: null}); } }
+  for (const w of sc.cieS) { const o = w.o; if (!on || !o.scene || !o.visible || !vis(o.x, o.y, 160)) { if (w.k) w.k.setVisible(false); continue; } if (!w.k) w.k = new CienPost(sc, -496); const gora = /^brazier/.test(o.texture.key), L = cieLampy(sc, o.x, o.y, null).filter(e => !gora || e[0] > 60), e = L[0]; if (!e) { w.k.setVisible(false); continue; }
+    const f = (1 - e[0] / e[3]) * e[4]; w.k.rzuc(o, o.x, o.y - 3, 0, e[1], e[2], clamp(.36 + e[0] / 330, .42, 1), Math.min(.6, f * 1.1), 1); }
+}
+{ const G = GameScene.prototype, _b = G.build; G.build = function (...a) { this.cieS = null; return _b.apply(this, a); }; }

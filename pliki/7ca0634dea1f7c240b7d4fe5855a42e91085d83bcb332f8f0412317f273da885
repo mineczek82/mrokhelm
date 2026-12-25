@@ -1,0 +1,104 @@
+// ===== Żywe lochy: animowany ogień, cienie od światła, odbicia w kałużach, szczury, ćmy, łańcuchy, runy =====
+function makeFX2(sc) {
+  // ogień: 12 klatek zapętlonego płomienia liczonego piksel po pikselu
+  const FW = 64, FH = 112, NF = 12, cvs = document.createElement('canvas'); cvs.width = FW * NF; cvs.height = FH; const c = cvs.getContext('2d'), img = c.createImageData(FW * NF, FH);
+  const ramp = [[0, [120, 10, 0, 0]], [.18, [170, 30, 4, 150]], [.32, [230, 70, 10, 235]], [.5, [255, 140, 30, 255]], [.68, [255, 200, 70, 255]], [.84, [255, 240, 170, 255]], [1, [255, 255, 235, 255]]];
+  const col = h => { for (let i = 1; i < ramp.length; i++) if (h <= ramp[i][0]) { const [a, ca] = ramp[i - 1], [b, cb] = ramp[i], k = (h - a) / (b - a); return ca.map((v, j) => v + (cb[j] - v) * k); } return ramp[ramp.length - 1][1]; };
+  for (let f = 0; f < NF; f++) { const t = f / NF * Math.PI * 2;
+    for (let y = 0; y < FH; y++) for (let x = 0; x < FW; x++) {
+      const v = 1 - y / FH, sway = (Math.sin(v * 7 - t * 2) * 3 + Math.sin(v * 13 + t * 3) * 1.6) * v * 1.6;
+      const w = 23 * Math.pow(Math.max(v, 0), .35) * Math.pow(1 - v, .9) + .01, u = (x - FW / 2 - sway) / w;
+      let h = (1 - u * u) * Math.pow(1 - v, .55);
+      h *= .78 + .22 * Math.sin(v * 18 - t * 4 + u * 2) * Math.sin(v * 9 + t * 2 - u * 3);
+      const tongue = Math.max(0, Math.sin(u * 3 + t + v * 5)) * v * .35; h -= tongue * (1 - h);
+      if (v < .1) h *= v / .1;
+      const i = (y * FW * NF + f * FW + x) * 4, cc = col(clamp(h, 0, 1)); img.data[i] = cc[0]; img.data[i + 1] = cc[1]; img.data[i + 2] = cc[2]; img.data[i + 3] = h > .05 ? Math.min(255, cc[3] * clamp((h - .05) / .15, 0, 1)) : 0;
+    } }
+  c.putImageData(img, 0, 0); const tx = sc.textures.addCanvas('flame_anim', cvs); for (let f = 0; f < NF; f++) tx.add(f, 0, f * FW, 0, FW, FH);
+  sc.anims.create({key: 'flame_loop', frames: sc.anims.generateFrameNumbers('flame_anim', {start: 0, end: NF - 1}), frameRate: 16, repeat: -1});
+  // cień rzucany od światła
+  cv(sc, 'castshadow', 96, 32, c => { const g = c.createLinearGradient(0, 0, 96, 0); g.addColorStop(0, 'rgba(0,0,0,.85)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.beginPath(); c.ellipse(40, 16, 40, 13, 0, 0, 7); c.fill(); });
+  // szczur (4 klatki biegu)
+  { const cn = document.createElement('canvas'); cn.width = 4 * 48; cn.height = 32; const q = cn.getContext('2d');
+    for (let f = 0; f < 4; f++) { q.save(); q.translate(f * 48 + 24, 18); const b = Math.sin(f / 4 * Math.PI * 2) * 1.5;
+      q.strokeStyle = '#8a6a6a'; q.lineWidth = 1.6; q.beginPath(); q.moveTo(-11, 1); q.quadraticCurveTo(-18, -2 + b * 2, -22, 3 - b); q.stroke();
+      q.fillStyle = '#3a2e30'; [[-5, 4 + b], [5, 4 - b]].forEach(([lx, ly]) => { q.beginPath(); q.ellipse(lx + (f % 2 ? 2 : -2), ly + 1, 3, 1.6, 0, 0, 7); q.fill(); });
+      const g = q.createRadialGradient(0, -3 + b * .3, 1, 0, 0, 12); g.addColorStop(0, '#7a6a6c'); g.addColorStop(1, '#3a2e30'); q.fillStyle = g; q.beginPath(); q.ellipse(0, b * .3, 11, 6, 0, 0, 7); q.fill();
+      q.beginPath(); q.ellipse(10, -1 + b * .3, 6, 4.2, .2, 0, 7); q.fill(); q.fillStyle = '#c08a90'; q.beginPath(); q.arc(8, -5 + b * .3, 2.4, 0, 7); q.fill(); q.fillStyle = '#ff4a4a'; q.beginPath(); q.arc(12.5, -2 + b * .3, 1.1, 0, 7); q.fill();
+      q.fillStyle = '#e8a0a8'; q.beginPath(); q.arc(16, 0 + b * .3, 1.2, 0, 7); q.fill(); q.restore(); }
+    const t2 = sc.textures.addCanvas('rat', cn); for (let f = 0; f < 4; f++) t2.add(f, 0, f * 48, 0, 48, 32);
+    sc.anims.create({key: 'rat_run', frames: sc.anims.generateFrameNumbers('rat', {start: 0, end: 3}), frameRate: 18, repeat: -1}); }
+  // łańcuch, runa, smuga światła
+  cv(sc, 'chain', 20, 120, c => { for (let i = 0; i < 9; i++) { const y = 6 + i * 12.5; c.strokeStyle = '#1a1414'; c.lineWidth = 4.5; c.beginPath(); i % 2 ? c.ellipse(10, y, 2.5, 7, 0, 0, 7) : c.ellipse(10, y, 6, 7.5, 0, 0, 7); c.stroke(); c.strokeStyle = i % 2 ? '#8a8a92' : '#a8a8b2'; c.lineWidth = 2.2; c.stroke(); }
+    c.strokeStyle = '#6a6a72'; c.lineWidth = 3; c.beginPath(); c.arc(10, 112, 7, .3, Math.PI * 1.9); c.stroke(); });
+  cv(sc, 'rune', 96, 96, c => { c.strokeStyle = '#fff'; c.lineWidth = 3; c.shadowColor = '#fff'; c.shadowBlur = 8; c.beginPath(); c.arc(48, 48, 40, 0, 7); c.stroke(); c.beginPath(); c.arc(48, 48, 30, 0, 7); c.stroke();
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, x = 48 + Math.cos(a) * 35, y = 48 + Math.sin(a) * 35; c.save(); c.translate(x, y); c.rotate(a); c.beginPath(); c.moveTo(-4, -4); c.lineTo(4, 0); c.lineTo(-4, 4); c.moveTo(0, -5); c.lineTo(0, 5); c.stroke(); c.restore(); }
+    c.beginPath(); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 - Math.PI / 2, x = 48 + Math.cos(a) * 28, y = 48 + Math.sin(a) * 28; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); c.stroke(); });
+  cv(sc, 'shaft', 64, 256, c => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, 'rgba(255,240,210,.0)'); g.addColorStop(.15, 'rgba(255,240,210,.5)'); g.addColorStop(1, 'rgba(255,240,210,0)'); c.fillStyle = g;
+    c.beginPath(); c.moveTo(22, 0); c.lineTo(42, 0); c.lineTo(64, 256); c.lineTo(0, 256); c.closePath(); c.fill(); });
+}
+Object.assign(GameScene.prototype, {
+  setupAmbience() {
+    const L = this.L, q = QL(); this.shadowsMap = new Map(); this.reflMap = new Map();
+    // maska kałuż (w świecie) do odbić
+    this.pools2 = L.props.filter(p => p.kind === 'puddle' && p.s >= 1.1).map(p => ({x: p.x * T + T / 2, y: p.y * T + T / 2, rx: 22 * p.s, ry: 15 * p.s * .7}));
+    const mg = this.make.graphics({}, false); mg.fillStyle(0xffffff); for (const p of this.pools2) mg.fillEllipse(p.x, p.y, p.rx * 2, p.ry * 2); this.poolMask = mg.createGeometryMask();
+    this.lightSrc = [...this.torches.map(t => ({x: t.x, y: t.y + 30, r: 320})), ...this.braziers.map(b => ({x: b.x, y: b.y + 36, r: 340}))];
+    // światła do barwienia postaci: [x, y, zasięg, siła, r, g, b]
+    const amb = THEMES[L.theme].ambient; this.ambC = [(amb >> 16 & 255) / 255 * 1.12, (amb >> 8 & 255) / 255 * 1.12, (amb & 255) / 255 * 1.12];
+    this.tintLights = [...this.torches.map(t => [t.x, t.y + 34, 300, .75, 1, .72, .45]), ...this.braziers.map(b => [b.x, b.y + 30, 330, .85, 1, .7, .42]), ...(this.crystals || []).map(k => [k.x, k.y, 230, .5, ...(k.li.color ? [k.li.color.r, k.li.color.g, k.li.color.b] : [.5, .8, 1])])];
+    // odbicia płomieni w pobliskich kałużach
+    if (OPT.refl && q >= 1) for (const s of [...this.torches, ...this.braziers]) for (const p of this.pools2) if (dist(s.x, s.y, p.x, p.y) < 190) {
+      const r = this.add.sprite(s.x, p.y - (p.y - s.y) * .2 + 6, 'flame_anim').setOrigin(.5, .1).setFlipY(true).setScale(.5, .45).setBlendMode('ADD').setAlpha(.35).play({key: 'flame_loop', startFrame: Math.floor(Math.random() * 12)}).setDepth(-489); r.setMask(this.poolMask); }
+    // szczury
+    this.rats = []; const rooms = L.rooms.filter(r => r.w >= 5);
+    if (q >= 1) for (let i = 0; i < 2 + Math.floor(Math.random() * 3); i++) { const r = rooms[Math.floor(Math.random() * rooms.length)]; if (!r) break; this.spawnRat(r); }
+    // łańcuchy na ścianach
+    this.chains = []; let n = 0;
+    for (const r of L.rooms) for (let x = r.x + 1; x < r.x + r.w - 1 && n < 10; x += 3) if (L.at(x, r.y) && !L.at(x, r.y - 1) && Math.random() < .12 && !L.torches.some(t => Math.abs(t.x - x) < 2 && t.y === r.y - 1)) {
+      const im = this.add.image(x * T + T / 2, r.y * T - 2, 'chain').setOrigin(.5, 0).setScale(.5, .38 + Math.random() * .25).setDepth(r.y * T + 2).setPipeline('Light2D'); this.chains.push({im, ph: Math.random() * 9}); n++; }
+    // runy na podłodze i smugi światła
+    this.runes = [];
+    for (const r of L.rooms) if (r.w >= 6 && r.h >= 5 && !r.special && Math.random() < .22) { const x = (r.x + r.w / 2) * T, y = (r.y + r.h / 2 + 1) * T, col = [0x6ad8ff, 0xc06aff, 0xff7a4a][Math.floor(Math.random() * 3)];
+      const im = this.add.image(x, y, 'rune').setBlendMode('ADD').setTint(col).setScale(1.1, .75).setDepth(-470).setAlpha(.0); this.runes.push({im, x, y, ph: Math.random() * 9, li: q >= 2 ? this.lights.addLight(x, y, 160, col, .6) : null}); }
+    this.shafts = [];
+    if (q >= 2) for (const r of L.rooms) if (r.w >= 5 && Math.random() < .18 && this.shafts.length < 3) { const x = (r.x + 1 + Math.random() * (r.w - 2)) * T, y = r.y * T;
+      const im = this.add.image(x, y, 'shaft').setOrigin(.5, 0).setBlendMode('ADD').setScale(1.3, 1.1 + r.h * .12).setAlpha(.12).setDepth(40000); this.shafts.push({im, x, y, h: r.h * T, ph: Math.random() * 9}); }
+    // ćmy wokół pochodni
+    this.moths = []; if (q >= 1) for (const t of this.torches) if (Math.random() < .35) for (let i = 0; i < 2; i++) this.moths.push({t, a: Math.random() * 6.28, r: 18 + Math.random() * 16, sp: 2 + Math.random() * 2, im: this.add.image(t.x, t.y, 'dot').setScale(.12).setTint(0xfff0d0).setDepth(t.y + 70)});
+  },
+  spawnRat(r) {
+    const L = this.L; for (let k = 0; k < 20; k++) { const tx = r.x + Math.floor(Math.random() * r.w), ty = r.y + Math.floor(Math.random() * r.h); if (!L.at(tx, ty) || this.solid(tx, ty)) continue;
+      const x = tx * T + T / 2, y = ty * T + T / 2, s = this.add.sprite(x, y, 'rat', 0).setScale(.62).setDepth(y).setPipeline('Light2D');
+      this.rats.push({s, x, y, vx: 0, vy: 0, t: Math.random() * 2, room: r, sh: this.add.image(x, y + 6, 'shadow').setScale(.5, .3).setAlpha(.6).setDepth(-499)}); return; }
+  },
+  updateAmbience(dt, time) {
+    const p = this.player, q = QL();
+    // cienie rzucane przez źródła światła
+    const actors = [p, ...this.enemies, ...this.allies];
+    cienieAkt(this, actors, q);
+    // światło na postaciach: otoczenie + pochodnie, paleniska, kryształy, światło bohatera (bez prześwietlenia)
+    for (const a of actors) { if (!a.lit || !a.alive || !a.spr || !a.spr.active || !a.spr.visible) continue; const x = a.x, y = a.y - 18; let r = this.ambC[0], g = this.ambC[1], b = this.ambC[2];
+      for (const L of this.tintLights) { const dx = x - L[0], dy = y - L[1]; if (Math.abs(dx) > L[2] || Math.abs(dy) > L[2]) continue; const d = Math.sqrt(dx * dx + dy * dy); if (d >= L[2]) continue; const k = (1 - d / L[2]) ** 2 * L[3]; r += k * L[4]; g += k * L[5]; b += k * L[6]; }
+      const pd = a === p ? 0 : dist(x, y, p.x, p.y), pk = a === p ? .4 : pd < 420 ? (1 - pd / 420) ** 2 * .45 : 0; r += pk; g += pk * .95; b += pk * .85;
+      const m = a.tintMul || [1, 1, 1], lo = a === this.player ? .8 : .42, to = v => Math.round(clamp(lo + v * (1 - lo) * (a === this.player ? 1 : 1.1), lo, 1) * 255), col = (to(r * m[0]) << 16) | (to(g * m[1]) << 8) | to(b * m[2]); a.litC = col; if (!(a.flashT > 0)) a.spr.setTint(col); }
+    // odbicia w kałużach
+    if (OPT.refl && q >= 1 && this.pools2.length) for (const a of actors) {
+      let r = this.reflMap.get(a); const near = a.alive && a.spr && a.spr.active && a.spr.visible && this.pools2.some(pp => Math.abs(a.x - pp.x) < pp.rx + 30 && a.y > pp.y - pp.ry - 40 && a.y < pp.y + pp.ry + 6);
+      if (!near) { if (r) r.setVisible(false); if (r && !a.alive) { r.destroy(); this.reflMap.delete(a); } continue; }
+      if (!r) { r = this.add.sprite(a.x, a.y, a.spr.texture.key).setFlipY(true).setDepth(-488); if (!a.lit) r.setPipeline('Light2D'); r.setMask(this.poolMask); this.reflMap.set(a, r); }
+      r.setVisible(true).setTexture(a.spr.texture.key, a.spr.frame.name).setOrigin(a.spr.originX, 1 - a.spr.originY).setPosition(a.x, a.y + 3 + a.z).setScale(a.spr.scaleX, a.spr.scaleY * .85).setFlipX(a.spr.flipX).setAlpha(.5).setTint(a.litC ? (Math.round(((a.litC >> 16) & 255) * .78) << 16) | (Math.round(((a.litC >> 8) & 255) * .88) << 8) | Math.round((a.litC & 255) * 1) : 0xa8c8ff);
+    }
+    // szczury: biegają, uciekają przed bohaterem
+    for (const r of this.rats) { r.t -= dt; const d = dist(r.x, r.y, p.x, p.y);
+      if (d < 140) { const a = Math.atan2(r.y - p.y, r.x - p.x) + (Math.random() - .5); r.vx = Math.cos(a) * 190; r.vy = Math.sin(a) * 190; r.t = .5; if (Math.random() < dt * 2) SFX.at('bat_screech', r.x, r.y, this, 1.5, .25); }
+      else if (r.t <= 0) { if (Math.random() < .45) { r.vx = r.vy = 0; } else { const a = Math.random() * 6.28, sp = 60 + Math.random() * 70; r.vx = Math.cos(a) * sp; r.vy = Math.sin(a) * sp; } r.t = .4 + Math.random() * 1.6; }
+      const nx = r.x + r.vx * dt, ny = r.y + r.vy * dt; if (!this.solid(Math.floor(nx / T), Math.floor(ny / T))) { r.x = nx; r.y = ny; } else { r.vx *= -1; r.vy *= -1; }
+      const moving = Math.abs(r.vx) + Math.abs(r.vy) > 5; if (moving && !r.s.anims.isPlaying) r.s.play('rat_run'); if (!moving) r.s.stop();
+      if (moving) r.s.setFlipX(r.vx < 0); r.s.setPosition(r.x, r.y).setDepth(r.y).setVisible(this.isVisible(r.x, r.y)); r.sh.setPosition(r.x, r.y + 6).setVisible(r.s.visible); }
+    for (const c of this.chains) c.im.setRotation(Math.sin(time / 900 + c.ph) * .06);
+    for (const r of this.runes) { const f = .5 + .5 * Math.sin(time / 900 + r.ph), vis = this.isVisible(r.x, r.y) ? 1 : 0; r.im.setAlpha((.18 + .3 * f) * vis).setRotation(time / 9000); if (r.li) r.li.intensity = (.3 + .5 * f); }
+    for (const s of this.shafts) { s.im.setAlpha(.08 + .05 * Math.sin(time / 1300 + s.ph)); if (Math.random() < dt * 4) this.fx.motes.emitParticleAt(s.x + (Math.random() - .5) * 50, s.y + Math.random() * s.h, 1); }
+    for (const m of this.moths) { m.a += m.sp * dt; const x = m.t.x + Math.cos(m.a) * m.r + Math.sin(time / 130 + m.r) * 4, y = m.t.y - 20 + Math.sin(m.a * 1.7) * m.r * .5; m.im.setPosition(x, y).setVisible(this.isVisible(m.t.x, m.t.y)).setAlpha(.5 + .4 * Math.sin(time / 60 + m.r)); }
+  },
+});

@@ -1,0 +1,2 @@
+// Kępki roślin krain z Blendera (blender/kepki.py)
+const KEPKI_ART = {"k": ["trawa", "sucha", "dynia", "trzcina", "grzybki", "szron", "zar", "ciern", "sluz", "wodorost", "zelki", "macki", "sny", "ksiezyc", "neon", "sprezyny", "mosiadz", "krysztalki", "blada", "liscie", "platki"], "w": 96, "h": 96, "gy": 0.8958333333333334, "src": "a/cda2a7583bf81f03.webp"};

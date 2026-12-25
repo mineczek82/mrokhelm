@@ -1,0 +1,9 @@
+// ===== Żywy bohater w oknie ekwipunku: rysowany na bieżąco z modelu 3D, płynny obrót, oddech, ruch skrzydeł i co kilka sekund gest klasy (PC od jakości średniej) =====
+const INZ = {S: 432, K: 1.36};
+function invLive(sc, cls, wym = INZ.S) { const M = typeof R3G !== 'undefined' && R3G.gl && R3G.models[cls]; if (!M || MOBIL || QL() < 1) return null;
+  const S = wym, key = 'chL' + (S === INZ.S ? '_' : S + '_') + cls, t = sc.textures.exists(key) ? sc.textures.get(key) : sc.textures.createCanvas(key, S, S), c = t.getContext(), V = {key, S, t: 0, gk: '', sel: null, g: 0, ng: 3.5, zle: 0};
+  V.step = (deg, dt, kl) => { // kl: klatka narzucona z zewnątrz (pokazowy cios w menu)
+    if (V.zle) return false; try { V.t += dt; const a = ((deg % 360) + 360) % 360, przod = a < 50 || a > 310; let f; if (V.g > 0 && !kl) { V.g += dt; const u = V.g / 1.7; if (u >= 1) { V.g = 0; V.ng = 6 + Math.random() * 5; f = 1; V.t = 0; } else f = 60 + u * 19.99; } else if (kl) { f = kl; V.ng = Math.max(V.ng, 2.5); V.t = 0; } else { if (przod) { V.ng -= dt; if (V.ng <= 0) V.g = .001; } f = 1 + (V.t * 9) % 8; if (f > 8) f = 8; }
+    const sel = r3dSel(cls), gk = JSON.stringify(sel); if (gk !== V.gk || M._ap !== V.sel) { V.gk = gk; V.sel = sel; r3dApply(M, sel); }
+    r3gPose(M, 'down', f, deg); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, S, S); r3gRender(M, c, 0, 0, S, S); const l = sel.look; if (l && typeof ALOOK !== 'undefined' && ALOOK[l] && ALOOK[l].f && ALOOK[l].f !== 'none') acPaint(t.canvas, l, S); t.refresh(); return true; } catch (e) { console.warn('żywy bohater', e); V.zle = 1; return false; } };
+  return V.step(0, 0) ? V : null; }
