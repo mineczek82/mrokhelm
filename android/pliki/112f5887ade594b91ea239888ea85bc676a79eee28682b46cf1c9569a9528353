@@ -1,0 +1,44 @@
+// ===== Most: łączenie graczy przez serwer gry. Lista graczy i wspólna Przystań idą tędy zawsze, wspólna gra dopiero wtedy, gdy połączenie wprost się nie uda =====
+// Udaje bibliotekę Peer (te same zdarzenia), więc reszta gry nie widzi różnicy. Gdy serwer nie odpowiada, wszystko wraca do połączeń wprost.
+const MOST = {
+  zle: 0, do: 0, url: () => typeof SLA_URL === 'undefined' ? '' : (window.SLA_TEST || SLA_URL).replace(/^http/, 'ws').replace(/\/$/, ''), // przerwa po dwóch nieudanych próbach z rzędu
+  on() { return !!this.url() && typeof WebSocket !== 'undefined' && !window.MOST_OFF && performance.now() >= this.do && !(navigator.webdriver && !window.LOB_TEST); },
+  wynik(ok) { if (ok) { this.zle = 0; return; } if (++this.zle >= 2) { this.zle = 0; this.do = performance.now() + 180000; } },
+};
+class MostZd { constructor() { this.zd = {}; } on(k, f) { (this.zd[k] ||= []).push(f); return this; } emit(k, ...a) { for (const f of [...(this.zd[k] || [])]) f(...a); } }
+class MostLacze extends MostZd { // jedno połączenie: gość → prowadzący albo prowadzący → gość
+  constructor(wyslij, zamknij) { super(); this.w = wyslij; this.z = zamknij; this.open = false; this.zamkniete = false; }
+  otworz() { if (this.open || this.zamkniete) return; this.open = true; this.emit('open'); }
+  send(s) { if (this.open && !this.zamkniete) this.w(typeof s === 'string' ? s : new TextDecoder().decode(s)); }
+  koniec() { if (this.zamkniete) return; this.zamkniete = true; this.open = false; this.emit('close'); }
+  close() { if (this.zamkniete) return; this.zamkniete = true; this.open = false; this.z(); setTimeout(() => this.emit('close'), 0); }
+}
+class MostPeer extends MostZd {
+  constructor(a) { super(); this.id = typeof a === 'string' ? a : ''; this.destroyed = false; this.G = new Map(); if (this.id) this.prowadz(); else setTimeout(() => { if (!this.destroyed) this.emit('open', 'gosc'); }, 0); }
+  blad(type) { if (!this.destroyed) this.emit('error', Object.assign(new Error(type), {type})); }
+  // jedno gniazdo: f.ok po otwarciu, f.txt na każdą treść, f.end(kod) dokładnie raz
+  gniazdo(pokoj, r, f) { let w, kon = false, otw = false; const end = k => { if (kon) return; kon = true; clearTimeout(tm); if (!otw) MOST.wynik(false); try { w && w.close(); } catch (e) {} f.end(k); }, tm = setTimeout(() => end(1006), 9000); try { w = new WebSocket(`${MOST.url()}/w/${pokoj}?r=${r}`); } catch (e) { setTimeout(() => end(1006), 0); return {send() {}, close() {}}; }
+    w.onopen = () => { otw = true; clearTimeout(tm); MOST.wynik(true); f.ok && f.ok(); }; w.onmessage = e => { if (kon || typeof e.data !== 'string') return; if (e.data.startsWith('x|')) end(+e.data.slice(2) || 1000); else f.txt(e.data); }; w.onclose = e => end(e.code); w.onerror = () => end(1006); return {send: s => { if (w.readyState === 1) w.send(s); }, close: () => { const b = kon; kon = true; clearTimeout(tm); if (!b) try { w.close(); } catch (e) {} }}; }
+  // ---- prowadzący: jedno gniazdo dla wszystkich gości; ta sama treść do kilku idzie raz
+  prowadz() { this.G.clear(); this.pk = null; const S = this.S = this.gniazdo(this.id, 'h', {txt: m => { if (m === 'ok') { this.dziala = true; this.emit('open', this.id); return; } const i = m.indexOf('|'), k = m.slice(0, i), d = m.slice(i + 1);
+      if (k === '+') { const c = new MostLacze(s => this.wyslij(d, s), () => { this.G.delete(d); this.oproznij(); S.send('-|' + d); }); c.peer = 'most-' + d; this.G.set(d, c); this.emit('connection', c); S.send('+|' + d); c.otworz(); } else if (k === '-') { const c = this.G.get(d); this.G.delete(d); if (c) c.koniec(); } else { const c = this.G.get(k); if (c) c.emit('data', d); } },
+    end: k => { const L = [...this.G.values()], bylo = this.dziala; this.G.clear(); this.dziala = false; if (this.destroyed || this.S !== S) return; if (k === 4001) this.blad('unavailable-id'); else if (!bylo) this.blad('network'); else { for (const c of L) c.koniec(); this.emit('disconnected'); } }}); }
+  wyslij(n, s) { if (this.pk && this.pk.s === s && !this.pk.n.includes(n)) { this.pk.n.push(n); return; } this.oproznij(); const p = this.pk = {s, n: [n]}; queueMicrotask(() => { if (this.pk === p) this.oproznij(); }); }
+  oproznij() { const p = this.pk; this.pk = null; if (p && this.S) this.S.send(p.n.join(',') + '|' + p.s); }
+  // ---- gość
+  connect(pokoj) { const c = new MostLacze(s => S.send('=' + s), () => S.close()); c.peer = pokoj; let cisza = 0; const S = this.gniazdo(pokoj, 'g', {ok: () => { cisza = setTimeout(() => { if (!c.open && !c.zamkniete) S.send('!'); }, 6000); }, // prowadzący milczy: serwer zwalnia po nim miejsce
+      txt: m => { if (m === '+') { clearTimeout(cisza); c.otworz(); } else if (m[0] === '=') c.emit('data', m.slice(1)); }, end: k => { clearTimeout(cisza); if (c.zamkniete) return; const byl = c.open; c.koniec(); if (byl || this.destroyed) return; this.blad(k === 4004 || k === 4010 ? 'peer-unavailable' : k === 4003 ? 'pelno' : 'network'); }}); this.C = c; return c; }
+  reconnect() { if (!this.destroyed && this.id && !this.dziala) this.prowadz(); }
+  destroy() { if (this.destroyed) return; this.oproznij(); this.destroyed = true; if (this.C) this.C.close(); if (this.S) this.S.close(); for (const c of this.G.values()) c.koniec(); this.G.clear(); }
+}
+// Peer dla listy graczy i Przystani: przez serwer, a gdy nie działa, po staremu
+const nowyPeer = (...a) => MOST.on() ? new MostPeer(a[0]) : new Peer(...a);
+// ---------- wspólna gra: wprost, a zapasowo przez serwer ----------
+{ const _h = NetT.host, _j = NetT.join, _c = NetT.close;
+  NetT.host = function (code, cb) { if (this.most) this.most.destroy(); this.most = null; if (!MOST.on()) return _h.call(this, code, cb); let otw = false, zly = 0, kon = false; const raz = () => { if (!otw && !kon) { otw = true; cb.open(); } }, err = (t, k) => { if (kon || otw) return; if (k !== 'dup' && ++zly < 2) return; kon = true; const q = this.most; this.most = null; if (q) q.destroy(); cb.err(t, k); };
+    const M = this.most = new MostPeer(peerIdOf(code)); M.on('open', raz); M.on('connection', c => c.on('open', () => cb.conn(new NetLink(c)))); M.on('disconnected', () => setTimeout(() => M.reconnect(), 1500)); M.on('error', e => { if (e.type === 'unavailable-id' && !otw) err('zajęty', 'dup'); else if (!M.dziala && otw && this.most === M) setTimeout(() => M.reconnect(), 8000); else err('Serwer łączący graczy nie odpowiada. Spróbuj za chwilę.', ''); });
+    _h.call(this, code, {open: raz, conn: cb.conn, err}); };
+  NetT.join = function (code, cb) { if (this.most) this.most.destroy(); this.most = null; if (!MOST.on()) return _j.call(this, code, cb); let kon = false, zle = 0, M = null, bl = ''; const id = peerIdOf(code), dobre = l => { if (kon) { l.onend = null; l.end(); return; } kon = true; clearTimeout(tm); if (l.most) { const P = this.peer; this.peer = null; if (P) try { P.destroy(); } catch (e) {} } else { this.most = null; if (M) M.destroy(); } cb.conn(l); }, err = t => { if (kon) return; bl ||= t; if (++zle < 2) { start(); return; } kon = true; clearTimeout(tm); this.most = null; if (M) M.destroy(); cb.err(bl); };
+    const start = () => { clearTimeout(tm); if (M || kon) return; M = this.most = new MostPeer({}); M.on('error', e => err(PEER_ERR[e.type] || 'Nie udało się połączyć (' + e.type + ').')); const c = M.connect(id); c.on('open', () => { const l = new NetLink(c); l.most = true; dobre(l); }); }, tm = setTimeout(start, 3500); // chwila przewagi dla połączenia wprost: jest szybsze
+    _j.call(this, code, {conn: dobre, err}); };
+  NetT.close = function () { const m = this.most; this.most = null; if (m) m.destroy(); _c.call(this); }; }

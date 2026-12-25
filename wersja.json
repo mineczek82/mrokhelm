@@ -1,7 +1,7 @@
 {
-"v": 80,
+"v": 81,
 "shell": 2,
-"opis": "Nabrzeże budowane wspólnie przez wszystkich graczy i Krwawe Pieczęcie od nowa¦A waterfront built together by all players and brand new Blood Seals",
+"opis": "Nowy start gry i gracze widzą się wreszcie w Przystani • Nowy start: postacie, przedmioty, ranking i Nabrzeże zaczynają się od zera. Ustawienia i znajomi zostają¦A fresh start, and players can finally see each other in the Harbour • Fresh start: heroes, items, rankings and the Waterfront begin from zero. Settings and friends stay",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -36,12 +36,12 @@
 8056
 ],
 "fonts/noto-serif-sc-mrok-900-normal.woff2": [
-"a8f13d50829bf67e3854bbe1ea3553e256fd5cc1291a722de1be8ee022215c2c",
-321904
+"12fe8a775f8164f0bd2992f41959ddaa62e37183a8b46a63e12ac446b0df2e18",
+322828
 ],
 "index.html": [
-"c239c8d34a39d3a869e5d8be13f90043c32d195fb7468f032b99136602b11559",
-13381
+"23b552b743c36c5df5fa5b54877803e4434f70282401b8168794cee2b496d3dc",
+13458
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -76,8 +76,8 @@
 5862
 ],
 "src/app_and.js": [
-"80348b9f84cfd5138785a31ed2b06735919d6c91f7be40fab25cd5243c317488",
-1150
+"127ca6bd0c3bc6061330be6aa13a5afdb1ed7a3901ee3042bb553b2519df940a",
+1301
 ],
 "src/arena_art.js": [
 "4af3162c368be756c0fec4eade9d4ae7a5c407fc8adad0973859e2a10de24fb8",
@@ -428,8 +428,8 @@
 10136
 ],
 "src/jezyk.js": [
-"ade26e798225caf950aff10f9563078cc9566564ed2eedc3c722697b0dd56955",
-9310
+"a29e0eb50367800017d6518103ec53764961852414d49837197dda9224df619f",
+10348
 ],
 "src/jezyk_ui.js": [
 "11cd3026627298b907479f3be2da182530849ee75459a4fc07fee2742a484a28",
@@ -524,28 +524,28 @@
 17829
 ],
 "src/lang_de.js": [
-"625426bba96611b6abd10ee074f711b1cce1f2f0f8fbff43a816ac7a4b808d3c",
-254092
+"861fd6e3263b9ac8955edf7672a5284d0c7371ebcc09e3e194b911056a03878e",
+262787
 ],
 "src/lang_en.js": [
-"d9002309d508bddc76d41beddade5fa8e0abb87ebd77c81a0349744e8b2eaff4",
-241574
+"c340fefbd39d273b9009fe06ba383ac30748e4e69ff2020b16eed30e18ac45e0",
+249628
 ],
 "src/lang_es.js": [
-"d3645dd16d8cf18c91a4ad79d843a3d917235752575611aea26ef09108b4eb10",
-254360
+"b20c994c9ed7447e8c21b5046e580e67292af97bf0ea9887a1e45101e7d57906",
+262718
 ],
 "src/lang_pt.js": [
-"8985e36bf247baec31f7bcc065c0cd75c3a936588dfdafb8572818d154cb54b3",
-251569
+"5d32a330edab9ae318a81f658ffb75a578a4debb9cd3a0e58fc6f47a65e8403f",
+259676
 ],
 "src/lang_ru.js": [
-"0c331b9abb70f9a4a2a80fe3740b65a3854915926c1c010ce7582fe3d1556c56",
-322422
+"ba5cae9cd69e3f4c39e068504c3e2f160be242fc1360b3fa43c6bf20c805b74e",
+333526
 ],
 "src/lang_zh.js": [
-"b968fdd3dc6b52efb7148b8738d0ad30271522cb7e96866145b2e7a692bbeb7d",
-232146
+"6c298e078ac7123a0415940e80ee1f0bda8578b9a999d9cb95c89250b26190bf",
+239856
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -560,7 +560,7 @@
 1208
 ],
 "src/lobby.js": [
-"40b8fa1b7e2c40d095db3917acc0e6b0fbaffe88e04c674f8c207c0379aad48f",
+"0e035cbae0d816cc36f53d424e0432390f80e730ac6d0badd784869c0c146cbf",
 28770
 ],
 "src/lot_cial.js": [
@@ -568,8 +568,8 @@
 7857
 ],
 "src/main.js": [
-"72674766d350cefd68c412022bcd5b21d0d22ee1e33340416d2436a8dc169282",
-2596
+"1e443b0e49749bc4755cd00d88a1bcd70978b3bd5a4e701f6c65052dcd6d2535",
+2619
 ],
 "src/mapa.js": [
 "13e4c144c73d186a16b69a2a53998cafd1ec73009a59b49a451428a10393f2bd",
@@ -640,12 +640,16 @@
 28917
 ],
 "src/mobui.js": [
-"9beeff68cc447e539c62a964cdd6a71b64bc4fc9d83846a292d8cde59fe7f92b",
-60460
+"e4ea4dcfed35584ca686ef004ea41c725b15192f196b9ad170fac322a6a625d7",
+60986
 ],
 "src/monsters.js": [
 "2d112df1ab99b44af4002cb353c85bb470d80b2cc3a243129678d71dd3907602",
 37391
+],
+"src/most.js": [
+"112f5887ade594b91ea239888ea85bc676a79eee28682b46cf1c9569a9528353",
+7681
 ],
 "src/mury.js": [
 "b94525623085e7053640f795fb5347649c9803fa6608b7d483897cf475aef82d",
@@ -796,8 +800,8 @@
 1406453
 ],
 "src/nabrzeze.js": [
-"0eb4dc5e323af437a56b55abbfc7c2da2ffd84f4a5e77bc831dfd5b245f9a676",
-23525
+"f36b0dc619ea85b9e34489123e9163cb7593bea6fba4ac813cc7a4eb88ec6c35",
+23534
 ],
 "src/nabrzeze_art.js": [
 "86ba15840908e2c5ed06c11d9a740e04833ad0d61fd2bb0cd000c3abe0394e83",
@@ -810,6 +814,10 @@
 "src/net.js": [
 "9d0adb333ef4dee8f909033aadd85fbedae504991b26986d525f90a6d8809e3f",
 10458
+],
+"src/nowystart.js": [
+"70472fc2a7f35900fdc7db743663fd36b5f79bceeb1a8254aa4a3d4837f5e29a",
+7331
 ],
 "src/npc.js": [
 "51927aac75561bb3015d387fd808c6464226a8cdc1d0799fdffc097807fe4c22",
@@ -828,8 +836,8 @@
 46641
 ],
 "src/options.js": [
-"75408b121c1f17b060ee6a68a01fad1a4198e1c7ba197ab9deea8460fcfd3eb9",
-14018
+"bf82728b94bb2ae2794a60bbb776313c072610c9f34574e89f759822a14b8907",
+14135
 ],
 "src/otchlan.js": [
 "252344517c06de4838ce5a482b67e50ff7ddf515b3c5b2623e91ae364398fd40",
@@ -944,7 +952,7 @@
 563
 ],
 "src/przystan.js": [
-"a146a4e2b0bafcfab3e0b8b760798f9ce31e636a72e9361ff154660ee54d790a",
+"daf89dcedcc2ef04ef09a02bbbc9809fce3dff32403cc59754e81115b868fb6b",
 32472
 ],
 "src/quest_art.js": [
@@ -976,7 +984,7 @@
 5294
 ],
 "src/report.js": [
-"6828574f576a9050959bcd5372ee382297a99058ed734394cd6475a58fa20eaf",
+"d9a6dafc023ba6fce6eb02c996ec86cb34e63fb11632865482c69eb6e54af08d",
 10742
 ],
 "src/runsave.js": [
@@ -1000,8 +1008,8 @@
 5877
 ],
 "src/seal.js": [
-"1f729476b0991e91f02aa0b360c3d40c9694e11174f4d4f0af2c43be00dee990",
-6618
+"90aa323d5f4fa8775a3fc44d30d678848b47a9601a3286bf75383b453463e143",
+7047
 ],
 "src/seals.js": [
 "400daa0242e87946e1f43f9b7e0ea3fa03f7cb6ec1faa6b50d302debe3116d7a",
@@ -1032,8 +1040,8 @@
 610466
 ],
 "src/slawa.js": [
-"31fa7c15383ffcb72b6bbf2ef5b168ae55973b9bf9960a95121c53e10690f421",
-10786
+"1ed91e51b72aeeb87cbc29301f833f4c4b71c99f1969792561a3001b734f83ed",
+10944
 ],
 "src/smuga.js": [
 "c0b6aff5df27a1865984cb37d1f0dcd67bdd0f0d0246a2fb9e92a998eea11322",
@@ -1148,8 +1156,8 @@
 486787
 ],
 "src/update.js": [
-"dc386077345dc22d76538c71988b1f1de56dcf11b0f1be35812c77259e03b1bb",
-2794
+"97ad0d39074928ca537bd0d2a1f85316c11674863ed73d9e393a4669a0786681",
+6259
 ],
 "src/util.js": [
 "11f1000fbc134dc51be3c37108c6f144a3df29c1a468efa4368b5a20877d8249",
