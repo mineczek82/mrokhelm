@@ -78,21 +78,21 @@ function buildLevel(scene, L, part) { // part: {x, y, w, h, key} dorysowuje tylk
       if (!at(x, y + 1)) { c.fillStyle = A.lg(c, 0, py + T, 0, py + T - 10, [[0, 'rgba(0,0,0,.35)'], [1, 'rgba(0,0,0,0)']]); c.fillRect(px, py + T - 10, T, 10); }
     }
     // ----- ściany -----
-    const FH = 34;
+    const MU = typeof murOf === 'function' && !scene.town ? murOf(TH) : null, FH = MU ? window.MFH || 42 : 34;
     for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
       if (at(x, y) || !near(x, y)) continue;
       const R = hashRng(L.seed, x, y, 2), px = x * T, py = y * T, face = at(x, y + 1), topH = face ? T - FH : T;
       c.fillStyle = A.lg(c, px, py, px, py + T, [[0, TH.top[0]], [1, TH.top[1]]]); c.fillRect(px, py, T, topH); h.fillStyle = HV(245); h.fillRect(px, py, T, topH);
       for (let i = 0; i < 3; i++) { const bx = px + R() * T, by = py + R() * topH; c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 1; c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + 10 + R() * 10, by + (R() - .5) * 4); c.stroke(); }
       c.fillStyle = 'rgba(255,255,255,.035)'; for (let i = 0; i < 6; i++) c.fillRect(px + R() * T, py + R() * topH, 2, 2);
-      if (TH.topFn) { c.save(); c.beginPath(); c.rect(px, py, T, topH); c.clip(); h.save(); h.beginPath(); h.rect(px, py, T, topH); h.clip(); TH.topFn(c, h, R, px, py, topH, HV); c.restore(); h.restore(); }
+      if (MU) murWierzch(MU, c, h, x, y, px, py, topH); else if (TH.topFn) { c.save(); c.beginPath(); c.rect(px, py, T, topH); c.clip(); h.save(); h.beginPath(); h.rect(px, py, T, topH); h.clip(); TH.topFn(c, h, R, px, py, topH, HV); c.restore(); h.restore(); }
       c.fillStyle = TH.rim; // jasne krawędzie przy podłodze
       if (at(x, y - 1)) c.fillRect(px, py, T, 3); if (at(x - 1, y)) c.fillRect(px, py, 3, topH); if (at(x + 1, y)) c.fillRect(px + T - 3, py, 3, topH);
       if (face) {
         const fy = py + topH;
         c.fillStyle = '#1a141c'; c.fillRect(px, fy, T, FH);
         h.fillStyle = HV(60); h.fillRect(px, fy, T, FH);
-        if (TH.wallFn) { if (TH.wallFn(c, h, e, R, px, fy, x, y, FH, HV)) glow = true; } else for (let row = 0; row < 3; row++) {
+        if (MU) { if (murLico(MU, c, h, e, x, px, fy, FH)) glow = true; } else if (TH.wallFn) { if (TH.wallFn(c, h, e, R, px, fy, x, y, FH, HV)) glow = true; } else for (let row = 0; row < 3; row++) {
           const by = fy + 1 + row * 11, off = (row % 2) * 12 + ((x * 7) % 3) * 4;
           for (let bx = px - off; bx < px + T; bx += 24) {
             const xa = Math.max(bx + 1, px), xb = Math.min(bx + 23, px + T); if (xb - xa < 3) continue;
@@ -103,8 +103,8 @@ function buildLevel(scene, L, part) { // part: {x, y, w, h, key} dorysowuje tylk
           }
         }
         c.fillStyle = 'rgba(0,0,0,.45)'; c.fillRect(px, fy, T, 3); c.fillStyle = TH.rim; c.fillRect(px, fy - 2, T, 2);
-        if (R() < .18) { c.fillStyle = TH.streak || 'rgba(30,60,30,.55)'; for (let k = 0; k < 3; k++) c.fillRect(px + R() * T, fy + FH - 5 - R() * 12, 2, 5 + R() * 9); } // zacieki
-        if (!TH.lava && !TH.wallFn && R() < .06 && !torchAt.has(y * W + x) && !bannerAt.has(y * W + x)) { // wnęka z czaszką
+        if (!MU && R() < .18) { c.fillStyle = TH.streak || 'rgba(30,60,30,.55)'; for (let k = 0; k < 3; k++) c.fillRect(px + R() * T, fy + FH - 5 - R() * 12, 2, 5 + R() * 9); } // zacieki
+        if (!MU && !TH.lava && !TH.wallFn && R() < .06 && !torchAt.has(y * W + x) && !bannerAt.has(y * W + x)) { // wnęka z czaszką
           const nx = px + T / 2; c.fillStyle = '#0a070c'; c.beginPath(); c.moveTo(nx - 9, fy + FH - 4); c.lineTo(nx - 9, fy + 12); c.arc(nx, fy + 12, 9, Math.PI, 0); c.lineTo(nx + 9, fy + FH - 4); c.fill();
           A.e(c, nx, fy + FH - 10, 5.5, 5, '#d8cfb8', 'rgba(0,0,0,.6)', 1); A.e(c, nx - 2, fy + FH - 11, 1.4, 1.6, '#1a0e14'); A.e(c, nx + 2, fy + FH - 11, 1.4, 1.6, '#1a0e14');
           h.fillStyle = HV(20); h.fillRect(nx - 9, fy + 4, 18, FH - 8);
@@ -119,7 +119,7 @@ function buildLevel(scene, L, part) { // part: {x, y, w, h, key} dorysowuje tylk
           h.fillStyle = HV(215); h.fillRect(bx - 12, fy + 1, 24, FH + 4);
         }
       }
-      if (biomeWall(TH, c, h, e, R, px, py, topH, face, py + topH, FH)) glow = true;
+      if (!MU && biomeWall(TH, c, h, e, R, px, py, topH, face, py + topH, FH)) glow = true;
     }
     // ----- dekoracje podłogi -----
     for (const p of L.props) {
@@ -127,7 +127,7 @@ function buildLevel(scene, L, part) { // part: {x, y, w, h, key} dorysowuje tylk
       const R = hashRng(L.seed, p.x, p.y, 3), px = p.x * T + T / 2, py = p.y * T + T / 2;
       c.save(); c.translate(px, py); h.save(); h.translate(px, py);
       if (p.kind === 'crack') { c.rotate(p.rot); c.strokeStyle = 'rgba(0,0,0,.5)'; c.lineWidth = 1.8; c.beginPath(); c.moveTo(-18, -6); c.lineTo(-4, 0); c.lineTo(2, -9); c.lineTo(16, 4); c.moveTo(-4, 0); c.lineTo(-2, 14); c.stroke(); }
-      else if (p.kind === 'rubble') { for (let i = 0; i < 7; i++) { const rx = (R() - .5) * 32, ry = (R() - .5) * 26, rr = 2.5 + R() * 5; A.e(c, rx + 1.5, ry + 2.5, rr, rr * .8, 'rgba(0,0,0,.4)'); A.e(c, rx, ry, rr, rr * .8, A.lg(c, rx - rr, ry - rr, rx + rr, ry + rr, [[0, '#8a8278'], [1, '#4a443e']])); A.e(c, rx - rr * .3, ry - rr * .35, rr * .35, rr * .25, 'rgba(255,255,255,.2)'); h.fillStyle = HV(230); h.beginPath(); h.ellipse(rx, ry, rr, rr * .8, 0, 0, 7); h.fill(); } }
+      else if (p.kind === 'rubble') murGruz(c, h, R, TH, HV);
       else if (p.kind === 'moss') { for (let i = 0; i < 10; i++) A.e(c, (R() - .5) * 34, (R() - .5) * 28, 4 + R() * 8, 3 + R() * 5, `hsla(${92 + R() * 28},40%,${22 + R() * 12}%,.75)`); }
       else if (p.kind === 'puddle') { c.scale(p.s, p.s * .7); A.e(c, 0, 0, 22, 15, A.rg(c, -5, -5, 2, 24, [[0, 'rgba(140,170,210,.5)'], [1, 'rgba(40,60,100,.4)']])); A.e(c, -7, -5, 7, 2.2, 'rgba(230,240,255,.35)'); A.e(c, 6, 3, 3, 1, 'rgba(230,240,255,.25)'); h.scale(p.s, p.s * .7); h.fillStyle = HV(110); h.beginPath(); h.ellipse(0, 0, 22, 15, 0, 0, 7); h.fill(); }
       else if (p.kind === 'bones') { c.rotate(p.rot); for (const [bx, by, a] of [[-7, 0, .3], [7, 5, -.8], [0, -8, 1.4]]) { c.save(); c.translate(bx, by); c.rotate(a); A.rr(c, -11, -2, 22, 4, 2, '#e0d8c2', 'rgba(20,12,16,.75)', 1.3); for (const [ex, ey] of [[-11, -2], [-11, 2], [11, -2], [11, 2]]) A.e(c, ex, ey, 2.8, 2.8, '#e0d8c2', 'rgba(20,12,16,.6)', 1); c.restore(); } }
