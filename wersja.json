@@ -1,7 +1,7 @@
 {
-"v": 76,
+"v": 77,
 "shell": 2,
-"opis": "Nowe ściany we wszystkich krainach • Każda z 29 krain ma własne ściany: regały z książkami w Bibliotece, witraże w Katedrze, rury i zębatki w Kuźni, cieknący lukier w Cukrowym Królestwie¦New walls in every land",
+"opis": "Nowe podłogi we wszystkich krainach i odnowiona Przystań¦New floors in every land and a renewed Harbour",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -40,8 +40,8 @@
 315780
 ],
 "index.html": [
-"3da8f629d88e64fae5f8254268f0947284df611c8848651686bbe69df4660caa",
-12544
+"5fbdf713966061a6dacf49cf10cc011c879975184d3a8e39cced15585328f084",
+12750
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -271,6 +271,10 @@
 "49cbeb548ba0e719124158ae7fbd0a488ac66c26a7fc63da623d4837c8513614",
 591696
 ],
+"src/dom_podl.js": [
+"d61abe87faef38327529858befcb39f5443ea4e40f27a866a4b2cff13c6a9228",
+3446
+],
 "src/dom_ui.js": [
 "a43f84908d091cbb71de3cee247c538f7ebd696c13818bd638404b2c17fd6b6f",
 31780
@@ -308,8 +312,8 @@
 17860
 ],
 "src/features.js": [
-"01a982b7dda29a679b551c8f22a92db4d58c3377154730e032a0ed750789cca9",
-20570
+"4a6cabb91d3fdc669417f26b3a4b1930b73b32d65168253a2d045158dcdb07e0",
+20551
 ],
 "src/feel.js": [
 "fa87790507e4238e3c5df2c8a4018ae718c0478f78ab31e45770ede5e147c6c0",
@@ -532,8 +536,8 @@
 1377
 ],
 "src/level.js": [
-"9b8f9fabd73b2e733427d96d32e6978f17576ee79c9c887f917fbcac8ec6e405",
-23948
+"7b3dfb185fb377b34f411fd6f3a6dcb3dacbb3cafdd7671240961b4b30bd585a",
+25021
 ],
 "src/light.js": [
 "cd5773d9c203dc0c17d5ff5cb9c5a1051e2064b1877ab45fcf3cf1af16fb0238",
@@ -584,12 +588,12 @@
 25733
 ],
 "src/menu_art.js": [
-"3e0b23e2eb648d0d3800ef2568b23b893a2eb1ee41c78b8eb0da6b6ae1228f65",
-467175
+"ed782d000d32e03ac1cb1b03895427a23fc239046f4a545c0e1bd1d0506d161c",
+478967
 ],
 "src/menu_tla_art.js": [
-"e250106f35fbd113677c3cb1f764f31b95a479acbfbc6cf5b7840c7fffd1a264",
-1062642
+"2117671c2aabe2b763c72cbed1b9e812c1f5ed4fce648c021f026481d55b0f8d",
+988453
 ],
 "src/menu_zywe.js": [
 "a2ad749808b791e6ed0d17f7bd3b6baaf967ff440a69772d56a534cc89cc9b9d",
@@ -628,12 +632,12 @@
 37391
 ],
 "src/mury.js": [
-"b19e9003cebba6c8618a79e7cf9c0a8c5f8aed322d92c543675e8852a6406bcd",
-4908
+"b94525623085e7053640f795fb5347649c9803fa6608b7d483897cf475aef82d",
+5206
 ],
 "src/mury_art.js": [
-"25b809f77c24ef2f4157217aa775eb7c755b8afcdae242b1608f776aabf444cd",
-2020931
+"1b4792a6a4701a09f4235cc34d25ef1b8e49cb1c91ab56d13f3d86978f418f28",
+2104652
 ],
 "src/music/mus_boss.js": [
 "5d8879a10bfb1b02107fc42b319d2f25ea388e1c755b6ae9ed4c2a3f77011720",
@@ -855,6 +859,14 @@
 "fd9c80f895e5a99c698f57bb82c9451280b43e6dd2392033e048eb24bd19e14b",
 10913
 ],
+"src/podlogi.js": [
+"64c7ce525ad30fac903cdb19cc09fe9ec84feb9c0f435430ebf8a464fe200e0c",
+6644
+],
+"src/podlogi_art.js": [
+"49c93f2de6f502cb7b1d367bf1ffed1cf051a126d44f5470a0dd99a9b54db355",
+4049545
+],
 "src/port.js": [
 "69624f0b73a1f03d09b1dae6ca4938bfecf3d58c14e84ac5b830d5bb50da5fef",
 6381
@@ -916,7 +928,7 @@
 5294
 ],
 "src/report.js": [
-"3356f71389d2b102fb7df2b753149663f22b7e61d690ab790107dcd8d136e478",
+"a08df2f6c3f54bbba8332d1e38cae7ad06375014c0c86d7b00ab314531a122e7",
 10742
 ],
 "src/runsave.js": [
@@ -1012,8 +1024,8 @@
 26732
 ],
 "src/tekstura.js": [
-"d9eba6f7a79069028f39a308f5d5d615f425b849cfff72bc9bf04f1887c94faa",
-2738
+"df1b9864a2ae5990a628b6f321918d17b74253b35e959bc64b4e736505e1f864",
+2755
 ],
 "src/tex.js": [
 "66c08ce2b261c69373af686a1fab1bda1b017fd1a825b8e6636968d580e8a0e0",
@@ -1072,12 +1084,20 @@
 112885
 ],
 "src/ulica.js": [
-"b0e04b0738e1722ccf25364e0a852875fd32df809371c2501ff283a3ea4107fc",
-22719
+"3cdf5880bc3f3827f445f395bb9bcc9ac03da7dae7ab3ba3a03cb6cf7e65c38b",
+22756
 ],
 "src/ulica_art.js": [
 "148bdc2f9f8e1709466c1f606f3495ff2d474f3039420598ba6b09da4bc9f29d",
 229270
+],
+"src/ulica_gr.js": [
+"40d0e3e9d601b5a3a3051504ac9c2271722ae81eea257ab802d478db0a2466f4",
+8040
+],
+"src/ulica_gr_art.js": [
+"1b863c5d5dbdeb87e81a6d5ab7f4a978d6df5da4bc8cdc287af0c7dc4bcb04b1",
+486787
 ],
 "src/update.js": [
 "dc386077345dc22d76538c71988b1f1de56dcf11b0f1be35812c77259e03b1bb",
