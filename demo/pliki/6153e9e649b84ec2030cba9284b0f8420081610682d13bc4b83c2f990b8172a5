@@ -1,0 +1,36 @@
+// ===== Nowy start (sezon 2): wszyscy zaczynają od zera, zostają tylko konta z listy serwera (serwer/src/sezon.js), rozpoznane po kluczu z rankingu =====
+// Stary zapis gry nie ginie: leży na urządzeniu pod kluczem SEZ.STARY, gdyby trzeba było coś naprawić.
+const SEZON = 2;
+const SEZ = {
+  STARY: 'mrok-save-przed-2', K: ['opt', 'sound', 'me', 'fr', 'bl', 'ch', 'turn', 'turn2', 'mobZ', 'mob1', 'mobA', 'mgs', 'prem'], // zostaje: ustawienia, sterowanie, własne łącze, kupione dodatki, znajomi i tożsamość na liście graczy
+  url: () => typeof DEMO_ART !== 'undefined' ? '' : (window.SLA_TEST || SLA_URL).replace(/\/$/, ''), test: () => navigator.webdriver && !window.SEZ_TEST, gotowe: () => (SAVE.data.sezon | 0) >= SEZON,
+  grane(D = SAVE.data) { return !!(D.gold > 0 || D.best > 1 || D.runs > 0 || D.slawaId || D.lastClass || Object.keys(D.saves || {}).length || Object.values(D.cls || {}).some(c => c && (c.lvl > 1 || c.xp > 0))); },
+  byl: false, // czy przy włączeniu gry był tu już zapis kogoś, kto grał (sprawdzane raz, zanim gra sama coś dopisze)
+  zapisz() { SAVE.save(); if (SAVE.flush) SAVE.flush(); },
+  async sprawdz() { if (this.gotowe()) return 'ok'; if (!this.url() || !this.byl) { SAVE.data.sezon = SEZON; this.zapisz(); return 'ok'; } if (!SAVE.data.me) return 'reset'; // nigdy nie był na liście graczy, więc nie ma go też w rankingu
+    try { const me = await LobK.me(), t = Date.now(), c = new AbortController(), tm = setTimeout(() => c.abort(), 12000); try { const r = await fetch(this.url() + '/s', {method: 'POST', headers: {'content-type': 'text/plain'}, body: JSON.stringify({i: me.id, p: me.pub, t, s: await SLS.podpis(`mrokhelm-sezon|${SEZON}|${me.id}|${t}`)}), signal: c.signal, cache: 'no-store', credentials: 'omit'}), o = await r.json(); return r.ok && o && o.ok ? o.zostaje === true ? 'zostaje' : o.zostaje === false ? 'reset' : 'siec' : 'siec'; } finally { clearTimeout(tm); } } catch (e) { return 'siec'; } },
+  zostaje() { const D = SAVE.data; D.sezon = SEZON; for (const k of ['slawa', 'slawaW', 'slawaT']) delete D[k]; SLA.ver = (SLA.ver || 0) + 1; this.zapisz(); SLS.t = -1e9; SLS.go(); },
+  // stary zapis na bok, potem czysty i start gry od nowa. Bez udanej kopii nic nie znika
+  kopia() { this.zapisz(); let raw = null; try { raw = localStorage.getItem(localStorage.getItem('mrok-save') ? 'mrok-save' : 'lochy-save'); } catch (e) {} if (!raw) return false; if (window.lochyApp && lochyApp.copy) try { lochyApp.copy(raw); } catch (e) {} for (let i = 0; i < 2; i++) { try { localStorage.setItem(this.STARY, raw); if (localStorage.getItem(this.STARY) === raw) return true; } catch (e) {} try { localStorage.removeItem('mrok-save-zly'); localStorage.removeItem('mrok-save-k'); } catch (e) {} } return false; },
+  wyczysc() { if (!this.kopia()) return false; const S = SAVE.data, N = {gold: 0, best: 0, runs: 0, sound: true, unlocked: {}}; for (const k of this.K) if (S[k] !== undefined) N[k] = S[k]; N.sezon = SEZON; N.sezI = 1; SAVE.data = N; this.zapisz(); SAVE.save = () => {}; if (SAVE.flush) SAVE.flush = () => {}; window.NIE_ZAMYKA = 1; setTimeout(() => location.reload(), 300); return true; },
+};
+SEZ.byl = SEZ.grane();
+// okno na całym ekranie (HTML, takie samo na komputerze i telefonie)
+function sezOkno(t, P, Bt, krec) {
+  const o0 = document.getElementById('sezO'); if (o0) o0.remove(); if (!t && !krec) return; const E = (n, st, tx) => { const e = document.createElement(n); e.style.cssText = st; if (tx) e.textContent = tx; return e; };
+  if (krec && !document.getElementById('sezS')) { const s = E('style', '', '@keyframes sezo{to{transform:rotate(360deg)}}'); s.id = 'sezS'; document.head.append(s); }
+  const o = E('div', 'position:fixed;inset:0;z-index:62;background:rgba(5,3,10,.88);display:flex;align-items:center;justify-content:center;font:400 clamp(14px,2.4vh,22px)/1.45 Inter,Roboto,"Segoe UI",sans-serif;color:#eadfcb;user-select:none;-webkit-user-select:none'); o.id = 'sezO';
+  for (const k of ['keydown', 'keyup', 'keypress', 'mousedown', 'mouseup', 'pointerdown', 'pointerup', 'touchstart', 'touchend', 'wheel', 'contextmenu']) o.addEventListener(k, e => e.stopPropagation());
+  const b = E('div', t ? 'width:min(34em,94vw);max-height:94vh;overflow:auto;box-sizing:border-box;background:linear-gradient(#1d1428,#120c1a);border:2px solid #b8863a;border-radius:1em;padding:1.3em 1.7em 1.4em;box-shadow:0 0 60px #000' : 'display:flex;flex-direction:column;align-items:center;gap:1em;color:#ffe2a8;font-size:1.2em'); if (krec) b.append(E('div', 'width:2.4em;height:2.4em;border:.22em solid #4a3650;border-top-color:#ffd070;border-radius:50%;animation:sezo 1s linear infinite'));
+  if (t) b.append(E('div', 'font:700 1.7em/1.2 Cinzel,Georgia,serif;color:#ffd88a;margin-bottom:.5em', t)); for (const p of P) b.append(E('div', 'margin-bottom:.7em', p)); const r = E('div', 'display:flex;flex-wrap:wrap;gap:.7em;margin-top:.5em');
+  Bt.forEach(([s, f], i) => { const q = E('button', `font:600 1.05em Inter,Roboto,sans-serif;color:#ffe9c0;background:${i ? '#2c1f38' : '#245a30'};border:1.5px solid ${i ? '#6a5270' : '#6ad07a'};border-radius:.6em;padding:.6em 1.3em;cursor:pointer`, s); q.onclick = () => { if (typeof SFX !== 'undefined') SFX.play('click'); f(); }; r.append(q); if (!i) setTimeout(() => q.focus(), 60); }); if (Bt.length) b.append(r); o.append(b); document.body.append(o);
+}
+{ const M = MenuScene.prototype, _c = M.create, _b = M.busy; let raz = false; M.busy = function () { return _b.call(this) || !!document.getElementById('sezO'); };
+  const poIntro = f => { if (!window.INTRO_ON) { f(); return; } const t = setInterval(() => { if (!window.INTRO_ON) { clearInterval(t); f(); } }, 200); }, zam = () => { sezOkno(); const S = window.GAME && GAME.scene.getScene('Menu'); if (S && S.time) S.ovClosed = S.time.now; };
+  const pytaj = async () => { sezOkno('', ['Sprawdzam twoje konto…'], [], true); const w = await SEZ.sprawdz();
+    if (w === 'reset') { sezOkno('', ['Przygotowuję nowy start…'], [], true); if (!SEZ.wyczysc()) sezOkno('Nowy start', ['Nie udało się odłożyć starego zapisu. Zwolnij trochę miejsca na urządzeniu i włącz grę jeszcze raz.'], [['Rozumiem', zam]]); return; }
+    if (w === 'zostaje') { SEZ.zostaje(); sezOkno('Nowy start', ['Ranking i Nabrzeże zaczynają się od zera, ale twoje konto zostaje: postacie, przedmioty i dom są na miejscu.'], [['Gram dalej', zam]]); return; }
+    if (w === 'siec') { sezOkno('Nowy start', ['Mrokhelm zaczyna się od nowa. Muszę raz sprawdzić twoje konto na serwerze, ale nie mam z nim połączenia.', 'Włącz internet i spróbuj ponownie. Możesz też grać teraz, ale pamiętaj: przy następnym połączeniu to konto może zacząć od nowa.'], [['Spróbuj ponownie', pytaj], ['Graj teraz', zam]]); return; } zam(); };
+  M.create = function (...a) { const r = _c.apply(this, a); if (raz) return r; raz = true; if (SEZ.test()) { SAVE.data.sezon = SEZON; return r; }
+    if (SAVE.data.sezI) { delete SAVE.data.sezI; SEZ.zapisz(); poIntro(() => sezOkno('Nowy start!', ['Mrokhelm zaczyna się od nowa: postacie, przedmioty, ranking i budowa Nabrzeża ruszają od zera.', 'Twoje ustawienia i znajomi zostali. Dziękujemy, że testujesz grę!'], [['Zaczynamy', zam]])); }
+    else if (!SEZ.gotowe()) { if (!SEZ.url() || !SEZ.byl) SEZ.sprawdz(); else poIntro(pytaj); } return r; }; }

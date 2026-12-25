@@ -1,7 +1,7 @@
 {
-"v": 81,
+"v": 82,
 "shell": 2,
-"opis": "Nowy start gry i gracze widzą się wreszcie w Przystani • Nowy start: postacie, przedmioty, ranking i Nabrzeże zaczynają się od zera. Ustawienia i znajomi zostają¦A fresh start, and players can finally see each other in the Harbour • Fresh start: heroes, items, rankings and the Waterfront begin from zero. Settings and friends stay",
+"opis": "Premium: skiny, zwierzaki, portale i domy, a do tego zapis w chmurze • Zapis w chmurze: ta sama postać na komputerze i telefonie. W menu wybierz „Chmura”, włącz zapis i wpisz kod na drugim urządzeniu¦Premium skins, pets, portals and houses, plus cloud saves • Cloud save: the same hero on PC and phone. Choose Cloud in the menu, turn it on and enter the code on your other device",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -36,12 +36,12 @@
 8056
 ],
 "fonts/noto-serif-sc-mrok-900-normal.woff2": [
-"12fe8a775f8164f0bd2992f41959ddaa62e37183a8b46a63e12ac446b0df2e18",
-322828
+"c9561cd09b8c6f15ab666d92b96473db3621bca56152f2a278f265373212de1d",
+324952
 ],
 "index.html": [
-"4efe6a6d51e23c1def681a59009014e59cc8d48a49a7b2dbd0d9447ea5c07777",
-13534
+"bcbd541df10d1c0a1095ce73b20c2b1172d837c2e1b52f8c9b7ca33794c32269",
+13651
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -64,12 +64,12 @@
 438745
 ],
 "src/ach_look.js": [
-"26655f097f450b345cf202111291686efaa96a9d6ad0a3c88fc1c06920f62fb1",
-19155
+"f066e9fc9ab1a4bc2b73af9244ccc907931970699aee4a56670737631d0a93e1",
+19501
 ],
 "src/ach_ui.js": [
-"e40cf895058d60557aa2c5988bc53491b3f188e85bb8423e075302152b0b2a3c",
-17004
+"7cbd93ca587787a51ee18ad98f4ad88813e8fb199019cf6c4e2927eac367dfe3",
+17173
 ],
 "src/aktin.js": [
 "277188ba2395e40237d347adb77d75776ccb5563ae6bf4a652d0f1479dda9229",
@@ -176,8 +176,8 @@
 22491
 ],
 "src/brama.js": [
-"54b738d6cac1035abbf0b7fb7d3a0ad42ad986e0582b4cff9779392b78f2716f",
-8627
+"10529517faef3ce61be2ccf3b38e65dd2269649986f6d978a56381e201e7191d",
+9248
 ],
 "src/brama_art.js": [
 "64eb6019f61f14605961dcb0b4318738f040de016a3bdd9029b49dffd59addf7",
@@ -206,6 +206,10 @@
 "src/chars_mobs.js": [
 "dfaa85e4a8a8b4e10cfbb1b3a0f2f05daa957f139c4271604e7262daba8724f5",
 13854
+],
+"src/chmura.js": [
+"74edecfae42650720bb83cb29860c0d200615257d4a3aec6bfee530a49106b68",
+28983
 ],
 "src/cienie.js": [
 "5c3def2ebdb5d649de2ce916aff5e1df8563759093a03568462e11fcdaf19956",
@@ -532,28 +536,28 @@
 17829
 ],
 "src/lang_de.js": [
-"861fd6e3263b9ac8955edf7672a5284d0c7371ebcc09e3e194b911056a03878e",
-262787
+"9acb8c8dc233fb25b49d94897ae5df51778dc1b599e741f479a822786f72d368",
+269740
 ],
 "src/lang_en.js": [
-"c340fefbd39d273b9009fe06ba383ac30748e4e69ff2020b16eed30e18ac45e0",
-249628
+"6b825228d2020c074ca0441aefbe0c55ce2b7d8f7ddd245e25e16b581019233b",
+256316
 ],
 "src/lang_es.js": [
-"b20c994c9ed7447e8c21b5046e580e67292af97bf0ea9887a1e45101e7d57906",
-262718
+"be5e1bb56e782491237b2d00987dd706432e89ec27c1178f0f0df2aac0b0e294",
+269575
 ],
 "src/lang_pt.js": [
-"5d32a330edab9ae318a81f658ffb75a578a4debb9cd3a0e58fc6f47a65e8403f",
-259676
+"15aa459ddcae26362b113c558708b058c4f746b8ee031055dfb10de227209f18",
+266407
 ],
 "src/lang_ru.js": [
-"ba5cae9cd69e3f4c39e068504c3e2f160be242fc1360b3fa43c6bf20c805b74e",
-333526
+"ed926004fd172911e056ab015c5aacf1904ea122b6529acd5aaafd59ce6892af",
+342262
 ],
 "src/lang_zh.js": [
-"6c298e078ac7123a0415940e80ee1f0bda8578b9a999d9cb95c89250b26190bf",
-239856
+"c465e3a6d7b9b3a00a0fa7b18b762ecfaadd6f42afde5acedcef16a524b3dd43",
+246349
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -568,8 +572,8 @@
 1208
 ],
 "src/lobby.js": [
-"635ad366e0ccb4297c6ec841e74331ddb5f30de4d0950e6dbd007c116326bb84",
-28775
+"840f2c20ee125f1bc944c72de9fae034ff88ed42442b6cfa01aae76223aea5b7",
+29694
 ],
 "src/lot_cial.js": [
 "570498b29bda5a07b5c152d8e89668c63a55c588f726e117756caa358e22209f",
@@ -648,8 +652,8 @@
 28917
 ],
 "src/mobui.js": [
-"e4ea4dcfed35584ca686ef004ea41c725b15192f196b9ad170fac322a6a625d7",
-60986
+"9e2fbecef8a2dedfd72cad7a96b628b055f25d3de11193a05e7f1746342a0556",
+61077
 ],
 "src/monsters.js": [
 "2d112df1ab99b44af4002cb353c85bb470d80b2cc3a243129678d71dd3907602",
@@ -716,8 +720,8 @@
 10457
 ],
 "src/nowystart.js": [
-"70472fc2a7f35900fdc7db743663fd36b5f79bceeb1a8254aa4a3d4837f5e29a",
-7331
+"6153e9e649b84ec2030cba9284b0f8420081610682d13bc4b83c2f990b8172a5",
+7356
 ],
 "src/npc.js": [
 "51927aac75561bb3015d387fd808c6464226a8cdc1d0799fdffc097807fe4c22",
@@ -780,8 +784,8 @@
 1362276
 ],
 "src/pets.js": [
-"148086b334fb46503cdb6ec5d28e2cd428c6b44cda57e003d7a3d8834d2b4111",
-20846
+"afc14f951427e6791beb4ccadaca671e643d6f1d7331aa190cc5d7f28b2ce1c1",
+20957
 ],
 "src/pev_art.js": [
 "f502f8c3e47049150835b07aa176b627bc865ee6b3f837df74756131ec9fc475",
@@ -827,6 +831,14 @@
 "a6afd74acdd2826a46b86d79fa5689c172ab98a84cd13d36455bed5a0ad7e22a",
 3749
 ],
+"src/prem_art.js": [
+"0fbd1fc5786a3dfd9f85977fa46fb185f27fcac3d89cd8516a371a71e74acd5a",
+2515121
+],
+"src/premium.js": [
+"4560e17ecab4a2258a01bc0c943f91056aae014ce1c08ed7fb29737be2aac194",
+21185
+],
 "src/promien.js": [
 "ba8b43e153cfda9726b66e750281f3f71b0790d1c2329215c7f331cb1a8b52b4",
 10611
@@ -852,8 +864,8 @@
 563
 ],
 "src/przystan.js": [
-"ffdaddebfd77d1c9cd37cc43a9205c0dc72bb5a6da8e4a725a64efe95eb384f8",
-32477
+"f4f8547291ecc4776cae0f870f4bd229c7454d9cb4e301d1dd284bc683d83f81",
+32744
 ],
 "src/quest_art.js": [
 "5fb169c014a964d5c8640f3be6f3809b165bdc3a8f78374a2663f0a69d28916c",
@@ -884,7 +896,7 @@
 5294
 ],
 "src/report.js": [
-"24541660e20a3a1715f30a0bebf2faf35a660538950d5fdae64b8f7932683307",
+"6b56d8237227da95beedaeae4527822747364b304e4745d8ffb0577d4cb22328",
 10747
 ],
 "src/runsave.js": [
@@ -956,12 +968,12 @@
 3527
 ],
 "src/stroje.js": [
-"699a5787a5a5b4549f7602088f2b10691eaa5e379e9c5387a0541dbf232187b6",
-16461
+"923965f3d1895fdd483eea9136f9c8df86ce9e40a84e156db94a1a70d676e7ce",
+17334
 ],
 "src/stroje_glb.js": [
-"709019a72f83f2ec5dbd7ee77be380a9355ef9cd7e95d1eb3d481f45559291c7",
-2432074
+"4255fc984d34c747a7e9f86482acf77f6a6a9065fb238ed306fb27cc20163527",
+4081630
 ],
 "src/swieta.js": [
 "d49cbd65d12d6872ac41295b194c663303b0a34d7811ab6449cff3fabd5d27d6",
@@ -1040,8 +1052,8 @@
 112885
 ],
 "src/ulica.js": [
-"373f7c7aa8a0d111c1f5b9a47e332e600c97349b245eac293ecf8917b027f6f7",
-22892
+"847f739fb5744f5daebe1d7e1d6fbf94740be657de89845258dab5eabe8024dc",
+23080
 ],
 "src/ulica_art.js": [
 "148bdc2f9f8e1709466c1f606f3495ff2d474f3039420598ba6b09da4bc9f29d",
