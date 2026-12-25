@@ -1,0 +1,2 @@
+// Części odpadające potworom, z Blendera (blender/czesci.py)
+const CZESCI_ART = {"k": ["kosc1", "kosc2", "kosc3", "helm", "helm_cz", "miecz", "szabla", "luk", "strzaly", "kij", "kij_cz", "tarcza", "zebatka", "sruba", "bandaz", "kapelusz", "kapelusz2", "grzybek", "lisc", "cukierki", "krysztal", "pioro"], "w": 80, "src": "a/d1aeb881baa0e4e3.webp"};

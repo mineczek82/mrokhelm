@@ -1,0 +1,2 @@
+// Wygenerowane przez tools/r3d/build_glb.py — modele bohaterów i ekwipunku z Blendera (GLB, kompresja meshopt)
+const R3G_GLB = {"paladyn": "a/8e0b5d70436223b7.glb", "berserker": "a/b57b1ef99aedf8c5.glb", "alchemik": "a/b87c4e6ab493c5bc.glb", "cien": "a/4ff3cee369f69f84.glb", "lowczyni": "a/2b9cfa94d5bf28a2.glb", "nekromanta": "a/3d1eff1b8d9a97b4.glb", "kaplanka": "a/b6f99c9edf8a1256.glb"};

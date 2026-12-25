@@ -1,0 +1,18 @@
+// ===== Sprężystość: bohater i potwory pochylają się w biegu, bujają przy zatrzymaniu i odchylają po trafieniu (obrót wokół stóp, sam obraz, bez wpływu na walkę) =====
+const SPR = {K: 170, D: 13.5};
+function sprKrok(a, dt, k, mx, kick) { // k: wychylenie na jednostkę prędkości, mx: największe pochylenie w biegu, kick: siła odchylenia po ciosie
+  const s = a.spr, L = a._spr || (a._spr = {x: a.x, a: 0, v: 0, kx: 0}); if (!s || !s.active) return; let vx = (a.x - L.x) / dt; L.x = a.x; if (Math.abs(vx) > 900) vx = 0;
+  const kx = a.kx || 0; if (kick && Math.abs(kx - L.kx) > 70 && Math.abs(kx) > 60) L.v += clamp(kx * .0085, -4.6, 4.6) * kick; L.kx = kx;
+  const c = clamp(vx * k, -mx, mx), n = dt > .03 ? 2 : 1, d = dt / n; for (let i = 0; i < n; i++) { L.v += ((c - L.a) * SPR.K - L.v * SPR.D) * d; L.a = clamp(L.a + L.v * d, -.3, .3); } if (Math.abs(L.a) < .0012 && Math.abs(L.v) < .02 && !c) L.a = L.v = 0; s.rotation = L.a; }
+{ const G = GameScene.prototype, _u = G.updateAmbience; G.updateAmbience = function (dt, time) { const r = _u.call(this, dt, time); if (!dt || dt > .1) return r; const wv = this.cameras.main.worldView;
+  for (const e of this.enemies) { if (!e.alive || !e.spr || e.x < wv.x - 90 || e.x > wv.right + 90 || e.y < wv.y - 60 || e.y > wv.bottom + 160) { if (e._spr) { e._spr.x = e.x; e._spr.a = e._spr.v = 0; } continue; } const lot = e.ai === 'bat'; sprKrok(e, dt, lot ? .0007 : e.D.boss ? .00016 : .00032, lot ? .13 : e.D.boss ? .03 : .06, e.D.boss ? 0 : e.elite ? .5 : 1); }
+  const p = this.player; if (p && p.alive && !p.dn && p.spr) sprKrok(p, dt, p.dashing ? .00026 : .00024, p.dashing ? .17 : .055, .45); return r; }; }
+// ===== Czempioni: zamiast białej łuny świecący obrys w ich kolorze, dokładnie wokół sylwetki =====
+const OBR = MOBIL ? [[3, 0, .8], [-3, 0, .8], [0, -3, .8], [0, 3, .8]] : [[2.6, 0, .85], [-2.6, 0, .85], [0, -2.6, .85], [0, 2.6, .85], [1.9, 1.9, .85], [-1.9, 1.9, .85], [1.9, -1.9, .85], [-1.9, -1.9, .85], [5.4, 0, .2], [-5.4, 0, .2], [0, -5.4, .2], [0, 5.4, .2], [4, 4, .2], [-4, 4, .2], [4, -4, .2], [-4, -4, .2]];
+function obrys(sc, time) { const M = sc.obrM || (sc.obrM = new Map()), wv = sc.cameras.main.worldView;
+  for (const [e, L] of M) if (!e.alive || !e.spr || !e.spr.active || !L[0].active) { for (const o of L) o.destroy(); M.delete(e); }
+  for (const e of sc.enemies) { if (!e.elite || !e.aura || !e.alive || !e.spr) continue; let L = M.get(e); const s = e.spr, on = s.visible && s.alpha > .2 && e.x > wv.x - 90 && e.x < wv.right + 90 && e.y > wv.y - 40 && e.y < wv.bottom + 170; if (!on) { if (L && L[0].visible) for (const o of L) o.setVisible(false); continue; }
+    if (!L) { L = OBR.map(q => sc.add.image(0, 0, s.texture.key).setBlendMode(MOBIL || q[2] > .5 ? 'NORMAL' : 'ADD')); M.set(e, L); }
+    const pu = .78 + Math.sin(time / 240 + e.x) * .22; for (let i = 0; i < L.length; i++) { const o = L[i], q = OBR[i]; o.setTexture(s.texture.key, s.frame.name).setOrigin(s.originX, s.originY).setFlip(s.flipX, s.flipY).setScale(s.scaleX, s.scaleY).setPosition(s.x + q[0], s.y + q[1]).setDepth(s.depth - .5).setTintFill(e.eliteCol).setAlpha(q[2] * pu * s.alpha).setVisible(true); o.rotation = s.rotation; }
+    e.back.setAlpha(.15); e.aura.setAlpha(e.aura.alpha * .72); } }
+{ const G = GameScene.prototype, _u = G.updateAmbience, _b = G.build; G.build = function (...a) { this.obrM = null; return _b.apply(this, a); }; G.updateAmbience = function (dt, time) { const r = _u.call(this, dt, time); obrys(this, time); return r; }; }

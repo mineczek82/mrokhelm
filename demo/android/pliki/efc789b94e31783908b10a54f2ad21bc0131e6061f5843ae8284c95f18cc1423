@@ -1,0 +1,2 @@
+// Vorrakh w menu: 16 klatek oddechu i 8 ryku (blender/film.py menu_vor)
+const VOR_ART = {"w": 616, "h": 626, "n": 24, "i": 16, "sk": 1.2931, "dx": -0.2, "dy": -6.9, "my": 0.1, "src": "a/48afdbf37fc80b9f.webp"};
