@@ -280,6 +280,7 @@
 <script src="src/prem_art.js"></script>
 <script src="src/premium.js"></script>
 <script src="src/chmura.js"></script>
+<script src="src/wsparcie.js"></script>
 <script src="src/main.js"></script>
 </body>
 </html>

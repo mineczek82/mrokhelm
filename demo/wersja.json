@@ -1,7 +1,7 @@
 {
-"v": 82,
+"v": 83,
 "shell": 2,
-"opis": "Premium: skiny, zwierzaki, portale i domy, a do tego zapis w chmurze • Zapis w chmurze: ta sama postać na komputerze i telefonie. W menu wybierz „Chmura”, włącz zapis i wpisz kod na drugim urządzeniu¦Premium skins, pets, portals and houses, plus cloud saves • Cloud save: the same hero on PC and phone. Choose Cloud in the menu, turn it on and enter the code on your other device",
+"opis": "Wesprzyj twórcę i ładniejsze menu • Gra jest za darmo, a jeśli ci się podoba, możesz pomóc w jej tworzeniu. W menu jest przycisk „Wesprzyj twórcę” z adresem i kodem QR¦Support the creator and a nicer menu • The game is free, and if you like it, you can help it grow. The menu has a Support button with an address and a QR code",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -36,12 +36,12 @@
 8056
 ],
 "fonts/noto-serif-sc-mrok-900-normal.woff2": [
-"c9561cd09b8c6f15ab666d92b96473db3621bca56152f2a278f265373212de1d",
-324952
+"46d0b1d662cb322784f2ce388b2994c209ffd8e9351d1f052d808d2aaf5aba84",
+324944
 ],
 "index.html": [
-"bcbd541df10d1c0a1095ce73b20c2b1172d837c2e1b52f8c9b7ca33794c32269",
-13651
+"831f31a1762e0d3c639fa5b66acaec1f3103d0ac44905e90a50afabf2f6be591",
+13691
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -76,8 +76,8 @@
 5862
 ],
 "src/app_and.js": [
-"127ca6bd0c3bc6061330be6aa13a5afdb1ed7a3901ee3042bb553b2519df940a",
-1301
+"d74f52c7e3ae9d87c865e0f54d1b83f2a50829591275cd0de39b0fec96468939",
+1388
 ],
 "src/arena_art.js": [
 "4af3162c368be756c0fec4eade9d4ae7a5c407fc8adad0973859e2a10de24fb8",
@@ -536,28 +536,28 @@
 17829
 ],
 "src/lang_de.js": [
-"9acb8c8dc233fb25b49d94897ae5df51778dc1b599e741f479a822786f72d368",
-269740
+"02dba09aaab5ce1ea353ac082d1aa5e0ac500e829ac4d96e31a628c50d0e324e",
+270716
 ],
 "src/lang_en.js": [
-"6b825228d2020c074ca0441aefbe0c55ce2b7d8f7ddd245e25e16b581019233b",
-256316
+"c1634cb7c5e58b2feff0da299fc74523904a9de43d4e7680ac12bfc74445e5be",
+257230
 ],
 "src/lang_es.js": [
-"be5e1bb56e782491237b2d00987dd706432e89ec27c1178f0f0df2aac0b0e294",
-269575
+"90ef184c09332aa600ee8f7c130ce5fa723e24db427dde9aeaa776deec7619c6",
+270530
 ],
 "src/lang_pt.js": [
-"15aa459ddcae26362b113c558708b058c4f746b8ee031055dfb10de227209f18",
-266407
+"693cb222d08fa892fdbbb0911d65b5fa0dad565e001e5fdbfd8ce52b28c8ac06",
+267344
 ],
 "src/lang_ru.js": [
-"ed926004fd172911e056ab015c5aacf1904ea122b6529acd5aaafd59ce6892af",
-342262
+"c1e5e7d8d24ca27c7779893e8710610411dd98998b5c8408841fecb73334b612",
+343561
 ],
 "src/lang_zh.js": [
-"c465e3a6d7b9b3a00a0fa7b18b762ecfaadd6f42afde5acedcef16a524b3dd43",
-246349
+"50d8411a8e82d205095c50cd19ed161512aa8bcb43bd5cebdfc262ebf22f4383",
+247291
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -620,8 +620,8 @@
 478967
 ],
 "src/menu_tla_art.js": [
-"2117671c2aabe2b763c72cbed1b9e812c1f5ed4fce648c021f026481d55b0f8d",
-988453
+"3b2870c08da4a89a6707b4727e865c0bf408a81df70d617f2fa85d2e3fcbccb7",
+1001909
 ],
 "src/menu_zywe.js": [
 "a2ad749808b791e6ed0d17f7bd3b6baaf967ff440a69772d56a534cc89cc9b9d",
@@ -652,8 +652,8 @@
 28917
 ],
 "src/mobui.js": [
-"9e2fbecef8a2dedfd72cad7a96b628b055f25d3de11193a05e7f1746342a0556",
-61077
+"a9ced6f9a28b4d85f6a903ad86b21c482a1f679abad8f057b42c9a2964c99bac",
+61661
 ],
 "src/monsters.js": [
 "2d112df1ab99b44af4002cb353c85bb470d80b2cc3a243129678d71dd3907602",
@@ -836,8 +836,8 @@
 2515121
 ],
 "src/premium.js": [
-"4560e17ecab4a2258a01bc0c943f91056aae014ce1c08ed7fb29737be2aac194",
-21185
+"00a5fc1946a931f78d0308ba524d8857ae820e7cc6d63eba553891d479d2b31d",
+21642
 ],
 "src/promien.js": [
 "ba8b43e153cfda9726b66e750281f3f71b0790d1c2329215c7f331cb1a8b52b4",
@@ -896,7 +896,7 @@
 5294
 ],
 "src/report.js": [
-"6b56d8237227da95beedaeae4527822747364b304e4745d8ffb0577d4cb22328",
+"3158acdc66a1a15a61c92ff0e9246c1f06c6c0a612920b531d8422b998712391",
 10747
 ],
 "src/runsave.js": [
@@ -1106,6 +1106,10 @@
 "src/wrozka_art.js": [
 "cfb19716426128a518d14c936912888fbd3769505d0e962d8d03de61f9d46ce3",
 536630
+],
+"src/wsparcie.js": [
+"62d71062e0c5de41170b949f2d12375bf8e59fd4ff879dbaeaa20ca14f0e4bcf",
+3841
 ],
 "src/wyzwania.js": [
 "3f4f7237fcac6b6f6d3a454e43c024f9a934c0e1d405fc9c27b209af0f26f2a3",
