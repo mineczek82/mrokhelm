@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+
+<html data-b="../" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<title>MROKHELM, игра для Windows и Android</title>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Экшен в подземельях для одного–четырёх игроков. Семь героев, двадцать девять краёв и Воррах, Пожиратель миров. Вся игра бесплатна на Windows и Android." name="description"/>
+<link href="https://mineczek82.github.io/mrokhelm/ru/" rel="canonical"/><link href="https://mineczek82.github.io/mrokhelm/" hreflang="x-default" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/zh/" hreflang="zh-Hans" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/ru/" hreflang="ru" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/pt/" hreflang="pt" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/es/" hreflang="es" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/de/" hreflang="de" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/pl/" hreflang="pl" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/" hreflang="en" rel="alternate"/>
+<meta content="website" property="og:type"/><meta content="ru_RU" property="og:locale"/><meta content="https://mineczek82.github.io/mrokhelm/ru/" property="og:url"/>
+<meta content="MROKHELM: Семеро против Бездны" property="og:title"/><meta content="Экшен в подземельях для одного–четырёх игроков. Семь героев, двадцать девять краёв и Воррах, Пожиратель миров. Вся игра бесплатна на Windows и Android." property="og:description"/>
+<meta content="https://mineczek82.github.io/mrokhelm/img/og.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="#160a1a" name="theme-color"/>
+<link href="../img/ikona.png" rel="icon" type="image/png"/>
+<link href="../img/ikona180.png" rel="apple-touch-icon"/>
+<link as="font" crossorigin="" href="../fonty/grenze-gotisch-latin-900-normal.woff2" rel="preload" type="font/woff2"/>
+<link as="image" href="../img/logo.webp" rel="preload"/>
+<link href="../css/styl.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="gora" id="gora">
+<a aria-label="MROKHELM, в начало страницы" class="znak" href="#start"><img alt="MROKHELM" height="55" src="../img/logo_m.webp" width="440"/></a>
+<nav aria-label="Разделы страницы"><a href="#rozgrywka">Игра</a><a href="#bohaterowie">Герои</a><a href="#krainy">Края</a><a href="#razem">Вчетвером</a></nav>
+<details class="jez"><summary aria-label="Русский: Язык"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"></path></svg><span>Русский</span></summary><ul><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../es/" hreflang="es" lang="es">Español</a></li><li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li><li><a aria-current="true" href="../ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="../zh/" hreflang="zh" lang="zh">简体中文</a></li></ul></details><a class="guzik" href="#pobierz">Скачать</a>
+</header>
+<main>
+<section class="scena" id="start">
+<div class="obraz">
+<img alt="" class="niebo" height="1080" src="../img/niebo.webp" width="1920"/>
+<img alt="Воррах, великан из застывшей лавы, держит наш мир в своих рёбрах" class="vorrakh" fetchpriority="high" height="1631" src="../img/vorrakh.webp" width="1500"/>
+<canvas aria-hidden="true" class="iskry" id="iskry"></canvas>
+<img alt="Семеро героев стоят на краю скалы спиной к нам, лицом к великану" class="polka" height="1028" src="../img/polka.webp" width="2880"/>
+</div>
+<div class="napis">
+<h1><img alt="MROKHELM" fetchpriority="high" height="186" src="../img/logo.webp" width="1500"/></h1>
+<p class="haslo">Семеро против Бездны</p>
+<p class="wstep">Воррах пожирает мир за миром, и наш уже заперт в его рёбрах. Спустись и верни его: двадцать девять краёв вглубь, в одиночку или вчетвером.</p>
+<div class="podp" hidden="" id="podp"></div>
+<div class="guziki">
+<a class="guzik" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Windows.zip" id="p-win"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="17" rx="2.5" width="26" x="3" y="5"></rect><path d="M12 28h8M16 22v6"></path></svg>Скачать для Windows</a>
+<a class="guzik jasny" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Android.apk" id="p-apk"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="27" rx="3.5" width="15" x="8.5" y="2.5"></rect><path d="M14.5 25h3"></path></svg>Скачать для Android</a>
+</div>
+<p class="drobne">Вся игра бесплатно: все двадцать девять краёв, в одиночку или с друзьями.</p>
+</div>
+</section>
+<section class="pas gra" id="rozgrywka">
+<div class="srodek">
+<h2>Сорок секунд в подземелье</h2>
+<div class="kino" id="kino">
+<video aria-label="Запись игры" height="720" id="film" playsinline="" poster="../img/rozgrywka.webp" preload="none" width="1280"></video>
+<button aria-label="Смотреть запись" class="wlacz" id="wlacz" type="button">
+<span><svg aria-hidden="true" viewbox="0 0 32 32"><path d="M8 4.5v23a1.6 1.6 0 0 0 2.4 1.4l19-11.5a1.6 1.6 0 0 0 0-2.8L10.4 3.1A1.6 1.6 0 0 0 8 4.500z" fill="currentColor"></path></svg></span></button>
+</div>
+<div aria-label="Выбор видео" class="wybor-filmu" role="group">
+<button aria-pressed="true" data-f="rozgrywka" type="button">Запись игры</button>
+<button aria-pressed="false" data-f="film" type="button">Вступительный ролик</button>
+</div>
+<div class="zasady">
+<p><strong>Каждый этаж строится заново</strong> Края остаются теми же, но залы, ловушки, сундуки и задания каждый раз другие.</p>
+<p><strong>Смерть отбрасывает, но не обнуляет</strong> Ты возвращаешься на два этажа выше, без свежей добычи и половины золота. Уровень и дерево остаются.</p>
+<p><strong>Портал спасает добычу</strong> Свиток переносит тебя в Гавань. Там ты сложишь находки в сундук, продашь лишнее и улучшишь оружие.</p>
+</div>
+</div>
+</section>
+<section class="pas bohaterowie" id="bohaterowie" style="--pole:#ffc933;--ink:#1b0f22">
+<div class="srodek">
+<h2>Выбери, кто спустится первым</h2>
+<p class="podpis tresc">Каждый сражается по-своему и имеет своё дерево навыков. Нажми на героя, и он покажет удар.</p>
+<div aria-label="Герои" class="poczet" role="tablist"><button aria-controls="p-berserker" aria-selected="false" id="t-berserker" role="tab" style="--k:#ffb26b" tabindex="-1" title="Берсерк" type="button"><img alt="Берсерк" height="160" src="../img/p/berserker.webp" width="160"/></button><button aria-controls="p-alchemik" aria-selected="false" id="t-alchemik" role="tab" style="--k:#5fcf76" tabindex="-1" title="Алхимик" type="button"><img alt="Алхимик" height="160" src="../img/p/alchemik.webp" width="160"/></button><button aria-controls="p-cien" aria-selected="false" id="t-cien" role="tab" style="--k:#b9a0ff" tabindex="-1" title="Тень" type="button"><img alt="Тень" height="160" src="../img/p/cien.webp" width="160"/></button><button aria-controls="p-lowczyni" aria-selected="false" id="t-lowczyni" role="tab" style="--k:#174f3a" tabindex="-1" title="Охотница" type="button"><img alt="Охотница" height="160" src="../img/p/lowczyni.webp" width="160"/></button><button aria-controls="p-paladyn" aria-selected="true" id="t-paladyn" role="tab" style="--k:#ffc933" tabindex="0" title="Паладин" type="button"><img alt="Паладин" height="160" src="../img/p/paladyn.webp" width="160"/></button><button aria-controls="p-nekromanta" aria-selected="false" id="t-nekromanta" role="tab" style="--k:#62e3b0" tabindex="-1" title="Некромант" type="button"><img alt="Некромант" height="160" src="../img/p/nekromanta.webp" width="160"/></button><button aria-controls="p-kaplanka" aria-selected="false" id="t-kaplanka" role="tab" style="--k:#58d8cf" tabindex="-1" title="Жрица" type="button"><img alt="Жрица" height="160" src="../img/p/kaplanka.webp" width="160"/></button></div>
+<article aria-labelledby="t-berserker" class="karta" data-ink="#1d0a12" data-pole="#ffb26b" hidden="" id="p-berserker" role="tabpanel">
+<div class="opis">
+<h3 class="imie">Берсерк</h3>
+<p class="motto">Гнев, который не гаснет</p>
+<p class="kim">Воин ближнего боя с топором и боевым безумием. Чем меньше у него здоровья, тем сильнее он бьёт.</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/berserker_a.webp" width="58"/><dt>Удар топора</dt><dd>широкий взмах, задевает нескольких врагов сразу</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/berserker_s.webp" width="58"/><dt>Стальной вихрь</dt><dd>кружится с топором и ранит всех вокруг</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>ЯРОСТЬ</dt><dd>при здоровье ниже 40% наносит на 35% больше урона</dd></div></dl>
+<ul class="paski"><li>Жизнь<i style="--w:95%"></i></li><li>Скорость<i style="--w:55%"></i></li><li>Урон<i style="--w:95%"></i></li><li>Стойкость<i style="--w:60%"></i></li></ul>
+<p class="odblok">Доступен с самого начала.</p>
+</div>
+<button aria-label="Берсерк: показать удар" class="postac" data-k="berserker" data-n="5" style="--prop:1056/869;--wys:0.869" type="button"><img alt="Берсерк" height="869" loading="lazy" src="../img/b/berserker_0.webp" width="1056"/></button>
+</article>
+<article aria-labelledby="t-alchemik" class="karta" data-ink="#0f1c10" data-pole="#5fcf76" hidden="" id="p-alchemik" role="tabpanel">
+<div class="opis">
+<h3 class="imie">Алхимик</h3>
+<p class="motto">Огонь, запертый в стекле</p>
+<p class="kim">Бомбардир дальнего боя. Бросает склянки, которые взрываются и отравляют.</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/alchemik_a.webp" width="58"/><dt>Склянка</dt><dd>взрывается при попадании</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/alchemik_s.webp" width="58"/><dt>Кислотный котёл</dt><dd>лужа кислоты 4 секунды ранит всех внутри</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Яд</dt><dd>поражённые теряют здоровье ещё 3 секунды</dd></div></dl>
+<ul class="paski"><li>Жизнь<i style="--w:60%"></i></li><li>Скорость<i style="--w:55%"></i></li><li>Урон<i style="--w:72%"></i></li><li>Стойкость<i style="--w:35%"></i></li></ul>
+<p class="odblok">Доступен с самого начала.</p>
+</div>
+<button aria-label="Алхимик: показать удар" class="postac" data-k="alchemik" data-n="5" style="--prop:677/754;--wys:0.754" type="button"><img alt="Алхимик" height="754" loading="lazy" src="../img/b/alchemik_0.webp" width="677"/></button>
+</article>
+<article aria-labelledby="t-cien" class="karta" data-ink="#170b2c" data-pole="#b9a0ff" hidden="" id="p-cien" role="tabpanel">
+<div class="opis">
+<h3 class="imie">Тень</h3>
+<p class="motto">Клинок, которого не видно</p>
+<p class="kim">Убийца ближнего боя. Два кинжала, критические удары и прыжки сквозь врагов.</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/cien_a.webp" width="58"/><dt>Укол</dt><dd>самая быстрая атака в игре</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/cien_s.webp" width="58"/><dt>Шаг тени</dt><dd>телепорт сквозь врагов с уроном, а следующий удар критический</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Убийца</dt><dd>20% шанс критического удара с двойным уроном</dd></div></dl>
+<ul class="paski"><li>Жизнь<i style="--w:55%"></i></li><li>Скорость<i style="--w:100%"></i></li><li>Урон<i style="--w:80%"></i></li><li>Стойкость<i style="--w:30%"></i></li></ul>
+<p class="odblok">Доступен с самого начала.</p>
+</div>
+<button aria-label="Тень: показать удар" class="postac" data-k="cien" data-n="5" style="--prop:558/822;--wys:0.822" type="button"><img alt="Тень" height="822" loading="lazy" src="../img/b/cien_0.webp" width="558"/></button>
+</article>
+<article aria-labelledby="t-lowczyni" class="karta" data-ink="#fff0d8" data-pole="#174f3a" hidden="" id="p-lowczyni" role="tabpanel">
+<div class="opis">
+<h3 class="imie">Охотница</h3>
+<p class="motto">Стрела не знает пощады</p>
+<p class="kim">Стрелок дальнего боя. Дальнобойный лук и стрелы, пробивающие врагов насквозь.</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/lowczyni_a.webp" width="58"/><dt>Стрела</dt><dd>летит далеко и проходит насквозь</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/lowczyni_s.webp" width="58"/><dt>Дождь стрел</dt><dd>двенадцать стрел падают с неба в указанное место</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Меткий глаз</dt><dd>издалека наносит на 30% больше урона</dd></div></dl>
+<ul class="paski"><li>Жизнь<i style="--w:58%"></i></li><li>Скорость<i style="--w:80%"></i></li><li>Урон<i style="--w:76%"></i></li><li>Стойкость<i style="--w:30%"></i></li></ul>
+<p class="odblok">Откроется, когда победишь 60 монстров.</p>
+</div>
+<button aria-label="Охотница: показать удар" class="postac" data-k="lowczyni" data-n="5" style="--prop:635/791;--wys:0.791" type="button"><img alt="Охотница" height="791" loading="lazy" src="../img/b/lowczyni_0.webp" width="635"/></button>
+</article>
+<article aria-labelledby="t-paladyn" class="karta" data-ink="#1b0f22" data-pole="#ffc933" id="p-paladyn" role="tabpanel">
+<div class="opis">
+<h3 class="imie">Паладин</h3>
+<p class="motto">Щит последних</p>
+<p class="kim">Защитник ближнего боя. Рыцарь со щитом и святым мечом. Выдержит многое, а его свет лечит и друзей.</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/paladyn_a.webp" width="58"/><dt>Рубящий удар</dt><dd>каждый третий удар посылает волну света</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/paladyn_s.webp" width="58"/><dt>Суд небес</dt><dd>столпы света ранят и оглушают врагов, а святая земля лечит отряд</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>ЩИТ</dt><dd>получает на 20% меньше урона</dd></div></dl>
+<ul class="paski"><li>Жизнь<i style="--w:100%"></i></li><li>Скорость<i style="--w:40%"></i></li><li>Урон<i style="--w:72%"></i></li><li>Стойкость<i style="--w:100%"></i></li></ul>
+<p class="odblok">Откроется, когда победишь Короля слизней.</p>
+</div>
+<button aria-label="Паладин: показать удар" class="postac" data-k="paladyn" data-n="5" style="--prop:1099/881;--wys:0.881" type="button"><img alt="Паладин" height="881" src="../img/b/paladyn_0.webp" width="1099"/></button>
+</article>
+<article aria-labelledby="t-nekromanta" class="karta" data-ink="#1c0813" data-pole="#62e3b0" hidden="" id="p-nekromanta" role="tabpanel">
+<div class="opis">
+<h3 class="imie">Некромант</h3>
+<p class="motto">Смерть служит ему</p>
+<p class="kim">Призыватель дальнего боя, повелитель костей. Пускает снаряды душ и призывает скелетов.</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/nekromanta_a.webp" width="58"/><dt>Заряд души</dt><dd>сам поворачивает к врагу</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/nekromanta_s.webp" width="58"/><dt>Армия костей</dt><dd>три скелета сражаются рядом 14 секунд</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Жатва</dt><dd>поверженный враг иногда встаёт его слугой</dd></div></dl>
+<ul class="paski"><li>Жизнь<i style="--w:60%"></i></li><li>Скорость<i style="--w:50%"></i></li><li>Урон<i style="--w:70%"></i></li><li>Стойкость<i style="--w:45%"></i></li></ul>
+<p class="odblok">Откроется, когда дойдёшь до пятого этажа.</p>
+</div>
+<button aria-label="Некромант: показать удар" class="postac" data-k="nekromanta" data-n="5" style="--prop:893/1000;--wys:1.000" type="button"><img alt="Некромант" height="1000" loading="lazy" src="../img/b/nekromanta_0.webp" width="893"/></button>
+</article>
+<article aria-labelledby="t-kaplanka" class="karta" data-ink="#0c1b28" data-pole="#58d8cf" hidden="" id="p-kaplanka" role="tabpanel">
+<div class="opis">
+<h3 class="imie">Жрица</h3>
+<p class="motto">Свет, который лечит</p>
+<p class="kim">Поддержка отряда. Лечит и усиливает себя и друзей, а врагов разит светом.</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/kaplanka_a.webp" width="58"/><dt>Искра жизни</dt><dd>ранит врагов и лечит тех, кто рядом</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/kaplanka_s.webp" width="58"/><dt>Круг исцеления</dt><dd>6 секунд лечит отряд внутри и ранит врагов</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Аура</dt><dd>весь отряд рядом бьёт на 8% сильнее и получает на 6% меньше урона</dd></div></dl>
+<ul class="paski"><li>Жизнь<i style="--w:62%"></i></li><li>Скорость<i style="--w:55%"></i></li><li>Урон<i style="--w:60%"></i></li><li>Стойкость<i style="--w:55%"></i></li></ul>
+<p class="odblok">Доступна с самого начала.</p>
+</div>
+<button aria-label="Жрица: показать удар" class="postac" data-k="kaplanka" data-n="5" style="--prop:835/1000;--wys:1.000" type="button"><img alt="Жрица" height="1000" loading="lazy" src="../img/b/kaplanka_0.webp" width="835"/></button>
+</article>
+</div>
+</section>
+<section class="pas krainy" id="krainy">
+<div class="wprowadz"><div class="srodek">
+<h2>Двадцать девять краёв, один под другим</h2>
+<p class="tresc">Это разрез подземелья. Каждый слой — десять этажей со своей местностью, вожаком, боссом, монстрами и историей. Нажми на слой, чтобы заглянуть внутрь.</p>
+</div></div>
+<ol class="szyb">
+<li class="warstwa otwarta" style="--g:#53383a;--j:#f3c9b0">
+<h3 style="margin:0;font:inherit"><button aria-controls="w00" aria-expanded="true" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/00s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>1–10</span><span class="nazwa">Крипта</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/00.webp" width="232"/>
+</button></h3>
+<div class="wnetrze" id="w00"><div><div class="sala">
+<div class="widok"><img alt="Паладин &amp; Король слизней: Крипта" height="804" src="../img/k/00.webp" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Король слизней сожрал стражей Крипты. Найди их черепа и зажги им свечи, и они уйдут с миром.</p><dl><dt>Местность</dt><dd>Обычный камень. Ниже так легко уже не будет.</dd><dt>Босс</dt><dd>Король слизней</dd><dt>Монстры</dt><dd>Слизень, летучая мышь, скелет, гоблин-лучник</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#234a49;--j:#a9e8d9">
+<h3 style="margin:0;font:inherit"><button aria-controls="w01" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/01s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>11–20</span><span class="nazwa">Затопленные туннели</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/01.webp" width="144"/>
+</button></h3>
+<div class="wnetrze" id="w01"><div><div class="sala">
+<div class="widok"><img alt="Алхимик &amp; Король скелетов: Затопленные туннели" data-src="../img/k/01.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Утопленница отдала жемчуг за свободу и ничего не получила взамен. Собери его и осуши туннели.</p><dl><dt>Местность</dt><dd>Вода замедляет и тебя, и монстров.</dd><dt>Босс</dt><dd>Король скелетов</dd><dt>Монстры</dt><dd>Водяной слизень, кровосос, утопленник, человек-лягушка</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#34441a;--j:#d5e88a">
+<h3 style="margin:0;font:inherit"><button aria-controls="w02" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/02s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>21–30</span><span class="nazwa">Проклятый лес</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/02.webp" width="148"/>
+</button></h3>
+<div class="wnetrze" id="w02"><div><div class="sala">
+<div class="widok"><img alt="Берсерк &amp; Древний энт: Проклятый лес" data-src="../img/k/02.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Энт запер лесных духов в клетках из корней. Золотые жёлуди покажут дорогу к ним.</p><dl><dt>Местность</dt><dd>Болото затягивает и отравляет.</dd><dt>Босс</dt><dd>Древний энт</dd><dt>Монстры</dt><dd>Мховик, призрачный ворон, оборотень, злая дриада</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#1b4256;--j:#a8dcf0">
+<h3 style="margin:0;font:inherit"><button aria-controls="w03" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/03s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>31–40</span><span class="nazwa">Залив кораблекрушений</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/03.webp" width="231"/>
+</button></h3>
+<div class="wnetrze" id="w03"><div><div class="sala">
+<div class="widok"><img alt="Охотница &amp; Капитан Кракен: Залив кораблекрушений" data-src="../img/k/03.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Кракен потопил целый флот ради проклятых дукатов. Собери их и выстрели из корабельных пушек, чтобы выманить его из глубин.</p><dl><dt>Местность</dt><dd>Морская вода замедляет, но тушит на тебе огонь.</dd><dt>Босс</dt><dd>Капитан Кракен</dd><dt>Монстры</dt><dd>Бронированный краб, попугай корсара, призрачный корсар, буканьер</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#64210f;--j:#ffb98a">
+<h3 style="margin:0;font:inherit"><button aria-controls="w04" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/04s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>41–50</span><span class="nazwa">Огненные глубины</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/04.webp" width="125"/>
+</button></h3>
+<div class="wnetrze" id="w04"><div><div class="sala">
+<div class="widok"><img alt="Жрица &amp; Лич Бездны: Огненные глубины" data-src="../img/k/04.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Лич кормит огонь Глубин украденными сердцами. Забери угли и погаси алтари.</p><dl><dt>Местность</dt><dd>Лава жжёт тебя, но и монстров тоже, так что их можно туда заманить.</dd><dt>Босс</dt><dd>Лич Бездны</dd><dt>Монстры</dt><dd>Магмовый слизень, бес, горящего скелета, культист огня</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#664012;--j:#ffd489">
+<h3 style="margin:0;font:inherit"><button aria-controls="w05" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/05s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>51–60</span><span class="nazwa">Латунная кузница</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/05.webp" width="181"/>
+</button></h3>
+<div class="wnetrze" id="w05"><div><div class="sala">
+<div class="widok"><img alt="Тень &amp; Латунный колосс: Латунная кузница" data-src="../img/k/05.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Колосс захватил кузницу и не даёт машинам остановиться. Собери шестерни ядра и заглуши котлы.</p><dl><dt>Местность</dt><dd>Расплавленная латунь обжигает каждого, кто в неё ступит.</dd><dt>Босс</dt><dd>Латунный колосс</dd><dt>Монстры</dt><dd>Шипастый шар, дрон-разведчик, автоматон, паровой стрелок</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#184d2c;--j:#a5efb4">
+<h3 style="margin:0;font:inherit"><button aria-controls="w06" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/06s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>61–70</span><span class="nazwa">Змеиные джунгли</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/06.webp" width="275"/>
+</button></h3>
+<div class="wnetrze" id="w06"><div><div class="sala">
+<div class="widok"><img alt="Берсерк &amp; Пернатый змей: Змеиные джунгли" data-src="../img/k/06.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Жрецы разбудили Пернатого змея и не могут его усыпить. Собери нефритовые фигурки и верни ему свет алтарей.</p><dl><dt>Местность</dt><dd>Нефритовая вода ускоряет бег.</dd><dt>Босс</dt><dd>Пернатый змей</dd><dt>Монстры</dt><dd>Живой тотем, крылатая гадюка, воин-ягуар, змеиный шаман</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#204d7a;--j:#c3e6ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w07" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/07s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>71–80</span><span class="nazwa">Ледяные пещеры</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/07.webp" width="144"/>
+</button></h3>
+<div class="wnetrze" id="w07"><div><div class="sala">
+<div class="widok"><img alt="Некромант &amp; Король скелетов: Ледяные пещеры" data-src="../img/k/07.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Три странника замёрзли в Пещерах. Хлопья вечного льда покажут, где их искать.</p><dl><dt>Местность</dt><dd>На льду ты скользишь.</dd><dt>Босс</dt><dd>Король скелетов</dd><dt>Монстры</dt><dd>Ледяной слизень, дух льда, йети, ледяной лучник</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#4d2b6c;--j:#eebcff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w08" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/08s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>81–90</span><span class="nazwa">Кристальные копи</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/08.webp" width="205"/>
+</button></h3>
+<div class="wnetrze" id="w08"><div><div class="sala">
+<div class="widok"><img alt="Охотница &amp; Кристальный бегемот: Кристальные копи" data-src="../img/k/08.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Шахтёры ушли за песней кристаллов и не вернулись. Собери поющие осколки и освети туннели.</p><dl><dt>Местность</dt><dd>Хрустальная роса быстрее восстанавливает умение и рывок.</dd><dt>Босс</dt><dd>Кристальный бегемот</dd><dt>Монстры</dt><dd>Жеода, живой осколок, призрачный шахтёр, кристаллист</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#74480a;--j:#ffdf8f">
+<h3 style="margin:0;font:inherit"><button aria-controls="w09" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/09s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>91–100</span><span class="nazwa">Гнездо роя</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/09.webp" width="229"/>
+</button></h3>
+<div class="wnetrze" id="w09"><div><div class="sala">
+<div class="widok"><img alt="Алхимик &amp; Королева роя: Гнездо роя" data-src="../img/k/09.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Королева откладывает яйца быстрее, чем растёт лес. Забери королевский мёд и разбей коконы, пока никто не вылупился.</p><dl><dt>Местность</dt><dd>В меду бредёшь медленно, но он тебя лечит.</dd><dt>Босс</dt><dd>Королева роя</dd><dt>Монстры</dt><dd>Личинка роя, оса-убийца, богомол, хранитель яиц</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#2c3f58;--j:#a9f3dc">
+<h3 style="margin:0;font:inherit"><button aria-controls="w10" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/10s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>101–110</span><span class="nazwa">Грибные пещеры</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/10.webp" width="232"/>
+</button></h3>
+<div class="wnetrze" id="w10"><div><div class="sala">
+<div class="widok"><img alt="Тень &amp; Король слизней: Грибные пещеры" data-src="../img/k/10.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Грибница отравляет пещеры. Целебные грибы позволят подойти к грибам-маткам и срубить их.</p><dl><dt>Местность</dt><dd>Светящиеся лужи лечат раны.</dd><dt>Босс</dt><dd>Король слизней</dd><dt>Монстры</dt><dd>Споровик, светящийся мотылёк, грибок, грибной шаман</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#5f0f20;--j:#ffb0b0">
+<h3 style="margin:0;font:inherit"><button aria-controls="w11" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/11s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>111–120</span><span class="nazwa">Багровый собор</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/11.webp" width="155"/>
+</button></h3>
+<div class="wnetrze" id="w11"><div><div class="sala">
+<div class="widok"><img alt="Паладин &amp; Граф Багрянец: Багровый собор" data-src="../img/k/11.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Граф служит мессу ради крови верующих. Забери его фиалы и запечатай гробы его слуг.</p><dl><dt>Местность</dt><dd>Кровь замедляет тебя, а монстров лечит.</dd><dt>Босс</dt><dd>Граф Багрянец</dd><dt>Монстры</dt><dd>Сгусток, горгулья, багровый рыцарь, жрица крови</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#701b4f;--j:#ffbfe0">
+<h3 style="margin:0;font:inherit"><button aria-controls="w12" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/12s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>121–130</span><span class="nazwa">Цирк кошмаров</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/12.webp" width="115"/>
+</button></h3>
+<div class="wnetrze" id="w12"><div><div class="sala">
+<div class="widok"><img alt="Жрица &amp; Директор цирка: Цирк кошмаров" data-src="../img/k/12.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Директор запер зрителей в клетках и велел смеяться. Собери их маски и освободи всех.</p><dl><dt>Местность</dt><dd>Пролитый лимонад быстро восстанавливает рывок.</dd><dt>Босс</dt><dd>Директор цирка</dd><dt>Монстры</dt><dd>Чёртик из коробки, злой шарик, клоун с молотом, жонглёр</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#7a541c;--j:#ffe3a6">
+<h3 style="margin:0;font:inherit"><button aria-controls="w13" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/13s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>131–140</span><span class="nazwa">Песчаный храм</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/13.webp" width="144"/>
+</button></h3>
+<div class="wnetrze" id="w13"><div><div class="sala">
+<div class="widok"><img alt="Некромант &amp; Король скелетов: Песчаный храм" data-src="../img/k/13.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Фараон не уснёт, пока кто-нибудь не вернёт его скарабеев. Собери их и разбуди статуи-стражи.</p><dl><dt>Местность</dt><dd>Зыбучие пески замедляют вдвое.</dd><dt>Босс</dt><dd>Король скелетов</dd><dt>Монстры</dt><dd>Скарабей, саранча, мумия, жрец песка</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#345a8c;--j:#d3e9ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w14" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/14s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>141–150</span><span class="nazwa">Небесные руины</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/14.webp" width="157"/>
+</button></h3>
+<div class="wnetrze" id="w14"><div><div class="sala">
+<div class="widok"><img alt="Берсерк &amp; Повелитель бури: Небесные руины" data-src="../img/k/14.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Повелитель бури украл у неба гром. Собери перья бури и заряди шпили, чтобы вернуть его.</p><dl><dt>Местность</dt><dd>Грозовые лужи то и дело бьют током.</dd><dt>Босс</dt><dd>Повелитель бури</dd><dt>Монстры</dt><dd>Облачко, гарпия, страж бури, призыватель бурь</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#442a18;--j:#f0d2a4">
+<h3 style="margin:0;font:inherit"><button aria-controls="w15" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/15s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>151–160</span><span class="nazwa">Запретная библиотека</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/15.webp" width="148"/>
+</button></h3>
+<div class="wnetrze" id="w15"><div><div class="sala">
+<div class="widok"><img alt="Алхимик &amp; Безумный архимаг: Запретная библиотека" data-src="../img/k/15.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Архимаг вырвал страницы со словом, которое нельзя читать вслух. Собери их и разбей цепи на книгах.</p><dl><dt>Местность</dt><dd>Чернила замедляют и задерживают умение.</dd><dt>Босс</dt><dd>Безумный архимаг</dd><dt>Монстры</dt><dd>Клякса, голодная книга, смотритель книг, метатель рун</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#4a1a22;--j:#ffb79c">
+<h3 style="margin:0;font:inherit"><button aria-controls="w16" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/16s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>161–170</span><span class="nazwa">Драконья твердыня</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/16.webp" width="227"/>
+</button></h3>
+<div class="wnetrze" id="w16"><div><div class="sala">
+<div class="widok"><img alt="Паладин &amp; Красный дракон: Драконья твердыня" data-src="../img/k/16.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Дракон сжёг твердыню, потому что люди украли его яйца. Собери их и натяни баллисты, пока он не вернулся.</p><dl><dt>Местность</dt><dd>Разлитый драконий огонь жжёт как лава.</dd><dt>Босс</dt><dd>Красный дракон</dd><dt>Монстры</dt><dd>Мимик, дракончик, драконид, пиромант</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#7a2a58;--j:#ffc4e2">
+<h3 style="margin:0;font:inherit"><button aria-controls="w17" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/17s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>171–180</span><span class="nazwa">Сахарное королевство</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/17.webp" width="159"/>
+</button></h3>
+<div class="wnetrze" id="w17"><div><div class="sala">
+<div class="widok"><img alt="Жрица &amp; Тортовый колосс: Сахарное королевство" data-src="../img/k/17.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Тортовый колосс съел день рождения и всё ещё голоден. Собери украденные леденцы и закати вишни на торты, пока он не вернулся.</p><dl><dt>Местность</dt><dd>Растопленный шоколад замедляет, но лечит.</dd><dt>Босс</dt><dd>Тортовый колосс</dd><dt>Монстры</dt><dd>Злая мармеладка, кусачая конфета, пряничный громила, безумный кондитер</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#3e4c1c;--j:#dcec9a">
+<h3 style="margin:0;font:inherit"><button aria-controls="w18" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/18s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>181–190</span><span class="nazwa">Долина динозавров</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/18.webp" width="146"/>
+</button></h3>
+<div class="wnetrze" id="w18"><div><div class="sala">
+<div class="widok"><img alt="Берсерк &amp; Тиран Рекс: Долина динозавров" data-src="../img/k/18.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Тиран Рекс прогнал матерей с гнёзд. Положи конец его охоте: собери его зубы и откати яйца на место.</p><dl><dt>Местность</dt><dd>В смоле едва переставляешь ноги.</dd><dt>Босс</dt><dd>Тиран Рекс</dd><dt>Монстры</dt><dd>Яйцезавр, птеродактиль, раптор, пещерный человек</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#6a3c1c;--j:#ffd8a2">
+<h3 style="margin:0;font:inherit"><button aria-controls="w19" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/19s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>191–200</span><span class="nazwa">Город-призрак</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/19.webp" width="134"/>
+</button></h3>
+<div class="wnetrze" id="w19"><div><div class="sala">
+<div class="widok"><img alt="Охотница &amp; Шериф без головы: Город-призрак" data-src="../img/k/19.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Банда мертвецов ограбила банк и заперла золото в сейфах. Собери слитки, открой сейфы и удержись рядом с ними.</p><dl><dt>Местность</dt><dd>В реке лежит золото: постой в ней и соберёшь немного монет.</dd><dt>Босс</dt><dd>Шериф без головы</dd><dt>Монстры</dt><dd>Зубастая бочка, стервятник, ковбой-мертвец, стрелок</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#1c4a86;--j:#bfe0ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w20" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/20s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>201–210</span><span class="nazwa">Страна игрушек</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/20.webp" width="175"/>
+</button></h3>
+<div class="wnetrze" id="w20"><div><div class="sala">
+<div class="widok"><img alt="Алхимик &amp; Рваный мишка: Страна игрушек" data-src="../img/k/20.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Рваный мишка украл ключи, и игрушки замолчали. Собери ключи и сыграй шкатулкам их любимую мелодию.</p><dl><dt>Местность</dt><dd>В бассейне с шариками рывок восстанавливается мигом.</dd><dt>Босс</dt><dd>Рваный мишка</dd><dt>Монстры</dt><dd>Бешеная уточка, бумажный самолётик, оловянный солдатик, брошенная кукла</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#6a1f34;--j:#ffccd8">
+<h3 style="margin:0;font:inherit"><button aria-controls="w21" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/21s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>211–220</span><span class="nazwa">Вишнёвый сад</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/21.webp" width="153"/>
+</button></h3>
+<div class="wnetrze" id="w21"><div><div class="sala">
+<div class="widok"><img alt="Тень &amp; Сёгун они: Вишнёвый сад" data-src="../img/k/21.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Сёгун велел разбросать каменных стражей, чтобы вошли демоны. Собери бумажных журавликов и верни стражей под врата.</p><dl><dt>Местность</dt><dd>Вода, полная лепестков, несёт тебя быстрее.</dd><dt>Босс</dt><dd>Сёгун они</dd><dt>Монстры</dt><dd>Катящаяся дарума, журавлик оригами, ронин без хозяина, жрица-кицунэ</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#4a2a5c;--j:#ffcf9a">
+<h3 style="margin:0;font:inherit"><button aria-controls="w22" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/22s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>221–230</span><span class="nazwa">Тыквенный городок</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/22.webp" width="141"/>
+</button></h3>
+<div class="wnetrze" id="w22"><div><div class="sala">
+<div class="widok"><img alt="Некромант &amp; Тыквенный король: Тыквенный городок" data-src="../img/k/22.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Ведьмы знают зелье, которое усыпит Тыквенного короля, но им не хватает ингредиентов. Собери сладости и охраняй котлы, пока не закипят.</p><dl><dt>Местность</dt><dd>Лужи зелий то лечат, то травят.</dd><dt>Босс</dt><dd>Тыквенный король</dd><dt>Монстры</dt><dd>Прыгучая тыква, озорной призрак, пугало, болотная ведьма</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#25503a;--j:#c8ffa8">
+<h3 style="margin:0;font:inherit"><button aria-controls="w23" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/23s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>231–240</span><span class="nazwa">Лаборатория безумца</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/23.webp" width="176"/>
+</button></h3>
+<div class="wnetrze" id="w23"><div><div class="sala">
+<div class="widok"><img alt="Алхимик &amp; Объект Ноль: Лаборатория безумца" data-src="../img/k/23.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Объект Ноль покинул капсулу и разогнал реакторы. Собери образцы и охлади реакторы, пока всё не взорвалось.</p><dl><dt>Местность</dt><dd>Мутаген ранит, но ускоряет восстановление умения.</dd><dt>Босс</dt><dd>Объект Ноль</dd><dt>Монстры</dt><dd>Ползучий мозг, человек-муха, зелёный мутант, безумный доктор</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#1c2464;--j:#a8f4ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w24" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/24s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>241–250</span><span class="nazwa">Неоновый город</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/24.webp" width="180"/>
+</button></h3>
+<div class="wnetrze" id="w24"><div><div class="sala">
+<div class="widok"><img alt="Тень &amp; Ядро Омега: Неоновый город" data-src="../img/k/24.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Ядро Омега отключило город от сети. Собери микрочипы и взломай шифры терминалов.</p><dl><dt>Местность</dt><dd>Провода под напряжением бьют током и замедляют.</dd><dt>Босс</dt><dd>Ядро Омега</dd><dt>Монстры</dt><dd>Кубобот, голограмма-охранник, киборг из подворотни, хакер</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#4a368e;--j:#e4d2ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w25" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/25s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>251–260</span><span class="nazwa">Страна снов</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/25.webp" width="161"/>
+</button></h3>
+<div class="wnetrze" id="w25"><div><div class="sala">
+<div class="widok"><img alt="Жрица &amp; Кошмар: Страна снов" data-src="../img/k/25.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Кошмар выпустил овец, которых люди считают перед сном, и теперь никто не может задремать. Собери упавшие звёзды и загони овец в загоны.</p><dl><dt>Местность</dt><dd>Сонный туман лечит, но кто задержится в нём надолго, тот уснёт.</dd><dt>Босс</dt><dd>Кошмар</dd><dt>Монстры</dt><dd>Бессонная овца, мотылёк снов, лунатик, песочный человек</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#2c3c6c;--j:#d6e8ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w26" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/26s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>261–270</span><span class="nazwa">Лунные руины</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/26.webp" width="139"/>
+</button></h3>
+<div class="wnetrze" id="w26"><div><div class="sala">
+<div class="widok"><img alt="Паладин &amp; Владыка луны: Лунные руины" data-src="../img/k/26.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Властелин Луны погасил обелиски, державшие небо на месте. Собери осколки луны и задвинь кристаллы на постаменты.</p><dl><dt>Местность</dt><dd>Лунный свет ускоряет бег и восстановление умения.</dd><dt>Босс</dt><dd>Владыка луны</dd><dt>Монстры</dt><dd>Кратерник, живой метеор, селенит, пришелец</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#0f4a5c;--j:#b8fff4">
+<h3 style="margin:0;font:inherit"><button aria-controls="w27" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/27s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>271–280</span><span class="nazwa">Затонувшая Атлантида</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/27.webp" width="290"/>
+</button></h3>
+<div class="wnetrze" id="w27"><div><div class="sala">
+<div class="widok"><img alt="Берсерк &amp; Фонарщик из Глубин: Затонувшая Атлантида" data-src="../img/k/27.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Фонарщик из Глубин напугал королевских морских коньков, и они сбежали из города. Собери жемчужины их королевы и загони коньков в ракушечные конюшни.</p><dl><dt>Местность</dt><dd>Лагуна тушит огонь, смывает яд и несёт быстрее.</dd><dt>Босс</dt><dd>Фонарщик из Глубин</dd><dt>Монстры</dt><dd>Раздутый иглобрюх, светящаяся медуза, тритон-гвардеец, рифовая сирена</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#2a1156;--j:#d8bcff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w28" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/28s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Этажи </span>от 281</span><span class="nazwa">Бездна без конца</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/28.webp" width="143"/>
+</button></h3>
+<div class="wnetrze" id="w28"><div><div class="sala">
+<div class="widok"><img alt="Охотница в Бездне без конца против Коллекционера миров" data-src="../img/k/28.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Здесь карта заканчивается. Каждый этаж — новая смесь пройденных краёв, а во тьме бродит Коллекционер миров с собранием, какого нет ни у кого.</p><dl><dt>Местность</dt><dd>На каждом этаже своя: то мёд, то лава, чаще всего пустота.</dd><dt>Босс</dt><dd>случайный страж и Коллекционер миров</dd><dt>Монстры</dt><dd>Все, кого ты уже знаешь, только намного сильнее</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+</ol>
+<div class="dno">
+<img alt="Воррах поднимается из бездны над круглой ареной" height="1080" loading="lazy" src="../img/vorrakh_arena.webp" width="1920"/>
+<div class="podpis-dna"><div class="srodek">
+<h2>А подо всем — Воррах</h2>
+<p>С двенадцатого этажа земля порой дрожит и открывается Разлом Бездны. По ту сторону ждёт Пожиратель миров: три фазы боя, ладони больше тебя и девять предметов, которые падают только с него. За последним краем начинается Бездна без конца: случайные этажи из всего, что ты уже видел, и наборы, призывающие гигантских призраков.</p>
+</div></div>
+</div>
+</section>
+<section class="pas moc" id="moc">
+<div class="srodek">
+<div class="uklad">
+<div>
+<h2>Дерево, в котором можно заблудиться</h2>
+<p class="tresc">С каждым уровнем ты берёшь новый узел. В общем дереве их 378, и каждый класс добавляет ещё по 129 своих. Можно идти прямо в силу, ловкость или магию, а можно собирать понемногу всего.</p>
+<p class="tresc">Передумал? Из монстров иногда выпадает Камень забвения, который возвращает одно очко.</p>
+</div>
+<div class="drzewko"><img alt="Середина дерева навыков: круги цветных узлов, от которых расходятся пути" height="1180" loading="lazy" src="../img/drzewko.webp" width="1180"/></div>
+</div>
+<div class="lup">
+<div class="lup-gora">
+<div>
+<h2>Добыча, которая что-то умеет</h2>
+<p class="tresc">В подземелье лежат 215 легендарных предметов со своими силами и 28 наборов краёв, а в Бездне ещё по два на каждый класс. Когда выпадает легенда, из неё бьёт столб света. Надетые шлем, доспех и оружие видны на герое, а кузнец улучшит любую вещь до +10.</p>
+</div>
+<div class="lup-foto"><img alt="Из легендарного молота бьёт столб золотого света, вокруг лежат монеты" height="849" loading="lazy" src="../img/legenda.webp" width="1320"/></div>
+</div>
+<ul class="rzeczy"><li><img alt="" height="144" loading="lazy" src="../img/i/w_swiat.webp" width="144"/><b>Пленённый мир</b><span>Три маленькие планеты кружат вокруг тебя и давят врагов</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/mlot_cyr.webp" width="144"/><b>Последний акт</b><span>Критические удары выбрасывают три взрывающихся мяча</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/mleczko.webp" width="144"/><b>Королевский мёд</b><span>Три осы защищают тебя и жалят врагов</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/w_piesci.webp" width="144"/><b>Руки Ворраха</b><span>Каждые 9 секунд гигантский кулак падает на ближайшего врага</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/dukat.webp" width="144"/><b>Проклятый дукат</b><span>Корабельные пушки стреляют по твоей команде</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/trybik.webp" width="144"/><b>Кольцо часовщика</b><span>Три шестерни кружат вокруг тебя и режут врагов</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/feniks.webp" width="144"/><b>Сердце феникса</b><span>Раз за этаж ты восстаёшь из мёртвых с 30% жизни</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/kiel_smoka.webp" width="144"/><b>Клык красного дракона</b><span>Каждое восьмое попадание извергает драконий огонь</span></li></ul>
+</div>
+<div class="wyglad">
+<h2>По виду сразу ясно, кто тут главный</h2>
+<p class="tresc">За самые трудные достижения ты получаешь наряды с коронами, плащами и крыльями, которые машут на бегу. Их девять, и они подходят любому герою.</p>
+<ul aria-label="Наряды" class="zwierzaki stroje"><li><img alt="Владыка крови" height="238" loading="lazy" src="../img/z/st_karmazyn.webp" width="195"/></li><li><img alt="Ледяной король" height="238" loading="lazy" src="../img/z/st_lod.webp" width="180"/></li><li><img alt="Дух дикого леса" height="260" loading="lazy" src="../img/z/st_szmaragd.webp" width="233"/></li><li><img alt="Король-солнце" height="267" loading="lazy" src="../img/z/st_zloty.webp" width="147"/></li><li><img alt="Владыка Бездны" height="250" loading="lazy" src="../img/z/st_otchlan.webp" width="201"/></li><li><img alt="Ангел авроры" height="245" loading="lazy" src="../img/z/st_tecza.webp" width="281"/></li><li><img alt="Владыка теней" height="245" loading="lazy" src="../img/z/st_cien.webp" width="185"/></li><li><img alt="Привидение" height="236" loading="lazy" src="../img/z/st_duch.webp" width="177"/></li><li><img alt="Хранитель гор" height="252" loading="lazy" src="../img/z/st_kamien.webp" width="175"/></li></ul>
+<p class="tresc">Каждые 30 уровней меняется и рамка портрета героя. На девяностом вокруг неё обвивается дракон и дышит огнём.</p>
+<ul aria-label="Рамки портрета" class="ramki"><li><img alt="Серебряные руны, уровень 30" height="328" loading="lazy" src="../img/z/ra_1.webp" width="291"/></li><li><img alt="Золотые крылья, уровень 60" height="334" loading="lazy" src="../img/z/ra_2.webp" width="398"/></li><li><img alt="Пламя дракона, уровень 90" height="347" loading="lazy" src="../img/z/ra_3.webp" width="371"/></li><li><img alt="Кристалл бури, уровень 120" height="345" loading="lazy" src="../img/z/ra_4.webp" width="310"/></li><li><img alt="Око Бездны, уровень 150" height="320" loading="lazy" src="../img/z/ra_5.webp" width="282"/></li></ul>
+</div>
+</div>
+</section>
+<section class="pas razem" id="razem">
+<div class="srodek uklad">
+<div>
+<h2>Компьютер и телефон в одном отряде</h2>
+<p>Один создаёт игру и сообщает код, остальные его вводят. Помещаются четверо, на компьютерах и телефонах одновременно.</p>
+<p>Не с кем играть? Список игроков в сети показывает, кто сейчас в подземелье, и позволяет его пригласить.</p>
+<p>А если поссоритесь из-за добычи, в Гавани есть арена. Бой идёт до двух побед, и никто ничего не теряет.</p>
+</div>
+<div class="sprzet">
+<div class="monitor"><img alt="Совместный бой на компьютере" height="788" loading="lazy" src="../img/razem_pc.webp" width="1400"/></div>
+<div class="telefon"><img alt="Тот же бой на телефоне, со стиком и кнопками на экране" height="495" loading="lazy" src="../img/razem_tel.webp" width="1100"/></div>
+</div>
+</div>
+</section>
+<section class="pas dom" id="dom">
+<div class="srodek">
+<div class="uklad">
+<div class="pokoj"><img alt="Дом игрока в Гавани изнутри: мебель, трофеи и камин" height="933" loading="lazy" src="../img/dom.webp" width="1400"/></div>
+<div>
+<h2>А потом ты возвращаешься домой</h2>
+<p>В Гавани ты построишь хижину и разовьёшь её до замка с шестью комнатами. Ждут более шестисот предметов мебели и украшений, а от побеждённых боссов остаются трофеи.</p>
+<p>Друзья могут зайти в гости и расписаться в книге гостей.</p>
+<p>Тридцать один питомец ходит за тобой по подземелью и приносит добычу. Каждый эволюционирует трижды: растёт, даёт бонус, а со второй эволюции сражается рядом с тобой.</p>
+</div>
+</div>
+<ul aria-label="Питомцы" class="zwierzaki"><li><img alt="Огненный лис &amp; Девятихвостый" height="246" loading="lazy" src="../img/z/e_lis.webp" width="281"/></li><li><img alt="Рунная черепаха &amp; Черепаха-мир" height="213" loading="lazy" src="../img/z/e_zolw.webp" width="229"/></li><li><img alt="Феникс &amp; Солнечный феникс" height="209" loading="lazy" src="../img/z/e_feniks.webp" width="368"/></li><li><img alt="Чёрный кот &amp; Лунный страж" height="235" loading="lazy" src="../img/z/e_kot.webp" width="218"/></li><li><img alt="Дракончик &amp; Древний дракон" height="246" loading="lazy" src="../img/z/e_smok.webp" width="340"/></li><li><img alt="Кракен &amp; Владыка глубин" height="240" loading="lazy" src="../img/z/e_kraken.webp" width="254"/></li><li><img alt="Камешек &amp; Титан" height="222" loading="lazy" src="../img/z/e_golem.webp" width="260"/></li><li><img alt="Единорог &amp; Единорог авроры" height="210" loading="lazy" src="../img/z/e_jednorozec.webp" width="298"/></li><li><img alt="Гидра &amp; Семиглавая королева" height="246" loading="lazy" src="../img/z/e_hydra.webp" width="263"/></li><li><img alt="Сова мудреца &amp; Звёздная сова" height="184" loading="lazy" src="../img/z/e_sowa.webp" width="347"/></li></ul>
+</div>
+</section>
+<section class="pas pobierz" id="pobierz">
+<img alt="" class="paszcza" height="1080" loading="lazy" src="../img/paszcza.webp" width="1920"/>
+<div class="srodek">
+<h2>Скачай всю игру</h2>
+<p class="aktual">Все двадцать девять краёв и семь героев, бесплатно. Игра сама проверяет обновления и загружает только то, что изменилось.</p>
+<div class="paczki">
+<article class="paczka">
+<h3><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="17" rx="2.5" width="26" x="3" y="5"></rect><path d="M12 28h8M16 22v6"></path></svg>На компьютер</h3>
+<p class="dane">Версия <b id="v-pc">84</b>, файл ZIP 302 МБ, после распаковки 559 МБ. Windows 10 или 11, 64-разрядная. На семи языках, в том числе на русском.</p>
+<a class="guzik" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Windows.zip">Скачать для Windows</a>
+<ol class="kroki"><li>Распакуй скачанный файл, например на рабочий стол.</li><li>Открой папку и запусти MROKHELM.exe.</li><li>Если Windows предупредит о неизвестном издателе, выбери «Подробнее», а затем «Выполнить в любом случае».</li></ol>
+<p class="uwaga">Предупреждение появляется, потому что у игры нет платной цифровой подписи.</p>
+</article>
+<article class="paczka">
+<h3><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="27" rx="3.5" width="15" x="8.5" y="2.5"></rect><path d="M14.5 25h3"></path></svg>На телефон</h3>
+<p class="dane">Версия <b id="v-tel">84</b>, файл APK 201 МБ. Android 8 или новее. На семи языках, в том числе на русском.</p>
+<a class="guzik" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Android.apk">Скачать для Android</a>
+<ol class="kroki"><li>Скачай файл на телефон и открой его из загрузок.</li><li>Когда телефон спросит, разреши браузеру устанавливать приложения.</li><li>Нажми «Установить» и запусти игру.</li></ol>
+<p class="uwaga">Графика настраивается сама, а управление сделано под большие пальцы.</p>
+</article>
+</div>
+<p class="steam">Ты на телефоне, а друг на компьютере? Играйте вместе, нужна лишь одинаковая версия.</p>
+</div>
+</section>
+<section class="pas nowosci" id="nowosci">
+<div class="srodek uklad">
+<h2>Что нового</h2>
+<div class="nowosci-miejsce"><ol class="nowosci-lista" data-gotowe="1"><li><p class="wer"><b>Версия 84</b> 30.12.2026</p><h3 lang="en">No more freezing during the cart escort</h3><ul lang="en"><li>Fixed the game freezing in the Golden Convoy: a bandit attacking the cart who died from poison or fire could stop the whole game</li><li>Rewards and experience for such a bandit now always go to you</li><li>New safeguard: a single error no longer stops the game, it is saved for the bug report instead</li></ul></li><li><p class="wer"><b>Версия 83</b> 26.12.2026</p><h3 lang="en">Support the creator and a nicer menu</h3><ul lang="en"><li>The game is free, and if you like it, you can help it grow. The menu has a Support button with an address and a QR code</li><li>Support is voluntary and changes nothing in the game</li><li>A new Haven backdrop in the menu without blurred labels, and a crown on the Premium button</li><li>Phone: the buttons at the bottom of the menu fit in one row</li></ul></li><li><p class="wer"><b>Версия 82</b> 26.12.2026</p><h3 lang="en">Premium skins, pets, portals and houses, plus cloud saves</h3><ul lang="en"><li>Cloud save: the same hero on PC and phone. Choose Cloud in the menu, turn it on and enter the code on your other device</li><li>New Premium window in the menu: 4 skins, 4 pets, 4 portals and 2 house looks, unlocked with a code from the creator</li><li>Premium items only change how things look. A premium pet keeps the power, level and evolutions of your own pet</li><li>A premium account gives a golden name, a title, one item of your choice for every month and three of the weakest Evolution Runes a week</li></ul></li><li><p class="wer"><b>Версия 81</b> 25.12.2026</p><h3 lang="en">A fresh start, and players can finally see each other in the Harbour</h3><ul lang="en"><li>Fresh start: heroes, items, rankings and the Waterfront begin from zero. Settings and friends stay</li><li>The Harbour, the player list and chat now connect through the game server, so you see each other on different networks, on phone and PC</li><li>Playing together by code also works when your network blocks direct connections</li><li>Item descriptions in other languages are now fully translated</li></ul></li><li><p class="wer"><b>Версия 80</b> 25.12.2026</p><h3 lang="en">A waterfront built together by all players and brand new Blood Seals</h3><ul lang="en"><li>The Waterfront in the Harbour: the entrance is by the avenue, south of the arena. All players bring bricks and each new building appears for everyone</li><li>You get bricks for a new floor (1), a boss (5) and a daily challenge (3). Hand them in at the Building site board, which shows the progress and the most generous builders</li><li>Each of the six buildings gives something to everyone: a daily gift from the fountain, more health and experience, cheaper upgrades, a rescue from a fatal blow and better loot</li><li>Blood Seals have a new look: a carved stone circle that fills with blood, five different totems and a wall of living blood around the fight</li><li>New seal attack animations: geysers, spinning scythes, waves of blood and bone spikes. A broken totem shatters into pieces</li></ul></li><li><p class="wer"><b>Версия 79</b> 25.12.2026</p><h3 lang="en">Class awakening: 14 new paths, each with its own look and skill</h3><ul lang="en"><li>From level 50 the Awakening Stone waits in the Harbour. Pass a short trial and choose one of two paths for your class</li><li>The Berserker becomes a Titan who leaps and shatters the ground, or a Werewolf. The Shadow turns into a Phantom or a Blade Dancer</li><li>The Huntress looses lightning as a Storm Archer or leads a pack of spirit wolves as a Beast Mistress</li><li>The Paladin crashes down from the sky as an Avenging Angel or throws his shield as a Guardian. The Necromancer summons a bone dragon or commands blood</li><li>The Priestess calls down a rain of stars as an Oracle or releases a Phoenix. The Alchemist turns into a Mutant or builds turrets as a Constructor</li><li>Every path changes how your hero looks: wings, circling blades, auras. Other players see it too. The skill tree stays the same and you can change your path for shards</li></ul></li></ol></div>
+</div>
+</section>
+<section class="pas pytania" id="pytania">
+<div class="srodek uklad">
+<h2>Частые вопросы</h2>
+<div><details><summary>Сколько стоит игра?</summary><p>Нисколько. Вся игра бесплатна и без рекламы. Кто хочет нас поддержать, может получить дополнительные премиум-облики. Всё, что даёт силу, можно добыть просто играя.</p></details><details><summary>На каких языках игра?</summary><p>На семи: английском, польском, немецком, испанском, португальском, русском и китайском. Язык меняется в меню, а в отряде каждый может играть на своём.</p></details><details><summary>Нужен ли интернет для игры?</summary><p>В одиночку можно играть без интернета. Соединение нужно только для совместной игры, списка игроков и обновлений.</p></details><details><summary>Я на телефоне, а друг на компьютере. Сыграем вместе?</summary><p>Да, это та же игра. Один выбирает «Играть с друзьями», создаёт игру и сообщает код, а другой его вводит.</p></details><details><summary>Перейдёт ли прогресс с компьютера на телефон?</summary><p>Да. В меню игры выбери «Облако», включи сохранение и введи код на другом устройстве. Без этого у каждого устройства своё сохранение.</p></details><details><summary>Почему Windows предупреждает о запуске?</summary><p>Потому что у игры нет платной цифровой подписи и система не знает издателя. Скачивай её только с этой страницы или с нашего GitHub.</p></details><details><summary>Есть ли версия для iPhone или Mac?</summary><p>Пока нет. Игра работает на Windows и Android.</p></details><details><summary>Я нашёл ошибку. Куда сообщить?</summary><p>Нажми «Сообщить об ошибке» в меню игры или опиши её на <a href="https://github.com/mineczek82/mrokhelm/issues">GitHub</a>.</p></details></div>
+</div>
+</section>
+</main>
+<footer class="stopka">
+<div class="srodek">
+<img alt="MROKHELM" height="55" loading="lazy" src="../img/logo_m.webp" width="440"/>
+<a href="https://github.com/mineczek82/mrokhelm/issues">Сообщить об ошибке</a><a href="https://github.com/mineczek82/mrokhelm">GitHub игры</a><a href="https://github.com/mineczek82/mrokhelm/blob/main/LICENCJE.txt">Лицензии компонентов</a>
+<small>Все изображения и видео на этой странице взяты из игры и её моделей. Страница не использует cookie и ни за кем не следит.</small>
+</div>
+</footer>
+<script>window.TXT={"Na iPhone’a gry jeszcze nie ma.": "Версии для iPhone пока нет.", " Zagrasz na komputerze z Windowsem albo na telefonie z Androidem. Skopiuj adres i wyślij go sobie na komputer.": " Играть можно на компьютере с Windows или на телефоне с Android. Скопируй адрес и отправь его себе на компьютер.", "Skopiuj adres": "Скопировать адрес", "Skopiowano": "Скопировано", "Otwórz w Chrome": "Открыть в Chrome", "Jesteś w przeglądarce TikToka": "Ты в браузере TikTok", "Jesteś w przeglądarce Instagrama": "Ты в браузере Instagram", "Jesteś w przeglądarce Facebooka": "Ты в браузере Facebook", "Jesteś w przeglądarce Snapchata": "Ты в браузере Snapchat", ", a ona często blokuje pobieranie. Otwórz stronę w Chrome i dopiero tam pobierz grę.": ", а он часто блокирует загрузки. Открой страницу в Chrome и скачай игру там.", "Nie działa? Kliknij trzy kropki w rogu ekranu i wybierz „Otwórz w przeglądarce”.": "Не работает? Нажми на три точки в углу и выбери «Открыть в браузере».", "Nagranie z gry": "Запись игры", "Film otwierający": "Вступительный ролик"};window.JEZ={"pl": "Ta strona jest też po polsku", "en": "This page is also in English", "de": "Diese Seite gibt es auch auf Deutsch", "es": "Esta página también está en español", "pt": "Esta página também está em português", "ru": "Эта страница есть и на русском", "zh": "本页面也有中文版"};</script><script src="../js/strona.js"></script>
+</body>
+</html>

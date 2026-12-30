@@ -52,8 +52,12 @@ button{font:inherit;color:inherit}
 .gora nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
 .gora .guzik{min-height:44px;padding:6px 18px;font-size:17px;box-shadow:0 4px 0 var(--tusz);border-radius:11px}
 .gora.pelna{background:var(--tusz)}
+.jez{position:relative;font-weight:900;flex:none;white-space:nowrap}.jez summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:11px;cursor:pointer;color:var(--kosc);background:#160a1acc}.jez summary::-webkit-details-marker{display:none}.jez svg{width:22px;height:22px;flex:none}
+.jez ul{position:absolute;right:0;top:calc(100% + 8px);margin:0;padding:8px;list-style:none;min-width:190px;background:var(--kosc);border:3px solid var(--tusz);border-radius:14px;box-shadow:0 6px 0 var(--tusz)}.jez li a{display:block;padding:10px 14px;border-radius:9px;color:var(--tusz);text-decoration:none}.jez li a:hover,.jez li a:focus-visible{background:#160a1a1f}.jez li a[aria-current]{background:var(--tusz);color:var(--kosc)}
+.jpas{align-self:flex-start;display:inline-block;margin:10px 0 0;padding:9px 16px;border-radius:999px;background:var(--kosc);color:var(--tusz);font-weight:900;font-size:16px;text-shadow:none;text-decoration:underline;text-underline-offset:3px}
 .gora.pelna .znak{opacity:1;visibility:visible}
 @media(max-width:860px){.gora nav{display:none}.gora .znak img{width:140px}.gora{padding-block:9px}}
+@media(max-width:600px){.gora{gap:12px}.gora:not(.pelna) .znak{width:0;overflow:hidden}.gora.pelna .jez summary span{display:none}.gora .znak img{width:128px;max-width:none}}
 
 /* ---------- scena otwierająca ---------- */
 .scena{position:relative;isolation:isolate;overflow:hidden;background:var(--krew);min-height:calc(max(100svh,330px + max(100vw,1180px)*.36) + max(100vw,1180px)*.118);display:flex;align-items:flex-start;padding:clamp(96px,13vh,150px) var(--rama) 0}

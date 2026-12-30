@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+
+<html data-b="../" lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<title>MROKHELM，Windows 与安卓游戏</title>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="一款支持一至四人的地牢动作游戏。七位英雄、二十九片疆域，还有世界吞噬者 Vorrakh。Windows 与安卓均可免费畅玩完整游戏。" name="description"/>
+<link href="https://mineczek82.github.io/mrokhelm/zh/" rel="canonical"/><link href="https://mineczek82.github.io/mrokhelm/" hreflang="x-default" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/zh/" hreflang="zh-Hans" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/ru/" hreflang="ru" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/pt/" hreflang="pt" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/es/" hreflang="es" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/de/" hreflang="de" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/pl/" hreflang="pl" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/" hreflang="en" rel="alternate"/>
+<meta content="website" property="og:type"/><meta content="zh_CN" property="og:locale"/><meta content="https://mineczek82.github.io/mrokhelm/zh/" property="og:url"/>
+<meta content="MROKHELM：七人对抗深渊" property="og:title"/><meta content="一款支持一至四人的地牢动作游戏。七位英雄、二十九片疆域，还有世界吞噬者 Vorrakh。Windows 与安卓均可免费畅玩完整游戏。" property="og:description"/>
+<meta content="https://mineczek82.github.io/mrokhelm/img/og.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="#160a1a" name="theme-color"/>
+<link href="../img/ikona.png" rel="icon" type="image/png"/>
+<link href="../img/ikona180.png" rel="apple-touch-icon"/>
+<link as="font" crossorigin="" href="../fonty/grenze-gotisch-latin-900-normal.woff2" rel="preload" type="font/woff2"/>
+<link as="image" href="../img/logo.webp" rel="preload"/>
+<link href="../css/styl.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="gora" id="gora">
+<a aria-label="MROKHELM，返回顶部" class="znak" href="#start"><img alt="MROKHELM" height="55" src="../img/logo_m.webp" width="440"/></a>
+<nav aria-label="页面导航"><a href="#rozgrywka">玩法</a><a href="#bohaterowie">英雄</a><a href="#krainy">疆域</a><a href="#razem">四人联机</a></nav>
+<details class="jez"><summary aria-label="简体中文: 语言"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"></path></svg><span>简体中文</span></summary><ul><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../es/" hreflang="es" lang="es">Español</a></li><li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li><li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li><li><a aria-current="true" href="../zh/" hreflang="zh" lang="zh">简体中文</a></li></ul></details><a class="guzik" href="#pobierz">下载</a>
+</header>
+<main>
+<section class="scena" id="start">
+<div class="obraz">
+<img alt="" class="niebo" height="1080" src="../img/niebo.webp" width="1920"/>
+<img alt="熔岩凝成的巨人 Vorrakh 将我们的世界困在肋骨之间" class="vorrakh" fetchpriority="high" height="1631" src="../img/vorrakh.webp" width="1500"/>
+<canvas aria-hidden="true" class="iskry" id="iskry"></canvas>
+<img alt="七位英雄背对我们站在岩崖边，直面巨人" class="polka" height="1028" src="../img/polka.webp" width="2880"/>
+</div>
+<div class="napis">
+<h1><img alt="MROKHELM" fetchpriority="high" height="186" src="../img/logo.webp" width="1500"/></h1>
+<p class="haslo">七人对抗深渊</p>
+<p class="wstep">Vorrakh 吞噬一个又一个世界，我们的世界已被困在他的肋骨中。深入二十九片疆域把它夺回来，可以独闯，也可以四人同行。</p>
+<div class="podp" hidden="" id="podp"></div>
+<div class="guziki">
+<a class="guzik" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Windows.zip" id="p-win"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="17" rx="2.5" width="26" x="3" y="5"></rect><path d="M12 28h8M16 22v6"></path></svg>下载 Windows 版</a>
+<a class="guzik jasny" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Android.apk" id="p-apk"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="27" rx="3.5" width="15" x="8.5" y="2.5"></rect><path d="M14.5 25h3"></path></svg>下载安卓版</a>
+</div>
+<p class="drobne">完整游戏免费：全部二十九片疆域，单人或与好友同玩。</p>
+</div>
+</section>
+<section class="pas gra" id="rozgrywka">
+<div class="srodek">
+<h2>地牢四十秒</h2>
+<div class="kino" id="kino">
+<video aria-label="游戏实录" height="720" id="film" playsinline="" poster="../img/rozgrywka.webp" preload="none" width="1280"></video>
+<button aria-label="播放视频" class="wlacz" id="wlacz" type="button">
+<span><svg aria-hidden="true" viewbox="0 0 32 32"><path d="M8 4.5v23a1.6 1.6 0 0 0 2.4 1.4l19-11.5a1.6 1.6 0 0 0 0-2.8L10.4 3.1A1.6 1.6 0 0 0 8 4.500z" fill="currentColor"></path></svg></span></button>
+</div>
+<div aria-label="选择视频" class="wybor-filmu" role="group">
+<button aria-pressed="true" data-f="rozgrywka" type="button">游戏实录</button>
+<button aria-pressed="false" data-f="film" type="button">开场动画</button>
+</div>
+<div class="zasady">
+<p><strong>每一层都会重新生成</strong> 疆域不变，但房间、陷阱、宝箱和任务每次都不同。</p>
+<p><strong>死亡会后退，但不会清零</strong> 你会回到上两层，失去新得的物品和一半金币，等级和天赋树保留。</p>
+<p><strong>传送门保住战利品</strong> 卷轴会把你带到港湾，在那里存放收获、出售多余物品并强化武器。</p>
+</div>
+</div>
+</section>
+<section class="pas bohaterowie" id="bohaterowie" style="--pole:#ffc933;--ink:#1b0f22">
+<div class="srodek">
+<h2>选择谁先下去</h2>
+<p class="podpis tresc">每位英雄战斗方式不同，并有自己的天赋树。点击角色即可查看攻击动作。</p>
+<div aria-label="英雄" class="poczet" role="tablist"><button aria-controls="p-berserker" aria-selected="false" id="t-berserker" role="tab" style="--k:#ffb26b" tabindex="-1" title="狂战士" type="button"><img alt="狂战士" height="160" src="../img/p/berserker.webp" width="160"/></button><button aria-controls="p-alchemik" aria-selected="false" id="t-alchemik" role="tab" style="--k:#5fcf76" tabindex="-1" title="炼金术士" type="button"><img alt="炼金术士" height="160" src="../img/p/alchemik.webp" width="160"/></button><button aria-controls="p-cien" aria-selected="false" id="t-cien" role="tab" style="--k:#b9a0ff" tabindex="-1" title="暗影" type="button"><img alt="暗影" height="160" src="../img/p/cien.webp" width="160"/></button><button aria-controls="p-lowczyni" aria-selected="false" id="t-lowczyni" role="tab" style="--k:#174f3a" tabindex="-1" title="女猎手" type="button"><img alt="女猎手" height="160" src="../img/p/lowczyni.webp" width="160"/></button><button aria-controls="p-paladyn" aria-selected="true" id="t-paladyn" role="tab" style="--k:#ffc933" tabindex="0" title="圣骑士" type="button"><img alt="圣骑士" height="160" src="../img/p/paladyn.webp" width="160"/></button><button aria-controls="p-nekromanta" aria-selected="false" id="t-nekromanta" role="tab" style="--k:#62e3b0" tabindex="-1" title="死灵法师" type="button"><img alt="死灵法师" height="160" src="../img/p/nekromanta.webp" width="160"/></button><button aria-controls="p-kaplanka" aria-selected="false" id="t-kaplanka" role="tab" style="--k:#58d8cf" tabindex="-1" title="女祭司" type="button"><img alt="女祭司" height="160" src="../img/p/kaplanka.webp" width="160"/></button></div>
+<article aria-labelledby="t-berserker" class="karta" data-ink="#1d0a12" data-pole="#ffb26b" hidden="" id="p-berserker" role="tabpanel">
+<div class="opis">
+<h3 class="imie">狂战士</h3>
+<p class="motto">永不熄灭的怒火</p>
+<p class="kim">手持战斧、陷入战狂的近战战士。生命越低，攻击越猛。</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/berserker_a.webp" width="58"/><dt>斧击</dt><dd>大范围挥砍，同时命中多个敌人</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/berserker_s.webp" width="58"/><dt>钢铁旋风</dt><dd>挥斧旋转，伤害周围所有敌人</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>狂怒</dt><dd>生命低于 40% 时伤害提高 35%</dd></div></dl>
+<ul class="paski"><li>生命<i style="--w:95%"></i></li><li>速度<i style="--w:55%"></i></li><li>伤害<i style="--w:95%"></i></li><li>坚韧<i style="--w:60%"></i></li></ul>
+<p class="odblok">开局即可使用。</p>
+</div>
+<button aria-label="狂战士：查看攻击" class="postac" data-k="berserker" data-n="5" style="--prop:1056/869;--wys:0.869" type="button"><img alt="狂战士" height="869" loading="lazy" src="../img/b/berserker_0.webp" width="1056"/></button>
+</article>
+<article aria-labelledby="t-alchemik" class="karta" data-ink="#0f1c10" data-pole="#5fcf76" hidden="" id="p-alchemik" role="tabpanel">
+<div class="opis">
+<h3 class="imie">炼金术士</h3>
+<p class="motto">封在玻璃中的火焰</p>
+<p class="kim">远程投弹手，投掷会爆炸并使敌人中毒的药瓶。</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/alchemik_a.webp" width="58"/><dt>药瓶</dt><dd>命中即爆炸</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/alchemik_s.webp" width="58"/><dt>酸液大锅</dt><dd>酸液池在 4 秒内伤害其中所有敌人</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>毒药</dt><dd>被击中者在 3 秒内持续掉血</dd></div></dl>
+<ul class="paski"><li>生命<i style="--w:60%"></i></li><li>速度<i style="--w:55%"></i></li><li>伤害<i style="--w:72%"></i></li><li>坚韧<i style="--w:35%"></i></li></ul>
+<p class="odblok">开局即可使用。</p>
+</div>
+<button aria-label="炼金术士：查看攻击" class="postac" data-k="alchemik" data-n="5" style="--prop:677/754;--wys:0.754" type="button"><img alt="炼金术士" height="754" loading="lazy" src="../img/b/alchemik_0.webp" width="677"/></button>
+</article>
+<article aria-labelledby="t-cien" class="karta" data-ink="#170b2c" data-pole="#b9a0ff" hidden="" id="p-cien" role="tabpanel">
+<div class="opis">
+<h3 class="imie">暗影</h3>
+<p class="motto">看不见的利刃</p>
+<p class="kim">近战刺客，双匕首、暴击，并能穿过敌人瞬移。</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/cien_a.webp" width="58"/><dt>刺击</dt><dd>全游戏最快的攻击</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/cien_s.webp" width="58"/><dt>暗影步</dt><dd>瞬移穿过敌人并造成伤害，下一击必定暴击</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>杀手</dt><dd>20% 几率暴击，造成双倍伤害</dd></div></dl>
+<ul class="paski"><li>生命<i style="--w:55%"></i></li><li>速度<i style="--w:100%"></i></li><li>伤害<i style="--w:80%"></i></li><li>坚韧<i style="--w:30%"></i></li></ul>
+<p class="odblok">开局即可使用。</p>
+</div>
+<button aria-label="暗影：查看攻击" class="postac" data-k="cien" data-n="5" style="--prop:558/822;--wys:0.822" type="button"><img alt="暗影" height="822" loading="lazy" src="../img/b/cien_0.webp" width="558"/></button>
+</article>
+<article aria-labelledby="t-lowczyni" class="karta" data-ink="#fff0d8" data-pole="#174f3a" hidden="" id="p-lowczyni" role="tabpanel">
+<div class="opis">
+<h3 class="imie">女猎手</h3>
+<p class="motto">箭矢从不留情</p>
+<p class="kim">远程射手，长弓射程极远，箭矢可贯穿敌人。</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/lowczyni_a.webp" width="58"/><dt>箭矢</dt><dd>飞得远，直接贯穿</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/lowczyni_s.webp" width="58"/><dt>箭雨</dt><dd>十二支箭从天而降，落在指定位置</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>鹰眼</dt><dd>远距离伤害提高 30%</dd></div></dl>
+<ul class="paski"><li>生命<i style="--w:58%"></i></li><li>速度<i style="--w:80%"></i></li><li>伤害<i style="--w:76%"></i></li><li>坚韧<i style="--w:30%"></i></li></ul>
+<p class="odblok">击败 60 只怪物后解锁。</p>
+</div>
+<button aria-label="女猎手：查看攻击" class="postac" data-k="lowczyni" data-n="5" style="--prop:635/791;--wys:0.791" type="button"><img alt="女猎手" height="791" loading="lazy" src="../img/b/lowczyni_0.webp" width="635"/></button>
+</article>
+<article aria-labelledby="t-paladyn" class="karta" data-ink="#1b0f22" data-pole="#ffc933" id="p-paladyn" role="tabpanel">
+<div class="opis">
+<h3 class="imie">圣骑士</h3>
+<p class="motto">最后之人的盾牌</p>
+<p class="kim">近战守护者，手持盾牌与圣剑的骑士。十分耐打，圣光还能治疗队友。</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/paladyn_a.webp" width="58"/><dt>剑斩</dt><dd>每第三次攻击释放一道光波</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/paladyn_s.webp" width="58"/><dt>天堂审判</dt><dd>光柱伤害并击晕敌人，圣地治疗全队</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>盾</dt><dd>受到的伤害减少 20%</dd></div></dl>
+<ul class="paski"><li>生命<i style="--w:100%"></i></li><li>速度<i style="--w:40%"></i></li><li>伤害<i style="--w:72%"></i></li><li>坚韧<i style="--w:100%"></i></li></ul>
+<p class="odblok">击败史莱姆王后解锁。</p>
+</div>
+<button aria-label="圣骑士：查看攻击" class="postac" data-k="paladyn" data-n="5" style="--prop:1099/881;--wys:0.881" type="button"><img alt="圣骑士" height="881" src="../img/b/paladyn_0.webp" width="1099"/></button>
+</article>
+<article aria-labelledby="t-nekromanta" class="karta" data-ink="#1c0813" data-pole="#62e3b0" hidden="" id="p-nekromanta" role="tabpanel">
+<div class="opis">
+<h3 class="imie">死灵法师</h3>
+<p class="motto">死亡为他效劳</p>
+<p class="kim">远程召唤师，骸骨之主。发射灵魂弹并召唤骷髅。</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/nekromanta_a.webp" width="58"/><dt>灵魂弹</dt><dd>自动追踪敌人</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/nekromanta_s.webp" width="58"/><dt>骸骨军团</dt><dd>三具骷髅与他并肩作战 14 秒</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>收割</dt><dd>被击败的敌人有时会复活为他的仆从</dd></div></dl>
+<ul class="paski"><li>生命<i style="--w:60%"></i></li><li>速度<i style="--w:50%"></i></li><li>伤害<i style="--w:70%"></i></li><li>坚韧<i style="--w:45%"></i></li></ul>
+<p class="odblok">到达第五层后解锁。</p>
+</div>
+<button aria-label="死灵法师：查看攻击" class="postac" data-k="nekromanta" data-n="5" style="--prop:893/1000;--wys:1.000" type="button"><img alt="死灵法师" height="1000" loading="lazy" src="../img/b/nekromanta_0.webp" width="893"/></button>
+</article>
+<article aria-labelledby="t-kaplanka" class="karta" data-ink="#0c1b28" data-pole="#58d8cf" hidden="" id="p-kaplanka" role="tabpanel">
+<div class="opis">
+<h3 class="imie">女祭司</h3>
+<p class="motto">治愈之光</p>
+<p class="kim">团队辅助。治疗并强化自己与队友，用圣光打击敌人。</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/kaplanka_a.webp" width="58"/><dt>生命火花</dt><dd>伤害敌人并治疗附近队友</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/kaplanka_s.webp" width="58"/><dt>治疗法阵</dt><dd>6 秒内治疗范围内队友并伤害敌人</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>光环</dt><dd>附近全队伤害提高 8%，受到的伤害减少 6%</dd></div></dl>
+<ul class="paski"><li>生命<i style="--w:62%"></i></li><li>速度<i style="--w:55%"></i></li><li>伤害<i style="--w:60%"></i></li><li>坚韧<i style="--w:55%"></i></li></ul>
+<p class="odblok">开局即可使用。</p>
+</div>
+<button aria-label="女祭司：查看攻击" class="postac" data-k="kaplanka" data-n="5" style="--prop:835/1000;--wys:1.000" type="button"><img alt="女祭司" height="1000" loading="lazy" src="../img/b/kaplanka_0.webp" width="835"/></button>
+</article>
+</div>
+</section>
+<section class="pas krainy" id="krainy">
+<div class="wprowadz"><div class="srodek">
+<h2>二十九片疆域，层层相叠</h2>
+<p class="tresc">这是地牢的剖面图。每一层疆域包含十层楼，有各自的地形、头目、首领、怪物和故事。点击即可一探究竟。</p>
+</div></div>
+<ol class="szyb">
+<li class="warstwa otwarta" style="--g:#53383a;--j:#f3c9b0">
+<h3 style="margin:0;font:inherit"><button aria-controls="w00" aria-expanded="true" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/00s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>1–10</span><span class="nazwa">地穴</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/00.webp" width="232"/>
+</button></h3>
+<div class="wnetrze" id="w00"><div><div class="sala">
+<div class="widok"><img alt="圣骑士 &amp; 史莱姆王: 地穴" height="804" src="../img/k/00.webp" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">史莱姆王吞噬了地穴的守卫。找到他们的头骨并为他们点燃蜡烛，他们便会安息。</p><dl><dt>地形</dt><dd>普通石地。越往下越不轻松。</dd><dt>首领</dt><dd>史莱姆王</dd><dt>怪物</dt><dd>史莱姆, 蝙蝠, 骷髅, 哥布林弓手</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#234a49;--j:#a9e8d9">
+<h3 style="margin:0;font:inherit"><button aria-controls="w01" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/01s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>11–20</span><span class="nazwa">沉没隧道</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/01.webp" width="144"/>
+</button></h3>
+<div class="wnetrze" id="w01"><div><div class="sala">
+<div class="widok"><img alt="炼金术士 &amp; 骷髅王: 沉没隧道" data-src="../img/k/01.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">溺亡少女用珍珠换取自由，却什么也没得到。收集珍珠并排干隧道。</p><dl><dt>地形</dt><dd>水会减慢你和怪物的速度。</dd><dt>首领</dt><dd>骷髅王</dd><dt>怪物</dt><dd>水史莱姆, 吸血者, 溺亡者, 蛙人</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#34441a;--j:#d5e88a">
+<h3 style="margin:0;font:inherit"><button aria-controls="w02" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/02s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>21–30</span><span class="nazwa">诅咒荒林</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/02.webp" width="148"/>
+</button></h3>
+<div class="wnetrze" id="w02"><div><div class="sala">
+<div class="widok"><img alt="狂战士 &amp; 远古树人: 诅咒荒林" data-src="../img/k/02.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">树人把荒林之灵锁进树根牢笼。金橡果会为你指路。</p><dl><dt>地形</dt><dd>沼泽会让人陷入并中毒。</dd><dt>首领</dt><dd>远古树人</dd><dt>怪物</dt><dd>苔藓怪, 幽灵渡鸦, 狼人, 邪恶树妖</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#1b4256;--j:#a8dcf0">
+<h3 style="margin:0;font:inherit"><button aria-controls="w03" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/03s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>31–40</span><span class="nazwa">沉船海湾</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/03.webp" width="231"/>
+</button></h3>
+<div class="wnetrze" id="w03"><div><div class="sala">
+<div class="widok"><img alt="女猎手 &amp; 克拉肯船长: 沉船海湾" data-src="../img/k/03.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">克拉肯为了诅咒金币击沉了整支舰队。收集它们并点燃船炮，把它引出深海。</p><dl><dt>地形</dt><dd>海水会减速，但能扑灭你身上的火。</dd><dt>首领</dt><dd>克拉肯船长</dd><dt>怪物</dt><dd>重甲螃蟹, 海盗鹦鹉, 幽灵海盗, 海盗枪手</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#64210f;--j:#ffb98a">
+<h3 style="margin:0;font:inherit"><button aria-controls="w04" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/04s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>41–50</span><span class="nazwa">烈焰深渊</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/04.webp" width="125"/>
+</button></h3>
+<div class="wnetrze" id="w04"><div><div class="sala">
+<div class="widok"><img alt="女祭司 &amp; 深渊巫妖: 烈焰深渊" data-src="../img/k/04.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">巫妖用偷来的心脏喂养深渊之火。夺走它的余烬，熄灭祭坛。</p><dl><dt>地形</dt><dd>岩浆会灼伤你，也会灼伤怪物，可以把它们引进去。</dd><dt>首领</dt><dd>深渊巫妖</dd><dt>怪物</dt><dd>岩浆史莱姆, 小恶魔, 燃烧骷髅, 火焰教徒</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#664012;--j:#ffd489">
+<h3 style="margin:0;font:inherit"><button aria-controls="w05" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/05s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>51–60</span><span class="nazwa">黄铜熔炉</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/05.webp" width="181"/>
+</button></h3>
+<div class="wnetrze" id="w05"><div><div class="sala">
+<div class="widok"><img alt="暗影 &amp; 黄铜巨像: 黄铜熔炉" data-src="../img/k/05.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">巨像占领了熔炉，不让机器停下。收集核心齿轮并关闭锅炉。</p><dl><dt>地形</dt><dd>熔化的黄铜会烫伤每个踏入者。</dd><dt>首领</dt><dd>黄铜巨像</dd><dt>怪物</dt><dd>尖刺球, 侦察无人机, 自动机, 蒸汽枪手</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#184d2c;--j:#a5efb4">
+<h3 style="margin:0;font:inherit"><button aria-controls="w06" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/06s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>61–70</span><span class="nazwa">巨蛇丛林</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/06.webp" width="275"/>
+</button></h3>
+<div class="wnetrze" id="w06"><div><div class="sala">
+<div class="widok"><img alt="狂战士 &amp; 羽蛇神: 巨蛇丛林" data-src="../img/k/06.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">祭司们唤醒了羽蛇神，却无法让它再次入睡。收集翡翠雕像，把祭坛之光还给它。</p><dl><dt>地形</dt><dd>翡翠之水让你跑得更快。</dd><dt>首领</dt><dd>羽蛇神</dd><dt>怪物</dt><dd>活体图腾, 飞翼毒蛇, 美洲豹战士, 巨蛇萨满</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#204d7a;--j:#c3e6ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w07" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/07s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>71–80</span><span class="nazwa">冰窟</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/07.webp" width="144"/>
+</button></h3>
+<div class="wnetrze" id="w07"><div><div class="sala">
+<div class="widok"><img alt="死灵法师 &amp; 骷髅王: 冰窟" data-src="../img/k/07.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">三名旅人在冰窟中冻住了。永恒之冰的冰片会指示他们的位置。</p><dl><dt>地形</dt><dd>冰面会让你打滑。</dd><dt>首领</dt><dd>骷髅王</dd><dt>怪物</dt><dd>冰史莱姆, 冰灵, 雪人, 寒冰弓手</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#4d2b6c;--j:#eebcff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w08" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/08s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>81–90</span><span class="nazwa">水晶矿坑</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/08.webp" width="205"/>
+</button></h3>
+<div class="wnetrze" id="w08"><div><div class="sala">
+<div class="widok"><img alt="女猎手 &amp; 水晶巨兽: 水晶矿坑" data-src="../img/k/08.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">矿工们追随水晶的歌声，再也没有回来。收集歌唱的碎片，照亮隧道。</p><dl><dt>地形</dt><dd>水晶露珠能加快技能和冲刺的恢复。</dd><dt>首领</dt><dd>水晶巨兽</dd><dt>怪物</dt><dd>晶洞怪, 活体碎片, 幽灵矿工, 水晶术士</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#74480a;--j:#ffdf8f">
+<h3 style="margin:0;font:inherit"><button aria-controls="w09" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/09s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>91–100</span><span class="nazwa">蜂巢</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/09.webp" width="229"/>
+</button></h3>
+<div class="wnetrze" id="w09"><div><div class="sala">
+<div class="widok"><img alt="炼金术士 &amp; 蜂巢女王: 蜂巢" data-src="../img/k/09.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">女王产卵的速度比森林生长还快。拿走她的蜂王浆，在孵化之前砸碎虫茧。</p><dl><dt>地形</dt><dd>在蜂蜜中行走缓慢，但它会治疗你。</dd><dt>首领</dt><dd>蜂巢女王</dd><dt>怪物</dt><dd>蜂巢幼虫, 杀人蜂, 螳螂, 护卵者</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#2c3f58;--j:#a9f3dc">
+<h3 style="margin:0;font:inherit"><button aria-controls="w10" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/10s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>101–110</span><span class="nazwa">蘑菇洞窟</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/10.webp" width="232"/>
+</button></h3>
+<div class="wnetrze" id="w10"><div><div class="sala">
+<div class="widok"><img alt="暗影 &amp; 史莱姆王: 蘑菇洞窟" data-src="../img/k/10.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">菌丝正在毒害洞窟。治愈蘑菇能让你接近母菇并将其砍倒。</p><dl><dt>地形</dt><dd>发光的水洼能治疗伤口。</dd><dt>首领</dt><dd>史莱姆王</dd><dt>怪物</dt><dd>孢子怪, 发光飞蛾, 小蘑菇怪, 蘑菇萨满</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#5f0f20;--j:#ffb0b0">
+<h3 style="margin:0;font:inherit"><button aria-controls="w11" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/11s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>111–120</span><span class="nazwa">猩红大教堂</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/11.webp" width="155"/>
+</button></h3>
+<div class="wnetrze" id="w11"><div><div class="sala">
+<div class="widok"><img alt="圣骑士 &amp; 猩红伯爵: 猩红大教堂" data-src="../img/k/11.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">伯爵为信徒之血举行弥撒。夺走他的血瓶，封住他仆从的棺材。</p><dl><dt>地形</dt><dd>血池会减慢你，却治疗怪物。</dd><dt>首领</dt><dd>猩红伯爵</dd><dt>怪物</dt><dd>血块怪, 石像鬼, 猩红骑士, 鲜血女祭司</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#701b4f;--j:#ffbfe0">
+<h3 style="margin:0;font:inherit"><button aria-controls="w12" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/12s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>121–130</span><span class="nazwa">噩梦马戏团</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/12.webp" width="115"/>
+</button></h3>
+<div class="wnetrze" id="w12"><div><div class="sala">
+<div class="widok"><img alt="女祭司 &amp; 马戏团长: 噩梦马戏团" data-src="../img/k/12.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">团长把观众锁在笼子里，命令他们大笑。收集他们的面具，放所有人自由。</p><dl><dt>地形</dt><dd>洒出的汽水能快速恢复冲刺。</dd><dt>首领</dt><dd>马戏团长</dd><dt>怪物</dt><dd>弹簧小丑盒, 邪恶气球, 铁锤小丑, 杂耍者</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#7a541c;--j:#ffe3a6">
+<h3 style="margin:0;font:inherit"><button aria-controls="w13" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/13s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>131–140</span><span class="nazwa">沙之神殿</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/13.webp" width="144"/>
+</button></h3>
+<div class="wnetrze" id="w13"><div><div class="sala">
+<div class="widok"><img alt="死灵法师 &amp; 骷髅王: 沙之神殿" data-src="../img/k/13.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">在有人归还圣甲虫之前，法老不会安眠。收集它们，唤醒守护雕像。</p><dl><dt>地形</dt><dd>流沙会使速度减半。</dd><dt>首领</dt><dd>骷髅王</dd><dt>怪物</dt><dd>圣甲虫, 蝗虫, 木乃伊, 沙之祭司</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#345a8c;--j:#d3e9ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w14" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/14s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>141–150</span><span class="nazwa">天空遗迹</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/14.webp" width="157"/>
+</button></h3>
+<div class="wnetrze" id="w14"><div><div class="sala">
+<div class="widok"><img alt="狂战士 &amp; 风暴之主: 天空遗迹" data-src="../img/k/14.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">风暴之主偷走了天空的雷霆。收集风暴之羽，为尖塔充能，将雷霆归还。</p><dl><dt>地形</dt><dd>雷暴水洼会不时放电。</dd><dt>首领</dt><dd>风暴之主</dd><dt>怪物</dt><dd>小云怪, 鹰身女妖, 风暴守卫, 唤雷者</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#442a18;--j:#f0d2a4">
+<h3 style="margin:0;font:inherit"><button aria-controls="w15" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/15s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>151–160</span><span class="nazwa">禁忌图书馆</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/15.webp" width="148"/>
+</button></h3>
+<div class="wnetrze" id="w15"><div><div class="sala">
+<div class="widok"><img alt="炼金术士 &amp; 疯狂大法师: 禁忌图书馆" data-src="../img/k/15.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">大法师撕下了写有绝不能念出之词的书页。收集它们，打破书上的锁链。</p><dl><dt>地形</dt><dd>墨水会减速并延迟技能恢复。</dd><dt>首领</dt><dd>疯狂大法师</dd><dt>怪物</dt><dd>墨渍怪, 饥饿之书, 书籍看守, 符文投手</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#4a1a22;--j:#ffb79c">
+<h3 style="margin:0;font:inherit"><button aria-controls="w16" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/16s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>161–170</span><span class="nazwa">巨龙要塞</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/16.webp" width="227"/>
+</button></h3>
+<div class="wnetrze" id="w16"><div><div class="sala">
+<div class="widok"><img alt="圣骑士 &amp; 红龙: 巨龙要塞" data-src="../img/k/16.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">因为人类偷了龙蛋，巨龙烧毁了要塞。收集龙蛋，在它回来之前给弩炮上弦。</p><dl><dt>地形</dt><dd>流淌的龙焰像岩浆一样灼人。</dd><dt>首领</dt><dd>红龙</dd><dt>怪物</dt><dd>宝箱怪, 小龙, 龙裔, 炎术士</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#7a2a58;--j:#ffc4e2">
+<h3 style="margin:0;font:inherit"><button aria-controls="w17" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/17s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>171–180</span><span class="nazwa">糖果王国</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/17.webp" width="159"/>
+</button></h3>
+<div class="wnetrze" id="w17"><div><div class="sala">
+<div class="widok"><img alt="女祭司 &amp; 蛋糕巨像: 糖果王国" data-src="../img/k/17.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">蛋糕巨像吃掉了一场生日派对，仍然饥饿。收集被偷的棒棒糖，在它回来之前把樱桃滚到蛋糕上。</p><dl><dt>地形</dt><dd>融化的巧克力会减速，但能治疗。</dd><dt>首领</dt><dd>蛋糕巨像</dd><dt>怪物</dt><dd>邪恶软糖, 咬人糖果, 姜饼打手, 疯狂糖果师</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#3e4c1c;--j:#dcec9a">
+<h3 style="margin:0;font:inherit"><button aria-controls="w18" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/18s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>181–190</span><span class="nazwa">恐龙谷</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/18.webp" width="146"/>
+</button></h3>
+<div class="wnetrze" id="w18"><div><div class="sala">
+<div class="widok"><img alt="狂战士 &amp; 暴君雷克斯: 恐龙谷" data-src="../img/k/18.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">暴君雷克斯把母亲们赶出了巢。终结它的狩猎：收集它的牙齿，把蛋滚回原处。</p><dl><dt>地形</dt><dd>陷在焦油里几乎迈不开腿。</dd><dt>首领</dt><dd>暴君雷克斯</dd><dt>怪物</dt><dd>蛋蛋龙, 翼手龙, 迅猛龙, 穴居人</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#6a3c1c;--j:#ffd8a2">
+<h3 style="margin:0;font:inherit"><button aria-controls="w19" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/19s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>191–200</span><span class="nazwa">鬼镇</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/19.webp" width="134"/>
+</button></h3>
+<div class="wnetrze" id="w19"><div><div class="sala">
+<div class="widok"><img alt="女猎手 &amp; 无头警长: 鬼镇" data-src="../img/k/19.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">一伙亡灵抢了银行，把金子锁进保险箱。收集金条、打开保险箱，并在旁边坚守阵地。</p><dl><dt>地形</dt><dd>河里有金子：站在里面就能攒到一些金币。</dd><dt>首领</dt><dd>无头警长</dd><dt>怪物</dt><dd>獠牙木桶, 食腐秃鹫, 亡灵牛仔, 女枪手</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#1c4a86;--j:#bfe0ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w20" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/20s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>201–210</span><span class="nazwa">玩具乐园</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/20.webp" width="175"/>
+</button></h3>
+<div class="wnetrze" id="w20"><div><div class="sala">
+<div class="widok"><img alt="炼金术士 &amp; 破烂泰迪: 玩具乐园" data-src="../img/k/20.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">破烂泰迪偷走了钥匙，玩具们沉默了。收集钥匙，为八音盒奏响它们最爱的旋律。</p><dl><dt>地形</dt><dd>在海洋球池里，冲刺转眼就能恢复。</dd><dt>首领</dt><dd>破烂泰迪</dd><dt>怪物</dt><dd>暴怒小鸭, 纸飞机, 锡兵, 被遗弃的玩偶</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#6a1f34;--j:#ffccd8">
+<h3 style="margin:0;font:inherit"><button aria-controls="w21" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/21s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>211–220</span><span class="nazwa">樱花园</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/21.webp" width="153"/>
+</button></h3>
+<div class="wnetrze" id="w21"><div><div class="sala">
+<div class="widok"><img alt="暗影 &amp; 鬼将军: 樱花园" data-src="../img/k/21.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">将军命人打散石像守护者，好让恶魔进入。收集纸鹤，把守护者放回门下。</p><dl><dt>地形</dt><dd>飘满花瓣的水让你走得更快。</dd><dt>首领</dt><dd>鬼将军</dd><dt>怪物</dt><dd>滚动达摩, 折纸鹤, 无主浪人, 妖狐巫女</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#4a2a5c;--j:#ffcf9a">
+<h3 style="margin:0;font:inherit"><button aria-controls="w22" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/22s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>221–230</span><span class="nazwa">南瓜小镇</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/22.webp" width="141"/>
+</button></h3>
+<div class="wnetrze" id="w22"><div><div class="sala">
+<div class="widok"><img alt="死灵法师 &amp; 南瓜王: 南瓜小镇" data-src="../img/k/22.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">女巫们知道一种能让南瓜王入睡的药水，但缺少材料。收集糖果，守护大锅直到煮沸。</p><dl><dt>地形</dt><dd>药水洼有时治疗，有时让人中毒。</dd><dt>首领</dt><dd>南瓜王</dd><dt>怪物</dt><dd>蹦跳南瓜, 顽皮幽灵, 稻草人, 沼泽女巫</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#25503a;--j:#c8ffa8">
+<h3 style="margin:0;font:inherit"><button aria-controls="w23" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/23s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>231–240</span><span class="nazwa">疯子实验室</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/23.webp" width="176"/>
+</button></h3>
+<div class="wnetrze" id="w23"><div><div class="sala">
+<div class="widok"><img alt="炼金术士 &amp; 零号实验体: 疯子实验室" data-src="../img/k/23.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">零号实验体离开了舱体并使反应堆过载。收集样本，在一切爆炸之前冷却反应堆。</p><dl><dt>地形</dt><dd>诱变剂会造成伤害，但能加快技能恢复。</dd><dt>首领</dt><dd>零号实验体</dd><dt>怪物</dt><dd>爬行大脑, 苍蝇人, 绿色变种人, 疯狂医生</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#1c2464;--j:#a8f4ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w24" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/24s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>241–250</span><span class="nazwa">霓虹都市</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/24.webp" width="180"/>
+</button></h3>
+<div class="wnetrze" id="w24"><div><div class="sala">
+<div class="widok"><img alt="暗影 &amp; 欧米茄核心: 霓虹都市" data-src="../img/k/24.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">欧米茄核心切断了城市的网络。收集微芯片，破解终端的密码。</p><dl><dt>地形</dt><dd>带电的电线会电击并减速。</dd><dt>首领</dt><dd>欧米茄核心</dd><dt>怪物</dt><dd>方块机器人, 守卫全息影像, 后巷赛博人, 黑客</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#4a368e;--j:#e4d2ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w25" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/25s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>251–260</span><span class="nazwa">梦境之地</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/25.webp" width="161"/>
+</button></h3>
+<div class="wnetrze" id="w25"><div><div class="sala">
+<div class="widok"><img alt="女祭司 &amp; 噩梦: 梦境之地" data-src="../img/k/25.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">噩梦放跑了人们睡前数的绵羊，现在没人能入睡。收集坠落的星星，把绵羊赶回羊圈。</p><dl><dt>地形</dt><dd>梦雾会治疗你，但停留太久就会睡着。</dd><dt>首领</dt><dd>噩梦</dd><dt>怪物</dt><dd>失眠绵羊, 梦之飞蛾, 梦游者, 睡魔</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#2c3c6c;--j:#d6e8ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w26" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/26s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>261–270</span><span class="nazwa">月球遗迹</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/26.webp" width="139"/>
+</button></h3>
+<div class="wnetrze" id="w26"><div><div class="sala">
+<div class="widok"><img alt="圣骑士 &amp; 月之主: 月球遗迹" data-src="../img/k/26.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">月之主熄灭了支撑天空的方尖碑。收集月之碎片，把水晶推上底座。</p><dl><dt>地形</dt><dd>月光加快奔跑和技能恢复。</dd><dt>首领</dt><dd>月之主</dd><dt>怪物</dt><dd>陨坑怪, 活体流星, 月球人, 外星人</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#0f4a5c;--j:#b8fff4">
+<h3 style="margin:0;font:inherit"><button aria-controls="w27" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/27s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>271–280</span><span class="nazwa">沉没的亚特兰蒂斯</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/27.webp" width="290"/>
+</button></h3>
+<div class="wnetrze" id="w27"><div><div class="sala">
+<div class="widok"><img alt="狂战士 &amp; 深海提灯者: 沉没的亚特兰蒂斯" data-src="../img/k/27.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">深海提灯者吓跑了王室的海马，它们逃出了城。收集女王的珍珠，把海马赶回贝壳马厩。</p><dl><dt>地形</dt><dd>潟湖能灭火、洗去毒素，并让你移动更快。</dd><dt>首领</dt><dd>深海提灯者</dd><dt>怪物</dt><dd>鼓胀河豚, 发光水母, 海人鱼卫兵, 珊瑚礁海妖</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#2a1156;--j:#d8bcff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w28" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/28s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">楼层 </span>281+</span><span class="nazwa">无尽深渊</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/28.webp" width="143"/>
+</button></h3>
+<div class="wnetrze" id="w28"><div><div class="sala">
+<div class="widok"><img alt="女猎手在无尽深渊中面对世界收藏家" data-src="../img/k/28.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">地图到此为止。每一层都是你走过的疆域的不同混合，世界收藏家带着独一无二的藏品在黑暗中徘徊。</p><dl><dt>地形</dt><dd>每层都不同：有时是蜂蜜，有时是岩浆，多半是虚空。</dd><dt>首领</dt><dd>随机守护者与世界收藏家</dd><dt>怪物</dt><dd>所有你见过的怪物，只是强得多</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+</ol>
+<div class="dno">
+<img alt="Vorrakh 从深渊中升起，俯视圆形竞技场" height="1080" loading="lazy" src="../img/vorrakh_arena.webp" width="1920"/>
+<div class="podpis-dna"><div class="srodek">
+<h2>万物之下，便是 Vorrakh</h2>
+<p>从第十二层起，大地有时会震动，深渊裂隙随之开启。另一边等着世界吞噬者：三个战斗阶段、比你还大的手掌，以及九件只有他会掉落的物品。越过最后一片疆域便是无尽深渊：由你见过的一切随机拼成的楼层，以及能召唤巨大幻影的套装。</p>
+</div></div>
+</div>
+</section>
+<section class="pas moc" id="moc">
+<div class="srodek">
+<div class="uklad">
+<div>
+<h2>令人流连的天赋树</h2>
+<p class="tresc">每升一级就能点亮一个节点。公共天赋树有 378 个节点，每个职业还有 129 个专属节点。你可以专攻力量、敏捷或魔法，也可以样样都来一点。</p>
+<p class="tresc">改变主意了？怪物有时会掉落遗忘之石，可收回一点天赋。</p>
+</div>
+<div class="drzewko"><img alt="天赋树中央：一圈圈彩色节点，向外延伸出条条路径" height="1180" loading="lazy" src="../img/drzewko.webp" width="1180"/></div>
+</div>
+<div class="lup">
+<div class="lup-gora">
+<div>
+<h2>真正有用的战利品</h2>
+<p class="tresc">地牢中有 215 件拥有独特能力的传奇物品和 28 套疆域套装，深渊中每个职业还有两套。传奇掉落时会射出冲天光柱。装备的头盔、护甲和武器都会显示在角色身上，铁匠可将任何物品强化至 +10。</p>
+</div>
+<div class="lup-foto"><img alt="传奇战锤射出金色光柱，四周散落着金币" height="849" loading="lazy" src="../img/legenda.webp" width="1320"/></div>
+</div>
+<ul class="rzeczy"><li><img alt="" height="144" loading="lazy" src="../img/i/w_swiat.webp" width="144"/><b>被囚的世界</b><span>三颗小行星绕你旋转，碾压敌人</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/mlot_cyr.webp" width="144"/><b>最后一幕</b><span>暴击会抛出三个爆炸球</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/mleczko.webp" width="144"/><b>蜂王浆</b><span>三只黄蜂保护你并蜇刺敌人</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/w_piesci.webp" width="144"/><b>沃拉克之手</b><span>每 9 秒一只巨拳砸向最近的敌人</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/dukat.webp" width="144"/><b>诅咒金币</b><span>船炮听你号令开火</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/trybik.webp" width="144"/><b>钟表匠之戒</b><span>三个齿轮绕你旋转，切割敌人</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/feniks.webp" width="144"/><b>凤凰之心</b><span>每层一次，以30%生命复活</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/kiel_smoka.webp" width="144"/><b>红龙之牙</b><span>每第八次命中喷出龙焰</span></li></ul>
+</div>
+<div class="wyglad">
+<h2>一看外观就知道谁说了算</h2>
+<p class="tresc">完成最难的成就可获得带王冠、披风和翅膀的服装，奔跑时翅膀会扇动。共有九套，适合所有角色。</p>
+<ul aria-label="服装" class="zwierzaki stroje"><li><img alt="鲜血之主" height="238" loading="lazy" src="../img/z/st_karmazyn.webp" width="195"/></li><li><img alt="冰之王" height="238" loading="lazy" src="../img/z/st_lod.webp" width="180"/></li><li><img alt="荒林之灵" height="260" loading="lazy" src="../img/z/st_szmaragd.webp" width="233"/></li><li><img alt="太阳王" height="267" loading="lazy" src="../img/z/st_zloty.webp" width="147"/></li><li><img alt="深渊之主" height="250" loading="lazy" src="../img/z/st_otchlan.webp" width="201"/></li><li><img alt="极光天使" height="245" loading="lazy" src="../img/z/st_tecza.webp" width="281"/></li><li><img alt="暗影之主" height="245" loading="lazy" src="../img/z/st_cien.webp" width="185"/></li><li><img alt="怨灵" height="236" loading="lazy" src="../img/z/st_duch.webp" width="177"/></li><li><img alt="群山守护者" height="252" loading="lazy" src="../img/z/st_kamien.webp" width="175"/></li></ul>
+<p class="tresc">每 30 级英雄头像框也会变化。到九十级时，会有一条喷火的龙缠绕其上。</p>
+<ul aria-label="头像框" class="ramki"><li><img alt="白银符文, 等级 30" height="328" loading="lazy" src="../img/z/ra_1.webp" width="291"/></li><li><img alt="黄金之翼, 等级 60" height="334" loading="lazy" src="../img/z/ra_2.webp" width="398"/></li><li><img alt="龙焰, 等级 90" height="347" loading="lazy" src="../img/z/ra_3.webp" width="371"/></li><li><img alt="风暴水晶, 等级 120" height="345" loading="lazy" src="../img/z/ra_4.webp" width="310"/></li><li><img alt="深渊之眼, 等级 150" height="320" loading="lazy" src="../img/z/ra_5.webp" width="282"/></li></ul>
+</div>
+</div>
+</section>
+<section class="pas razem" id="razem">
+<div class="srodek uklad">
+<div>
+<h2>电脑与手机同队作战</h2>
+<p>一人创建游戏并分享代码，其他人输入即可。最多四人，电脑和手机可同时参与。</p>
+<p>没有同伴？在线玩家列表会显示谁正在地牢中，并可直接邀请。</p>
+<p>若为战利品争执不下，港湾里有竞技场。先赢两局者胜，谁也不会失去任何东西。</p>
+</div>
+<div class="sprzet">
+<div class="monitor"><img alt="电脑上的联机战斗" height="788" loading="lazy" src="../img/razem_pc.webp" width="1400"/></div>
+<div class="telefon"><img alt="同一场战斗在手机上的画面，屏幕上有摇杆和按键" height="495" loading="lazy" src="../img/razem_tel.webp" width="1100"/></div>
+</div>
+</div>
+</section>
+<section class="pas dom" id="dom">
+<div class="srodek">
+<div class="uklad">
+<div class="pokoj"><img alt="港湾中玩家房屋的内部：家具、战利品和壁炉" height="933" loading="lazy" src="../img/dom.webp" width="1400"/></div>
+<div>
+<h2>然后回到自己的家</h2>
+<p>在港湾搭起小屋，一路扩建成拥有六个房间的城堡。有六百多件家具和装饰，被击败的首领还会留下战利品。</p>
+<p>好友可以来做客，并在留言簿上签名。</p>
+<p>三十一只宠物跟随你探索地牢并收集战利品。每只可进化三次：体型变大、提供加成，第二次进化后还会与你并肩作战。</p>
+</div>
+</div>
+<ul aria-label="宠物" class="zwierzaki"><li><img alt="火狐 &amp; 九尾" height="246" loading="lazy" src="../img/z/e_lis.webp" width="281"/></li><li><img alt="符文乌龟 &amp; 世界龟" height="213" loading="lazy" src="../img/z/e_zolw.webp" width="229"/></li><li><img alt="凤凰 &amp; 太阳凤凰" height="209" loading="lazy" src="../img/z/e_feniks.webp" width="368"/></li><li><img alt="黑猫 &amp; 月之守护者" height="235" loading="lazy" src="../img/z/e_kot.webp" width="218"/></li><li><img alt="幼龙 &amp; 远古巨龙" height="246" loading="lazy" src="../img/z/e_smok.webp" width="340"/></li><li><img alt="克拉肯 &amp; 深海之主" height="240" loading="lazy" src="../img/z/e_kraken.webp" width="254"/></li><li><img alt="小石子 &amp; 泰坦" height="222" loading="lazy" src="../img/z/e_golem.webp" width="260"/></li><li><img alt="独角兽 &amp; 极光独角兽" height="210" loading="lazy" src="../img/z/e_jednorozec.webp" width="298"/></li><li><img alt="九头蛇 &amp; 七头女王" height="246" loading="lazy" src="../img/z/e_hydra.webp" width="263"/></li><li><img alt="贤者猫头鹰 &amp; 星辰猫头鹰" height="184" loading="lazy" src="../img/z/e_sowa.webp" width="347"/></li></ul>
+</div>
+</section>
+<section class="pas pobierz" id="pobierz">
+<img alt="" class="paszcza" height="1080" loading="lazy" src="../img/paszcza.webp" width="1920"/>
+<div class="srodek">
+<h2>下载完整游戏</h2>
+<p class="aktual">全部二十九片疆域和七位英雄，免费畅玩。游戏会自动检查更新，只下载有变化的部分。</p>
+<div class="paczki">
+<article class="paczka">
+<h3><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="17" rx="2.5" width="26" x="3" y="5"></rect><path d="M12 28h8M16 22v6"></path></svg>电脑版</h3>
+<p class="dane">版本 <b id="v-pc">84</b>，ZIP 文件 302 MB，解压后 559 MB。需要 64 位 Windows 10 或 11。支持七种语言，包括中文。</p>
+<a class="guzik" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Windows.zip">下载 Windows 版</a>
+<ol class="kroki"><li>解压下载的文件，例如解压到桌面。</li><li>打开文件夹并运行 MROKHELM.exe。</li><li>如果 Windows 提示未知发布者，请选择“更多信息”，再选择“仍要运行”。</li></ol>
+<p class="uwaga">出现警告是因为游戏没有付费的数字签名。</p>
+</article>
+<article class="paczka">
+<h3><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="27" rx="3.5" width="15" x="8.5" y="2.5"></rect><path d="M14.5 25h3"></path></svg>手机版</h3>
+<p class="dane">版本 <b id="v-tel">84</b>，APK 文件 201 MB。需要 Android 8 或更高版本。支持七种语言，包括中文。</p>
+<a class="guzik" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Android.apk">下载安卓版</a>
+<ol class="kroki"><li>在手机上下载文件，并从下载列表中打开。</li><li>手机询问时，请允许浏览器安装应用。</li><li>点击“安装”，然后启动游戏。</li></ol>
+<p class="uwaga">画质自动调整，操作专为拇指设计。</p>
+</article>
+</div>
+<p class="steam">你用手机，朋友用电脑？只要版本相同就能一起玩。</p>
+</div>
+</section>
+<section class="pas nowosci" id="nowosci">
+<div class="srodek uklad">
+<h2>更新内容</h2>
+<div class="nowosci-miejsce"><ol class="nowosci-lista" data-gotowe="1"><li><p class="wer"><b>版本 84</b> 2026年12月30日</p><h3 lang="en">No more freezing during the cart escort</h3><ul lang="en"><li>Fixed the game freezing in the Golden Convoy: a bandit attacking the cart who died from poison or fire could stop the whole game</li><li>Rewards and experience for such a bandit now always go to you</li><li>New safeguard: a single error no longer stops the game, it is saved for the bug report instead</li></ul></li><li><p class="wer"><b>版本 83</b> 2026年12月26日</p><h3 lang="en">Support the creator and a nicer menu</h3><ul lang="en"><li>The game is free, and if you like it, you can help it grow. The menu has a Support button with an address and a QR code</li><li>Support is voluntary and changes nothing in the game</li><li>A new Haven backdrop in the menu without blurred labels, and a crown on the Premium button</li><li>Phone: the buttons at the bottom of the menu fit in one row</li></ul></li><li><p class="wer"><b>版本 82</b> 2026年12月26日</p><h3 lang="en">Premium skins, pets, portals and houses, plus cloud saves</h3><ul lang="en"><li>Cloud save: the same hero on PC and phone. Choose Cloud in the menu, turn it on and enter the code on your other device</li><li>New Premium window in the menu: 4 skins, 4 pets, 4 portals and 2 house looks, unlocked with a code from the creator</li><li>Premium items only change how things look. A premium pet keeps the power, level and evolutions of your own pet</li><li>A premium account gives a golden name, a title, one item of your choice for every month and three of the weakest Evolution Runes a week</li></ul></li><li><p class="wer"><b>版本 81</b> 2026年12月25日</p><h3 lang="en">A fresh start, and players can finally see each other in the Harbour</h3><ul lang="en"><li>Fresh start: heroes, items, rankings and the Waterfront begin from zero. Settings and friends stay</li><li>The Harbour, the player list and chat now connect through the game server, so you see each other on different networks, on phone and PC</li><li>Playing together by code also works when your network blocks direct connections</li><li>Item descriptions in other languages are now fully translated</li></ul></li><li><p class="wer"><b>版本 80</b> 2026年12月25日</p><h3 lang="en">A waterfront built together by all players and brand new Blood Seals</h3><ul lang="en"><li>The Waterfront in the Harbour: the entrance is by the avenue, south of the arena. All players bring bricks and each new building appears for everyone</li><li>You get bricks for a new floor (1), a boss (5) and a daily challenge (3). Hand them in at the Building site board, which shows the progress and the most generous builders</li><li>Each of the six buildings gives something to everyone: a daily gift from the fountain, more health and experience, cheaper upgrades, a rescue from a fatal blow and better loot</li><li>Blood Seals have a new look: a carved stone circle that fills with blood, five different totems and a wall of living blood around the fight</li><li>New seal attack animations: geysers, spinning scythes, waves of blood and bone spikes. A broken totem shatters into pieces</li></ul></li><li><p class="wer"><b>版本 79</b> 2026年12月25日</p><h3 lang="en">Class awakening: 14 new paths, each with its own look and skill</h3><ul lang="en"><li>From level 50 the Awakening Stone waits in the Harbour. Pass a short trial and choose one of two paths for your class</li><li>The Berserker becomes a Titan who leaps and shatters the ground, or a Werewolf. The Shadow turns into a Phantom or a Blade Dancer</li><li>The Huntress looses lightning as a Storm Archer or leads a pack of spirit wolves as a Beast Mistress</li><li>The Paladin crashes down from the sky as an Avenging Angel or throws his shield as a Guardian. The Necromancer summons a bone dragon or commands blood</li><li>The Priestess calls down a rain of stars as an Oracle or releases a Phoenix. The Alchemist turns into a Mutant or builds turrets as a Constructor</li><li>Every path changes how your hero looks: wings, circling blades, auras. Other players see it too. The skill tree stays the same and you can change your path for shards</li></ul></li></ol></div>
+</div>
+</section>
+<section class="pas pytania" id="pytania">
+<div class="srodek uklad">
+<h2>常见问题</h2>
+<div><details><summary>游戏多少钱？</summary><p>完全免费。整个游戏免费且没有广告。想支持我们的玩家可以获得额外的高级外观。所有能提升实力的东西都可以通过游玩获得。</p></details><details><summary>游戏支持哪些语言？</summary><p>七种：英语、波兰语、德语、西班牙语、葡萄牙语、俄语和中文。可在菜单中切换，组队时每个人都能使用自己的语言。</p></details><details><summary>玩游戏需要联网吗？</summary><p>单人可离线游玩。只有联机、玩家列表和更新需要网络。</p></details><details><summary>我用手机，朋友用电脑，能一起玩吗？</summary><p>可以，是同一款游戏。一人选择“和朋友一起玩”，创建游戏并分享代码，另一人输入即可。</p></details><details><summary>进度能从电脑转移到手机吗？</summary><p>可以。在游戏菜单中选择“云存档”，开启保存，并在另一台设备上输入代码。否则每台设备各有独立存档。</p></details><details><summary>为什么 Windows 会弹出警告？</summary><p>因为游戏没有付费的数字签名，系统无法识别发布者。请只从本页面或我们的 GitHub 下载。</p></details><details><summary>有 iPhone 或 Mac 版本吗？</summary><p>暂时没有。游戏支持 Windows 和安卓。</p></details><details><summary>我发现了错误，在哪里报告？</summary><p>在游戏菜单中点击“报告错误”，或在 <a href="https://github.com/mineczek82/mrokhelm/issues">GitHub</a> 上描述。</p></details></div>
+</div>
+</section>
+</main>
+<footer class="stopka">
+<div class="srodek">
+<img alt="MROKHELM" height="55" loading="lazy" src="../img/logo_m.webp" width="440"/>
+<a href="https://github.com/mineczek82/mrokhelm/issues">报告错误</a><a href="https://github.com/mineczek82/mrokhelm">游戏 GitHub</a><a href="https://github.com/mineczek82/mrokhelm/blob/main/LICENCJE.txt">组件许可证</a>
+<small>本页所有图片和视频均来自游戏及其模型。本页不使用 Cookie，也不跟踪任何人。</small>
+</div>
+</footer>
+<script>window.TXT={"Na iPhone’a gry jeszcze nie ma.": "目前还没有 iPhone 版本。", " Zagrasz na komputerze z Windowsem albo na telefonie z Androidem. Skopiuj adres i wyślij go sobie na komputer.": "你可以在 Windows 电脑或安卓手机上游玩。请复制网址并发送到你的电脑。", "Skopiuj adres": "复制网址", "Skopiowano": "已复制", "Otwórz w Chrome": "在 Chrome 中打开", "Jesteś w przeglądarce TikToka": "你正在使用 TikTok 内置浏览器", "Jesteś w przeglądarce Instagrama": "你正在使用 Instagram 内置浏览器", "Jesteś w przeglądarce Facebooka": "你正在使用 Facebook 内置浏览器", "Jesteś w przeglądarce Snapchata": "你正在使用 Snapchat 内置浏览器", ", a ona często blokuje pobieranie. Otwórz stronę w Chrome i dopiero tam pobierz grę.": "，它经常会阻止下载。请在 Chrome 中打开本页，再下载游戏。", "Nie działa? Kliknij trzy kropki w rogu ekranu i wybierz „Otwórz w przeglądarce”.": "没有反应？点击屏幕角落的三个点，选择“在浏览器中打开”。", "Nagranie z gry": "游戏实录", "Film otwierający": "开场动画"};window.JEZ={"pl": "Ta strona jest też po polsku", "en": "This page is also in English", "de": "Diese Seite gibt es auch auf Deutsch", "es": "Esta página también está en español", "pt": "Esta página também está em português", "ru": "Эта страница есть и на русском", "zh": "本页面也有中文版"};</script><script src="../js/strona.js"></script>
+</body>
+</html>

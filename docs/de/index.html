@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+
+<html data-b="../" lang="de">
+<head>
+<meta charset="utf-8"/>
+<title>MROKHELM, ein Spiel für Windows und Android</title>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Ein Dungeon-Actionspiel für ein bis vier Spieler. Sieben Helden, neunundzwanzig Reiche und Vorrakh, der Verschlinger der Welten. Das ganze Spiel ist kostenlos für Windows und Android." name="description"/>
+<link href="https://mineczek82.github.io/mrokhelm/de/" rel="canonical"/><link href="https://mineczek82.github.io/mrokhelm/" hreflang="x-default" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/zh/" hreflang="zh-Hans" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/ru/" hreflang="ru" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/pt/" hreflang="pt" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/es/" hreflang="es" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/de/" hreflang="de" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/pl/" hreflang="pl" rel="alternate"/><link href="https://mineczek82.github.io/mrokhelm/" hreflang="en" rel="alternate"/>
+<meta content="website" property="og:type"/><meta content="de_DE" property="og:locale"/><meta content="https://mineczek82.github.io/mrokhelm/de/" property="og:url"/>
+<meta content="MROKHELM: Sieben gegen den Abgrund" property="og:title"/><meta content="Ein Dungeon-Actionspiel für ein bis vier Spieler. Sieben Helden, neunundzwanzig Reiche und Vorrakh, der Verschlinger der Welten. Das ganze Spiel ist kostenlos für Windows und Android." property="og:description"/>
+<meta content="https://mineczek82.github.io/mrokhelm/img/og.jpg" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="#160a1a" name="theme-color"/>
+<link href="../img/ikona.png" rel="icon" type="image/png"/>
+<link href="../img/ikona180.png" rel="apple-touch-icon"/>
+<link as="font" crossorigin="" href="../fonty/grenze-gotisch-latin-900-normal.woff2" rel="preload" type="font/woff2"/>
+<link as="image" href="../img/logo.webp" rel="preload"/>
+<link href="../css/styl.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="gora" id="gora">
+<a aria-label="MROKHELM, zum Seitenanfang" class="znak" href="#start"><img alt="MROKHELM" height="55" src="../img/logo_m.webp" width="440"/></a>
+<nav aria-label="Seitenbereiche"><a href="#rozgrywka">Spiel</a><a href="#bohaterowie">Helden</a><a href="#krainy">Reiche</a><a href="#razem">Zu viert</a></nav>
+<details class="jez"><summary aria-label="Deutsch: Sprache"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"></path></svg><span>Deutsch</span></summary><ul><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li><li><a aria-current="true" href="../de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../es/" hreflang="es" lang="es">Español</a></li><li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li><li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="../zh/" hreflang="zh" lang="zh">简体中文</a></li></ul></details><a class="guzik" href="#pobierz">Download</a>
+</header>
+<main>
+<section class="scena" id="start">
+<div class="obraz">
+<img alt="" class="niebo" height="1080" src="../img/niebo.webp" width="1920"/>
+<img alt="Vorrakh, ein Riese aus erstarrter Lava, hält unsere Welt in seinen Rippen" class="vorrakh" fetchpriority="high" height="1631" src="../img/vorrakh.webp" width="1500"/>
+<canvas aria-hidden="true" class="iskry" id="iskry"></canvas>
+<img alt="Sieben Helden stehen auf einer Felskante, mit dem Rücken zu uns, dem Riesen zugewandt" class="polka" height="1028" src="../img/polka.webp" width="2880"/>
+</div>
+<div class="napis">
+<h1><img alt="MROKHELM" fetchpriority="high" height="186" src="../img/logo.webp" width="1500"/></h1>
+<p class="haslo">Sieben gegen den Abgrund</p>
+<p class="wstep">Vorrakh verschlingt eine Welt nach der anderen, und unsere steckt schon in seinen Rippen. Steig hinab und hol sie zurück: neunundzwanzig Reiche tief, allein oder zu viert.</p>
+<div class="podp" hidden="" id="podp"></div>
+<div class="guziki">
+<a class="guzik" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Windows.zip" id="p-win"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="17" rx="2.5" width="26" x="3" y="5"></rect><path d="M12 28h8M16 22v6"></path></svg>Für Windows laden</a>
+<a class="guzik jasny" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Android.apk" id="p-apk"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="27" rx="3.5" width="15" x="8.5" y="2.5"></rect><path d="M14.5 25h3"></path></svg>Für Android laden</a>
+</div>
+<p class="drobne">Das ganze Spiel kostenlos: alle neunundzwanzig Reiche, allein oder mit Freunden.</p>
+</div>
+</section>
+<section class="pas gra" id="rozgrywka">
+<div class="srodek">
+<h2>Vierzig Sekunden im Verlies</h2>
+<div class="kino" id="kino">
+<video aria-label="Spielszenen" height="720" id="film" playsinline="" poster="../img/rozgrywka.webp" preload="none" width="1280"></video>
+<button aria-label="Video abspielen" class="wlacz" id="wlacz" type="button">
+<span><svg aria-hidden="true" viewbox="0 0 32 32"><path d="M8 4.5v23a1.6 1.6 0 0 0 2.4 1.4l19-11.5a1.6 1.6 0 0 0 0-2.8L10.4 3.1A1.6 1.6 0 0 0 8 4.500z" fill="currentColor"></path></svg></span></button>
+</div>
+<div aria-label="Video wählen" class="wybor-filmu" role="group">
+<button aria-pressed="true" data-f="rozgrywka" type="button">Spielszenen</button>
+<button aria-pressed="false" data-f="film" type="button">Vorspann</button>
+</div>
+<div class="zasady">
+<p><strong>Jede Etage entsteht neu</strong> Die Reiche bleiben gleich, aber Räume, Fallen, Truhen und Aufträge sind jedes Mal anders.</p>
+<p><strong>Der Tod wirft dich zurück, aber nicht auf null</strong> Du startest zwei Etagen höher, ohne frische Beute und ohne die Hälfte des Goldes. Stufe und Talentbaum bleiben.</p>
+<p><strong>Ein Portal rettet die Beute</strong> Eine Schriftrolle bringt dich in den Hafen. Dort lagerst du Funde, verkaufst den Rest und verbesserst deine Waffe.</p>
+</div>
+</div>
+</section>
+<section class="pas bohaterowie" id="bohaterowie" style="--pole:#ffc933;--ink:#1b0f22">
+<div class="srodek">
+<h2>Wähle, wer zuerst hinabsteigt</h2>
+<p class="podpis tresc">Jeder kämpft anders und hat einen eigenen Talentbaum. Tippe auf eine Figur, dann zeigt sie ihren Schlag.</p>
+<div aria-label="Helden" class="poczet" role="tablist"><button aria-controls="p-berserker" aria-selected="false" id="t-berserker" role="tab" style="--k:#ffb26b" tabindex="-1" title="Berserker" type="button"><img alt="Berserker" height="160" src="../img/p/berserker.webp" width="160"/></button><button aria-controls="p-alchemik" aria-selected="false" id="t-alchemik" role="tab" style="--k:#5fcf76" tabindex="-1" title="Alchemist" type="button"><img alt="Alchemist" height="160" src="../img/p/alchemik.webp" width="160"/></button><button aria-controls="p-cien" aria-selected="false" id="t-cien" role="tab" style="--k:#b9a0ff" tabindex="-1" title="Schatten" type="button"><img alt="Schatten" height="160" src="../img/p/cien.webp" width="160"/></button><button aria-controls="p-lowczyni" aria-selected="false" id="t-lowczyni" role="tab" style="--k:#174f3a" tabindex="-1" title="Jägerin" type="button"><img alt="Jägerin" height="160" src="../img/p/lowczyni.webp" width="160"/></button><button aria-controls="p-paladyn" aria-selected="true" id="t-paladyn" role="tab" style="--k:#ffc933" tabindex="0" title="Paladin" type="button"><img alt="Paladin" height="160" src="../img/p/paladyn.webp" width="160"/></button><button aria-controls="p-nekromanta" aria-selected="false" id="t-nekromanta" role="tab" style="--k:#62e3b0" tabindex="-1" title="Nekromant" type="button"><img alt="Nekromant" height="160" src="../img/p/nekromanta.webp" width="160"/></button><button aria-controls="p-kaplanka" aria-selected="false" id="t-kaplanka" role="tab" style="--k:#58d8cf" tabindex="-1" title="Priesterin" type="button"><img alt="Priesterin" height="160" src="../img/p/kaplanka.webp" width="160"/></button></div>
+<article aria-labelledby="t-berserker" class="karta" data-ink="#1d0a12" data-pole="#ffb26b" hidden="" id="p-berserker" role="tabpanel">
+<div class="opis">
+<h3 class="imie">Berserker</h3>
+<p class="motto">Zorn, der nie erlischt</p>
+<p class="kim">Ein Nahkämpfer mit Axt und Kampfrausch. Je weniger Leben er hat, desto härter schlägt er zu.</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/berserker_a.webp" width="58"/><dt>Axthieb</dt><dd>ein weiter Hieb, der mehrere Gegner zugleich trifft</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/berserker_s.webp" width="58"/><dt>Stahlwirbel</dt><dd>dreht sich mit der Axt und verwundet alles ringsum</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>WUT</dt><dd>verursacht unter 40% Leben 35% mehr Schaden</dd></div></dl>
+<ul class="paski"><li>Leben<i style="--w:95%"></i></li><li>Tempo<i style="--w:55%"></i></li><li>Schaden<i style="--w:95%"></i></li><li>Zähigkeit<i style="--w:60%"></i></li></ul>
+<p class="odblok">Von Anfang an dabei.</p>
+</div>
+<button aria-label="Berserker: Schlag zeigen" class="postac" data-k="berserker" data-n="5" style="--prop:1056/869;--wys:0.869" type="button"><img alt="Berserker" height="869" loading="lazy" src="../img/b/berserker_0.webp" width="1056"/></button>
+</article>
+<article aria-labelledby="t-alchemik" class="karta" data-ink="#0f1c10" data-pole="#5fcf76" hidden="" id="p-alchemik" role="tabpanel">
+<div class="opis">
+<h3 class="imie">Alchemist</h3>
+<p class="motto">Feuer in Glas gefangen</p>
+<p class="kim">Ein Bombenwerfer für den Fernkampf. Er wirft Phiolen, die explodieren und vergiften.</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/alchemik_a.webp" width="58"/><dt>Flasche</dt><dd>explodiert beim Aufprall</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/alchemik_s.webp" width="58"/><dt>Säurekessel</dt><dd>eine Säurepfütze verletzt 4 Sekunden lang alle darin</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Gift</dt><dd>Getroffene verlieren noch 3 Sekunden lang Leben</dd></div></dl>
+<ul class="paski"><li>Leben<i style="--w:60%"></i></li><li>Tempo<i style="--w:55%"></i></li><li>Schaden<i style="--w:72%"></i></li><li>Zähigkeit<i style="--w:35%"></i></li></ul>
+<p class="odblok">Von Anfang an dabei.</p>
+</div>
+<button aria-label="Alchemist: Schlag zeigen" class="postac" data-k="alchemik" data-n="5" style="--prop:677/754;--wys:0.754" type="button"><img alt="Alchemist" height="754" loading="lazy" src="../img/b/alchemik_0.webp" width="677"/></button>
+</article>
+<article aria-labelledby="t-cien" class="karta" data-ink="#170b2c" data-pole="#b9a0ff" hidden="" id="p-cien" role="tabpanel">
+<div class="opis">
+<h3 class="imie">Schatten</h3>
+<p class="motto">Die Klinge, die man nicht sieht</p>
+<p class="kim">Ein Assassine für den Nahkampf. Zwei Dolche, kritische Treffer und Sprünge durch Gegner.</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/cien_a.webp" width="58"/><dt>Stich</dt><dd>der schnellste Angriff im Spiel</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/cien_s.webp" width="58"/><dt>Schattenschritt</dt><dd>Teleport durch Gegner, verletzt sie dabei, und der nächste Schlag ist kritisch</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Mörder</dt><dd>20% Chance auf einen kritischen Treffer mit doppeltem Schaden</dd></div></dl>
+<ul class="paski"><li>Leben<i style="--w:55%"></i></li><li>Tempo<i style="--w:100%"></i></li><li>Schaden<i style="--w:80%"></i></li><li>Zähigkeit<i style="--w:30%"></i></li></ul>
+<p class="odblok">Von Anfang an dabei.</p>
+</div>
+<button aria-label="Schatten: Schlag zeigen" class="postac" data-k="cien" data-n="5" style="--prop:558/822;--wys:0.822" type="button"><img alt="Schatten" height="822" loading="lazy" src="../img/b/cien_0.webp" width="558"/></button>
+</article>
+<article aria-labelledby="t-lowczyni" class="karta" data-ink="#fff0d8" data-pole="#174f3a" hidden="" id="p-lowczyni" role="tabpanel">
+<div class="opis">
+<h3 class="imie">Jägerin</h3>
+<p class="motto">Ein Pfeil kennt keine Gnade</p>
+<p class="kim">Eine Schützin für den Fernkampf. Ein Bogen mit großer Reichweite und Pfeile, die Gegner durchbohren.</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/lowczyni_a.webp" width="58"/><dt>Pfeil</dt><dd>fliegt weit und geht glatt hindurch</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/lowczyni_s.webp" width="58"/><dt>Pfeilregen</dt><dd>zwölf Pfeile regnen auf die gewählte Stelle</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Scharfes Auge</dt><dd>verursacht aus der Ferne 30% mehr Schaden</dd></div></dl>
+<ul class="paski"><li>Leben<i style="--w:58%"></i></li><li>Tempo<i style="--w:80%"></i></li><li>Schaden<i style="--w:76%"></i></li><li>Zähigkeit<i style="--w:30%"></i></li></ul>
+<p class="odblok">Freigeschaltet, wenn du 60 Monster besiegt hast.</p>
+</div>
+<button aria-label="Jägerin: Schlag zeigen" class="postac" data-k="lowczyni" data-n="5" style="--prop:635/791;--wys:0.791" type="button"><img alt="Jägerin" height="791" loading="lazy" src="../img/b/lowczyni_0.webp" width="635"/></button>
+</article>
+<article aria-labelledby="t-paladyn" class="karta" data-ink="#1b0f22" data-pole="#ffc933" id="p-paladyn" role="tabpanel">
+<div class="opis">
+<h3 class="imie">Paladin</h3>
+<p class="motto">Schild der Letzten</p>
+<p class="kim">Ein Beschützer für den Nahkampf. Ein Ritter mit Schild und heiligem Schwert. Er hält viel aus, und sein Licht heilt auch Freunde.</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/paladyn_a.webp" width="58"/><dt>Schwerthieb</dt><dd>jeder dritte Schlag schickt eine Lichtwelle</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/paladyn_s.webp" width="58"/><dt>Gericht des Himmels</dt><dd>Lichtsäulen verletzen und betäuben Gegner, und heiliger Boden heilt das Team</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>SCHILD</dt><dd>erleidet 20% weniger Schaden</dd></div></dl>
+<ul class="paski"><li>Leben<i style="--w:100%"></i></li><li>Tempo<i style="--w:40%"></i></li><li>Schaden<i style="--w:72%"></i></li><li>Zähigkeit<i style="--w:100%"></i></li></ul>
+<p class="odblok">Freigeschaltet, wenn du den Schleimkönig besiegt hast.</p>
+</div>
+<button aria-label="Paladin: Schlag zeigen" class="postac" data-k="paladyn" data-n="5" style="--prop:1099/881;--wys:0.881" type="button"><img alt="Paladin" height="881" src="../img/b/paladyn_0.webp" width="1099"/></button>
+</article>
+<article aria-labelledby="t-nekromanta" class="karta" data-ink="#1c0813" data-pole="#62e3b0" hidden="" id="p-nekromanta" role="tabpanel">
+<div class="opis">
+<h3 class="imie">Nekromant</h3>
+<p class="motto">Der Tod dient ihm</p>
+<p class="kim">Ein Beschwörer für den Fernkampf, Herr der Knochen. Er schießt Seelengeschosse und ruft Skelette.</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/nekromanta_a.webp" width="58"/><dt>Seelengeschoss</dt><dd>lenkt selbst auf den Gegner zu</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/nekromanta_s.webp" width="58"/><dt>Knochenarmee</dt><dd>drei Skelette kämpfen 14 Sekunden an seiner Seite</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Ernte</dt><dd>ein besiegter Gegner steht manchmal als sein Diener auf</dd></div></dl>
+<ul class="paski"><li>Leben<i style="--w:60%"></i></li><li>Tempo<i style="--w:50%"></i></li><li>Schaden<i style="--w:70%"></i></li><li>Zähigkeit<i style="--w:45%"></i></li></ul>
+<p class="odblok">Freigeschaltet, wenn du die fünfte Etage erreichst.</p>
+</div>
+<button aria-label="Nekromant: Schlag zeigen" class="postac" data-k="nekromanta" data-n="5" style="--prop:893/1000;--wys:1.000" type="button"><img alt="Nekromant" height="1000" loading="lazy" src="../img/b/nekromanta_0.webp" width="893"/></button>
+</article>
+<article aria-labelledby="t-kaplanka" class="karta" data-ink="#0c1b28" data-pole="#58d8cf" hidden="" id="p-kaplanka" role="tabpanel">
+<div class="opis">
+<h3 class="imie">Priesterin</h3>
+<p class="motto">Licht, das heilt</p>
+<p class="kim">Unterstützung fürs Team. Sie heilt und stärkt sich und ihre Freunde und trifft Gegner mit Licht.</p>
+<dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/kaplanka_a.webp" width="58"/><dt>Lebensfunke</dt><dd>verletzt Gegner und heilt Nahestehende</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/kaplanka_s.webp" width="58"/><dt>Heilkreis</dt><dd>heilt 6 Sekunden lang das Team darin und verletzt Gegner</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Aura</dt><dd>das ganze Team in der Nähe schlägt 8% härter zu und erleidet 6% weniger Schaden</dd></div></dl>
+<ul class="paski"><li>Leben<i style="--w:62%"></i></li><li>Tempo<i style="--w:55%"></i></li><li>Schaden<i style="--w:60%"></i></li><li>Zähigkeit<i style="--w:55%"></i></li></ul>
+<p class="odblok">Von Anfang an dabei.</p>
+</div>
+<button aria-label="Priesterin: Schlag zeigen" class="postac" data-k="kaplanka" data-n="5" style="--prop:835/1000;--wys:1.000" type="button"><img alt="Priesterin" height="1000" loading="lazy" src="../img/b/kaplanka_0.webp" width="835"/></button>
+</article>
+</div>
+</section>
+<section class="pas krainy" id="krainy">
+<div class="wprowadz"><div class="srodek">
+<h2>Neunundzwanzig Reiche, eines unter dem anderen</h2>
+<p class="tresc">Das ist ein Querschnitt des Verlieses. Jede Schicht umfasst zehn Etagen mit eigenem Gelände, Anführer, Boss, Monstern und Geschichte. Tippe darauf, um hineinzusehen.</p>
+</div></div>
+<ol class="szyb">
+<li class="warstwa otwarta" style="--g:#53383a;--j:#f3c9b0">
+<h3 style="margin:0;font:inherit"><button aria-controls="w00" aria-expanded="true" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/00s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>1–10</span><span class="nazwa">Krypta</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/00.webp" width="232"/>
+</button></h3>
+<div class="wnetrze" id="w00"><div><div class="sala">
+<div class="widok"><img alt="Paladin &amp; Schleimkönig: Krypta" height="804" src="../img/k/00.webp" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Schleimkönig hat die Wächter der Krypta verschlungen. Finde ihre Schädel und zünde ihnen Kerzen an, dann gehen sie in Frieden.</p><dl><dt>Gelände</dt><dd>Gewöhnlicher Stein. Weiter unten wird es nicht mehr so leicht.</dd><dt>Boss</dt><dd>Schleimkönig</dd><dt>Monster</dt><dd>Schleim, Fledermaus, Skelett, Goblin-Bogenschütze</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#234a49;--j:#a9e8d9">
+<h3 style="margin:0;font:inherit"><button aria-controls="w01" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/01s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>11–20</span><span class="nazwa">Versunkene Tunnel</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/01.webp" width="144"/>
+</button></h3>
+<div class="wnetrze" id="w01"><div><div class="sala">
+<div class="widok"><img alt="Alchemist &amp; Skelettkönig: Versunkene Tunnel" data-src="../img/k/01.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Die Ertrunkene gab ihre Perlen für die Freiheit und bekam nichts dafür. Sammle sie und lege die Tunnel trocken.</p><dl><dt>Gelände</dt><dd>Wasser bremst dich und die Monster.</dd><dt>Boss</dt><dd>Skelettkönig</dd><dt>Monster</dt><dd>Wasserschleim, Blutsauger, Ertrunkener, Froschmann</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#34441a;--j:#d5e88a">
+<h3 style="margin:0;font:inherit"><button aria-controls="w02" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/02s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>21–30</span><span class="nazwa">Verfluchter Wildwald</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/02.webp" width="148"/>
+</button></h3>
+<div class="wnetrze" id="w02"><div><div class="sala">
+<div class="widok"><img alt="Berserker &amp; Uralter Baumhirte: Verfluchter Wildwald" data-src="../img/k/02.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Baumhirte sperrte die Waldgeister in Käfige aus Wurzeln. Goldene Eicheln zeigen dir den Weg zu ihnen.</p><dl><dt>Gelände</dt><dd>Der Sumpf zieht dich hinein und vergiftet dich.</dd><dt>Boss</dt><dd>Uralter Baumhirte</dd><dt>Monster</dt><dd>Moosling, Phantomrabe, Werwolf, Böse Dryade</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#1b4256;--j:#a8dcf0">
+<h3 style="margin:0;font:inherit"><button aria-controls="w03" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/03s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>31–40</span><span class="nazwa">Bucht der Wracks</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/03.webp" width="231"/>
+</button></h3>
+<div class="wnetrze" id="w03"><div><div class="sala">
+<div class="widok"><img alt="Jägerin &amp; Kapitän Krake: Bucht der Wracks" data-src="../img/k/03.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Krake versenkte eine ganze Flotte für die verfluchten Dukaten. Sammle sie und feuere die Schiffskanonen ab, um ihn aus der Tiefe zu locken.</p><dl><dt>Gelände</dt><dd>Meerwasser bremst, löscht aber das Feuer an dir.</dd><dt>Boss</dt><dd>Kapitän Krake</dd><dt>Monster</dt><dd>Panzerkrabbe, Korsarenpapagei, Phantomkorsar, Bukanier</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#64210f;--j:#ffb98a">
+<h3 style="margin:0;font:inherit"><button aria-controls="w04" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/04s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>41–50</span><span class="nazwa">Feurige Tiefen</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/04.webp" width="125"/>
+</button></h3>
+<div class="wnetrze" id="w04"><div><div class="sala">
+<div class="widok"><img alt="Priesterin &amp; Lich des Abgrunds: Feurige Tiefen" data-src="../img/k/04.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Lich nährt das Feuer der Tiefen mit gestohlenen Herzen. Nimm ihm die Glut und lösche die Altäre.</p><dl><dt>Gelände</dt><dd>Lava verbrennt dich, aber auch Monster. Du kannst sie also hineinlocken.</dd><dt>Boss</dt><dd>Lich des Abgrunds</dd><dt>Monster</dt><dd>Magmaschleim, Teufelchen, brennendes Skelett, Feuerkultist</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#664012;--j:#ffd489">
+<h3 style="margin:0;font:inherit"><button aria-controls="w05" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/05s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>51–60</span><span class="nazwa">Messingschmiede</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/05.webp" width="181"/>
+</button></h3>
+<div class="wnetrze" id="w05"><div><div class="sala">
+<div class="widok"><img alt="Schatten &amp; Messingkoloss: Messingschmiede" data-src="../img/k/05.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Koloss hat die Schmiede besetzt und lässt die Maschinen nicht ruhen. Sammle die Kernzahnräder und schalte die Kessel ab.</p><dl><dt>Gelände</dt><dd>Geschmolzenes Messing verbrüht jeden, der hineintritt.</dd><dt>Boss</dt><dd>Messingkoloss</dd><dt>Monster</dt><dd>Stachelkugel, Spähdrohne, Automat, Dampfschütze</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#184d2c;--j:#a5efb4">
+<h3 style="margin:0;font:inherit"><button aria-controls="w06" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/06s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>61–70</span><span class="nazwa">Schlangendschungel</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/06.webp" width="275"/>
+</button></h3>
+<div class="wnetrze" id="w06"><div><div class="sala">
+<div class="widok"><img alt="Berserker &amp; Gefiederte Schlange: Schlangendschungel" data-src="../img/k/06.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Die Priester weckten die Gefiederte Schlange und bekommen sie nicht wieder zum Schlafen. Sammle die Jadefiguren und gib ihr das Licht der Altäre zurück.</p><dl><dt>Gelände</dt><dd>Jadewasser lässt dich schneller laufen.</dd><dt>Boss</dt><dd>Gefiederte Schlange</dd><dt>Monster</dt><dd>Lebendes Totem, Geflügelte Viper, Jaguarkrieger, Schlangenschamane</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#204d7a;--j:#c3e6ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w07" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/07s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>71–80</span><span class="nazwa">Eishöhlen</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/07.webp" width="144"/>
+</button></h3>
+<div class="wnetrze" id="w07"><div><div class="sala">
+<div class="widok"><img alt="Nekromant &amp; Skelettkönig: Eishöhlen" data-src="../img/k/07.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Drei Wanderer sind in den Höhlen erfroren. Flocken aus ewigem Eis zeigen, wo du sie suchen musst.</p><dl><dt>Gelände</dt><dd>Auf dem Eis rutschst du.</dd><dt>Boss</dt><dd>Skelettkönig</dd><dt>Monster</dt><dd>Eisschleim, Eisgeist, Yeti, Eisschütze</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#4d2b6c;--j:#eebcff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w08" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/08s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>81–90</span><span class="nazwa">Kristallminen</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/08.webp" width="205"/>
+</button></h3>
+<div class="wnetrze" id="w08"><div><div class="sala">
+<div class="widok"><img alt="Jägerin &amp; Kristallbehemoth: Kristallminen" data-src="../img/k/08.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Die Bergleute folgten dem Lied der Kristalle und kehrten nie zurück. Sammle die singenden Splitter und erleuchte die Stollen.</p><dl><dt>Gelände</dt><dd>Kristalltau lädt Fähigkeit und Sprint schneller auf.</dd><dt>Boss</dt><dd>Kristallbehemoth</dd><dt>Monster</dt><dd>Geode, lebender Splitter, Phantombergmann, Kristallomant</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#74480a;--j:#ffdf8f">
+<h3 style="margin:0;font:inherit"><button aria-controls="w09" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/09s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>91–100</span><span class="nazwa">Schwarmnest</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/09.webp" width="229"/>
+</button></h3>
+<div class="wnetrze" id="w09"><div><div class="sala">
+<div class="widok"><img alt="Alchemist &amp; Schwarmkönigin: Schwarmnest" data-src="../img/k/09.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Die Königin legt schneller Eier, als der Wald wachsen kann. Nimm ihr den Königshonig und zerschlage die Kokons, bevor etwas schlüpft.</p><dl><dt>Gelände</dt><dd>Durch Honig watest du langsam, aber er heilt dich.</dd><dt>Boss</dt><dd>Schwarmkönigin</dd><dt>Monster</dt><dd>Schwarmlarve, Killerwespe, Mantis, Eierhüter</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#2c3f58;--j:#a9f3dc">
+<h3 style="margin:0;font:inherit"><button aria-controls="w10" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/10s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>101–110</span><span class="nazwa">Pilzhöhlen</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/10.webp" width="232"/>
+</button></h3>
+<div class="wnetrze" id="w10"><div><div class="sala">
+<div class="widok"><img alt="Schatten &amp; Schleimkönig: Pilzhöhlen" data-src="../img/k/10.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Das Myzel vergiftet die Höhlen. Heilpilze lassen dich an die Mutterpilze heran, damit du sie fällen kannst.</p><dl><dt>Gelände</dt><dd>Leuchtende Pfützen heilen Wunden.</dd><dt>Boss</dt><dd>Schleimkönig</dd><dt>Monster</dt><dd>Sporling, Leuchtmotte, Pilzling, Pilzschamane</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#5f0f20;--j:#ffb0b0">
+<h3 style="margin:0;font:inherit"><button aria-controls="w11" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/11s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>111–120</span><span class="nazwa">Karmesin-Kathedrale</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/11.webp" width="155"/>
+</button></h3>
+<div class="wnetrze" id="w11"><div><div class="sala">
+<div class="widok"><img alt="Paladin &amp; Graf Karmesin: Karmesin-Kathedrale" data-src="../img/k/11.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Graf hält die Messe für das Blut der Gläubigen. Nimm ihm die Phiolen und versiegle die Särge seiner Diener.</p><dl><dt>Gelände</dt><dd>Blut bremst dich und heilt die Monster.</dd><dt>Boss</dt><dd>Graf Karmesin</dd><dt>Monster</dt><dd>Blutklumpen, Gargoyle, Karmesinritter, Blutpriesterin</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#701b4f;--j:#ffbfe0">
+<h3 style="margin:0;font:inherit"><button aria-controls="w12" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/12s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>121–130</span><span class="nazwa">Zirkus der Albträume</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/12.webp" width="115"/>
+</button></h3>
+<div class="wnetrze" id="w12"><div><div class="sala">
+<div class="widok"><img alt="Priesterin &amp; Zirkusdirektor: Zirkus der Albträume" data-src="../img/k/12.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Direktor sperrte das Publikum in Käfige und befahl ihm zu lachen. Sammle die Masken und lass alle frei.</p><dl><dt>Gelände</dt><dd>Verschüttete Limonade lädt den Sprint schnell auf.</dd><dt>Boss</dt><dd>Zirkusdirektor</dd><dt>Monster</dt><dd>Springteufel, böser Ballon, Hammerclown, Jongleur</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#7a541c;--j:#ffe3a6">
+<h3 style="margin:0;font:inherit"><button aria-controls="w13" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/13s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>131–140</span><span class="nazwa">Sandtempel</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/13.webp" width="144"/>
+</button></h3>
+<div class="wnetrze" id="w13"><div><div class="sala">
+<div class="widok"><img alt="Nekromant &amp; Skelettkönig: Sandtempel" data-src="../img/k/13.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Pharao schläft nicht, bis jemand seine Skarabäen zurückbringt. Sammle sie und wecke die Wächterstatuen.</p><dl><dt>Gelände</dt><dd>Treibsand halbiert dein Tempo.</dd><dt>Boss</dt><dd>Skelettkönig</dd><dt>Monster</dt><dd>Skarabäus, Heuschrecke, Mumie, Sandpriester</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#345a8c;--j:#d3e9ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w14" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/14s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>141–150</span><span class="nazwa">Himmelsruinen</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/14.webp" width="157"/>
+</button></h3>
+<div class="wnetrze" id="w14"><div><div class="sala">
+<div class="widok"><img alt="Berserker &amp; Sturmherr: Himmelsruinen" data-src="../img/k/14.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Sturmherr stahl dem Himmel den Donner. Sammle Sturmfedern und lade die Spitzen auf, um ihn zurückzugeben.</p><dl><dt>Gelände</dt><dd>Gewitterpfützen versetzen dir ständig Stromschläge.</dd><dt>Boss</dt><dd>Sturmherr</dd><dt>Monster</dt><dd>Wölkchen, Harpyie, Sturmwache, Sturmrufer</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#442a18;--j:#f0d2a4">
+<h3 style="margin:0;font:inherit"><button aria-controls="w15" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/15s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>151–160</span><span class="nazwa">Verbotene Bibliothek</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/15.webp" width="148"/>
+</button></h3>
+<div class="wnetrze" id="w15"><div><div class="sala">
+<div class="widok"><img alt="Alchemist &amp; Wahnsinniger Erzmagier: Verbotene Bibliothek" data-src="../img/k/15.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Erzmagier riss die Seiten mit einem Wort heraus, das nie laut gelesen werden darf. Sammle sie und zerbrich die Ketten der Bücher.</p><dl><dt>Gelände</dt><dd>Tinte bremst dich und verzögert die Fähigkeit.</dd><dt>Boss</dt><dd>Wahnsinniger Erzmagier</dd><dt>Monster</dt><dd>Tintenklecks, Hungriges Buch, Bücherwart, Runenwerfer</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#4a1a22;--j:#ffb79c">
+<h3 style="margin:0;font:inherit"><button aria-controls="w16" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/16s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>161–170</span><span class="nazwa">Drachenfeste</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/16.webp" width="227"/>
+</button></h3>
+<div class="wnetrze" id="w16"><div><div class="sala">
+<div class="widok"><img alt="Paladin &amp; Roter Drache: Drachenfeste" data-src="../img/k/16.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Drache verbrannte die Feste, weil Menschen seine Eier stahlen. Sammle sie und spanne die Ballisten, bevor er zurückkehrt.</p><dl><dt>Gelände</dt><dd>Verschüttetes Drachenfeuer brennt wie Lava.</dd><dt>Boss</dt><dd>Roter Drache</dd><dt>Monster</dt><dd>Mimik, Drachling, Drakonid, Pyromant</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#7a2a58;--j:#ffc4e2">
+<h3 style="margin:0;font:inherit"><button aria-controls="w17" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/17s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>171–180</span><span class="nazwa">Zuckerkönigreich</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/17.webp" width="159"/>
+</button></h3>
+<div class="wnetrze" id="w17"><div><div class="sala">
+<div class="widok"><img alt="Priesterin &amp; Tortenkoloss: Zuckerkönigreich" data-src="../img/k/17.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Tortenkoloss hat eine Geburtstagsfeier gefressen und ist noch hungrig. Sammle die gestohlenen Lutscher und roll die Kirschen auf die Torten, bevor er zurückkommt.</p><dl><dt>Gelände</dt><dd>Geschmolzene Schokolade bremst, heilt aber.</dd><dt>Boss</dt><dd>Tortenkoloss</dd><dt>Monster</dt><dd>Böses Gummitier, Beißendes Bonbon, Lebkuchenschläger, Irrer Zuckerbäcker</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#3e4c1c;--j:#dcec9a">
+<h3 style="margin:0;font:inherit"><button aria-controls="w18" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/18s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>181–190</span><span class="nazwa">Tal der Dinosaurier</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/18.webp" width="146"/>
+</button></h3>
+<div class="wnetrze" id="w18"><div><div class="sala">
+<div class="widok"><img alt="Berserker &amp; Tyrann Rex: Tal der Dinosaurier" data-src="../img/k/18.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Tyrann Rex hat die Mütter von ihren Nestern vertrieben. Beende seine Jagd: sammle seine Zähne und roll die Eier dorthin zurück, wo sie hingehören.</p><dl><dt>Gelände</dt><dd>Im Teer kommst du kaum voran.</dd><dt>Boss</dt><dd>Tyrann Rex</dd><dt>Monster</dt><dd>Eiersaurier, Pterodaktylus, Raptor, Höhlenmensch</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#6a3c1c;--j:#ffd8a2">
+<h3 style="margin:0;font:inherit"><button aria-controls="w19" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/19s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>191–200</span><span class="nazwa">Geisterstadt</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/19.webp" width="134"/>
+</button></h3>
+<div class="wnetrze" id="w19"><div><div class="sala">
+<div class="widok"><img alt="Jägerin &amp; Sheriff ohne Kopf: Geisterstadt" data-src="../img/k/19.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Eine Bande Untoter hat die Bank ausgeraubt und das Gold in Tresore gesperrt. Sammle die Barren, öffne die Tresore und halte dort die Stellung.</p><dl><dt>Gelände</dt><dd>Im Fluss liegt Gold: Stell dich hinein, und du sammelst ein paar Münzen.</dd><dt>Boss</dt><dd>Sheriff ohne Kopf</dd><dt>Monster</dt><dd>Fass mit Zähnen, Aasgeier, Untoter Cowboy, Revolverheldin</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#1c4a86;--j:#bfe0ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w20" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/20s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>201–210</span><span class="nazwa">Spielzeugland</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/20.webp" width="175"/>
+</button></h3>
+<div class="wnetrze" id="w20"><div><div class="sala">
+<div class="widok"><img alt="Alchemist &amp; Zerrissener Teddy: Spielzeugland" data-src="../img/k/20.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der zerrissene Teddy stahl die Schlüssel, und das Spielzeug verstummte. Sammle die Schlüssel und spiel den Spieldosen ihre Lieblingsmelodie vor.</p><dl><dt>Gelände</dt><dd>Im Bällebad lädt sich der Sprint im Nu auf.</dd><dt>Boss</dt><dd>Zerrissener Teddy</dd><dt>Monster</dt><dd>Wütendes Entchen, Papierflieger, Zinnsoldat, Verlassene Puppe</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#6a1f34;--j:#ffccd8">
+<h3 style="margin:0;font:inherit"><button aria-controls="w21" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/21s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>211–220</span><span class="nazwa">Kirschgarten</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/21.webp" width="153"/>
+</button></h3>
+<div class="wnetrze" id="w21"><div><div class="sala">
+<div class="widok"><img alt="Schatten &amp; Oni-Shogun: Kirschgarten" data-src="../img/k/21.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Shogun ließ die steinernen Wächter zerstreuen, damit Dämonen eindringen konnten. Sammle die Papierkraniche und stell die Wächter wieder unter die Tore.</p><dl><dt>Gelände</dt><dd>Wasser voller Blütenblätter trägt dich schneller.</dd><dt>Boss</dt><dd>Oni-Shogun</dd><dt>Monster</dt><dd>Rollender Daruma, Origami-Kranich, Herrenloser Ronin, Kitsune-Priesterin</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#4a2a5c;--j:#ffcf9a">
+<h3 style="margin:0;font:inherit"><button aria-controls="w22" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/22s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>221–230</span><span class="nazwa">Kürbisstädtchen</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/22.webp" width="141"/>
+</button></h3>
+<div class="wnetrze" id="w22"><div><div class="sala">
+<div class="widok"><img alt="Nekromant &amp; Kürbiskönig: Kürbisstädtchen" data-src="../img/k/22.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Die Hexen kennen einen Trank, der den Kürbiskönig einschläfert, doch ihnen fehlen Zutaten. Sammle die Süßigkeiten und bewache die Kessel, bis sie kochen.</p><dl><dt>Gelände</dt><dd>Trankpfützen heilen mal und vergiften mal.</dd><dt>Boss</dt><dd>Kürbiskönig</dd><dt>Monster</dt><dd>Hüpfender Kürbis, Frecher Geist, Vogelscheuche, Sumpfhexe</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#25503a;--j:#c8ffa8">
+<h3 style="margin:0;font:inherit"><button aria-controls="w23" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/23s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>231–240</span><span class="nazwa">Labor des Wahnsinnigen</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/23.webp" width="176"/>
+</button></h3>
+<div class="wnetrze" id="w23"><div><div class="sala">
+<div class="widok"><img alt="Alchemist &amp; Subjekt Null: Labor des Wahnsinnigen" data-src="../img/k/23.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Subjekt Null verließ seine Kapsel und überlastete die Reaktoren. Sammle die Proben und kühle die Reaktoren, bevor alles in die Luft fliegt.</p><dl><dt>Gelände</dt><dd>Mutagen verletzt, lädt aber die Fähigkeit schneller auf.</dd><dt>Boss</dt><dd>Subjekt Null</dd><dt>Monster</dt><dd>Kriechendes Gehirn, Fliegenmensch, Grüner Mutant, Irrer Doktor</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#1c2464;--j:#a8f4ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w24" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/24s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>241–250</span><span class="nazwa">Neonstadt</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/24.webp" width="180"/>
+</button></h3>
+<div class="wnetrze" id="w24"><div><div class="sala">
+<div class="widok"><img alt="Schatten &amp; Omega-Kern: Neonstadt" data-src="../img/k/24.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Omega-Kern hat die Stadt vom Netz genommen. Sammle die Mikrochips und knack die Codes in den Terminals.</p><dl><dt>Gelände</dt><dd>Stromführende Kabel versetzen Schläge und bremsen.</dd><dt>Boss</dt><dd>Omega-Kern</dd><dt>Monster</dt><dd>Würfelbot, Wachhologramm, Hinterhof-Cyborg, Hacker</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#4a368e;--j:#e4d2ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w25" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/25s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>251–260</span><span class="nazwa">Land der Träume</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/25.webp" width="161"/>
+</button></h3>
+<div class="wnetrze" id="w25"><div><div class="sala">
+<div class="widok"><img alt="Priesterin &amp; Albtraum: Land der Träume" data-src="../img/k/25.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Albtraum hat die Schafe freigelassen, die man vor dem Schlafen zählt, und nun kann niemand einnicken. Sammle die gefallenen Sterne und treib die Schafe in ihre Gehege.</p><dl><dt>Gelände</dt><dd>Der Traumnebel heilt, aber wer zu lange darin bleibt, schläft ein.</dd><dt>Boss</dt><dd>Albtraum</dd><dt>Monster</dt><dd>Schlafloses Schaf, Traummotte, Schlafwandler, Sandmann</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#2c3c6c;--j:#d6e8ff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w26" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/26s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>261–270</span><span class="nazwa">Mondruinen</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/26.webp" width="139"/>
+</button></h3>
+<div class="wnetrze" id="w26"><div><div class="sala">
+<div class="widok"><img alt="Paladin &amp; Herr des Mondes: Mondruinen" data-src="../img/k/26.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Herr des Mondes hat die Obelisken gelöscht, die den Himmel hielten. Sammle Mondsplitter und schiebe die Kristalle auf die Podeste.</p><dl><dt>Gelände</dt><dd>Mondlicht beschleunigt den Lauf und das Aufladen der Fähigkeit.</dd><dt>Boss</dt><dd>Herr des Mondes</dd><dt>Monster</dt><dd>Kraterling, lebender Meteor, Selenit, Außerirdischer</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#0f4a5c;--j:#b8fff4">
+<h3 style="margin:0;font:inherit"><button aria-controls="w27" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/27s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>271–280</span><span class="nazwa">Versunkenes Atlantis</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/27.webp" width="290"/>
+</button></h3>
+<div class="wnetrze" id="w27"><div><div class="sala">
+<div class="widok"><img alt="Berserker &amp; Laternenträger der Tiefe: Versunkenes Atlantis" data-src="../img/k/27.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Der Laternenträger der Tiefe hat die königlichen Seepferdchen erschreckt und sie sind aus der Stadt geflohen. Sammle die Perlen ihrer Königin und treibe die Seepferdchen in die Muschelställe.</p><dl><dt>Gelände</dt><dd>Die Lagune löscht Feuer, wäscht Gift ab und trägt dich schneller.</dd><dt>Boss</dt><dd>Laternenträger der Tiefe</dd><dt>Monster</dt><dd>Aufgeblasener Kugelfisch, Leuchtende Qualle, Tritonengardist, Riffsirene</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
+</li>
+<li class="warstwa" style="--g:#2a1156;--j:#d8bcff">
+<h3 style="margin:0;font:inherit"><button aria-controls="w28" aria-expanded="false" class="lico" type="button">
+<span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/28s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
+<span class="pietra"><span class="ukryte">Etagen </span>ab 281</span><span class="nazwa">Der endlose Abgrund</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/28.webp" width="143"/>
+</button></h3>
+<div class="wnetrze" id="w28"><div><div class="sala">
+<div class="widok"><img alt="Die Jägerin im endlosen Abgrund gegen den Sammler der Welten" data-src="../img/k/28.webp" height="804" width="1920"/></div><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
+<div class="karta-krainy"><p class="opow">Hier endet die Karte. Jede Etage ist eine andere Mischung der Reiche hinter dir, und im Dunkeln streift der Sammler der Welten mit einer Sammlung umher, die sonst niemand hat.</p><dl><dt>Gelände</dt><dd>Auf jeder Etage anders: mal Honig, mal Lava, meistens Leere.</dd><dt>Boss</dt><dd>ein zufälliger Wächter und der Sammler der Welten</dd><dt>Monster</dt><dd>Alle, die du schon kennst, nur viel stärker</dd></dl></div>
+</div></div></div>
+<svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
+</li>
+</ol>
+<div class="dno">
+<img alt="Vorrakh erhebt sich aus dem Abgrund über einer runden Arena" height="1080" loading="lazy" src="../img/vorrakh_arena.webp" width="1920"/>
+<div class="podpis-dna"><div class="srodek">
+<h2>Und unter allem Vorrakh</h2>
+<p>Ab der zwölften Etage bebt manchmal die Erde, und ein Riss des Abgrunds öffnet sich. Dahinter wartet der Verschlinger der Welten: drei Kampfphasen, Hände größer als du und neun Gegenstände, die nur er fallen lässt. Hinter dem letzten Reich beginnt der endlose Abgrund: zufällige Etagen aus allem, was du schon gesehen hast, und Sets, die riesige Phantome rufen.</p>
+</div></div>
+</div>
+</section>
+<section class="pas moc" id="moc">
+<div class="srodek">
+<div class="uklad">
+<div>
+<h2>Ein Talentbaum zum Verlaufen</h2>
+<p class="tresc">Mit jeder Stufe schaltest du einen weiteren Knoten frei. Der gemeinsame Baum hat 378, und jede Klasse bringt 129 eigene mit. Geh direkt auf Stärke, Geschick oder Magie, oder nimm von allem etwas.</p>
+<p class="tresc">Anders überlegt? Monster lassen manchmal einen Stein des Vergessens fallen, der einen Punkt zurücknimmt.</p>
+</div>
+<div class="drzewko"><img alt="Die Mitte des Talentbaums: Kreise farbiger Knoten, von denen Pfade abgehen" height="1180" loading="lazy" src="../img/drzewko.webp" width="1180"/></div>
+</div>
+<div class="lup">
+<div class="lup-gora">
+<div>
+<h2>Beute, die etwas kann</h2>
+<p class="tresc">Im Verlies liegen 215 legendäre Gegenstände mit eigenen Kräften und 28 Sets der Reiche, dazu im Abgrund zwei weitere pro Klasse. Fällt eine Legende, schießt eine Lichtsäule empor. Helm, Rüstung und Waffe siehst du an deiner Figur, und der Schmied verbessert alles bis +10.</p>
+</div>
+<div class="lup-foto"><img alt="Aus einem legendären Hammer schießt eine goldene Lichtsäule, ringsum liegen Münzen" height="849" loading="lazy" src="../img/legenda.webp" width="1320"/></div>
+</div>
+<ul class="rzeczy"><li><img alt="" height="144" loading="lazy" src="../img/i/w_swiat.webp" width="144"/><b>Die gefangene Welt</b><span>Drei kleine Planeten kreisen um dich und zermalmen Gegner</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/mlot_cyr.webp" width="144"/><b>Der letzte Akt</b><span>Kritische Treffer schleudern drei explodierende Bälle</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/mleczko.webp" width="144"/><b>Königshonig</b><span>Drei Wespen verteidigen dich und stechen Gegner</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/w_piesci.webp" width="144"/><b>Hände Vorrakhs</b><span>Alle 9 Sekunden fällt eine Riesenfaust auf den nächsten Gegner</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/dukat.webp" width="144"/><b>Verfluchter Dukat</b><span>Schiffskanonen feuern auf deinen Befehl</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/trybik.webp" width="144"/><b>Ring des Uhrmachers</b><span>Drei Zahnräder kreisen um dich und schneiden Gegner</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/feniks.webp" width="144"/><b>Phönixherz</b><span>Einmal pro Etage stehst du mit 30% Leben von den Toten auf</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/kiel_smoka.webp" width="144"/><b>Zahn des roten Drachen</b><span>Jeder achte Treffer speit Drachenfeuer</span></li></ul>
+</div>
+<div class="wyglad">
+<h2>Man sieht sofort, wer hier das Sagen hat</h2>
+<p class="tresc">Für die schwersten Erfolge bekommst du Outfits mit Kronen, Umhängen und Flügeln, die beim Laufen schlagen. Es gibt neun, und sie passen jeder Figur.</p>
+<ul aria-label="Outfits" class="zwierzaki stroje"><li><img alt="Herr des Blutes" height="238" loading="lazy" src="../img/z/st_karmazyn.webp" width="195"/></li><li><img alt="Eiskönig" height="238" loading="lazy" src="../img/z/st_lod.webp" width="180"/></li><li><img alt="Geist des Wildwalds" height="260" loading="lazy" src="../img/z/st_szmaragd.webp" width="233"/></li><li><img alt="Sonnenkönig" height="267" loading="lazy" src="../img/z/st_zloty.webp" width="147"/></li><li><img alt="Herr des Abgrunds" height="250" loading="lazy" src="../img/z/st_otchlan.webp" width="201"/></li><li><img alt="Engel der Aurora" height="245" loading="lazy" src="../img/z/st_tecza.webp" width="281"/></li><li><img alt="Herr der Schatten" height="245" loading="lazy" src="../img/z/st_cien.webp" width="185"/></li><li><img alt="Gespenst" height="236" loading="lazy" src="../img/z/st_duch.webp" width="177"/></li><li><img alt="Wächter der Berge" height="252" loading="lazy" src="../img/z/st_kamien.webp" width="175"/></li></ul>
+<p class="tresc">Alle 30 Stufen ändert sich auch der Porträtrahmen deines Helden. Bei neunzig schlingt sich ein Drache darum und speit Feuer.</p>
+<ul aria-label="Porträtrahmen" class="ramki"><li><img alt="Silberne Runen, Stufe 30" height="328" loading="lazy" src="../img/z/ra_1.webp" width="291"/></li><li><img alt="Goldene Flügel, Stufe 60" height="334" loading="lazy" src="../img/z/ra_2.webp" width="398"/></li><li><img alt="Drachenflamme, Stufe 90" height="347" loading="lazy" src="../img/z/ra_3.webp" width="371"/></li><li><img alt="Sturmkristall, Stufe 120" height="345" loading="lazy" src="../img/z/ra_4.webp" width="310"/></li><li><img alt="Auge des Abgrunds, Stufe 150" height="320" loading="lazy" src="../img/z/ra_5.webp" width="282"/></li></ul>
+</div>
+</div>
+</section>
+<section class="pas razem" id="razem">
+<div class="srodek uklad">
+<div>
+<h2>Computer und Handy in einem Team</h2>
+<p>Einer startet das Spiel und gibt den Code weiter, die anderen tippen ihn ein. Bis zu vier Spieler, an Computern und Handys zugleich.</p>
+<p>Niemand zum Spielen da? Die Liste der Spieler online zeigt, wer gerade im Verlies ist, und du kannst ihn einladen.</p>
+<p>Und wenn ihr euch um die Beute streitet, gibt es im Hafen eine Arena. Gekämpft wird bis zu zwei gewonnenen Runden, und niemand verliert etwas.</p>
+</div>
+<div class="sprzet">
+<div class="monitor"><img alt="Ein gemeinsamer Kampf am Computer" height="788" loading="lazy" src="../img/razem_pc.webp" width="1400"/></div>
+<div class="telefon"><img alt="Derselbe Kampf am Handy, mit Stick und Tasten auf dem Bildschirm" height="495" loading="lazy" src="../img/razem_tel.webp" width="1100"/></div>
+</div>
+</div>
+</section>
+<section class="pas dom" id="dom">
+<div class="srodek">
+<div class="uklad">
+<div class="pokoj"><img alt="Ein Spielerhaus im Hafen von innen: Möbel, Trophäen und ein Kamin" height="933" loading="lazy" src="../img/dom.webp" width="1400"/></div>
+<div>
+<h2>Und dann geht es nach Hause</h2>
+<p>Im Hafen baust du eine Hütte und erweiterst sie bis zum Schloss mit sechs Zimmern. Es gibt über sechshundert Möbel und Dekorationen, und besiegte Bosse hinterlassen Trophäen.</p>
+<p>Freunde können vorbeikommen und sich ins Gästebuch eintragen.</p>
+<p>Einunddreißig Haustiere folgen dir durchs Verlies und sammeln Beute. Jedes entwickelt sich dreimal: Es wächst, gibt dir einen Bonus und kämpft ab der zweiten Entwicklung an deiner Seite.</p>
+</div>
+</div>
+<ul aria-label="Tiere" class="zwierzaki"><li><img alt="Feuerfuchs &amp; Neunschwänziger" height="246" loading="lazy" src="../img/z/e_lis.webp" width="281"/></li><li><img alt="Runenschildkröte &amp; Weltenschildkröte" height="213" loading="lazy" src="../img/z/e_zolw.webp" width="229"/></li><li><img alt="Phönix &amp; Sonnenphönix" height="209" loading="lazy" src="../img/z/e_feniks.webp" width="368"/></li><li><img alt="Schwarze Katze &amp; Mondwächter" height="235" loading="lazy" src="../img/z/e_kot.webp" width="218"/></li><li><img alt="Drachenbaby &amp; Uralter Drache" height="246" loading="lazy" src="../img/z/e_smok.webp" width="340"/></li><li><img alt="Krake &amp; Herr der Tiefe" height="240" loading="lazy" src="../img/z/e_kraken.webp" width="254"/></li><li><img alt="Kiesel &amp; Titan" height="222" loading="lazy" src="../img/z/e_golem.webp" width="260"/></li><li><img alt="Einhorn &amp; Einhorn der Aurora" height="210" loading="lazy" src="../img/z/e_jednorozec.webp" width="298"/></li><li><img alt="Hydra &amp; Siebenköpfige Königin" height="246" loading="lazy" src="../img/z/e_hydra.webp" width="263"/></li><li><img alt="Eule des Weisen &amp; Sterneneule" height="184" loading="lazy" src="../img/z/e_sowa.webp" width="347"/></li></ul>
+</div>
+</section>
+<section class="pas pobierz" id="pobierz">
+<img alt="" class="paszcza" height="1080" loading="lazy" src="../img/paszcza.webp" width="1920"/>
+<div class="srodek">
+<h2>Lade das ganze Spiel herunter</h2>
+<p class="aktual">Alle neunundzwanzig Reiche und sieben Helden, kostenlos. Das Spiel sucht selbst nach Updates und lädt nur, was sich geändert hat.</p>
+<div class="paczki">
+<article class="paczka">
+<h3><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="17" rx="2.5" width="26" x="3" y="5"></rect><path d="M12 28h8M16 22v6"></path></svg>Für den Computer</h3>
+<p class="dane">Version <b id="v-pc">84</b>, ZIP-Datei 302 MB, entpackt 559 MB. Windows 10 oder 11, 64 Bit. In sieben Sprachen, auch auf Deutsch.</p>
+<a class="guzik" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Windows.zip">Für Windows laden</a>
+<ol class="kroki"><li>Entpacke die geladene Datei, zum Beispiel auf den Desktop.</li><li>Öffne den Ordner und starte MROKHELM.exe.</li><li>Wenn Windows vor einem unbekannten Herausgeber warnt, wähle „Weitere Informationen“ und dann „Trotzdem ausführen“.</li></ol>
+<p class="uwaga">Die Warnung erscheint, weil das Spiel keine kostenpflichtige digitale Signatur hat.</p>
+</article>
+<article class="paczka">
+<h3><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="27" rx="3.5" width="15" x="8.5" y="2.5"></rect><path d="M14.5 25h3"></path></svg>Fürs Handy</h3>
+<p class="dane">Version <b id="v-tel">84</b>, APK-Datei 201 MB. Android 8 oder neuer. In sieben Sprachen, auch auf Deutsch.</p>
+<a class="guzik" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Android.apk">Für Android laden</a>
+<ol class="kroki"><li>Lade die Datei am Handy und öffne sie in den Downloads.</li><li>Wenn das Handy fragt, erlaube dem Browser, Apps zu installieren.</li><li>Tippe auf „Installieren“ und starte das Spiel.</li></ol>
+<p class="uwaga">Die Grafik stellt sich selbst ein, und die Steuerung ist für Daumen gemacht.</p>
+</article>
+</div>
+<p class="steam">Du spielst am Handy und dein Freund am Computer? Ihr spielt zusammen, ihr braucht nur dieselbe Version.</p>
+</div>
+</section>
+<section class="pas nowosci" id="nowosci">
+<div class="srodek uklad">
+<h2>Neuigkeiten</h2>
+<div class="nowosci-miejsce"><ol class="nowosci-lista" data-gotowe="1"><li><p class="wer"><b>Version 84</b> 30.12.2026</p><h3 lang="en">No more freezing during the cart escort</h3><ul lang="en"><li>Fixed the game freezing in the Golden Convoy: a bandit attacking the cart who died from poison or fire could stop the whole game</li><li>Rewards and experience for such a bandit now always go to you</li><li>New safeguard: a single error no longer stops the game, it is saved for the bug report instead</li></ul></li><li><p class="wer"><b>Version 83</b> 26.12.2026</p><h3 lang="en">Support the creator and a nicer menu</h3><ul lang="en"><li>The game is free, and if you like it, you can help it grow. The menu has a Support button with an address and a QR code</li><li>Support is voluntary and changes nothing in the game</li><li>A new Haven backdrop in the menu without blurred labels, and a crown on the Premium button</li><li>Phone: the buttons at the bottom of the menu fit in one row</li></ul></li><li><p class="wer"><b>Version 82</b> 26.12.2026</p><h3 lang="en">Premium skins, pets, portals and houses, plus cloud saves</h3><ul lang="en"><li>Cloud save: the same hero on PC and phone. Choose Cloud in the menu, turn it on and enter the code on your other device</li><li>New Premium window in the menu: 4 skins, 4 pets, 4 portals and 2 house looks, unlocked with a code from the creator</li><li>Premium items only change how things look. A premium pet keeps the power, level and evolutions of your own pet</li><li>A premium account gives a golden name, a title, one item of your choice for every month and three of the weakest Evolution Runes a week</li></ul></li><li><p class="wer"><b>Version 81</b> 25.12.2026</p><h3 lang="en">A fresh start, and players can finally see each other in the Harbour</h3><ul lang="en"><li>Fresh start: heroes, items, rankings and the Waterfront begin from zero. Settings and friends stay</li><li>The Harbour, the player list and chat now connect through the game server, so you see each other on different networks, on phone and PC</li><li>Playing together by code also works when your network blocks direct connections</li><li>Item descriptions in other languages are now fully translated</li></ul></li><li><p class="wer"><b>Version 80</b> 25.12.2026</p><h3 lang="en">A waterfront built together by all players and brand new Blood Seals</h3><ul lang="en"><li>The Waterfront in the Harbour: the entrance is by the avenue, south of the arena. All players bring bricks and each new building appears for everyone</li><li>You get bricks for a new floor (1), a boss (5) and a daily challenge (3). Hand them in at the Building site board, which shows the progress and the most generous builders</li><li>Each of the six buildings gives something to everyone: a daily gift from the fountain, more health and experience, cheaper upgrades, a rescue from a fatal blow and better loot</li><li>Blood Seals have a new look: a carved stone circle that fills with blood, five different totems and a wall of living blood around the fight</li><li>New seal attack animations: geysers, spinning scythes, waves of blood and bone spikes. A broken totem shatters into pieces</li></ul></li><li><p class="wer"><b>Version 79</b> 25.12.2026</p><h3 lang="en">Class awakening: 14 new paths, each with its own look and skill</h3><ul lang="en"><li>From level 50 the Awakening Stone waits in the Harbour. Pass a short trial and choose one of two paths for your class</li><li>The Berserker becomes a Titan who leaps and shatters the ground, or a Werewolf. The Shadow turns into a Phantom or a Blade Dancer</li><li>The Huntress looses lightning as a Storm Archer or leads a pack of spirit wolves as a Beast Mistress</li><li>The Paladin crashes down from the sky as an Avenging Angel or throws his shield as a Guardian. The Necromancer summons a bone dragon or commands blood</li><li>The Priestess calls down a rain of stars as an Oracle or releases a Phoenix. The Alchemist turns into a Mutant or builds turrets as a Constructor</li><li>Every path changes how your hero looks: wings, circling blades, auras. Other players see it too. The skill tree stays the same and you can change your path for shards</li></ul></li></ol></div>
+</div>
+</section>
+<section class="pas pytania" id="pytania">
+<div class="srodek uklad">
+<h2>Häufige Fragen</h2>
+<div><details><summary>Was kostet das Spiel?</summary><p>Nichts. Das ganze Spiel ist kostenlos und ohne Werbung. Wer uns unterstützen möchte, kann zusätzliche Premium-Looks bekommen. Alles, was Stärke gibt, lässt sich einfach erspielen.</p></details><details><summary>In welchen Sprachen gibt es das Spiel?</summary><p>In sieben: Englisch, Polnisch, Deutsch, Spanisch, Portugiesisch, Russisch und Chinesisch. Du änderst sie im Menü, und im Team kann jeder in seiner spielen.</p></details><details><summary>Brauche ich zum Spielen Internet?</summary><p>Allein spielst du ohne Internet. Eine Verbindung brauchst du nur fürs gemeinsame Spiel, die Spielerliste und Updates.</p></details><details><summary>Ich spiele am Handy, mein Freund am Computer. Geht das zusammen?</summary><p>Ja, es ist dasselbe Spiel. Einer wählt „Mit Freunden spielen“, startet ein Spiel und gibt den Code weiter, der andere tippt ihn ein.</p></details><details><summary>Kommt mein Fortschritt vom Computer aufs Handy?</summary><p>Ja. Wähle im Spielmenü „Cloud“, schalte das Speichern ein und gib den Code auf dem anderen Gerät ein. Ohne das hat jedes Gerät einen eigenen Spielstand.</p></details><details><summary>Warum warnt Windows vor dem Start?</summary><p>Weil das Spiel keine kostenpflichtige digitale Signatur hat und das System den Herausgeber nicht kennt. Lade es nur von dieser Seite oder unserem GitHub.</p></details><details><summary>Gibt es eine Version für iPhone oder Mac?</summary><p>Noch nicht. Das Spiel läuft auf Windows und Android.</p></details><details><summary>Ich habe einen Fehler gefunden. Wo melde ich ihn?</summary><p>Drücke im Spielmenü „Fehler melden“ oder beschreibe ihn auf <a href="https://github.com/mineczek82/mrokhelm/issues">GitHub</a>.</p></details></div>
+</div>
+</section>
+</main>
+<footer class="stopka">
+<div class="srodek">
+<img alt="MROKHELM" height="55" loading="lazy" src="../img/logo_m.webp" width="440"/>
+<a href="https://github.com/mineczek82/mrokhelm/issues">Fehler melden</a><a href="https://github.com/mineczek82/mrokhelm">GitHub des Spiels</a><a href="https://github.com/mineczek82/mrokhelm/blob/main/LICENCJE.txt">Lizenzen der Bestandteile</a>
+<small>Alle Bilder und Videos auf dieser Seite stammen aus dem Spiel und seinen Modellen. Die Seite nutzt keine Cookies und verfolgt niemanden.</small>
+</div>
+</footer>
+<script>window.TXT={"Na iPhone’a gry jeszcze nie ma.": "Für das iPhone gibt es das Spiel noch nicht.", " Zagrasz na komputerze z Windowsem albo na telefonie z Androidem. Skopiuj adres i wyślij go sobie na komputer.": " Du kannst auf einem Windows-PC oder einem Android-Handy spielen. Kopiere die Adresse und schick sie dir auf den Computer.", "Skopiuj adres": "Adresse kopieren", "Skopiowano": "Kopiert", "Otwórz w Chrome": "In Chrome öffnen", "Jesteś w przeglądarce TikToka": "Du bist im TikTok-Browser", "Jesteś w przeglądarce Instagrama": "Du bist im Instagram-Browser", "Jesteś w przeglądarce Facebooka": "Du bist im Facebook-Browser", "Jesteś w przeglądarce Snapchata": "Du bist im Snapchat-Browser", ", a ona często blokuje pobieranie. Otwórz stronę w Chrome i dopiero tam pobierz grę.": ", der Downloads oft blockiert. Öffne die Seite in Chrome und lade das Spiel dort herunter.", "Nie działa? Kliknij trzy kropki w rogu ekranu i wybierz „Otwórz w przeglądarce”.": "Klappt nicht? Tippe auf die drei Punkte in der Ecke und wähle „Im Browser öffnen“.", "Nagranie z gry": "Spielszenen", "Film otwierający": "Vorspann"};window.JEZ={"pl": "Ta strona jest też po polsku", "en": "This page is also in English", "de": "Diese Seite gibt es auch auf Deutsch", "es": "Esta página también está en español", "pt": "Esta página também está em português", "ru": "Эта страница есть и на русском", "zh": "本页面也有中文版"};</script><script src="../js/strona.js"></script>
+</body>
+</html>
