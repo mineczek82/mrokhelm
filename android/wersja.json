@@ -1,7 +1,7 @@
 {
-"v": 8500,
+"v": 8600,
 "shell": 1,
-"opis": "Żywsze kolory, ceny w oknie Premium i angielski na start • Obraz jest ciemniejszy i ma żywsze kolory we wszystkich 29 krainach¦Richer colours, prices in the Premium window and English by default • The picture is darker and the colours are richer in all 29 realms",
+"opis": "Trochę łagodniejsze kolory i suwak, którym ustawisz je sam • Kolory są o jedną piątą łagodniejsze niż w poprzedniej wersji¦Slightly softer colours and a slider to set them yourself • The colours are one fifth softer than in the previous version",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/006e7b153ed640b9.webp": [
@@ -2705,8 +2705,8 @@
 8056
 ],
 "fonts/noto-serif-sc-mrok-900-normal.woff2": [
-"a58ba06f718eda1ba10d423ec4b4eb3a1b51bf5abde36d42a923ccc683b8abcd",
-325228
+"b93657319be63d0c2347d4fd075ff4430c357d4de50bac7a9dac28ee741c1724",
+325488
 ],
 "index.html": [
 "9eda973d90ce803805672765fe79ab2d9aa0bb5b7186baa1c819d23e000ca6f4",
@@ -3197,28 +3197,28 @@
 17829
 ],
 "src/lang_de.js": [
-"88ad7d91635133766b069a620f8bc380e0cc6584cc9a9d591d38d31375bf2064",
-272542
+"3c1c4eacd6f6cc7691e09dee5070d26db4d0087e1be539778486e41a58a0cfd4",
+272581
 ],
 "src/lang_en.js": [
-"e05652e41d13b6037e2eba79d835b9fdae18abcd263736a082183cc4395ddcde",
-258990
+"da83b875972b581677bfc2fa5af727b395a419757c6980b2503dd2883e6d36fd",
+259029
 ],
 "src/lang_es.js": [
-"00b25b2f6f2389e13535575b598cde59c685002ca5bd7da938adfe40f1a8e485",
-272359
+"5d6c2c8c412a7ac2e4ebfcb8e26953e9294e54d39695dc8a82dd9c891237a91e",
+272403
 ],
 "src/lang_pt.js": [
-"b13b76e442a49ae87d114af2724ecf12e7114791e8c8c9dea7fb7323851bfc1b",
-269115
+"d5a62fd0ab4098778cf1fddc1d7f2d8df78155a54be1899b214f3b988c62d07b",
+269160
 ],
 "src/lang_ru.js": [
-"795325166e4751687936074b0b97b19e4443885a174e11599e9023c614fb7c3e",
-345837
+"03eb9a9caaf44af2606aa706d4e62cb421abcfbd88704616eb8f4a20226623f9",
+345898
 ],
 "src/lang_zh.js": [
-"ea51c670d6b413ea9c70613a563e29ce2ca69a0e40e43667946a757a4caa7c0a",
-249044
+"ccdbb3bdccf65f43fc7a340a3b8e5eef237c54ff34e8c4ada3ae80e557502203",
+249083
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -3369,8 +3369,8 @@
 521
 ],
 "src/options.js": [
-"bc6282ff6e0fd609084bfe97dc042e45a5262b2e351ab46050a27e26d238ffd9",
-15575
+"ddd36bd07aff47012c00389c686e5619330c72b67a34fa978bfa165330e766b1",
+15939
 ],
 "src/oslona.js": [
 "6ca18c7826923f3da6d1ec006534980639d0af4469d59ee43bffd0a506938ab9",
@@ -3529,7 +3529,7 @@
 5294
 ],
 "src/report.js": [
-"e0d79d081088edf93a8151468ff25a5eba43bd578caf5f7b7345291e59ef2578",
+"f2288e01e2a4d05fc3b4f4c287f9d8b20f2767a8f1bdc7c93e4ee97c598c729b",
 10742
 ],
 "src/runsave.js": [
