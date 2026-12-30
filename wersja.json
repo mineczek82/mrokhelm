@@ -1,7 +1,7 @@
 {
-"v": 83,
+"v": 84,
 "shell": 2,
-"opis": "Wesprzyj twórcę i ładniejsze menu • Gra jest za darmo, a jeśli ci się podoba, możesz pomóc w jej tworzeniu. W menu jest przycisk „Wesprzyj twórcę” z adresem i kodem QR¦Support the creator and a nicer menu • The game is free, and if you like it, you can help it grow. The menu has a Support button with an address and a QR code",
+"opis": "Koniec zawieszania przy eskorcie wózka • Naprawione zawieszanie gry w Złotym Konwoju: rabuś, który bił wózek i zginął od trucizny albo ognia, potrafił zatrzymać całą grę¦No more freezing during the cart escort • Fixed the game freezing in the Golden Convoy: a bandit attacking the cart who died from poison or fire could stop the whole game",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -40,8 +40,8 @@
 324944
 ],
 "index.html": [
-"9edc26e745782db5177ba953209431d6255a579f4fcdb4313f125607d18386bb",
-13615
+"352c9e078c36eb7b72663bd71a65f071e5cf1dd1191d8f25feed24e907f2ac76",
+13653
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -452,8 +452,8 @@
 5004
 ],
 "src/konwoj.js": [
-"e024a9e0de3b123cd31b4faafd48bc8effb79c695bfe45687cfbd3a5f4e5a598",
-27639
+"55dfe2bcc9ea687d7e476a40994c677c771b9f9776f42f0ca9379f3ae0822215",
+28541
 ],
 "src/konwoj_art.js": [
 "596652eb0a3f64d65ba5932d9f89f864f527bf19e660c8ae87fd4b44e536592a",
@@ -843,6 +843,10 @@
 "bf82728b94bb2ae2794a60bbb776313c072610c9f34574e89f759822a14b8907",
 14135
 ],
+"src/oslona.js": [
+"6ca18c7826923f3da6d1ec006534980639d0af4469d59ee43bffd0a506938ab9",
+1320
+],
 "src/otchlan.js": [
 "252344517c06de4838ce5a482b67e50ff7ddf515b3c5b2623e91ae364398fd40",
 17799
@@ -996,7 +1000,7 @@
 5294
 ],
 "src/report.js": [
-"bd8311fdc182576e4cf66602c300edd360fb2b929127054aa0934df2b13c1083",
+"1e37811895ecb5e453f5cdf5c1c1577a7aecdf7a8a83073157f57f4a435aae84",
 10742
 ],
 "src/runsave.js": [
