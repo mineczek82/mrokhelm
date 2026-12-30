@@ -1,7 +1,7 @@
 {
-"v": 87,
+"v": 88,
 "shell": 2,
-"opis": "Nowe ekrany wczytywania i lżejsze efekty • Każda kraina ma własny obraz podczas wczytywania: bohater przed salą, w której czeka jej boss. Przystań pokazuje całą drużynę¦New loading screens and lighter effects • Every realm has its own picture while loading: a hero facing the hall where its boss waits. The Haven shows the whole team",
+"opis": "Pan Pieróg i lepsze konto premium • Nowy skin: Pan Pieróg. Cały bohater zmienia się w wąsatego pieroga z masłem na głowie, mówi własnym głosem i tańczy polkę, gdy stoi i gdy padnie boss¦Sir Pierogi and a better premium account",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -36,12 +36,12 @@
 8056
 ],
 "fonts/noto-serif-sc-mrok-900-normal.woff2": [
-"b93657319be63d0c2347d4fd075ff4430c357d4de50bac7a9dac28ee741c1724",
-325488
+"c244df2682cb28934a37c3458e6c0565e80274fbbb736dd169fa81e7178d1df7",
+327536
 ],
 "index.html": [
-"3a35da80ffe325978222a331c309dedfedfe6aa2d71ee1260c8db569e1319321",
-13771
+"f78e16a62934db33dce54b3f4766d71dbd45d03dd42651382bc0a6102fad78d5",
+13886
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -56,20 +56,20 @@
 752427
 ],
 "src/ach.js": [
-"e8090599f1491d1351f1d8dd39613f14686892b19b08c35d7f37c9455fc16063",
-27072
+"64afd8d0a71fbc80b60e49878d8c54009d3d11f80563d1074629418970abef1b",
+27821
 ],
 "src/ach_art.js": [
 "d7f71cfc75306cd65f663a5162c06f01ddf1d928575972bbc2688bd69ff158be",
 438745
 ],
 "src/ach_look.js": [
-"f066e9fc9ab1a4bc2b73af9244ccc907931970699aee4a56670737631d0a93e1",
-19501
+"656897f162474f732a327f3e8f2ac3b07e42c5b246c674486894625fb4437d74",
+19619
 ],
 "src/ach_ui.js": [
-"7cbd93ca587787a51ee18ad98f4ad88813e8fb199019cf6c4e2927eac367dfe3",
-17173
+"1a495b9c61f6404fa147588826415a5468b608907bd65150dd54fe95f5207812",
+17297
 ],
 "src/aktin.js": [
 "277188ba2395e40237d347adb77d75776ccb5563ae6bf4a652d0f1479dda9229",
@@ -114,6 +114,10 @@
 "src/audio11.js": [
 "ac7d81f8d9f662dc79747ce45cf01c7d5ab3ce551ecf3d0cf211d3f3ab0c2da7",
 542782
+],
+"src/audio12.js": [
+"8c4ee654e751918b0bbcfa9ec7000cbd6dd8d6d015d7378de27256e5aaace3cb",
+162263
 ],
 "src/audio2.js": [
 "0e333171270d5c5ab30b8903a49d5e333fcd93f5152044301c4f5d0942e2193d",
@@ -232,8 +236,8 @@
 64162
 ],
 "src/coop.js": [
-"680117a4c1d9078b53961025fedd6b8cfcfa422b7d6dae87e92dddd44c7553ba",
-48603
+"7b93840df950850478bbb4cfe0cc822d8799d47a436776dba7ec599f5bee41bf",
+48609
 ],
 "src/coop_ui.js": [
 "3b997227b3c1359534fbcc39bc9b2a4af58fc7b3b2fabee9d37cb48df67ddd61",
@@ -272,8 +276,8 @@
 27039
 ],
 "src/dom3.js": [
-"49cf2d59f4097ddec23e7b41b4adee5e79de260093298aaa31df5af8f8e74f9d",
-37099
+"ef6fee559b3aa94ce58f75f604760e94402b353b6427059cc26f63e94dab671a",
+37145
 ],
 "src/dom5.js": [
 "aeb0ef31d37c4c02951a7d64c8119416b93520a87a677b215805f4d287e5e449",
@@ -352,8 +356,8 @@
 8001
 ],
 "src/gesty.js": [
-"c4af498eef797d5442d3b1da0c94b35051c1465b038d08aaf1f08f57da38b986",
-3881
+"a7bde603ef99b31d01ff367b6d28f8053b03fd8c61b91a8488e55cd03bebaf50",
+3936
 ],
 "src/gfx.js": [
 "1921096755e69ecbdaad785a8a2c884a3b5e09629ea66bfe5a7fbc04824e08fa",
@@ -408,8 +412,8 @@
 1674
 ],
 "src/invui.js": [
-"f1117f3ecef230bc6a57002f6edde772a7545ccf3faf6007435d7f8f16c714cc",
-38701
+"680cb9f4f888de50653bf779cf22199193339d5a81465b7ad7fddfaa73934413",
+38705
 ],
 "src/items.js": [
 "f6ea13ef6dafd7dbd24506b63b73bb30e9bd5c87167d55527857456b500fc296",
@@ -536,28 +540,28 @@
 17829
 ],
 "src/lang_de.js": [
-"3c1c4eacd6f6cc7691e09dee5070d26db4d0087e1be539778486e41a58a0cfd4",
-272581
+"b7eb7867b74a4b10e076917b3d8de0a38cb72d8bd9e314eba014c0e831769d1e",
+276526
 ],
 "src/lang_en.js": [
-"da83b875972b581677bfc2fa5af727b395a419757c6980b2503dd2883e6d36fd",
-259029
+"f3b41766f70cbc8c90ce51a89cce3f3b794e2bcfb7d5c35ea8f3fddb7c7f54e1",
+262836
 ],
 "src/lang_es.js": [
-"5d6c2c8c412a7ac2e4ebfcb8e26953e9294e54d39695dc8a82dd9c891237a91e",
-272403
+"2b02e1348f48f41a6df24e8116c1bbec9aca688ccabe134c041a1967f53185a6",
+276275
 ],
 "src/lang_pt.js": [
-"d5a62fd0ab4098778cf1fddc1d7f2d8df78155a54be1899b214f3b988c62d07b",
-269160
+"828c9c3e753119dfa02f917f61deac8845b7a95acfd9a01d98cce281e272b322",
+272983
 ],
 "src/lang_ru.js": [
-"03eb9a9caaf44af2606aa706d4e62cb421abcfbd88704616eb8f4a20226623f9",
-345898
+"1141ecd0ab5be32b87331f09aa47f87053d9d4b39ff447a96781b6c84f6602ec",
+350873
 ],
 "src/lang_zh.js": [
-"ccdbb3bdccf65f43fc7a340a3b8e5eef237c54ff34e8c4ada3ae80e557502203",
-249083
+"0ad0a725100ead83f32e257d4c2a4eb78859342773003044cf36986d925b6cf1",
+252754
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -652,8 +656,8 @@
 28917
 ],
 "src/mobui.js": [
-"a9ced6f9a28b4d85f6a903ad86b21c482a1f679abad8f057b42c9a2964c99bac",
-61661
+"38fe8506e308303f9abd7508332fbddee53716afb23be1037fa3dc80953b815d",
+61717
 ],
 "src/monsters.js": [
 "2d112df1ab99b44af4002cb353c85bb470d80b2cc3a243129678d71dd3907602",
@@ -887,6 +891,10 @@
 "a025988447cb3905e770fb243bc03ff3ba6125c96c9f682e1b7663c45531a2c4",
 4927
 ],
+"src/patron.js": [
+"de712ce23c9a7b577055aa99fd4976641d594049fa9c16858ae46db53249ab7d",
+12885
+],
 "src/perf.js": [
 "82a2b9ea3fca76852583c0c0605168b50143096ab6b0f79c595d0b7d6720ff82",
 2192
@@ -906,6 +914,10 @@
 "src/pieczecie_art.js": [
 "70e89fb2c5aa062c0fcc3d043a875acc256efe70a42cf6329c2a6aec27e466c4",
 723289
+],
+"src/pierog.js": [
+"5c0a5f4e83cbe69240ff399f4107a3049bc7da57999bfe82847f0165b9791a17",
+6555
 ],
 "src/plyny.js": [
 "fd9c80f895e5a99c698f57bb82c9451280b43e6dd2392033e048eb24bd19e14b",
@@ -940,16 +952,16 @@
 2649
 ],
 "src/posag.js": [
-"a6afd74acdd2826a46b86d79fa5689c172ab98a84cd13d36455bed5a0ad7e22a",
-3749
+"290849e289eca892420371c3180fd87e1e569524686b7e11513baf7f562ae4ab",
+3854
 ],
 "src/prem_art.js": [
 "0fbd1fc5786a3dfd9f85977fa46fb185f27fcac3d89cd8516a371a71e74acd5a",
 2515121
 ],
 "src/premium.js": [
-"150146652c400126da3e6484727a522915d3f397353f816e37d5981e98a88564",
-23810
+"5e7afe5d9311dd04dcc85489a95cbb284d84b1068a2222949222039a2dffe035",
+29898
 ],
 "src/promien.js": [
 "ba8b43e153cfda9726b66e750281f3f71b0790d1c2329215c7f331cb1a8b52b4",
@@ -976,8 +988,8 @@
 563
 ],
 "src/przystan.js": [
-"cdcfd41c65f4d3983257494941605605a9ff81c2b3d67ad964f719e58bbed739",
-32739
+"a5e5bea752502ee8648986752a35ae1187a71d3ffb6a700e6da57614dd2b6623",
+32745
 ],
 "src/quest_art.js": [
 "5fb169c014a964d5c8640f3be6f3809b165bdc3a8f78374a2663f0a69d28916c",
@@ -1008,7 +1020,7 @@
 5294
 ],
 "src/report.js": [
-"b422b888d1cdadc29a25cdbcb1cf121d22d67312bda1219fa98001b3ebf00e3b",
+"f52f3fe512ff6412cc1be70a8d37104db6dc066018e42eb2e703e5fd1c13ed06",
 10742
 ],
 "src/runsave.js": [
@@ -1016,8 +1028,8 @@
 5178
 ],
 "src/runy_it.js": [
-"2722047cf2374fbff06bcfbeb8a695dde9e988d69dd652479c50f6b8218e01d1",
-6143
+"fe46932ad4ea265772f258520420f3b526c43ce06a2e70ca8332e17097b536cf",
+6151
 ],
 "src/schody.js": [
 "dccc173d17779abec241684e24088c37df4c427ac33496403fa7e809150da67e",
@@ -1080,12 +1092,12 @@
 3527
 ],
 "src/stroje.js": [
-"923965f3d1895fdd483eea9136f9c8df86ce9e40a84e156db94a1a70d676e7ce",
-17334
+"188364857510ccfa6eaf25c8c247c13df9b8fad14d3823f78a580b63a7024041",
+17604
 ],
 "src/stroje_glb.js": [
-"4255fc984d34c747a7e9f86482acf77f6a6a9065fb238ed306fb27cc20163527",
-4081630
+"d149040524767c220c14671ce9ed6fd614bd8f84b0659173c0d48cec75104585",
+4376778
 ],
 "src/swieta.js": [
 "d49cbd65d12d6872ac41295b194c663303b0a34d7811ab6449cff3fabd5d27d6",
@@ -1096,12 +1108,12 @@
 107899
 ],
 "src/tablice_art.js": [
-"c4f87a51f826cc1fbbf3718eb9ca54f8c09424074ab9ab3cbf4d3019754e7b3b",
-59578
+"e8293c1b6dc82e4329429fe1bb8db9d0d0979d794d4503d6a609db48ed01b039",
+77822
 ],
 "src/team.js": [
-"7785d2dc6e94a1b8137cfe736e4fdaaddb52ccd05a2ce49300cc29ed882f0c02",
-26732
+"e0cd598e15cd1cc9d34a3345a88f4e1d47ab2fb56d7e3ec10dd7607b7a75e081",
+27057
 ],
 "src/tekstura.js": [
 "df1b9864a2ae5990a628b6f321918d17b74253b35e959bc64b4e736505e1f864",
@@ -1120,8 +1132,8 @@
 425496
 ],
 "src/town.js": [
-"0099a97bccc5600725ada7eaa8483a2f0467a91b23e98815b15ae9ec4b9cba19",
-15521
+"3d16eef470536729e3edb3d2fd38ca60e2d271a4bf8e5f7db312e1aa9e4685a0",
+15519
 ],
 "src/trap_art.js": [
 "de340cf0ef8b0728fc38bc87e58fee42fe64d90ef70cda4737208d076fd0f35a",
