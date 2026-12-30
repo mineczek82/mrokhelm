@@ -1,0 +1,5 @@
+// ===== Wersja ze Steama: zamiast kodów i buycoffee jest dodatek „Pakiet wspierającego”, kupowany w Steamie. W pozostałych wersjach STEAM.on = false i nic się nie zmienia =====
+const STEAM = {on: false, dlc: false, sklep: false, forum: false, t: 0,
+  czytaj() { let i = window.__steam || null; try { if (!i && window.lochyApp && lochyApp.steam) i = lochyApp.steam(); } catch (e) {} if (!i) return false; const bylo = this.dlc; this.on = true; this.dlc = !!i.dlc; this.sklep = !!i.sklep; this.forum = !!i.forum; return this.dlc !== bylo; },
+  kup() { try { window.lochyApp && lochyApp.steamSklep && lochyApp.steamSklep(); } catch (e) {} }}; STEAM.czytaj();
+if (STEAM.on) window.addEventListener('focus', () => { if (STEAM.czytaj() && document.getElementById('pre')) preOkno(); }); // powrót ze sklepu: dodatek działa od razu
