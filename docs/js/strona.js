@@ -11,6 +11,21 @@
   // ---------- na telefonie najpierw przycisk Androida ----------
   if ($('#p-apk') && /Android/i.test(navigator.userAgent)) { const w = $('#p-win'), a = $('#p-apk'); a.classList.remove('jasny'); w.classList.add('jasny'); w.parentNode.insertBefore(a, w); }
 
+  // ---------- wejście z TikToka albo z iPhone'a: co zrobić, żeby pobrać ----------
+  const pod = $('#podp'), ua = navigator.userAgent, ios = /iPhone|iPad|iPod/i.test(ua), wApce = (ua.match(/(musical_ly|BytedanceWebview|TikTok|trill)|(Instagram)|(FBAN|FBAV|FB_IAB|Messenger)|(Snapchat)/i) || []).slice(1).findIndex(Boolean);
+  if (pod && (ios || wApce >= 0)) {
+    const E = (t, k, ...d) => { const e = document.createElement(t); if (k) e.className = k; e.append(...d); return e; }, adr = 'https://mineczek82.github.io/mrokhelm/';
+    const kop = E('button', 'guzik jasny', 'Skopiuj adres'); kop.type = 'button'; kop.onclick = async () => {
+      let ok = false; try { await navigator.clipboard.writeText(adr); ok = true; } catch (e) { const i = E('textarea'); i.value = adr; i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); try { ok = document.execCommand('copy'); } catch (e2) {} i.remove(); }
+      kop.textContent = ok ? 'Skopiowano' : 'mineczek82.github.io/mrokhelm'; };
+    if (ios) pod.append(E('p', '', E('b', '', 'Na iPhone’a gry jeszcze nie ma.'), ' Zagrasz na komputerze z Windowsem albo na telefonie z Androidem. Skopiuj adres i wyślij go sobie na komputer.'), E('div', 'rzad', kop));
+    else {
+      const chr = E('a', 'guzik', 'Otwórz w Chrome'); chr.href = 'intent://mineczek82.github.io/mrokhelm/#Intent;scheme=https;package=com.android.chrome;end';
+      pod.append(E('p', '', E('b', '', `Jesteś w przeglądarce ${['TikToka', 'Instagrama', 'Facebooka', 'Snapchata'][wApce]}`), ', a ona często blokuje pobieranie. Otwórz stronę w Chrome i dopiero tam pobierz grę.'), E('div', 'rzad', chr, kop), E('p', 'maly', 'Nie działa? Kliknij trzy kropki w rogu ekranu i wybierz „Otwórz w przeglądarce”.'));
+    }
+    pod.hidden = false;
+  }
+
   // ---------- głębia: olbrzym i półka przesuwają się za myszką ----------
   const olbrzym = $('.vorrakh'), polka = $('.polka'); let widac = true;
   if (matchMedia('(pointer:fine)').matches) scena.addEventListener('pointermove', e => {
