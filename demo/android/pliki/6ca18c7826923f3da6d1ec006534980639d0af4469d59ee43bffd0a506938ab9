@@ -1,0 +1,8 @@
+// ===== Osłona: jeden błąd w jednej klatce nie zatrzymuje już całej gry. Trafia do „Zgłoś błąd”, a gra idzie dalej =====
+const OSL = {n: 0, wid: new Map()}; // ile razy zadziałała i co już zapisano
+function oslZglos(e, gdzie) { OSL.n++; const m = (e && e.message || String(e)) + ' (' + gdzie + ')', ile = (OSL.wid.get(m) || 0) + 1; OSL.wid.set(m, ile); if (ile > 3) return; try { console.warn('osłona:', m); window.dispatchEvent(new ErrorEvent('error', {message: m, error: e instanceof Error ? e : undefined})); } catch (e2) {} }
+const oslona = (f, gdzie) => function (...a) { try { return f.apply(this, a); } catch (e) { oslZglos(e, gdzie); } };
+{ const S = Phaser.Core.TimeStep.prototype, _s = S.start; S.start = function (cb) { return _s.call(this, oslona(cb, 'klatka')); };
+  GameScene.prototype.update = oslona(GameScene.prototype.update, 'gra'); UIScene.prototype.update = oslona(UIScene.prototype.update, 'interfejs');
+  // potwór, który psuje się raz za razem, znika, żeby nie blokował reszty
+  const E = Enemy.prototype, _u = E.update; E.update = function (dt) { try { return _u.call(this, dt); } catch (e) { oslZglos(e, 'potwór ' + this.kind); if ((this.oslN = (this.oslN || 0) + 1) < 3 || this.D && this.D.boss) return; this.alive = false; try { this.destroy(); } catch (e2) {} } }; }

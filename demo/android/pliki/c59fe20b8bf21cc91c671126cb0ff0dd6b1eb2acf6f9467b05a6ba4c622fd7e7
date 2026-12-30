@@ -282,6 +282,7 @@
 <script src="src/premium.js"></script>
 <script src="src/chmura.js"></script>
 <script src="src/wsparcie.js"></script>
+<script src="src/oslona.js"></script>
 <script src="src/main.js"></script>
 </body>
 </html>
