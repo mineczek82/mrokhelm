@@ -1,7 +1,7 @@
 {
-"v": 8900,
+"v": 9000,
 "shell": 1,
-"opis": "Wejście bossów i sterowanie padem • Każdy boss wchodzi teraz z hukiem: spada z góry, wynurza się z ziemi, wychodzi z dymu albo zstępuje w słupie światła, a na ekranie pojawia się jego imię¦Boss entrances and controller support",
+"opis": "Pogoda w krainach¦Weather in the lands",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/006e7b153ed640b9.webp": [
@@ -1163,6 +1163,10 @@
 "a/64b320c1eb07496c.webp": [
 "64b320c1eb07496cc5bd869bf52082429d09b8df3181527b06ffc626867894d0",
 76656
+],
+"a/64f387489ffbc8e3.bin": [
+"64f387489ffbc8e3c7d0c35391a96ff2f568c43f18918aaee877cef404573bff",
+71488
 ],
 "a/65054ba248bc88da.webp": [
 "65054ba248bc88da9281d02be6ea19b041c0b30d7213ae83ba439baf96e098c6",
@@ -2833,12 +2837,12 @@
 8056
 ],
 "fonts/noto-serif-sc-mrok-900-normal.woff2": [
-"80538f3288403604bd8db7c2a72538347d995ed73916cfa229857661cdd369ad",
-329552
+"94571b79ab4ef7eb6c63d6f037f6b104fda0321b5945bfb4021dac95dadabd15",
+332128
 ],
 "index.html": [
-"c47b33cf20c9e9aa3f3cc752647ffef6dafc653bdadb3ae20893258a38efeaac",
-14114
+"9376389836a60aee2657e6f3e49a542fa4858a3de1f45d39fa01e04960fef15a",
+14191
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -2915,6 +2919,10 @@
 "src/audio12.js": [
 "d945cab25e6de6a87bc776896f049760de680e0162ee3d5c09da65a0448b3ba0",
 694
+],
+"src/audio13.js": [
+"0c5333a5fc13d4a726567a6ad11a32689d1b293d83eb66d8c0a7116aff2caa60",
+184
 ],
 "src/audio2.js": [
 "53014ed1193c9c072870a8c2319c3bbebebb8813354c0b88b855e5da7f50c6d5",
@@ -3337,28 +3345,28 @@
 17829
 ],
 "src/lang_de.js": [
-"f8646f670652f57ea3e4151b540acb04dc67f8e6bd74bfb6ef02f14c2262948c",
-281970
+"37c9775d3a56bce0a87d4079f8201488567c71da99369b2c2eaa7d6adae7417d",
+283933
 ],
 "src/lang_en.js": [
-"792000879c2fdf855b82c7d63ca0f846312be97a8c3ba3b366dd04b36c77d3dd",
-268067
+"17d171b5131bef6d8c03479911d2502eaa00becacdd351540050aa5600cb49d5",
+269934
 ],
 "src/lang_es.js": [
-"62619eab460cf04a95efaf37ba1b2c2e3df16bec7dd37d6120bdd53070091473",
-281558
+"bf5d8289cb0aac1e59571496a98870bbd0805ee54832226470b326a0d06c34d2",
+283509
 ],
 "src/lang_pt.js": [
-"155b09898ec4de3915c8f4a5b25f4125775a76f53a6e1da475674c11d006988a",
-278188
+"0741538e1971b5038475c14900336ada20e61904ad9e64f45d2e0478420a62b9",
+280076
 ],
 "src/lang_ru.js": [
-"5d9a195e800d9f9e81ed95f75afdd09810f52e1848d53d93893186f0634a5765",
-357802
+"abe780df451b7f377398ff90211a458d409572eb352e4ee311f4a43318bbe3ce",
+360291
 ],
 "src/lang_zh.js": [
-"7605594b8899463c42f2bc1108adffcf40fb760d8a66df2d372815357023a197",
-257738
+"de19848a58826e7b122cc54c4541356f7487be5eddde0abfa41218ad85d9f4cb",
+259371
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -3509,8 +3517,8 @@
 521
 ],
 "src/options.js": [
-"c70a07d4684b0244fa9751f68f76a5cf65cd1f952c006455751987dc6181c1d4",
-16349
+"82c627fd31fcb7c9ba1a6bbbe436bea602ec5638167ac171ddce03febbeb5753",
+16508
 ],
 "src/oslona.js": [
 "6ca18c7826923f3da6d1ec006534980639d0af4469d59ee43bffd0a506938ab9",
@@ -3600,6 +3608,10 @@
 "1d90f645f58e82958e8170d5cf967cd842c7b8b22137ef0ca668280b2f79e41e",
 48794
 ],
+"src/pogoda.js": [
+"356c1e779d82e699943d9802b8c030434d26aef5c7b02dd5eef05412f2f9cdf4",
+37444
+],
 "src/port.js": [
 "69624f0b73a1f03d09b1dae6ca4938bfecf3d58c14e84ac5b830d5bb50da5fef",
 6381
@@ -3681,7 +3693,7 @@
 5294
 ],
 "src/report.js": [
-"0b3962728c709597918186b596bb6170586e005adc7648377d53e33ed07a793f",
+"08751768b58968bb7f9b0f24dde23af2f46b41b260502cd06525c94796d7fc9c",
 12850
 ],
 "src/runsave.js": [
@@ -3745,8 +3757,8 @@
 3726
 ],
 "src/sound.js": [
-"e19a139669918ba38206c20bad2f4011079946fa67405b297d344eff2dcfd28e",
-8124
+"51e7ff35f9aec1f148b70442c35b8d8a7e9fff27c7d20310abcd6843060ad511",
+8157
 ],
 "src/sprezyna.js": [
 "c76a9f7dee5f43b45055319c4c400e059b1c248c8f6ba967b19a744ad2fd6c17",

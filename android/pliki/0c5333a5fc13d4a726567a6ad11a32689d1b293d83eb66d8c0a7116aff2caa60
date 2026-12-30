@@ -1,0 +1,2 @@
+// Wygenerowane przez tools/sfx13.py: pętle pogody, grane przez pogoda.js
+const POG_SND = {"deszcz": "a/64f387489ffbc8e3.bin:0:43907", "wiatr": "a/64f387489ffbc8e3.bin:43907:27581"};

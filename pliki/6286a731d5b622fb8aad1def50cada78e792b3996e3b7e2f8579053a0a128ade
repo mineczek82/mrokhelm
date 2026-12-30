@@ -42,7 +42,7 @@ const SFX = (() => {
   const VARN = {}; for (const k in AUDIO_B64) { const m = /^(.+)~\d$/.exec(k); if (m) (VARN[m[1]] ||= [m[1]]).push(k); }
   const VOL = {swing: .5, heavy: .7, hit: .75, crit: .8, hurt: .6, die: .55, slime: .4, footstep: .22, drip: .25, coin: .35, arrow: .4, click: .5, spikes: .6, skel_rattle: .5, bat_screech: .35, gob_laugh: .5, break: .7};
   return {
-    init, apply, music, get ready() { return ready; }, get track() { return curName; }, get ctx() { return ac; }, get musicOut() { return musBus; }, land(t, f) { land = t; floor = f; }, get theme() { return land; },
+    init, apply, music, get ready() { return ready; }, get track() { return curName; }, get ctx() { return ac; }, get musicOut() { return musBus; }, get sfxOut() { return sfxBus; }, land(t, f) { land = t; floor = f; }, get theme() { return land; },
     resume() { init(); if (ac && ac.state !== 'running') ac.resume().then(() => want && !cur && music(want, true)); },
     play(name, minGap = .04, opts = {}) {
       if (!on()) return; const t = ac.currentTime; if (name === 'coin') minGap = Math.max(minGap, .1); if (t - (last[name] || -1) < minGap) return; last[name] = t;
