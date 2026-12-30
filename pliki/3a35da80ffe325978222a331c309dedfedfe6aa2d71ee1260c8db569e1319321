@@ -134,6 +134,7 @@
 <script src="src/net.js"></script>
 <script src="src/turn.js"></script>
 <script src="src/most.js"></script>
+<script src="src/efekty0.js"></script>
 <script src="src/coop.js"></script>
 <script src="src/coop_ui.js"></script>
 <script src="src/kr4_quests.js"></script>
@@ -254,6 +255,8 @@
 <script src="src/menu_tla_art.js"></script>
 <script src="src/vor_art.js"></script>
 <script src="src/menu_zywe.js"></script>
+<script src="src/efekty.js"></script>
+<script src="src/wczyt_art.js"></script>
 <script src="src/ladowanie.js"></script>
 <script src="src/mikstura.js"></script>
 <script src="src/drzewo_kula.js"></script>

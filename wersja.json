@@ -1,7 +1,7 @@
 {
-"v": 86,
+"v": 87,
 "shell": 2,
-"opis": "Trochę łagodniejsze kolory i suwak, którym ustawisz je sam • Kolory są o jedną piątą łagodniejsze niż w poprzedniej wersji¦Slightly softer colours and a slider to set them yourself • The colours are one fifth softer than in the previous version",
+"opis": "Nowe ekrany wczytywania i lżejsze efekty • Każda kraina ma własny obraz podczas wczytywania: bohater przed salą, w której czeka jej boss. Przystań pokazuje całą drużynę¦New loading screens and lighter effects • Every realm has its own picture while loading: a hero facing the hall where its boss waits. The Haven shows the whole team",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -40,8 +40,8 @@
 325488
 ],
 "index.html": [
-"352c9e078c36eb7b72663bd71a65f071e5cf1dd1191d8f25feed24e907f2ac76",
-13653
+"3a35da80ffe325978222a331c309dedfedfe6aa2d71ee1260c8db569e1319321",
+13771
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -311,6 +311,14 @@
 "e1c156cf902dcba470ec29aa0c67aea7c384cc55475b7974a8cf9161f721e80a",
 8391
 ],
+"src/efekty.js": [
+"88597fd902bb90b515f2526dcc8b9148bfd74e0e8900f34e045fd860f8fca044",
+8956
+],
+"src/efekty0.js": [
+"eaebc13a11e76650fb29fcd75e748c7919a4077e9551d02f41450bd1e5d747a8",
+9839
+],
 "src/entities.js": [
 "9cf7afcdbdb3633525bd0ed0ca5e590b23f9b7a6fb5ab850cff26cb604e13b11",
 48231
@@ -508,8 +516,8 @@
 12646
 ],
 "src/ladowanie.js": [
-"85c9f0c9b16ef57e49718619aa85fc99596e478798c3953ff8a72d1ee1ad8cc3",
-6406
+"9252a9adae827340b66eaa270b9af918d0d587c382b30eaf927dbfcc05aa9ba8",
+8976
 ],
 "src/landquest.js": [
 "fee5c16611d856505aa682f3b073fe0175bad55bfd3e05a4b5fe8c44634184c9",
@@ -1000,7 +1008,7 @@
 5294
 ],
 "src/report.js": [
-"f2288e01e2a4d05fc3b4f4c287f9d8b20f2767a8f1bdc7c93e4ee97c598c729b",
+"b422b888d1cdadc29a25cdbcb1cf121d22d67312bda1219fa98001b3ebf00e3b",
 10742
 ],
 "src/runsave.js": [
@@ -1194,6 +1202,10 @@
 "src/wboss_fx.js": [
 "b33162b56d396bd523e7670e9609f7e440ef20f07a1c27946663624e0c0ea8b3",
 33502
+],
+"src/wczyt_art.js": [
+"d7c261889f5e970894633929317d6ef4803b24406cd296aa002a23bad30eba50",
+3960117
 ],
 "src/wfx.js": [
 "bf1d61d645b6d0217a95976b35596058b3a3d8c2fa47b4d0c761a5674210820e",
