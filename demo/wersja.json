@@ -1,7 +1,7 @@
 {
-"v": 84,
+"v": 85,
 "shell": 2,
-"opis": "Koniec zawieszania przy eskorcie wózka • Naprawione zawieszanie gry w Złotym Konwoju: rabuś, który bił wózek i zginął od trucizny albo ognia, potrafił zatrzymać całą grę¦No more freezing during the cart escort • Fixed the game freezing in the Golden Convoy: a bandit attacking the cart who died from poison or fire could stop the whole game",
+"opis": "Żywsze kolory, ceny w oknie Premium i angielski na start • Obraz jest ciemniejszy i ma żywsze kolory we wszystkich 29 krainach¦Richer colours, prices in the Premium window and English by default • The picture is darker and the colours are richer in all 29 realms",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -36,8 +36,8 @@
 8056
 ],
 "fonts/noto-serif-sc-mrok-900-normal.woff2": [
-"46d0b1d662cb322784f2ce388b2994c209ffd8e9351d1f052d808d2aaf5aba84",
-324944
+"a58ba06f718eda1ba10d423ec4b4eb3a1b51bf5abde36d42a923ccc683b8abcd",
+325228
 ],
 "index.html": [
 "8bf2e657e18c2b8efd87c74faf724e0c7bb4d9bc454a60b815cb87282114fca6",
@@ -440,12 +440,12 @@
 10136
 ],
 "src/jezyk.js": [
-"a29e0eb50367800017d6518103ec53764961852414d49837197dda9224df619f",
-10348
+"5a9fc00198c257d50bad9d7216e4366170d69a32855bbaf11e1367d86c0ae573",
+10873
 ],
 "src/jezyk_ui.js": [
-"11cd3026627298b907479f3be2da182530849ee75459a4fc07fee2742a484a28",
-2270
+"703063c71baf703104740c5e496f87a451e056afb88b51605fec38a651c5be31",
+2588
 ],
 "src/kamien.js": [
 "debcaaefb0815bf6fded85a4509ae93b106c3b454761dfaed817606b39c15662",
@@ -536,28 +536,28 @@
 17829
 ],
 "src/lang_de.js": [
-"02dba09aaab5ce1ea353ac082d1aa5e0ac500e829ac4d96e31a628c50d0e324e",
-270716
+"88ad7d91635133766b069a620f8bc380e0cc6584cc9a9d591d38d31375bf2064",
+272542
 ],
 "src/lang_en.js": [
-"c1634cb7c5e58b2feff0da299fc74523904a9de43d4e7680ac12bfc74445e5be",
-257230
+"e05652e41d13b6037e2eba79d835b9fdae18abcd263736a082183cc4395ddcde",
+258990
 ],
 "src/lang_es.js": [
-"90ef184c09332aa600ee8f7c130ce5fa723e24db427dde9aeaa776deec7619c6",
-270530
+"00b25b2f6f2389e13535575b598cde59c685002ca5bd7da938adfe40f1a8e485",
+272359
 ],
 "src/lang_pt.js": [
-"693cb222d08fa892fdbbb0911d65b5fa0dad565e001e5fdbfd8ce52b28c8ac06",
-267344
+"b13b76e442a49ae87d114af2724ecf12e7114791e8c8c9dea7fb7323851bfc1b",
+269115
 ],
 "src/lang_ru.js": [
-"c1e5e7d8d24ca27c7779893e8710610411dd98998b5c8408841fecb73334b612",
-343561
+"795325166e4751687936074b0b97b19e4443885a174e11599e9023c614fb7c3e",
+345837
 ],
 "src/lang_zh.js": [
-"50d8411a8e82d205095c50cd19ed161512aa8bcb43bd5cebdfc262ebf22f4383",
-247291
+"ea51c670d6b413ea9c70613a563e29ce2ca69a0e40e43667946a757a4caa7c0a",
+249044
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -712,8 +712,8 @@
 990840
 ],
 "src/nagrody_wb.js": [
-"f1f9b09ec9ef13dd04e49b93777db1d97db9e865add3d773f6e8e4197ac2b956",
-5527
+"bb8308e0d8af5264832ac09a39dfcdb63332cbc78ff6ae1c819f451751c9eca4",
+5449
 ],
 "src/net.js": [
 "cabbf7ddcc1dda7acd42f6c69ac04ccc68c62cf770fb9b35d93a3ea982e0db7f",
@@ -740,8 +740,8 @@
 46641
 ],
 "src/options.js": [
-"bf82728b94bb2ae2794a60bbb776313c072610c9f34574e89f759822a14b8907",
-14135
+"bc6282ff6e0fd609084bfe97dc042e45a5262b2e351ab46050a27e26d238ffd9",
+15575
 ],
 "src/oslona.js": [
 "6ca18c7826923f3da6d1ec006534980639d0af4469d59ee43bffd0a506938ab9",
@@ -840,8 +840,8 @@
 2515121
 ],
 "src/premium.js": [
-"00a5fc1946a931f78d0308ba524d8857ae820e7cc6d63eba553891d479d2b31d",
-21642
+"150146652c400126da3e6484727a522915d3f397353f816e37d5981e98a88564",
+23810
 ],
 "src/promien.js": [
 "ba8b43e153cfda9726b66e750281f3f71b0790d1c2329215c7f331cb1a8b52b4",
@@ -900,7 +900,7 @@
 5294
 ],
 "src/report.js": [
-"f1192f248c8e91314c9f8711052cf56210ca7e66e7346e9eee7782618d51614f",
+"def259729ca69f76705c834978f90f2dbada13057ad88ccf12da16db731a894b",
 10747
 ],
 "src/runsave.js": [
@@ -1112,8 +1112,8 @@
 536630
 ],
 "src/wsparcie.js": [
-"62d71062e0c5de41170b949f2d12375bf8e59fd4ff879dbaeaa20ca14f0e4bcf",
-3841
+"2db6f9b2e35bbe5dfabf5f330568fb885d09318e7bb712733ddae22000ad5e91",
+4244
 ],
 "src/wyzwania.js": [
 "3f4f7237fcac6b6f6d3a454e43c024f9a934c0e1d405fc9c27b209af0f26f2a3",

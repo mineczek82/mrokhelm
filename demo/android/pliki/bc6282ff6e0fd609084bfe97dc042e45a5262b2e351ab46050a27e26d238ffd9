@@ -5,6 +5,10 @@ const QL = () => Math.max(0, QUALS.indexOf(OPT.quality));
 const WINMODES = ['okno', 'pełny ekran', '1280×720', '1600×900', '1920×1080', '2560×1440'];
 const RSMODES = ['auto', '540p', '720p', '900p', '1080p', '1440p'];
 OPT.rs = OPT.rs || 'auto'; OPT.bright = OPT.bright || 1;
+if (!OPT.jas) { OPT.jas = 1; if (OPT.grade) OPT.bright = 1; } // suwak „Jasność” nie działał przy filmowej kolorystyce, więc stare, przypadkowe ustawienie wraca do środka
+// zmierzona jasność i nasycenie krain (0–255): jasne krainy ściemniamy mocniej, ciemne wcale, a blade kolorujemy mocniej niż te już kolorowe
+const JAS = {0: [75, 70], 1: [76, 77], 2: [51, 126], 3: [90, 125], 4: [53, 85], 5: [97, 162], 6: [72, 120], 7: [57, 152], 8: [48, 159], 9: [47, 131], 10: [43, 127], 11: [90, 101], 12: [61, 70], 13: [61, 128], 14: [68, 203], 15: [75, 144], 16: [49, 132], 17: [47, 100], 18: [119, 142], 19: [78, 129], 20: [100, 154], 21: [129, 99], 22: [38, 115], 23: [63, 88], 24: [135, 34], 25: [41, 125], 26: [105, 122], 27: [109, 97], 28: [102, 120], port: [92, 121]};
+const jasGr = (m, s) => ({k: .08, p: m / 255, j: 1 - .16 * Math.min(1, Math.max(0, (m - 45) / 65)), n: .42 - .3 * Math.min(1, Math.max(0, (s - 70) / 100))}); // dodatek do kontrastu, punkt obrotu, jasność, dodatek do nasycenia
 function applyWindowMode() {
   const m = OPT.res; if (window.lochyApp) { window.lochyApp.setMode(m); return; }
   try { if (m === 'pełny ekran' && !document.fullscreenElement) document.documentElement.requestFullscreen(); else if (m !== 'pełny ekran' && document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
@@ -16,8 +20,9 @@ function applyGrade(sc, theme) {
   const mb = MOBIL && sc.sys.settings.key === 'Game', cm = mb ? new Phaser.Display.ColorMatrix() : cam.postFX.addColorMatrix(); cm.brightness(OPT.bright, false);
   if (OPT.grade) {
     const g = {0: [1.12, .06, [1.0, 1.0, 1.06]], 1: [1.1, .0, [.96, 1.03, 1.08]], 2: [1.14, .12, [1.08, .98, .9]], 3: [1.1, .02, [.94, 1.02, 1.1]], 4: [1.12, .14, [1.0, .96, 1.08]], 5: [1.12, .1, [1.08, 1.02, .9]], 6: [1.14, .1, [1.02, .94, 1.1]], 7: [1.14, .1, [1.04, 1.02, .9]], 8: [1.14, .12, [1.08, 1.0, .9]], 9: [1.14, .16, [1.0, .98, 1.1]], 10: [1.16, .12, [1.08, .95, 1.0]], 11: [1.08, .08, [1.0, 1.02, 1.06]], 12: [1.12, .1, [.96, 1.02, 1.07]], 13: [1.12, .14, [1.0, 1.05, .93]], 14: [1.12, .12, [1.07, 1.01, .9]], 15: [1.14, .16, [1.05, .97, 1.05]], 16: [1.12, .1, [1.03, .99, 1.04]], 17: [1.16, .14, [1.08, .97, .94]], 18: [1.08, .1, [1.05, .99, 1.02]], 19: [1.12, .12, [1.04, 1.03, .92]], 20: [1.12, .08, [1.07, 1.0, .91]], 21: [1.06, .12, [1.02, 1.01, 1.0]], 22: [1.08, .1, [1.04, .99, 1.01]], 23: [1.14, .14, [1.05, .96, 1.02]], 24: [1.1, .1, [.97, 1.05, .97]], 25: [1.18, .2, [1.0, .97, 1.1]], 26: [1.08, .12, [1.02, .97, 1.08]], 27: [1.12, .04, [.97, 1.0, 1.08]], 28: [1.14, .1, [.95, 1.03, 1.05]], menu: [1.1, .08, [1.04, 1, .98]]}[theme] || [1.1, .05, [1, 1, 1]];
-    cm.contrast(g[0] - 1, true); cm.saturate(g[1], true);
-    const [r, gg, b] = g[2]; cm.multiply([r, 0, 0, 0, 0, 0, gg, 0, 0, 0, 0, 0, b, 0, 0, 0, 0, 0, 1, 0]);
+    // kontrast liczony tutaj, bo cm.contrast() z silnika tylko rozjaśnia; bez „true” multiply() kasuje wszystko, co ustawiono wcześniej
+    const M = theme === 'menu', GRAD = M ? {p: .4} : jasGr(...(sc.L && sc.L.town ? JAS.port : JAS[theme] || [70, 110])), v = g[0] + (M ? 0 : GRAD.k), o = 255 * GRAD.p * (1 - v), [r, gg, b] = g[2]; cm.brightness(M ? 1 : GRAD.j, true); cm.multiply([v, 0, 0, 0, o, 0, v, 0, 0, o, 0, 0, v, 0, o, 0, 0, 0, 1, 0], true); cm.saturate(g[1] + (M ? .1 : GRAD.n), true);
+    cm.multiply([r, 0, 0, 0, 0, 0, gg, 0, 0, 0, 0, 0, b, 0, 0, 0, 0, 0, 1, 0], true);
     if (mb) { const d = cm.getData(); sc._gm = [d[0], d[1], d[2], d[4], d[5], d[6], d[7], d[9], d[10], d[11], d[12], d[14]]; return; }
     if (QL() >= 1) cam.postFX.addVignette(.5, .5, .92, .32);
     if (QL() >= 3) cam.postFX.addBloom(0xffffff, 1, 1, 1, .55, 4);

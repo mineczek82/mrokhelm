@@ -1,8 +1,12 @@
 // ===== Języki: gra w środku mówi po polsku, a tłumaczy się dopiero napis, który trafia na ekran =====
 // Dzięki temu zapisy, wspólna gra i logika są takie same w każdym języku. Słowniki: src/lang_xx.js (robi je tools/lang.py z folderu jezyki/).
 const LANGS = {pl: 'Polski', en: 'English', de: 'Deutsch', es: 'Español', pt: 'Português', ru: 'Русский', zh: '简体中文'};
-const LANG = (() => { const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, l = get('mrok-lang'); if (LANGS[l]) return l; if (get('mrok-save') || get('lochy-save')) return 'pl'; // kto już grał, zostaje przy polskim
-  if (window.LANG_TEST) return window.LANG_TEST; for (const n of navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'pl']) { const q = String(n).toLowerCase(), k = q.startsWith('zh') ? 'zh' : q.startsWith('pt') ? 'pt' : q.slice(0, 2); if (LANGS[k]) return k; } return 'en'; })();
+// Domyślnie po angielsku. Kto grał przed tą zmianą i nie wybierał języka, zostaje przy polskim, a jeśli jego komputer nie zna polskiego, dostaje swój język.
+// Wybór zapisuje się od razu, żeby drugie uruchomienie było w tym samym języku
+let LANG_NOWY = ''; // przy pierwszym uruchomieniu: język komputera albo telefonu, jeśli gra go zna, a nie jest to angielski
+const LANG = (() => { const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, zap = l => { try { localStorage.setItem('mrok-lang', l); } catch (e) {} return l; }, l = get('mrok-lang'); if (LANGS[l]) return l;
+  if (window.LANG_TEST) return window.LANG_TEST; const K = (navigator.languages && navigator.languages.length ? [...navigator.languages] : [navigator.language || 'en']).map(n => { const q = String(n).toLowerCase(); return q.startsWith('zh') ? 'zh' : q.startsWith('pt') ? 'pt' : q.slice(0, 2); }), sw = K.find(k => LANGS[k]);
+  if (get('mrok-save') || get('lochy-save')) return zap(K.includes('pl') ? 'pl' : sw || 'en'); if (sw && sw !== 'en') LANG_NOWY = sw; return zap('en'); })();
 if (LANG !== 'pl') document.write('<script src="src/lang_' + LANG + '.js"></' + 'script>'); document.documentElement.lang = LANG === 'zh' ? 'zh-Hans' : LANG;
 const langSet = l => { if (!LANGS[l] || l === LANG) return; try { localStorage.setItem('mrok-lang', l); } catch (e) {} if (typeof SAVE !== 'undefined') { SAVE.save(); if (SAVE.flush) SAVE.flush(); } window.NIE_ZAMYKA = 1; location.reload(); };
 const TL = (() => { if (LANG === 'pl') return s => s;
