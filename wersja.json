@@ -1,7 +1,7 @@
 {
-"v": 94,
+"v": 95,
 "shell": 2,
-"opis": "Każdy boss piętra ma już swoje zakończenie • Dziewiętnaście nowych zakończeń walk z bossami. Razem z poprzednimi sześcioma ma je teraz każdy boss piętra¦Every floor boss now has its own ending • Nineteen new boss endings. Together with the first six, every floor boss now has one",
+"opis": "Najazd na zamek: jeden most, fale potworów i coraz lepsze nagrody • Nowy tryb. Na nabrzeżu w Przystani czeka łódź, która zawiezie Cię na most przed zamkiem. Możesz płynąć w pojedynkę albo z drużyną¦Castle Raid: one bridge, waves of monsters and better and better rewards",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -36,12 +36,12 @@
 8056
 ],
 "fonts/noto-serif-sc-mrok-900-normal.woff2": [
-"609dc95d8a1b97879212c5d3f77674823a3d3fb0942c92c701bc76a3d71be543",
-335164
+"40bd1d411e9da0effb91e02b2f996ea74d14b61b4f1b4a67d6f724fd196ec4b9",
+337008
 ],
 "index.html": [
-"fefbc73dc111ec4f5db6a5f4455b2efd73dbdfa90127b36f577197cbd67b0098",
-14312
+"43178229adc673b63f3a82c1906816fc8853173c5f2af9bab6c5e55e91ee3bbe",
+14606
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -64,12 +64,12 @@
 438745
 ],
 "src/ach_look.js": [
-"66072f9b5213c5a6442d99e04d8fc44af1ec9d7b4c54fb0d341e7c8baedb1db7",
-19709
+"72edfbff0b452945bfacbd8e109f565c4856d3f0601b356061c7cb71c141c02d",
+19799
 ],
 "src/ach_ui.js": [
-"19a8a5127a00fb10c738e00a6f22995fe3c575979ddfa935939c12ce172b3428",
-17403
+"81a6cc678e083aba1ba560e9114c478c5ee856c6edb7c4575b00671bc07233ed",
+17430
 ],
 "src/aktin.js": [
 "277188ba2395e40237d347adb77d75776ccb5563ae6bf4a652d0f1479dda9229",
@@ -240,8 +240,8 @@
 64162
 ],
 "src/coop.js": [
-"7b93840df950850478bbb4cfe0cc822d8799d47a436776dba7ec599f5bee41bf",
-48609
+"f5452e37689db4b76f0cfdc0f024cf8259d828311bbe4dd8de56537ff300e89c",
+48834
 ],
 "src/coop_ui.js": [
 "3b997227b3c1359534fbcc39bc9b2a4af58fc7b3b2fabee9d37cb48df67ddd61",
@@ -280,8 +280,8 @@
 27039
 ],
 "src/dom3.js": [
-"ef6fee559b3aa94ce58f75f604760e94402b353b6427059cc26f63e94dab671a",
-37145
+"1d8d73c5227ee72a726dd8facdb184af23a15407e33ec027cbfa59ca7b4309a6",
+37200
 ],
 "src/dom5.js": [
 "aeb0ef31d37c4c02951a7d64c8119416b93520a87a677b215805f4d287e5e449",
@@ -332,8 +332,8 @@
 48231
 ],
 "src/evo.js": [
-"3901dbf353f1c298d013d6d73f17665e9e95e382e6f63fd8947f4222b5c1ca97",
-23941
+"42dfb6083e28d0b4639b1c9bc4aeee302f3dbe67fc527f8a4ae11ab93ab86f6f",
+24093
 ],
 "src/evo_ui.js": [
 "030a027b064097698a9e7a36a08e5559972b814273bc4ba1122081f5ff6c8e78",
@@ -424,8 +424,8 @@
 1674
 ],
 "src/invui.js": [
-"680cb9f4f888de50653bf779cf22199193339d5a81465b7ad7fddfaa73934413",
-38705
+"40ee5d62a306487296e9fc6199131de5a4ab237ebbb60c90d5fddbe0f36d12a5",
+38717
 ],
 "src/items.js": [
 "f6ea13ef6dafd7dbd24506b63b73bb30e9bd5c87167d55527857456b500fc296",
@@ -456,8 +456,8 @@
 10136
 ],
 "src/jezyk.js": [
-"3374cbd4f2dc2cc0072edada86142a01f3baf5f952353460b593a1e912a31b27",
-11095
+"3ae3cb58d802a0294787b48eaf23b5f8fcedeced29663516db0f6722406bb387",
+11120
 ],
 "src/jezyk_ui.js": [
 "703063c71baf703104740c5e496f87a451e056afb88b51605fec38a651c5be31",
@@ -552,28 +552,28 @@
 17829
 ],
 "src/lang_de.js": [
-"a1c88a83e1b1f7f0b346b68db62eda79edfbde696f9c1efb59131945f49d44c2",
-290038
+"fcd5f909355024c627c2fa64bf090a0c1583a9d6ba9d5c5803ca73022d63db12",
+298859
 ],
 "src/lang_en.js": [
-"b60193ebec6cfaa04aa90b5d9ee2557c411e50a614bc34fc652a7009d9a5c64c",
-275660
+"2ac7161727c9d9c2a0887ed6a8f5e0b63ca3d02c3223ffc251905a206cac1251",
+284267
 ],
 "src/lang_es.js": [
-"7c768b8f930a625ad6df2f8bda4f7d313a86eed77c99201a4e57517d5ced9803",
-289453
+"27c69f91be2c98538bd2f13be2cd27d378cd0a779c810e282f580a5a5f4f9142",
+298384
 ],
 "src/lang_pt.js": [
-"77f6318f06b106a41f8e6516cb81ae07e7254e7e8d7605d7422defe0cdeaea67",
-285917
+"8fda97efae47f8b1139555acd06f4ecfaad1a31fdf7d9fdc32f9560835f53e08",
+294656
 ],
 "src/lang_ru.js": [
-"a13b11940bc4ddeea3584441a87ff0068f62bb320ad65315f2dbeeb3d6e2315b",
-367824
+"407374525d7b900c625120484e8ce6a58eb118b2e99f79c7f64b3ed24e827758",
+378868
 ],
 "src/lang_zh.js": [
-"4a978a30764c0b5304f960288346f15cec087ebb6a5d56f43c0cb205de1b228e",
-264899
+"867d3937169f7ffa9be575ff52afc7367c86d4f05324ae68c54debd1ace618a2",
+272944
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -668,8 +668,8 @@
 28917
 ],
 "src/mobui.js": [
-"b55117c45c975522c8d9736d397d4322fe367858a46a1944ecdc859583570d40",
-61764
+"a43d3682e5bd7efb6527b39309e90dd20a6396195af5f8b12f0b77bafb10990e",
+61795
 ],
 "src/monsters.js": [
 "2d112df1ab99b44af4002cb353c85bb470d80b2cc3a243129678d71dd3907602",
@@ -828,8 +828,8 @@
 1406453
 ],
 "src/nabrzeze.js": [
-"f36b0dc619ea85b9e34489123e9163cb7593bea6fba4ac813cc7a4eb88ec6c35",
-23534
+"e0b10048a316a1c9e557fa39d6fdc7893528de3132fb23fedc4de2ff52a632cc",
+23533
 ],
 "src/nabrzeze_art.js": [
 "86ba15840908e2c5ed06c11d9a740e04833ad0d61fd2bb0cd000c3abe0394e83",
@@ -984,8 +984,8 @@
 30819
 ],
 "src/promien.js": [
-"ba8b43e153cfda9726b66e750281f3f71b0790d1c2329215c7f331cb1a8b52b4",
-10611
+"3d1410c5324ce9156d235dd4ff433c90bb8c85d3714812493f066f4397546502",
+10658
 ],
 "src/prop_art.js": [
 "88741755300d567e6d110c490e0e51fecc55c7e670354f27b7293492477a9196",
@@ -1040,7 +1040,7 @@
 5294
 ],
 "src/report.js": [
-"aad3ddb9dd8c6ba42626d4f9b333410b080778f0224de849767eab78ed2dbf69",
+"d421582ec6a3c12fb270a26c2fecb225c2bb94d50cf03c115a06ffebcc89de0e",
 12850
 ],
 "src/runsave.js": [
@@ -1120,12 +1120,12 @@
 2024
 ],
 "src/stroje.js": [
-"a00862c4b48b087edc6f45676165eb9fa6c567d4facfda9ecb114e65909917ac",
-17859
+"db5715b096de97791355592ee506a9d252228557448e8f868176bf90eaee8646",
+18125
 ],
 "src/stroje_glb.js": [
-"098b7119807e65573c3d5544008cc8bf841445b0d44e372086b9a6f7a74ca687",
-4893154
+"56825725437c845c3e9b163dde92c6703965cdc6fc261f0d2153dd8baee466c4",
+5272338
 ],
 "src/studio.js": [
 "2ad5aa26e275a49a3e511b31d4794da33def9660b56eade16d7413ccfb52242a",
@@ -1236,16 +1236,16 @@
 1792192
 ],
 "src/wboss.js": [
-"63b17cb813b71362267de4356dbf10236fb4239289c6ba47cf36fddcf9368dd5",
-52200
+"49012699db80e040f76faaf7c7cd089d9054d9f405abca53f94754890aee9f20",
+52460
 ],
 "src/wboss_art.js": [
 "3c28e545af0540be2822e4db75f8a19cf952c21545293961bd6792be34b6a8e5",
 4021478
 ],
 "src/wboss_fx.js": [
-"b33162b56d396bd523e7670e9609f7e440ef20f07a1c27946663624e0c0ea8b3",
-33502
+"9a5a501140147b457112426d87f118c5f901140380948b9d434c6634359e968d",
+33531
 ],
 "src/wczyt_art.js": [
 "d7c261889f5e970894633929317d6ef4803b24406cd296aa002a23bad30eba50",
@@ -1260,8 +1260,8 @@
 23417
 ],
 "src/world_items.js": [
-"25044532ff0f080f7eb8d1bd776163f1e9efef3239e5f6653f1b132d96061366",
-15447
+"a84c3e1c05c36ea3200c7a2d7b635b05cc0d8b91da01a88ab060e59726534c1b",
+15468
 ],
 "src/wrozka.js": [
 "96af4ddc642fe6e51c8765042ffa217b4d56462764c0b4ebcab60507b13eb983",
@@ -1282,6 +1282,34 @@
 "src/zalew.js": [
 "767abbddac6541c84078b1121bbe4192b3886449041d8a765bfdaa85461676c8",
 9114
+],
+"src/zamek.js": [
+"1477685a7512294d1bd1f8cebc35308bd4aa4d53332e1ee6422dc6c3069e18e3",
+40156
+],
+"src/zamek_art.js": [
+"01ee73eaad65a7782b328fdcd1e70d9c6ba78707d54f1bf406dad53f807d407e",
+428612
+],
+"src/zamek_karty_art.js": [
+"420f4bcec6e4430bb7fd4a4821ec34ad12044d55bc7c723dd837788a416e594b",
+126377
+],
+"src/zamek_nag.js": [
+"688f713fd1b98ed3c1e0e9ae77311ae5cf0c4f0a2e30a7ebd25e0f56e260e1b5",
+13544
+],
+"src/zamek_noc.js": [
+"446359fe385bf28f2879de3d87049fe666d37df71c54f79ae734fcb245050fe5",
+25134
+],
+"src/zamek_pet_art.js": [
+"95919be94f2ca722b825512cf140754c984879cb777a3e00a50df030132b3919",
+1063721
+],
+"src/zamek_rank.js": [
+"f12533e18fe9759eb4ab778fbd16892d0ab8b24a4d5044142f4846cfd52c26d8",
+4836
 ],
 "src/zapros.js": [
 "a549cc4cb7ea6848251330a5460baa68d7a933c89ba95d8a27eeba7b47cb4352",

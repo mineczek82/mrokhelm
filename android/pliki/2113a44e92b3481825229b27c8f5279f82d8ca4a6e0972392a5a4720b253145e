@@ -1,0 +1,4 @@
+// gargulec z Najazdu na zamek: rendery z Blendera (blender/zwierzaki5.py, tools/pet5_pack.py)
+Object.assign(PEV_ART, {gargulec0: {w: 135, h: 126, oy: 0.8968, src: "a/22583258abd415f8.webp"}, gargulec1: {w: 183, h: 143, oy: 0.9021, src: "a/92e43b2395687266.webp"}, gargulec2: {w: 247, h: 186, oy: 0.914, src: "a/9bd35a7b27fc1f04.webp"}, gargulec3: {w: 309, h: 251, oy: 0.9084, src: "a/00fb11d8e39009ce.webp"}});
+PMIN.n2 = PMIN.ids.length; PMIN.ids.push('gargulec');
+PMIN.src3 = "a/29343bd651a28b3e.webp";
