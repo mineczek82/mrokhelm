@@ -1,7 +1,7 @@
 {
-"v": 93,
+"v": 94,
 "shell": 2,
-"opis": "Sześciu bossów żegna się po swojemu • Oni Szogun rozsypuje się w płatki wiśni, a one składają się w papierowy lampion. To pomysł Chenga z IndieDB, dziękujemy!¦Six bosses now say goodbye in their own way • The Oni Shogun falls into cherry petals, and they fold into a paper lantern. This was Cheng's idea on IndieDB, thank you!",
+"opis": "Każdy boss piętra ma już swoje zakończenie • Dziewiętnaście nowych zakończeń walk z bossami. Razem z poprzednimi sześcioma ma je teraz każdy boss piętra¦Every floor boss now has its own ending • Nineteen new boss endings. Together with the first six, every floor boss now has one",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -348,12 +348,12 @@
 3732
 ],
 "src/finisz.js": [
-"7faa5685f75660ecf73dbb6d73a9cb89023fc2b8e7fb6c33e63eb12dfdf7557c",
-39052
+"a628a9a41d63d201c5cc514388f6a9e20d31d39c2db8b19c2632aee378f4c415",
+96313
 ],
 "src/finisz_art.js": [
-"2044f870c3c2d9d6bbd99e7f7a77131de006d994b52f3f75e736d97c3da6f14d",
-564845
+"08800616683d9d7424fcc848cc6e8f955385baa077c07caaee40fa293170abf7",
+1368484
 ],
 "src/fx2.js": [
 "7ca0634dea1f7c240b7d4fe5855a42e91085d83bcb332f8f0412317f273da885",
@@ -1040,7 +1040,7 @@
 5294
 ],
 "src/report.js": [
-"caf47b43208ae04744ac06d9c4f694ba360be0b8e0b73d99f6696a3ab71b48e9",
+"aad3ddb9dd8c6ba42626d4f9b333410b080778f0224de849767eab78ed2dbf69",
 12850
 ],
 "src/runsave.js": [
