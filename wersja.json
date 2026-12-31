@@ -1,7 +1,7 @@
 {
-"v": 92,
+"v": 93,
 "shell": 2,
-"opis": "Zaproś znajomych, zdobądź nagrody • Każdy ma swój kod zaproszenia. Znajdziesz go w menu, pod „Zaproś znajomych”¦Invite friends, earn rewards • Everyone has their own invitation code. You will find it in the menu, under \"Invite friends\"",
+"opis": "Sześciu bossów żegna się po swojemu • Oni Szogun rozsypuje się w płatki wiśni, a one składają się w papierowy lampion. To pomysł Chenga z IndieDB, dziękujemy!¦Six bosses now say goodbye in their own way • The Oni Shogun falls into cherry petals, and they fold into a paper lantern. This was Cheng's idea on IndieDB, thank you!",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -40,8 +40,8 @@
 335164
 ],
 "index.html": [
-"5b9941402416fecfed7c3e363da900b20da2537b0a2cf0c75bba5a0bbb0e5046",
-14270
+"fefbc73dc111ec4f5db6a5f4455b2efd73dbdfa90127b36f577197cbd67b0098",
+14312
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -348,8 +348,12 @@
 3732
 ],
 "src/finisz.js": [
-"d6fb74f3d839117fcff38b8ad005ccd0c17e6714dfb9d0144b9bf5faab521bb1",
-13585
+"7faa5685f75660ecf73dbb6d73a9cb89023fc2b8e7fb6c33e63eb12dfdf7557c",
+39052
+],
+"src/finisz_art.js": [
+"2044f870c3c2d9d6bbd99e7f7a77131de006d994b52f3f75e736d97c3da6f14d",
+564845
 ],
 "src/fx2.js": [
 "7ca0634dea1f7c240b7d4fe5855a42e91085d83bcb332f8f0412317f273da885",
@@ -1036,7 +1040,7 @@
 5294
 ],
 "src/report.js": [
-"fd7928f7600c0297cddef740d3f5bfa699e4827fe006098395b85adf44f9a648",
+"caf47b43208ae04744ac06d9c4f694ba360be0b8e0b73d99f6696a3ab71b48e9",
 12850
 ],
 "src/runsave.js": [

@@ -1,0 +1,2 @@
+// finisze bossów: obrazki z Blendera (tools/finisz_pack.py)
+const FIN_ART = {"mis": {"w": 188, "h": 190, "ox": 0.5234, "oy": 0.8298, "src": "a/cd657ebbb79c6619.webp"}, "tort": {"w": 111, "h": 178, "ox": 0.4937, "oy": 0.9081, "src": "a/2ec6ca9c8c646860.webp"}, "dynia": {"w": 132, "h": 130, "ox": 0.5, "oy": 0.8296, "src": "a/8ce4fbb5a2665806.webp"}, "kapel": {"w": 239, "h": 171, "ox": 0.4996, "oy": 0.8215, "src": "a/3c758f57682924d8.webp"}, "rex": {"w": 209, "h": 209, "ox": 0.5541, "oy": 0.8129, "src": "a/34fe9891a96650d9.webp"}};

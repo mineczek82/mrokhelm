@@ -1,7 +1,7 @@
 {
-"v": 9200,
+"v": 9300,
 "shell": 1,
-"opis": "Zaproś znajomych, zdobądź nagrody • Każdy ma swój kod zaproszenia. Znajdziesz go w menu, pod „Zaproś znajomych”¦Invite friends, earn rewards • Everyone has their own invitation code. You will find it in the menu, under \"Invite friends\"",
+"opis": "Sześciu bossów żegna się po swojemu • Oni Szogun rozsypuje się w płatki wiśni, a one składają się w papierowy lampion. To pomysł Chenga z IndieDB, dziękujemy!¦Six bosses now say goodbye in their own way • The Oni Shogun falls into cherry petals, and they fold into a paper lantern. This was Cheng's idea on IndieDB, thank you!",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/006e7b153ed640b9.webp": [
@@ -604,6 +604,10 @@
 "2e62986c9b9e98b8a5db36fb8637c39030869ce0904bba9ff6f0a19e54464eef",
 23958
 ],
+"a/2ec6ca9c8c646860.webp": [
+"2ec6ca9c8c6468602ed48834867d3a3fff7aad1aa88728dc4f7a959f6716906e",
+23130
+],
 "a/2ef93be20e9df097.webp": [
 "2ef93be20e9df097b871785ee300e881968b188902155d2a1718ff698f20741a",
 27836
@@ -663,6 +667,10 @@
 "a/34dd8107eeb54bee.webp": [
 "34dd8107eeb54bee96da119efee60d0978aae33668da0f273a93dfba262ca733",
 26850
+],
+"a/34fe9891a96650d9.webp": [
+"34fe9891a96650d9052d06cef4815511a6c545de32f0d594793cc1f8c060d931",
+92316
 ],
 "a/352515570d32d5ec.webp": [
 "352515570d32d5ec8788af6adbce3ec7e72edb86eaf2eecc2a0c86c76e31f601",
@@ -747,6 +755,10 @@
 "a/3b9f03f75b790ece.webp": [
 "3b9f03f75b790ece0d8b7c07c8a2cbb8a803b6a9ab83ed0e249ec51be07fbd39",
 60210
+],
+"a/3c758f57682924d8.webp": [
+"3c758f57682924d80d43e8c21003e252685d017dc22942c060507e52fbb6ab79",
+69350
 ],
 "a/3cd2540e3a855a94.webp": [
 "3cd2540e3a855a94e69b80cd0a7ff06eb7e0a58303b70d6addc98e901600893d",
@@ -1588,6 +1600,10 @@
 "8cdf45fd6ef2e05d7302a10734deecf1f7a907811869c2fb03ae569180b9ff62",
 13318
 ],
+"a/8ce4fbb5a2665806.webp": [
+"8ce4fbb5a26658068d30a41c3a5f7fbbc47f36e70631cfa9b1060ebc836893f8",
+23434
+],
 "a/8d26c01eae6db578.webp": [
 "8d26c01eae6db5782561e4fca78393386f622b2e57ca999549bb7fd6bebbe106",
 227780
@@ -2288,6 +2304,10 @@
 "cd3255560b7cfb49a046de25993793b48629dfb68ada5e3b2b98ef85e98b139f",
 130872
 ],
+"a/cd657ebbb79c6619.webp": [
+"cd657ebbb79c6619cd392d3e7c582624cf70dfb4849c646b603050f17cc9b881",
+214998
+],
 "a/cda2a7583bf81f03.webp": [
 "cda2a7583bf81f03c209f6599ba8711bc09e4c97276c36d3c9d0f668b65df4be",
 110318
@@ -2845,8 +2865,8 @@
 335164
 ],
 "index.html": [
-"b5b1662642dd1434974f69b946ce953587a434be8f84e0ae25d454986a5977f6",
-14309
+"20f5b9973087fe050622b8f92651a61356bdbde3e9589310551be3559a24b309",
+14351
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -3153,8 +3173,12 @@
 3732
 ],
 "src/finisz.js": [
-"d6fb74f3d839117fcff38b8ad005ccd0c17e6714dfb9d0144b9bf5faab521bb1",
-13585
+"7faa5685f75660ecf73dbb6d73a9cb89023fc2b8e7fb6c33e63eb12dfdf7557c",
+39052
+],
+"src/finisz_art.js": [
+"5e5c68269c3841cac957ec660cf59b909d65fd18f913af5c5a531363a2b9d876",
+537
 ],
 "src/fx2.js": [
 "7ca0634dea1f7c240b7d4fe5855a42e91085d83bcb332f8f0412317f273da885",
@@ -3701,7 +3725,7 @@
 5294
 ],
 "src/report.js": [
-"fd7928f7600c0297cddef740d3f5bfa699e4827fe006098395b85adf44f9a648",
+"caf47b43208ae04744ac06d9c4f694ba360be0b8e0b73d99f6696a3ab71b48e9",
 12850
 ],
 "src/runsave.js": [
