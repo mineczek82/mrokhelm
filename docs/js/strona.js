@@ -31,6 +31,12 @@
     pod.hidden = false;
   }
 
+  // ---------- zaproszenie od znajomego: strona/?z=KOD pokazuje kod dużymi literami; adres kodu nie opuszcza strony ----------
+  { const z = $('#zapr'), kod = (new URLSearchParams(location.search).get('z') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/[O0]/g, 'Q').replace(/[I1]/g, 'L');
+    if (z && kod.length === 6) { const E = (t, k, ...d) => { const e = document.createElement(t); if (k) e.className = k; e.append(...d); return e; }, b = E('button', 'guzik jasny', tl('Skopiuj kod')); b.type = 'button'; b.onclick = async () => { let ok = false; try { await navigator.clipboard.writeText(kod); ok = true; } catch (e) { const i = E('textarea'); i.value = kod; i.style.cssText = 'position:fixed;opacity:0'; document.body.append(i); i.select(); try { ok = document.execCommand('copy'); } catch (e2) {} i.remove(); } if (ok) { b.textContent = tl('Kod skopiowany'); setTimeout(() => { b.textContent = tl('Skopiuj kod'); }, 2500); } };
+      z.append(E('b', 'tyt', tl('Znajomy zaprasza cię do gry')), E('div', 'rzad', (() => { const k = E('span', 'kod', kod.slice(0, 3) + ' ' + kod.slice(3)); k.setAttribute('aria-label', tl('Kod od znajomego') + ': ' + kod.split('').join(' ')); return k; })(), b), E('p', '', tl('Pobierz grę i wpisz ten kod przy pierwszym uruchomieniu. Gdy pokonasz pierwszego bossa, oboje dostaniecie nagrodę.'))); z.hidden = false;
+      for (const a of $$('.jez a, a.jpas')) a.href = a.getAttribute('href').split('?')[0] + '?z=' + kod; } }
+
   // ---------- głębia: olbrzym i półka przesuwają się za myszką ----------
   const olbrzym = $('.vorrakh'), polka = $('.polka'); let widac = true;
   if (matchMedia('(pointer:fine)').matches) scena.addEventListener('pointermove', e => {

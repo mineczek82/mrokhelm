@@ -71,6 +71,8 @@ button{font:inherit;color:inherit}
 .scena .wstep{font-size:clamp(18px,1.45vw,21px);line-height:1.5;margin-top:14px;max-width:33em;text-shadow:0 1px 10px #3a0616cc;text-wrap:pretty}
 .guziki{display:flex;flex-wrap:wrap;gap:16px;margin-top:26px}
 .podp{margin-top:22px;max-width:36em;padding:16px 18px;border:3px solid var(--tusz);border-radius:14px;background:var(--kosc);color:var(--tusz);text-shadow:none;text-align:left}.podp[hidden]{display:none}.podp p{margin:0;font-size:17px;line-height:1.45}.podp .maly{margin-top:14px;font-size:15px}.podp .rzad{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.podp .guzik{flex:1 1 150px;min-height:50px;font-size:17px;box-shadow:0 4px 0 var(--tusz)}.podp .guzik.jasny{background:#fff}
+.zapr{margin-top:22px;max-width:36em;padding:16px 18px 18px;border:3px solid var(--tusz);border-radius:14px;background:#ffc933;color:var(--tusz);text-shadow:none;text-align:left}.zapr[hidden]{display:none}.zapr .tyt{display:block;font-size:20px;line-height:1.25}.zapr .rzad{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0 10px}.zapr .kod{font:700 clamp(34px,6vw,46px)/1.1 ui-monospace,Consolas,"Roboto Mono",monospace;letter-spacing:.06em}.zapr p{margin:0;font-size:17px;line-height:1.45}
+.takze{margin-top:14px}.takze a{color:inherit;font-weight:900}
 .drobne{font-size:15px;line-height:1.5;margin-top:20px;max-width:34em;text-shadow:0 1px 8px #3a0616}
 .film-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;background:none;border:0;padding:0;font-weight:900;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 @keyframes oddech{50%{transform:scale(1.012,1.022)}}
@@ -87,7 +89,7 @@ button{font:inherit;color:inherit}
   .scena .obraz{height:min(86vw,46svh)}
   .scena .vorrakh{width:min(70vw,38svh);margin-left:calc(min(70vw,38svh)/-2);top:34px}
   .scena .polka{width:108vw;margin-left:-54vw;bottom:-8vw}
-  .scena .napis{display:flex;flex-direction:column}.napis .haslo{order:1;margin-top:8px}.napis .podp{order:2;margin-top:16px}.napis .guziki{order:3;margin-top:18px;gap:12px}.napis .drobne{order:4;margin-top:14px}.napis .wstep{order:5}
+  .scena .napis{display:flex;flex-direction:column}.napis .haslo{order:1;margin-top:8px}.napis .zapr{order:2;margin-top:16px}.napis .podp{order:2;margin-top:16px}.napis .guziki{order:3;margin-top:18px;gap:12px}.napis .drobne{order:4;margin-top:14px}.napis .wstep{order:5}
 }
 @media(min-width:901px){.scena .obraz{display:contents}}
 
