@@ -1,0 +1,2 @@
+// zaproszenia: gołąb z listem, render z Blendera (tools/zapros_pack.py)
+const ZAPZ_ART = {"golab": {"w": 271, "h": 175, "oy": 1.0057, "src": "a/408988be209217f8.webp"}};
