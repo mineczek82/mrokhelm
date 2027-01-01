@@ -3,10 +3,31 @@
   const BZ = document.documentElement.dataset.b || '', tl = q => (window.TXT && TXT[q]) || q; const $ = (q, o = document) => o.querySelector(q), $$ = (q, o = document) => [...o.querySelectorAll(q)];
   const spokoj = matchMedia('(prefers-reduced-motion:reduce)'), waski = matchMedia('(max-width:900px)');
 
-  // ---------- pasek: pełny dopiero pod sceną ----------
-  const gora = $('#gora'), scena = $('.scena');
-  const okoPaska = new IntersectionObserver(([e]) => gora.classList.toggle('pelna', !e.isIntersecting), {rootMargin: '-90px 0px 0px'});
-  okoPaska.observe($('.napis h1'));
+  // ---------- zakładki: każda ma swój adres (#drzewko), przycisk wstecz wraca do poprzedniej i w to samo miejsce ----------
+  const korzen = document.documentElement, gora = $('#gora'), scena = $('.scena'), pasek = $('#lista-zak'), LZ = $$('a', pasek), spis = $('#spis'), MIEJSCE = {}; let widok = korzen.dataset.zak, klik = false;
+  const skocz = y => scrollTo({top: y, behavior: 'instant'}), TYT = document.title;
+  const menu = on => { gora.classList.toggle('otwarte', on); spis.setAttribute('aria-expanded', on); };
+  const zakladka = powrot => {
+    const c = zakCel(), z = c[0], inna = z !== widok; if (inna && widok === 'rozgrywka') document.dispatchEvent(new Event('stop-film'));
+    widok = z; $('#widok').textContent = `.zak:not(#${z}){display:none!important}`; korzen.dataset.zak = z; menu(false);
+    for (const a of LZ) { const on = a.dataset.g === ZAK[z]; if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); if (on) { document.title = z === 'start' ? TYT : `${a.textContent} · MROKHELM`; const k = a.parentNode; pasek.scrollTo({left: k.offsetLeft - pasek.offsetLeft - (pasek.clientWidth - k.offsetWidth) / 2, behavior: 'instant'}); } }
+    if (z === 'krainy') { const g = {101: 1, 201: 2}[c[1]] || 0; $('#szyb').dataset.gr = g; $$('#krainy .podzak a').forEach((a, i) => i === g ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
+    if (z === 'bohaterowie' && c[1] && $('#t-' + CSS.escape(c[1]))) document.dispatchEvent(new CustomEvent('bohater', {detail: c[1]}));
+    if (z === 'drzewko') drzewko(c[1], c.includes('wspolne'));
+    const P = $('#' + z + ' .podzak'), A = P && $('[aria-current]', P); if (A) P.scrollTo({left: A.offsetLeft - P.offsetLeft - (P.clientWidth - A.offsetWidth) / 2, behavior: 'instant'});
+    skocz(powrot ? MIEJSCE[location.hash] || 0 : 0);
+  };
+  // drzewko dociąga się dopiero po wejściu w zakładkę
+  let drz = null, drzCel = null; const skrypt = f => new Promise((ok, zle) => { const e = document.createElement('script'); e.src = BZ + 'js/' + f; e.onload = ok; e.onerror = zle; document.head.append(e); });
+  const drzewko = (k, w) => { drzCel = [k, w]; if (drz && drz.pokaz) { drz.pokaz(k, w); return; } if (drz) return; const lg = korzen.lang.slice(0, 2); drz = Promise.all(['drzewko_dane.js', `drzewko_${lg}.js`, 'drzewko.js'].map(skrypt)).then(() => { drz = DRZEWKO(BZ, tl, spokoj); drz.pokaz(...drzCel); }).catch(() => { drz = null; }); };
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  addEventListener('scroll', () => { MIEJSCE[location.hash] = scrollY; }, {passive: true});
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { if (a.getAttribute('href') === location.hash) { menu(false); skocz(0); } else klik = true; } else if (!e.target.closest('#zakladki')) menu(false); });
+  addEventListener('hashchange', () => { const k = klik; klik = false; zakladka(!k); });
+  spis.addEventListener('click', () => menu(!gora.classList.contains('otwarte'))); document.addEventListener('keydown', e => { if (e.key === 'Escape' && gora.classList.contains('otwarte')) { menu(false); spis.focus(); } });
+  setTimeout(() => zakladka(false)); // gdy reszta tego pliku jest już gotowa
+  // zmiana języka zostaje w tej samej zakładce
+  for (const a of $$('.jez a')) a.addEventListener('click', () => { a.href = a.getAttribute('href').split('#')[0] + location.hash; });
 
   // ---------- na telefonie najpierw przycisk Androida ----------
   if ($('#p-apk') && /Android/i.test(navigator.userAgent)) { const w = $('#p-win'), a = $('#p-apk'); a.classList.remove('jasny'); w.classList.add('jasny'); w.parentNode.insertBefore(a, w); }
@@ -66,19 +87,20 @@
   const FILMY = {rozgrywka: [BZ + 'wideo/rozgrywka.mp4', BZ + 'img/rozgrywka.webp', tl('Nagranie z gry')], film: [BZ + 'wideo/film.mp4', BZ + 'img/film.webp', tl('Film otwierający')]};
   const graj = () => { if (!film.src) film.src = FILMY[ktory][0]; film.controls = true; kino.dataset.gra = 1; const p = film.play(); if (p) p.catch(() => {}); };
   const stop = () => { film.pause(); film.removeAttribute('src'); film.load(); film.controls = false; delete kino.dataset.gra; };
-  $('#wlacz').addEventListener('click', graj);
+  $('#wlacz').addEventListener('click', graj); document.addEventListener('stop-film', () => { if (kino.dataset.gra) film.pause(); });
   for (const b of $$('.wybor-filmu button')) b.addEventListener('click', () => { if (b.dataset.f === ktory && kino.dataset.gra) return; ktory = b.dataset.f; for (const q of $$('.wybor-filmu button')) q.setAttribute('aria-pressed', q === b); stop(); film.poster = FILMY[ktory][1]; film.setAttribute('aria-label', FILMY[ktory][2]); graj(); });
 
   // ---------- bohaterowie ----------
   const pole = $('.bohaterowie'), Z = $$('.poczet [role=tab]');
   const wybierz = (z, ruch) => {
-    for (const q of Z) { const on = q === z, k = $('#' + q.getAttribute('aria-controls')); q.setAttribute('aria-selected', on); q.tabIndex = on ? 0 : -1; k.hidden = !on; if (on) { pole.style.setProperty('--pole', k.dataset.pole); pole.style.setProperty('--ink', k.dataset.ink); klatki($('.postac', k)); } }
+    for (const q of Z) { const on = q === z, k = $('#' + q.getAttribute('aria-controls')); q.setAttribute('aria-selected', on); q.tabIndex = on ? 0 : -1; k.hidden = !on; if (on) { pole.style.setProperty('--pole', k.dataset.pole); pole.style.setProperty('--ink', k.dataset.ink); gora.style.setProperty('--pole', k.dataset.pole); gora.style.setProperty('--ink', k.dataset.ink); klatki($('.postac', k)); } }
     if (ruch) z.focus();
   };
   for (const [i, z] of Z.entries()) {
     z.addEventListener('click', () => wybierz(z));
     z.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (d) { e.preventDefault(); wybierz(Z[(i + d + Z.length) % Z.length], true); } });
   }
+  document.addEventListener('bohater', e => wybierz($('#t-' + e.detail)));
   // klatki ciosu dokładają się dopiero przy wybranej postaci
   const klatki = p => { if (p.dataset.ok) return; p.dataset.ok = 1; for (let i = 1; i < +p.dataset.n; i++) { const m = new Image(); m.src = `${BZ}img/b/${p.dataset.k}_${i}.webp`; m.alt = ''; p.append(m); } };
   const RYTM = [[1, 90], [2, 150], [3, 60], [4, 260], [0, 0]]; // zamach, wstrzymanie, cios, powrót

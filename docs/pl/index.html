@@ -17,15 +17,22 @@
 <link as="font" crossorigin="" href="../fonty/grenze-gotisch-latin-900-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="image" href="../img/logo.webp" rel="preload"/>
 <link href="../css/styl.css" rel="stylesheet"/>
+<script>/* otwarta zakładka zależy od końcówki adresu (#drzewko), a bez skryptów strona pokazuje wszystko pod spodem */
+{const M=window.ZAK={"start": "start", "rozgrywka": "rozgrywka", "bohaterowie": "bohaterowie", "drzewko": "drzewko", "krainy": "krainy", "vorrakh": "krainy", "zamek": "zamek", "nagrody": "zamek", "lup": "lup", "wyglad": "lup", "zwierzaki": "lup", "razem": "razem", "dom": "razem", "nowosci": "nowosci", "pytania": "pytania", "pobierz": "pobierz"},A=window.ZAKA={moc:"drzewko",gora:"start"};window.zakCel=()=>{let q="";try{q=decodeURIComponent(location.hash.slice(1))}catch(e){}const p=q.split("-");return M[q]?[q]:A[q]?[A[q]]:M[p[0]]?p:["start"]};const c=zakCel(),s=document.createElement("style"),h=document.documentElement;s.id="widok";s.textContent=".zak:not(#"+c[0]+"){display:none!important}";document.head.append(s);h.dataset.zak=c[0];h.classList.add("js")}</script>
 </head>
 <body>
 <header class="gora" id="gora">
+<div class="gora-rzad">
 <a aria-label="MROKHELM, na początek strony" class="znak" href="#start"><img alt="MROKHELM" height="55" src="../img/logo_m.webp" width="440"/></a>
-<nav aria-label="Części strony"><a href="#rozgrywka">Rozgrywka</a><a href="#zamek">Zamek</a><a href="#bohaterowie">Bohaterowie</a><a href="#krainy">Krainy</a><a href="#razem">We czworo</a></nav>
 <details class="jez"><summary aria-label="Polski: Język"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"></path></svg><span>Polski</span></summary><ul><li><a href="../" hreflang="en" lang="en">English</a></li><li><a aria-current="true" href="../pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../es/" hreflang="es" lang="es">Español</a></li><li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li><li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li><li><a href="../zh/" hreflang="zh" lang="zh">简体中文</a></li></ul></details><a class="guzik" href="#pobierz">Pobierz</a>
+</div>
+<nav aria-label="Zakładki strony" class="zakladki" id="zakladki">
+<button aria-controls="lista-zak" aria-expanded="false" class="spis" id="spis" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z" fill="currentColor"></path></svg>Menu</button>
+<ul id="lista-zak"><li><a data-g="start" href="#start">Start</a></li><li><a data-g="rozgrywka" href="#rozgrywka">Gra</a></li><li><a data-g="bohaterowie" href="#bohaterowie">Bohaterowie</a></li><li><a data-g="drzewko" href="#drzewko">Drzewko</a></li><li><a data-g="krainy" href="#krainy">Krainy</a></li><li><a data-g="zamek" href="#zamek">Zamek</a></li><li><a data-g="lup" href="#lup">Łup i zwierzaki</a></li><li><a data-g="razem" href="#razem">Drużyna i dom</a></li><li><a data-g="nowosci" href="#nowosci">Nowości</a></li><li><a data-g="pytania" href="#pytania">Pytania</a></li><li><a data-g="pobierz" href="#pobierz">Pobierz</a></li></ul>
+</nav>
 </header>
 <main>
-<section class="scena" id="start">
+<section class="scena zak" id="start">
 <div class="obraz">
 <img alt="" class="niebo" height="1080" src="../img/niebo.webp" width="1920"/>
 <img alt="Vorrakh, olbrzym z zastygłej lawy, trzyma w żebrach nasz świat" class="vorrakh" fetchpriority="high" height="1631" src="../img/vorrakh.webp" width="1500"/>
@@ -44,10 +51,12 @@
 </div>
 <p class="drobne">Cała gra za darmo: wszystkie dwadzieścia dziewięć krain, sam albo z kolegami.</p>
 </div>
+<nav aria-label="Zajrzyj do środka" class="zajrzyj"><ul><li><a href="#bohaterowie"><img alt="" height="300" loading="lazy" src="../img/t/bohaterowie.webp" width="480"/><span>Bohaterowie</span></a></li><li><a href="#drzewko"><img alt="" height="300" loading="lazy" src="../img/t/drzewko.webp" width="480"/><span>Drzewko</span></a></li><li><a href="#krainy"><img alt="" height="300" loading="lazy" src="../img/t/krainy.webp" width="480"/><span>Krainy</span></a></li><li><a href="#zamek"><img alt="" height="300" loading="lazy" src="../img/t/zamek.webp" width="480"/><span>Zamek</span></a></li><li><a href="#lup"><img alt="" height="300" loading="lazy" src="../img/t/lup.webp" width="480"/><span>Łup i zwierzaki</span></a></li><li><a href="#razem"><img alt="" height="300" loading="lazy" src="../img/t/dom.webp" width="480"/><span>Drużyna i dom</span></a></li></ul></nav>
 </section>
-<section class="pas gra" id="rozgrywka">
+<section class="pas gra zak" id="rozgrywka">
 <div class="srodek">
 <h2>Czterdzieści sekund z lochu</h2>
+<div class="gra-uklad"><div>
 <div class="kino" id="kino">
 <video aria-label="Nagranie z gry" height="720" id="film" playsinline="" poster="../img/rozgrywka.webp" preload="none" width="1280"></video>
 <button aria-label="Odtwórz nagranie" class="wlacz" id="wlacz" type="button">
@@ -57,15 +66,18 @@
 <button aria-pressed="true" data-f="rozgrywka" type="button">Nagranie z gry</button>
 <button aria-pressed="false" data-f="film" type="button">Film otwierający</button>
 </div>
+</div>
 <div class="zasady">
 <p><strong>Każde piętro układa się od nowa</strong> Krainy zostają te same, ale sale, pułapki, skrzynie i zlecenia za każdym razem trafiają się inne.</p>
 <p><strong>Śmierć cofa, ale nie zeruje</strong> Wracasz dwa piętra wyżej, bez świeżych przedmiotów i bez połowy złota. Poziom i całe drzewko zostają.</p>
 <p><strong>Portal ratuje łup</strong> Jednym przyciskiem wracasz do Przystani. Tam odłożysz zdobycz do skrzyni, sprzedasz resztę i ulepszysz broń.</p>
 </div>
 </div>
+</div>
 </section>
-<section class="zamek" id="zamek">
+<section class="zamek zak" id="zamek">
 <div class="zamek-gora">
+<div class="zamek-pod"><div class="srodek"><nav aria-label="Części zakładki" class="podzak"><a aria-current="true" href="#zamek">Jak się gra</a><a href="#nagrody">Nagrody</a></nav></div></div>
 <img alt="Płonący zamek za mostem, z bramy wychodzą potwory" height="1080" loading="lazy" src="../img/zm/pozar.webp" width="1920"/>
 <div class="zamek-napis"><div class="srodek">
 <h2>Jeden most. Ile fal wytrzymasz?</h2>
@@ -81,7 +93,12 @@
 <li><div class="kadr karty-mocy"><figure><img alt="" height="272" loading="lazy" src="../img/zm/k_lodz.webp" width="336"/><figcaption>Łucznik z łodzi</figcaption></figure><figure><img alt="" height="272" loading="lazy" src="../img/zm/k_grom.webp" width="336"/><figcaption>Gniew burzy</figcaption></figure><figure><img alt="" height="272" loading="lazy" src="../img/zm/k_szansa.webp" width="336"/><figcaption>Druga szansa</figcaption></figure></div>
 <p><strong>Co trzecią falę karta</strong> Wybierasz jedną z trzech i jej moc zostaje z Tobą do końca najazdu. Za każdym razem trafiają się inne.</p></li>
 </ul>
-<h3 class="mur-nagl">Im dalej dojdziesz, tym lepsza nagroda</h3>
+</div>
+</section>
+<section class="pas zamek nagrody zak" id="nagrody">
+<div class="srodek">
+<nav aria-label="Części zakładki" class="podzak"><a href="#zamek">Jak się gra</a><a aria-current="true" href="#nagrody">Nagrody</a></nav>
+<h2>Im dalej dojdziesz, tym lepsza nagroda</h2>
 <ol class="mur">
 <li style="--i:0"><img alt="" height="220" loading="lazy" src="../img/zm/n5.webp" width="191"/><div><p class="ile"><b>5</b> fal</p><p>Złoto, odłamki i runa</p></div></li>
 <li style="--i:1"><img alt="" height="200" loading="lazy" src="../img/zm/n10.webp" width="200"/><div><p class="ile"><b>10</b> fal</p><p>Część zestawu Strażnika Mostu</p></div></li>
@@ -93,7 +110,7 @@
 <p class="tresc mur-dol">Najlepsi trafiają do rankingu obrońców mostu, osobno w pojedynkę i w drużynie.</p>
 </div>
 </section>
-<section class="pas bohaterowie" id="bohaterowie" style="--pole:#ffc933;--ink:#1b0f22">
+<section class="pas bohaterowie zak" id="bohaterowie" style="--pole:#ffc933;--ink:#1b0f22">
 <div class="srodek">
 <h2>Wybierz, kto schodzi pierwszy</h2>
 <p class="podpis tresc">Każdy walczy inaczej i ma własne drzewko. Dotknij postaci, a pokaże swój cios.</p>
@@ -106,6 +123,7 @@
 <dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/berserker_a.webp" width="58"/><dt>Cios toporem</dt><dd>szeroki zamach, trafia kilku wrogów naraz</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/berserker_s.webp" width="58"/><dt>Wir stali</dt><dd>obrót z toporem, rani wszystko dookoła</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Szał</dt><dd>poniżej 40% życia zadaje o 35% więcej obrażeń</dd></div></dl>
 <ul class="paski"><li>Życie<i style="--w:95%"></i></li><li>Szybkość<i style="--w:55%"></i></li><li>Obrażenia<i style="--w:95%"></i></li><li>Wytrzymałość<i style="--w:60%"></i></li></ul>
 <p class="odblok">Gotowy do drogi od początku.</p>
+<a class="do-drzewka" href="#drzewko-berserker">Zobacz drzewko tej postaci</a>
 </div>
 <button aria-label="Berserker: pokaż cios" class="postac" data-k="berserker" data-n="5" style="--prop:1056/869;--wys:0.869" type="button"><img alt="Berserker" height="869" loading="lazy" src="../img/b/berserker_0.webp" width="1056"/></button>
 </article>
@@ -117,6 +135,7 @@
 <dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/alchemik_a.webp" width="58"/><dt>Fiolka</dt><dd>wybucha przy trafieniu</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/alchemik_s.webp" width="58"/><dt>Kwaśny kocioł</dt><dd>kałuża kwasu rani wszystkich w środku przez 4 sekundy</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Trucizna</dt><dd>trafieni tracą życie jeszcze przez 3 sekundy</dd></div></dl>
 <ul class="paski"><li>Życie<i style="--w:60%"></i></li><li>Szybkość<i style="--w:55%"></i></li><li>Obrażenia<i style="--w:72%"></i></li><li>Wytrzymałość<i style="--w:35%"></i></li></ul>
 <p class="odblok">Gotowy do drogi od początku.</p>
+<a class="do-drzewka" href="#drzewko-alchemik">Zobacz drzewko tej postaci</a>
 </div>
 <button aria-label="Alchemik: pokaż cios" class="postac" data-k="alchemik" data-n="5" style="--prop:677/754;--wys:0.754" type="button"><img alt="Alchemik" height="754" loading="lazy" src="../img/b/alchemik_0.webp" width="677"/></button>
 </article>
@@ -128,6 +147,7 @@
 <dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/cien_a.webp" width="58"/><dt>Pchnięcie</dt><dd>najszybszy atak w grze</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/cien_s.webp" width="58"/><dt>Krok cienia</dt><dd>teleport przez wrogów, rani po drodze, a następny cios jest krytyczny</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Zabójca</dt><dd>20% szansy na cios krytyczny, który bije podwójnie</dd></div></dl>
 <ul class="paski"><li>Życie<i style="--w:55%"></i></li><li>Szybkość<i style="--w:100%"></i></li><li>Obrażenia<i style="--w:80%"></i></li><li>Wytrzymałość<i style="--w:30%"></i></li></ul>
 <p class="odblok">Gotowy do drogi od początku.</p>
+<a class="do-drzewka" href="#drzewko-cien">Zobacz drzewko tej postaci</a>
 </div>
 <button aria-label="Cień: pokaż cios" class="postac" data-k="cien" data-n="5" style="--prop:558/822;--wys:0.822" type="button"><img alt="Cień" height="822" loading="lazy" src="../img/b/cien_0.webp" width="558"/></button>
 </article>
@@ -139,6 +159,7 @@
 <dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/lowczyni_a.webp" width="58"/><dt>Strzała</dt><dd>leci daleko i przechodzi na wylot</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/lowczyni_s.webp" width="58"/><dt>Deszcz strzał</dt><dd>dwanaście strzał spada z nieba na wskazane miejsce</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Celne oko</dt><dd>z daleka zadaje o 30% więcej obrażeń</dd></div></dl>
 <ul class="paski"><li>Życie<i style="--w:58%"></i></li><li>Szybkość<i style="--w:80%"></i></li><li>Obrażenia<i style="--w:76%"></i></li><li>Wytrzymałość<i style="--w:30%"></i></li></ul>
 <p class="odblok">Odblokujesz ją, gdy pokonasz 60 potworów.</p>
+<a class="do-drzewka" href="#drzewko-lowczyni">Zobacz drzewko tej postaci</a>
 </div>
 <button aria-label="Łowczyni: pokaż cios" class="postac" data-k="lowczyni" data-n="5" style="--prop:635/791;--wys:0.791" type="button"><img alt="Łowczyni" height="791" loading="lazy" src="../img/b/lowczyni_0.webp" width="635"/></button>
 </article>
@@ -150,6 +171,7 @@
 <dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/paladyn_a.webp" width="58"/><dt>Cięcie mieczem</dt><dd>co trzeci cios wysyła falę światła</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/paladyn_s.webp" width="58"/><dt>Sąd Niebios</dt><dd>słupy światła ranią i ogłuszają wrogów, a święta ziemia leczy drużynę</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Tarcza</dt><dd>otrzymuje o 20% mniej obrażeń</dd></div></dl>
 <ul class="paski"><li>Życie<i style="--w:100%"></i></li><li>Szybkość<i style="--w:40%"></i></li><li>Obrażenia<i style="--w:72%"></i></li><li>Wytrzymałość<i style="--w:100%"></i></li></ul>
 <p class="odblok">Odblokujesz go, gdy pokonasz Króla Szlamów.</p>
+<a class="do-drzewka" href="#drzewko-paladyn">Zobacz drzewko tej postaci</a>
 </div>
 <button aria-label="Paladyn: pokaż cios" class="postac" data-k="paladyn" data-n="5" style="--prop:1099/881;--wys:0.881" type="button"><img alt="Paladyn" height="881" src="../img/b/paladyn_0.webp" width="1099"/></button>
 </article>
@@ -161,6 +183,7 @@
 <dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/nekromanta_a.webp" width="58"/><dt>Pocisk dusz</dt><dd>sam skręca w stronę wroga</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/nekromanta_s.webp" width="58"/><dt>Armia kości</dt><dd>trzy szkielety walczą u jego boku przez 14 sekund</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Żniwa</dt><dd>pokonany wróg czasem wstaje jako jego sługa</dd></div></dl>
 <ul class="paski"><li>Życie<i style="--w:60%"></i></li><li>Szybkość<i style="--w:50%"></i></li><li>Obrażenia<i style="--w:70%"></i></li><li>Wytrzymałość<i style="--w:45%"></i></li></ul>
 <p class="odblok">Odblokujesz go, gdy dotrzesz do piątego piętra.</p>
+<a class="do-drzewka" href="#drzewko-nekromanta">Zobacz drzewko tej postaci</a>
 </div>
 <button aria-label="Nekromanta: pokaż cios" class="postac" data-k="nekromanta" data-n="5" style="--prop:893/1000;--wys:1.000" type="button"><img alt="Nekromanta" height="1000" loading="lazy" src="../img/b/nekromanta_0.webp" width="893"/></button>
 </article>
@@ -172,18 +195,20 @@
 <dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/kaplanka_a.webp" width="58"/><dt>Iskra życia</dt><dd>rani wrogów i leczy najbliższych</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/kaplanka_s.webp" width="58"/><dt>Krąg uzdrowienia</dt><dd>przez 6 sekund leczy drużynę w środku i rani wrogów</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>Aura</dt><dd>cała drużyna obok bije o 8% mocniej i dostaje o 6% mniej obrażeń</dd></div></dl>
 <ul class="paski"><li>Życie<i style="--w:62%"></i></li><li>Szybkość<i style="--w:55%"></i></li><li>Obrażenia<i style="--w:60%"></i></li><li>Wytrzymałość<i style="--w:55%"></i></li></ul>
 <p class="odblok">Gotowa do drogi od początku.</p>
+<a class="do-drzewka" href="#drzewko-kaplanka">Zobacz drzewko tej postaci</a>
 </div>
 <button aria-label="Kapłanka: pokaż cios" class="postac" data-k="kaplanka" data-n="5" style="--prop:835/1000;--wys:1.000" type="button"><img alt="Kapłanka" height="1000" loading="lazy" src="../img/b/kaplanka_0.webp" width="835"/></button>
 </article>
 </div>
 </section>
-<section class="pas krainy" id="krainy">
+<section class="pas krainy zak" id="krainy">
 <div class="wprowadz"><div class="srodek">
+<nav aria-label="Części zakładki" class="podzak"><a aria-current="true" href="#krainy">Piętra 1–100</a><a href="#krainy-101">Piętra 101–200</a><a href="#krainy-201">Od piętra 201</a><a href="#vorrakh">Vorrakh</a></nav>
 <h2>Dwadzieścia dziewięć krain, jedna pod drugą</h2>
 <p class="tresc">Oto przekrój lochu. Każda warstwa to dziesięć pięter z własnym terenem, hersztem, potworami i opowieścią, a na końcu czeka boss. Dotknij jej, żeby zajrzeć do środka.</p>
 </div></div>
-<ol class="szyb">
-<li class="warstwa otwarta" style="--g:#53383a;--j:#f3c9b0">
+<ol class="szyb" id="szyb">
+<li class="warstwa otwarta" data-gr="0" style="--g:#53383a;--j:#f3c9b0">
 <h3 style="margin:0;font:inherit"><button aria-controls="w00" aria-expanded="true" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/00s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>1–10</span><span class="nazwa">Krypta</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/00.webp" width="232"/>
@@ -194,7 +219,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#234a49;--j:#a9e8d9">
+<li class="warstwa" data-gr="0" style="--g:#234a49;--j:#a9e8d9">
 <h3 style="margin:0;font:inherit"><button aria-controls="w01" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/01s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>11–20</span><span class="nazwa">Zatopione tunele</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/01.webp" width="144"/>
@@ -205,7 +230,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#34441a;--j:#d5e88a">
+<li class="warstwa" data-gr="0" style="--g:#34441a;--j:#d5e88a">
 <h3 style="margin:0;font:inherit"><button aria-controls="w02" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/02s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>21–30</span><span class="nazwa">Przeklęta puszcza</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/02.webp" width="148"/>
@@ -216,7 +241,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#1b4256;--j:#a8dcf0">
+<li class="warstwa" data-gr="0" style="--g:#1b4256;--j:#a8dcf0">
 <h3 style="margin:0;font:inherit"><button aria-controls="w03" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/03s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>31–40</span><span class="nazwa">Zatoka Wraków</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/03.webp" width="231"/>
@@ -227,7 +252,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#64210f;--j:#ffb98a">
+<li class="warstwa" data-gr="0" style="--g:#64210f;--j:#ffb98a">
 <h3 style="margin:0;font:inherit"><button aria-controls="w04" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/04s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>41–50</span><span class="nazwa">Ogniste głębiny</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/04.webp" width="125"/>
@@ -238,7 +263,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#664012;--j:#ffd489">
+<li class="warstwa" data-gr="0" style="--g:#664012;--j:#ffd489">
 <h3 style="margin:0;font:inherit"><button aria-controls="w05" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/05s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>51–60</span><span class="nazwa">Mosiężna kuźnia</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/05.webp" width="181"/>
@@ -249,7 +274,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#184d2c;--j:#a5efb4">
+<li class="warstwa" data-gr="0" style="--g:#184d2c;--j:#a5efb4">
 <h3 style="margin:0;font:inherit"><button aria-controls="w06" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/06s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>61–70</span><span class="nazwa">Dżungla Węża</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/06.webp" width="275"/>
@@ -260,7 +285,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#204d7a;--j:#c3e6ff">
+<li class="warstwa" data-gr="0" style="--g:#204d7a;--j:#c3e6ff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w07" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/07s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>71–80</span><span class="nazwa">Lodowe groty</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/07.webp" width="144"/>
@@ -271,7 +296,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#4d2b6c;--j:#eebcff">
+<li class="warstwa" data-gr="0" style="--g:#4d2b6c;--j:#eebcff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w08" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/08s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>81–90</span><span class="nazwa">Kryształowe kopalnie</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/08.webp" width="205"/>
@@ -282,7 +307,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#74480a;--j:#ffdf8f">
+<li class="warstwa" data-gr="0" style="--g:#74480a;--j:#ffdf8f">
 <h3 style="margin:0;font:inherit"><button aria-controls="w09" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/09s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>91–100</span><span class="nazwa">Gniazdo Roju</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/09.webp" width="229"/>
@@ -293,7 +318,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#2c3f58;--j:#a9f3dc">
+<li class="warstwa" data-gr="1" style="--g:#2c3f58;--j:#a9f3dc">
 <h3 style="margin:0;font:inherit"><button aria-controls="w10" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/10s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>101–110</span><span class="nazwa">Grzybowe jaskinie</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/10.webp" width="232"/>
@@ -304,7 +329,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#5f0f20;--j:#ffb0b0">
+<li class="warstwa" data-gr="1" style="--g:#5f0f20;--j:#ffb0b0">
 <h3 style="margin:0;font:inherit"><button aria-controls="w11" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/11s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>111–120</span><span class="nazwa">Karmazynowa katedra</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/11.webp" width="155"/>
@@ -315,7 +340,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#701b4f;--j:#ffbfe0">
+<li class="warstwa" data-gr="1" style="--g:#701b4f;--j:#ffbfe0">
 <h3 style="margin:0;font:inherit"><button aria-controls="w12" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/12s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>121–130</span><span class="nazwa">Cyrk Koszmarów</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/12.webp" width="115"/>
@@ -326,7 +351,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#7a541c;--j:#ffe3a6">
+<li class="warstwa" data-gr="1" style="--g:#7a541c;--j:#ffe3a6">
 <h3 style="margin:0;font:inherit"><button aria-controls="w13" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/13s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>131–140</span><span class="nazwa">Piaskowa świątynia</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/13.webp" width="144"/>
@@ -337,7 +362,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#345a8c;--j:#d3e9ff">
+<li class="warstwa" data-gr="1" style="--g:#345a8c;--j:#d3e9ff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w14" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/14s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>141–150</span><span class="nazwa">Podniebne ruiny</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/14.webp" width="157"/>
@@ -348,7 +373,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#442a18;--j:#f0d2a4">
+<li class="warstwa" data-gr="1" style="--g:#442a18;--j:#f0d2a4">
 <h3 style="margin:0;font:inherit"><button aria-controls="w15" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/15s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>151–160</span><span class="nazwa">Zakazana Biblioteka</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/15.webp" width="148"/>
@@ -359,7 +384,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#4a1a22;--j:#ffb79c">
+<li class="warstwa" data-gr="1" style="--g:#4a1a22;--j:#ffb79c">
 <h3 style="margin:0;font:inherit"><button aria-controls="w16" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/16s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>161–170</span><span class="nazwa">Smocza Twierdza</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/16.webp" width="227"/>
@@ -370,7 +395,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#7a2a58;--j:#ffc4e2">
+<li class="warstwa" data-gr="1" style="--g:#7a2a58;--j:#ffc4e2">
 <h3 style="margin:0;font:inherit"><button aria-controls="w17" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/17s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>171–180</span><span class="nazwa">Cukrowe Królestwo</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/17.webp" width="159"/>
@@ -381,7 +406,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#3e4c1c;--j:#dcec9a">
+<li class="warstwa" data-gr="1" style="--g:#3e4c1c;--j:#dcec9a">
 <h3 style="margin:0;font:inherit"><button aria-controls="w18" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/18s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>181–190</span><span class="nazwa">Dolina Dinozaurów</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/18.webp" width="146"/>
@@ -392,7 +417,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#6a3c1c;--j:#ffd8a2">
+<li class="warstwa" data-gr="1" style="--g:#6a3c1c;--j:#ffd8a2">
 <h3 style="margin:0;font:inherit"><button aria-controls="w19" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/19s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>191–200</span><span class="nazwa">Miasteczko Duchów</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/19.webp" width="134"/>
@@ -403,7 +428,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#1c4a86;--j:#bfe0ff">
+<li class="warstwa" data-gr="2" style="--g:#1c4a86;--j:#bfe0ff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w20" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/20s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>201–210</span><span class="nazwa">Kraina Zabawek</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/20.webp" width="175"/>
@@ -414,7 +439,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#6a1f34;--j:#ffccd8">
+<li class="warstwa" data-gr="2" style="--g:#6a1f34;--j:#ffccd8">
 <h3 style="margin:0;font:inherit"><button aria-controls="w21" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/21s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>211–220</span><span class="nazwa">Ogród Wiśni</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/21.webp" width="153"/>
@@ -425,7 +450,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#4a2a5c;--j:#ffcf9a">
+<li class="warstwa" data-gr="2" style="--g:#4a2a5c;--j:#ffcf9a">
 <h3 style="margin:0;font:inherit"><button aria-controls="w22" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/22s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>221–230</span><span class="nazwa">Dyniowe Miasteczko</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/22.webp" width="141"/>
@@ -436,7 +461,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#25503a;--j:#c8ffa8">
+<li class="warstwa" data-gr="2" style="--g:#25503a;--j:#c8ffa8">
 <h3 style="margin:0;font:inherit"><button aria-controls="w23" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/23s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>231–240</span><span class="nazwa">Laboratorium Szaleńca</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/23.webp" width="176"/>
@@ -447,7 +472,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#1c2464;--j:#a8f4ff">
+<li class="warstwa" data-gr="2" style="--g:#1c2464;--j:#a8f4ff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w24" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/24s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>241–250</span><span class="nazwa">Neonowe Miasto</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/24.webp" width="180"/>
@@ -458,7 +483,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#4a368e;--j:#e4d2ff">
+<li class="warstwa" data-gr="2" style="--g:#4a368e;--j:#e4d2ff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w25" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/25s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>251–260</span><span class="nazwa">Kraina Snów</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/25.webp" width="161"/>
@@ -469,7 +494,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#2c3c6c;--j:#d6e8ff">
+<li class="warstwa" data-gr="2" style="--g:#2c3c6c;--j:#d6e8ff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w26" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/26s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>261–270</span><span class="nazwa">Księżycowe Ruiny</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/26.webp" width="139"/>
@@ -480,7 +505,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#0f4a5c;--j:#b8fff4">
+<li class="warstwa" data-gr="2" style="--g:#0f4a5c;--j:#b8fff4">
 <h3 style="margin:0;font:inherit"><button aria-controls="w27" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/27s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>271–280</span><span class="nazwa">Zatopiona Atlantyda</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/27.webp" width="290"/>
@@ -491,7 +516,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#2a1156;--j:#d8bcff">
+<li class="warstwa" data-gr="2" style="--g:#2a1156;--j:#d8bcff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w28" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/28s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">Piętra </span>od 281</span><span class="nazwa">Otchłań bez końca</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/28.webp" width="143"/>
@@ -503,6 +528,9 @@
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
 </li>
 </ol>
+</section>
+<section class="krainy vorr zak" id="vorrakh">
+<div class="srodek"><nav aria-label="Części zakładki" class="podzak"><a href="#krainy">Piętra 1–100</a><a href="#krainy-101">Piętra 101–200</a><a href="#krainy-201">Od piętra 201</a><a aria-current="true" href="#vorrakh">Vorrakh</a></nav></div>
 <div class="dno">
 <img alt="Vorrakh wynurza się z otchłani nad okrągłą areną" height="1080" loading="lazy" src="../img/vorrakh_arena.webp" width="1920"/>
 <div class="podpis-dna"><div class="srodek">
@@ -511,16 +539,28 @@
 </div></div>
 </div>
 </section>
-<section class="pas moc" id="moc">
+<section class="pas moc drz zak" id="drzewko">
 <div class="srodek">
-<div class="uklad">
-<div>
 <h2>Drzewko, w którym można się zgubić</h2>
+<div class="drz-okno" id="drz">
+<div aria-label="Wybierz postać" class="drz-kto" role="group"><button aria-pressed="false" data-k="berserker" style="--k:#ffb26b" title="Berserker" type="button"><img alt="Berserker" height="160" loading="lazy" src="../img/p/berserker.webp" width="160"/></button><button aria-pressed="false" data-k="alchemik" style="--k:#5fcf76" title="Alchemik" type="button"><img alt="Alchemik" height="160" loading="lazy" src="../img/p/alchemik.webp" width="160"/></button><button aria-pressed="false" data-k="cien" style="--k:#b9a0ff" title="Cień" type="button"><img alt="Cień" height="160" loading="lazy" src="../img/p/cien.webp" width="160"/></button><button aria-pressed="false" data-k="lowczyni" style="--k:#174f3a" title="Łowczyni" type="button"><img alt="Łowczyni" height="160" loading="lazy" src="../img/p/lowczyni.webp" width="160"/></button><button aria-pressed="false" data-k="paladyn" style="--k:#ffc933" title="Paladyn" type="button"><img alt="Paladyn" height="160" loading="lazy" src="../img/p/paladyn.webp" width="160"/></button><button aria-pressed="false" data-k="nekromanta" style="--k:#62e3b0" title="Nekromanta" type="button"><img alt="Nekromanta" height="160" loading="lazy" src="../img/p/nekromanta.webp" width="160"/></button><button aria-pressed="false" data-k="kaplanka" style="--k:#58d8cf" title="Kapłanka" type="button"><img alt="Kapłanka" height="160" loading="lazy" src="../img/p/kaplanka.webp" width="160"/></button></div>
+<div class="drz-mapa" id="drz-mapa">
+<canvas aria-label="Drzewko umiejętności" id="drz-plotno" role="img"></canvas>
+<noscript><img alt="Środek drzewka umiejętności: kręgi kolorowych węzłów, od których odchodzą kolejne ścieżki" height="1180" loading="lazy" src="../img/drzewko.webp" width="1180"/></noscript>
+<div class="drz-dymek" hidden="" id="drz-dymek"></div>
+<div class="drz-lupa"><button aria-label="Przybliż" data-z="1" type="button">+</button><button aria-label="Oddal" data-z="-1" type="button">−</button></div>
+</div>
+<div class="drz-opis" id="drz-opis"></div>
+</div>
+<div class="drz-wstep">
 <p class="tresc">Z każdym poziomem wykupujesz kolejny węzeł. Wspólne drzewko ma ich 378, a każda klasa dokłada własne, po 129. Możesz iść prosto w siłę, zręczność albo magię, a możesz zbierać po trochu ze wszystkiego.</p>
 <p class="tresc">Zmienisz zdanie? Z potworów czasem wypada Kamień Zapomnienia, który cofa jeden punkt.</p>
 </div>
-<div class="drzewko"><img alt="Środek drzewka umiejętności: kręgi kolorowych węzłów, od których odchodzą kolejne ścieżki" height="1180" loading="lazy" src="../img/drzewko.webp" width="1180"/></div>
 </div>
+</section>
+<section class="pas moc zak" id="lup">
+<div class="srodek">
+<nav aria-label="Części zakładki" class="podzak"><a aria-current="true" href="#lup">Legendy</a><a href="#wyglad">Stroje i ramki</a><a href="#zwierzaki">Zwierzaki</a></nav>
 <div class="lup">
 <div class="lup-gora">
 <div>
@@ -531,16 +571,31 @@
 </div>
 <ul class="rzeczy"><li><img alt="" height="144" loading="lazy" src="../img/i/w_swiat.webp" width="144"/><b>Uwięziony Świat</b><span>Krążą przy Tobie trzy małe planety i miażdżą wrogów</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/mlot_cyr.webp" width="144"/><b>Ostatni Numer</b><span>Ciosy krytyczne wyrzucają trzy wybuchające piłki</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/mleczko.webp" width="144"/><b>Królewski Miód</b><span>Trzy osy bronią Cię i żądlą wrogów</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/w_piesci.webp" width="144"/><b>Dłonie Vorrakha</b><span>Co 9 sekund olbrzymia pięść spada na najbliższego wroga</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/dukat.webp" width="144"/><b>Przeklęty Dukat</b><span>Okrętowe działa strzelają na Twój rozkaz</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/trybik.webp" width="144"/><b>Pierścień Zegarmistrza</b><span>Trzy zębatki krążą wokół Ciebie i tną wrogów</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/feniks.webp" width="144"/><b>Serce Feniksa</b><span>Raz na piętro powstajesz z martwych z 30% życia</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/kiel_smoka.webp" width="144"/><b>Kieł Czerwonego Smoka</b><span>Co ósme trafienie zionie smoczym ogniem</span></li></ul>
 </div>
+</div>
+</section>
+<section class="pas moc zak" id="wyglad">
+<div class="srodek">
+<nav aria-label="Części zakładki" class="podzak"><a href="#lup">Legendy</a><a aria-current="true" href="#wyglad">Stroje i ramki</a><a href="#zwierzaki">Zwierzaki</a></nav>
 <div class="wyglad">
 <h2>Po wyglądzie widać, kto tu rządzi</h2>
 <p class="tresc">Za najtrudniejsze osiągnięcia dostajesz stroje z koronami, pelerynami i skrzydłami, które machają w biegu. Jest ich dziewięć i pasują każdej postaci.</p>
-<ul aria-label="Stroje" class="zwierzaki stroje"><li><img alt="Władca Krwi" height="238" loading="lazy" src="../img/z/st_karmazyn.webp" width="195"/></li><li><img alt="Król Lodu" height="238" loading="lazy" src="../img/z/st_lod.webp" width="180"/></li><li><img alt="Duch Puszczy" height="260" loading="lazy" src="../img/z/st_szmaragd.webp" width="233"/></li><li><img alt="Słoneczny Król" height="267" loading="lazy" src="../img/z/st_zloty.webp" width="147"/></li><li><img alt="Pan Otchłani" height="250" loading="lazy" src="../img/z/st_otchlan.webp" width="201"/></li><li><img alt="Anioł Zorzy" height="245" loading="lazy" src="../img/z/st_tecza.webp" width="281"/></li><li><img alt="Władca Cieni" height="245" loading="lazy" src="../img/z/st_cien.webp" width="185"/></li><li><img alt="Upiór" height="236" loading="lazy" src="../img/z/st_duch.webp" width="177"/></li><li><img alt="Strażnik Gór" height="252" loading="lazy" src="../img/z/st_kamien.webp" width="175"/></li></ul>
+<ul aria-label="Stroje" class="stroje"><li><img alt="" height="238" loading="lazy" src="../img/z/st_karmazyn.webp" width="195"/><span>Władca Krwi</span></li><li><img alt="" height="238" loading="lazy" src="../img/z/st_lod.webp" width="180"/><span>Król Lodu</span></li><li><img alt="" height="260" loading="lazy" src="../img/z/st_szmaragd.webp" width="233"/><span>Duch Puszczy</span></li><li><img alt="" height="267" loading="lazy" src="../img/z/st_zloty.webp" width="147"/><span>Słoneczny Król</span></li><li><img alt="" height="250" loading="lazy" src="../img/z/st_otchlan.webp" width="201"/><span>Pan Otchłani</span></li><li><img alt="" height="245" loading="lazy" src="../img/z/st_tecza.webp" width="281"/><span>Anioł Zorzy</span></li><li><img alt="" height="245" loading="lazy" src="../img/z/st_cien.webp" width="185"/><span>Władca Cieni</span></li><li><img alt="" height="236" loading="lazy" src="../img/z/st_duch.webp" width="177"/><span>Upiór</span></li><li><img alt="" height="252" loading="lazy" src="../img/z/st_kamien.webp" width="175"/><span>Strażnik Gór</span></li></ul>
 <p class="tresc">Co 30 poziomów zmienia się też ramka z portretem Twojego bohatera. Na dziewięćdziesiątym owija się wokół niej smok i zieje ogniem.</p>
-<ul aria-label="Ramki portretu" class="ramki"><li><img alt="Srebrne Runy, poziom 30" height="328" loading="lazy" src="../img/z/ra_1.webp" width="291"/></li><li><img alt="Złote Skrzydła, poziom 60" height="334" loading="lazy" src="../img/z/ra_2.webp" width="398"/></li><li><img alt="Smoczy Płomień, poziom 90" height="347" loading="lazy" src="../img/z/ra_3.webp" width="371"/></li><li><img alt="Kryształ Burzy, poziom 120" height="345" loading="lazy" src="../img/z/ra_4.webp" width="310"/></li><li><img alt="Oko Otchłani, poziom 150" height="320" loading="lazy" src="../img/z/ra_5.webp" width="282"/></li></ul>
+<ul aria-label="Ramki portretu" class="ramki"><li><img alt="" height="328" loading="lazy" src="../img/z/ra_1.webp" width="291"/><span>Srebrne Runy, poziom 30</span></li><li><img alt="" height="334" loading="lazy" src="../img/z/ra_2.webp" width="398"/><span>Złote Skrzydła, poziom 60</span></li><li><img alt="" height="347" loading="lazy" src="../img/z/ra_3.webp" width="371"/><span>Smoczy Płomień, poziom 90</span></li><li><img alt="" height="345" loading="lazy" src="../img/z/ra_4.webp" width="310"/><span>Kryształ Burzy, poziom 120</span></li><li><img alt="" height="320" loading="lazy" src="../img/z/ra_5.webp" width="282"/><span>Oko Otchłani, poziom 150</span></li></ul>
 </div>
 </div>
 </section>
-<section class="pas razem" id="razem">
+<section class="pas zwierz zak" id="zwierzaki">
+<div class="srodek">
+<nav aria-label="Części zakładki" class="podzak"><a href="#lup">Legendy</a><a href="#wyglad">Stroje i ramki</a><a aria-current="true" href="#zwierzaki">Zwierzaki</a></nav>
+<h2>Zwierzaki, które rosną razem z Tobą</h2>
+<p class="tresc">Trzydzieści dwa zwierzaki chodzą za Tobą po lochu i znoszą łup. Każdy ewoluuje trzy razy: rośnie, daje Ci premię, a od drugiej ewolucji walczy u Twojego boku.</p>
+<p class="tresc">Oto dziesięć z nich: maluch i jego ostatnia ewolucja.</p>
+<ul aria-label="Zwierzaki" class="menazeria"><li><img alt="" height="246" loading="lazy" src="../img/z/e_lis.webp" width="281"/><span>Ognisty lis i Dziewięcioogoniasty</span></li><li><img alt="" height="213" loading="lazy" src="../img/z/e_zolw.webp" width="229"/><span>Runiczny żółw i Żółw świata</span></li><li><img alt="" height="209" loading="lazy" src="../img/z/e_feniks.webp" width="368"/><span>Feniks i Feniks Słońca</span></li><li><img alt="" height="235" loading="lazy" src="../img/z/e_kot.webp" width="218"/><span>Czarny kot i Strażniczka Księżyca</span></li><li><img alt="" height="246" loading="lazy" src="../img/z/e_smok.webp" width="340"/><span>Smoczątko i Pradawny smok</span></li><li><img alt="" height="240" loading="lazy" src="../img/z/e_kraken.webp" width="254"/><span>Kraken i Władca Głębin</span></li><li><img alt="" height="222" loading="lazy" src="../img/z/e_golem.webp" width="260"/><span>Kamyk i Tytan</span></li><li><img alt="" height="210" loading="lazy" src="../img/z/e_jednorozec.webp" width="298"/><span>Jednorożec i Jednorożec Zorzy</span></li><li><img alt="" height="246" loading="lazy" src="../img/z/e_hydra.webp" width="263"/><span>Hydra i Siedmiogłowa królowa</span></li><li><img alt="" height="184" loading="lazy" src="../img/z/e_sowa.webp" width="347"/><span>Sowa mędrca i Gwiezdna sowa</span></li></ul>
+</div>
+</section>
+<section class="pas razem zak" id="razem">
+<div class="srodek"><nav aria-label="Części zakładki" class="podzak"><a aria-current="true" href="#razem">Wspólna gra</a><a href="#dom">Dom w Przystani</a></nav></div>
 <div class="srodek uklad">
 <div>
 <h2>Komputer i telefon w jednej drużynie</h2>
@@ -554,21 +609,20 @@
 </div>
 </div>
 </section>
-<section class="pas dom" id="dom">
+<section class="pas dom zak" id="dom">
 <div class="srodek">
+<nav aria-label="Części zakładki" class="podzak"><a href="#razem">Wspólna gra</a><a aria-current="true" href="#dom">Dom w Przystani</a></nav>
 <div class="uklad">
 <div class="pokoj"><img alt="Dom gracza w Przystani od środka: meble, trofea i kominek" height="933" loading="lazy" src="../img/dom.webp" width="1400"/></div>
 <div>
 <h2>A potem wracasz do domu</h2>
 <p>W Przystani postawisz chatkę i rozbudujesz ją aż do zamku z sześcioma pokojami. Czeka ponad sześćset mebli i ozdób, a z pokonanych bossów zostają trofea.</p>
 <p>Koledzy mogą wpaść w odwiedziny i wpisać się do księgi gości.</p>
-<p>Trzydzieści dwa zwierzaki chodzą za Tobą po lochu i znoszą łup. Każdy ewoluuje trzy razy: rośnie, daje Ci premię, a od drugiej ewolucji walczy u Twojego boku.</p>
 </div>
 </div>
-<ul aria-label="Zwierzaki" class="zwierzaki"><li><img alt="Ognisty lis i Dziewięcioogoniasty" height="246" loading="lazy" src="../img/z/e_lis.webp" width="281"/></li><li><img alt="Runiczny żółw i Żółw świata" height="213" loading="lazy" src="../img/z/e_zolw.webp" width="229"/></li><li><img alt="Feniks i Feniks Słońca" height="209" loading="lazy" src="../img/z/e_feniks.webp" width="368"/></li><li><img alt="Czarny kot i Strażniczka Księżyca" height="235" loading="lazy" src="../img/z/e_kot.webp" width="218"/></li><li><img alt="Smoczątko i Pradawny smok" height="246" loading="lazy" src="../img/z/e_smok.webp" width="340"/></li><li><img alt="Kraken i Władca Głębin" height="240" loading="lazy" src="../img/z/e_kraken.webp" width="254"/></li><li><img alt="Kamyk i Tytan" height="222" loading="lazy" src="../img/z/e_golem.webp" width="260"/></li><li><img alt="Jednorożec i Jednorożec Zorzy" height="210" loading="lazy" src="../img/z/e_jednorozec.webp" width="298"/></li><li><img alt="Hydra i Siedmiogłowa królowa" height="246" loading="lazy" src="../img/z/e_hydra.webp" width="263"/></li><li><img alt="Sowa mędrca i Gwiezdna sowa" height="184" loading="lazy" src="../img/z/e_sowa.webp" width="347"/></li></ul>
 </div>
 </section>
-<section class="pas pobierz" id="pobierz">
+<section class="pas pobierz zak" id="pobierz">
 <img alt="" class="paszcza" height="1080" loading="lazy" src="../img/paszcza.webp" width="1920"/>
 <div class="srodek">
 <h2>Pobierz całą grę</h2>
@@ -576,14 +630,14 @@
 <div class="paczki">
 <article class="paczka">
 <h3><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="17" rx="2.5" width="26" x="3" y="5"></rect><path d="M12 28h8M16 22v6"></path></svg>Na komputer</h3>
-<p class="dane">Wersja <b id="v-pc">96</b>, plik ZIP 302 MB, po rozpakowaniu 559 MB. Windows 10 lub 11, 64-bitowy. W siedmiu językach, także po polsku.</p>
+<p class="dane">Wersja <b id="v-pc">97</b>, plik ZIP 302 MB, po rozpakowaniu 559 MB. Windows 10 lub 11, 64-bitowy. W siedmiu językach, także po polsku.</p>
 <a class="guzik" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Windows.zip">Pobierz na Windowsa</a>
 <ol class="kroki"><li>Rozpakuj pobrany plik, na przykład na pulpit.</li><li>Otwórz folder i uruchom MROKHELM.exe.</li><li>Jeśli Windows ostrzeże przed nieznanym wydawcą, wybierz „Więcej informacji”, a potem „Uruchom mimo to”.</li></ol>
 <p class="uwaga">Ostrzeżenie pojawia się, bo gra nie ma płatnego podpisu cyfrowego.</p>
 </article>
 <article class="paczka">
 <h3><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="27" rx="3.5" width="15" x="8.5" y="2.5"></rect><path d="M14.5 25h3"></path></svg>Na telefon</h3>
-<p class="dane">Wersja <b id="v-tel">96</b>, plik APK 201 MB. Android 8 lub nowszy. W siedmiu językach, także po polsku.</p>
+<p class="dane">Wersja <b id="v-tel">97</b>, plik APK 201 MB. Android 8 lub nowszy. W siedmiu językach, także po polsku.</p>
 <a class="guzik" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Android.apk">Pobierz na Androida</a>
 <ol class="kroki"><li>Pobierz plik na telefonie i otwórz go z listy pobranych.</li><li>Gdy telefon zapyta, pozwól przeglądarce instalować aplikacje.</li><li>Naciśnij „Zainstaluj” i uruchom grę.</li></ol>
 <p class="uwaga">Grafika ustawia się sama, a sterowanie jest zrobione pod kciuki.</p>
@@ -593,13 +647,13 @@
 <p class="takze">Grę znajdziesz też na <a href="https://mineczek82.itch.io/mrokhelm">itch.io</a> i <a href="https://www.indiedb.com/games/mrokhelm">IndieDB</a>.</p>
 </div>
 </section>
-<section class="pas nowosci" id="nowosci">
+<section class="pas nowosci zak" id="nowosci">
 <div class="srodek uklad">
 <h2>Co nowego</h2>
-<div class="nowosci-miejsce"><ol class="nowosci-lista"><li><p class="wer"><b>Wersja 96</b> 1 stycznia 2027</p><h3>Łatwiej trafisz na Najazd na zamek</h3><ul><li>Przy wyborze bohatera jest nowy przycisk Najazd na zamek. Prowadzi prosto do łodzi</li><li>W Przystani złota strzałka pokazuje drogę do łodzi, dopóki nie popłyniesz pierwszy raz</li><li>Na mapie Przystani widać łódkę</li></ul></li><li><p class="wer"><b>Wersja 95</b> 1 stycznia 2027</p><h3>Najazd na zamek: jeden most, fale potworów i coraz lepsze nagrody</h3><ul><li>Nowy tryb. Na nabrzeżu w Przystani czeka łódź, która zawiezie Cię na most przed zamkiem. Możesz płynąć w pojedynkę albo z drużyną</li><li>Każda fala jest mocniejsza, a co piątą prowadzi jeden z sześciu dowódców. Potwory wychodzą też z fosy i lecą nad wodą</li><li>Uważaj na tarczowników: ich cios zrzuca do fosy. Z murów lecą kule ognia i leje się smoła</li><li>Po każdej trzeciej fali wybierasz jedną z trzech kart ze wzmocnieniem na ten najazd</li><li>Od dziesiątej fali nad mostem szaleje burza, a od dwudziestej płonie zamek</li><li>Im dalej dojdziesz, tym lepsza nagroda: części zestawu Strażnika Mostu, broń Taran, aura pochodni, zwierzak Gargulec i strój Pana Zamku</li><li>Ranking obrońców mostu, osobno w pojedynkę i w drużynie</li></ul></li><li><p class="wer"><b>Wersja 94</b> 31 grudnia 2026</p><h3>Każdy boss piętra ma już swoje zakończenie</h3><ul><li>Dziewiętnaście nowych zakończeń walk z bossami. Razem z poprzednimi sześcioma ma je teraz każdy boss piętra</li><li>Szalony Arcymag sam zamienia się w żabę, księga Lisza ożywa, a z jaja Czerwonego Smoka wykluwa się mały smoczek</li><li>Z pudełka Mistrza Ceremonii wyskakuje królik, a kaktus w kapeluszu Szeryfa wyzywa na pojedynek na kwiatki</li><li>Podejdź bliżej, a pamiątka Ci odpowie: chmurka Władcy Burz popada Ci na głowę, a pszczółka Królowej Roju polata wokół Ciebie</li><li>Pamiątki lądują teraz obok łupów, żeby ich nie zasłaniać</li></ul></li><li><p class="wer"><b>Wersja 93</b> 31 grudnia 2026</p><h3>Sześciu bossów żegna się po swojemu</h3><ul><li>Oni Szogun rozsypuje się w płatki wiśni, a one składają się w papierowy lampion. To pomysł Chenga z IndieDB, dziękujemy!</li><li>Z Rozprutego Misia zostaje mały pluszak. Pomacha łapką, ziewnie i zaśnie</li><li>Po Tortowym Kolosie zostaje babeczka, która sama zdmuchuje świeczkę, a po Dyniowym Królu wyrasta śmiejąca się dynia</li><li>Tyran Rex zamienia się w szkielet jak z muzeum, a pod kapeluszem Kapitana Krakena ktoś się chowa</li><li>Małe pamiątki zostają na podłodze do końca piętra</li></ul></li><li><p class="wer"><b>Wersja 92</b> 31 grudnia 2026</p><h3>Zaproś znajomych, zdobądź nagrody</h3><ul><li>Każdy ma swój kod zaproszenia. Znajdziesz go w menu, pod „Zaproś znajomych”</li><li>Znajomy pokona pierwszego bossa, a Ty dostajesz nagrodę: tytuł Przewodnik za jednego, aurę Krąg latarni za trzech, gołębia z listem za pięciu i strój Królewski Herold za dziesięciu</li><li>Znajomy też coś dostaje: aurę Ognisko po pierwszym bossie</li><li>Nagrody tylko zmieniają wygląd, nikt nie jest przez nie silniejszy</li><li>Na telefonie przycisk Osiągnięcia nie pokazuje już dziwnej liczby u nowych graczy</li></ul></li><li><p class="wer"><b>Wersja 91</b> 31 grudnia 2026</p><h3>Finisz bossów i dwa razy więcej pogody</h3><ul><li>Śmierć bossa to teraz widowisko: czas zwalnia, kamera się przybliża, a boss pęka od środka i rozpada się w barwach swojej krainy. Tortowy Kolos rozsypuje się na cukierki</li><li>Każda kraina ma teraz dwie albo trzy pogody na zmianę. Wypatruj cienia smoka nad Smoczą Twierdzą, tęczy w Podniebnych ruinach i fajerwerków w Neonowym Mieście</li><li>Pogodę wyłączysz też na telefonie, w Opcjach</li><li>Napisy przy schodach są czytelne nawet w największej śnieżycy</li><li>Błyskawice w Podniebnych ruinach nie rażą już w oczy</li></ul></li></ol></div>
+<div class="nowosci-miejsce"><ol class="nowosci-lista"><li><details open=""><summary><p class="wer"><b>Wersja 97</b> 1 stycznia 2027</p><h3>Nowa Przystań: wszystko jest blisko</h3></summary><ul><li>Przystań jest zbudowana od nowa. Łódź na zamek, domy i plac nad wodą są zaraz za wyjściem z sali</li><li>Wracając z lochu, wychodzisz ze swojego portalu na placu. Widzą go wszyscy gracze w Przystani, w wyglądzie, który wybierasz</li><li>Nowa Tablica domów: zobacz domy graczy, którzy są w Przystani, i odwiedź każdy z otwartymi drzwiami</li><li>Przy placu stoją tylko cztery domy: twój i kolegów z drużyny</li></ul></details></li><li><details><summary><p class="wer"><b>Wersja 96</b> 1 stycznia 2027</p><h3>Łatwiej trafisz na Najazd na zamek</h3></summary><ul><li>Przy wyborze bohatera jest nowy przycisk Najazd na zamek. Prowadzi prosto do łodzi</li><li>W Przystani złota strzałka pokazuje drogę do łodzi, dopóki nie popłyniesz pierwszy raz</li><li>Na mapie Przystani widać łódkę</li></ul></details></li><li><details><summary><p class="wer"><b>Wersja 95</b> 1 stycznia 2027</p><h3>Najazd na zamek: jeden most, fale potworów i coraz lepsze nagrody</h3></summary><ul><li>Nowy tryb. Na nabrzeżu w Przystani czeka łódź, która zawiezie Cię na most przed zamkiem. Możesz płynąć w pojedynkę albo z drużyną</li><li>Każda fala jest mocniejsza, a co piątą prowadzi jeden z sześciu dowódców. Potwory wychodzą też z fosy i lecą nad wodą</li><li>Uważaj na tarczowników: ich cios zrzuca do fosy. Z murów lecą kule ognia i leje się smoła</li><li>Po każdej trzeciej fali wybierasz jedną z trzech kart ze wzmocnieniem na ten najazd</li><li>Od dziesiątej fali nad mostem szaleje burza, a od dwudziestej płonie zamek</li><li>Im dalej dojdziesz, tym lepsza nagroda: części zestawu Strażnika Mostu, broń Taran, aura pochodni, zwierzak Gargulec i strój Pana Zamku</li><li>Ranking obrońców mostu, osobno w pojedynkę i w drużynie</li></ul></details></li><li><details><summary><p class="wer"><b>Wersja 94</b> 31 grudnia 2026</p><h3>Każdy boss piętra ma już swoje zakończenie</h3></summary><ul><li>Dziewiętnaście nowych zakończeń walk z bossami. Razem z poprzednimi sześcioma ma je teraz każdy boss piętra</li><li>Szalony Arcymag sam zamienia się w żabę, księga Lisza ożywa, a z jaja Czerwonego Smoka wykluwa się mały smoczek</li><li>Z pudełka Mistrza Ceremonii wyskakuje królik, a kaktus w kapeluszu Szeryfa wyzywa na pojedynek na kwiatki</li><li>Podejdź bliżej, a pamiątka Ci odpowie: chmurka Władcy Burz popada Ci na głowę, a pszczółka Królowej Roju polata wokół Ciebie</li><li>Pamiątki lądują teraz obok łupów, żeby ich nie zasłaniać</li></ul></details></li><li><details><summary><p class="wer"><b>Wersja 93</b> 31 grudnia 2026</p><h3>Sześciu bossów żegna się po swojemu</h3></summary><ul><li>Oni Szogun rozsypuje się w płatki wiśni, a one składają się w papierowy lampion. To pomysł Chenga z IndieDB, dziękujemy!</li><li>Z Rozprutego Misia zostaje mały pluszak. Pomacha łapką, ziewnie i zaśnie</li><li>Po Tortowym Kolosie zostaje babeczka, która sama zdmuchuje świeczkę, a po Dyniowym Królu wyrasta śmiejąca się dynia</li><li>Tyran Rex zamienia się w szkielet jak z muzeum, a pod kapeluszem Kapitana Krakena ktoś się chowa</li><li>Małe pamiątki zostają na podłodze do końca piętra</li></ul></details></li><li><details><summary><p class="wer"><b>Wersja 92</b> 31 grudnia 2026</p><h3>Zaproś znajomych, zdobądź nagrody</h3></summary><ul><li>Każdy ma swój kod zaproszenia. Znajdziesz go w menu, pod „Zaproś znajomych”</li><li>Znajomy pokona pierwszego bossa, a Ty dostajesz nagrodę: tytuł Przewodnik za jednego, aurę Krąg latarni za trzech, gołębia z listem za pięciu i strój Królewski Herold za dziesięciu</li><li>Znajomy też coś dostaje: aurę Ognisko po pierwszym bossie</li><li>Nagrody tylko zmieniają wygląd, nikt nie jest przez nie silniejszy</li><li>Na telefonie przycisk Osiągnięcia nie pokazuje już dziwnej liczby u nowych graczy</li></ul></details></li></ol></div>
 </div>
 </section>
-<section class="pas pytania" id="pytania">
+<section class="pas pytania zak" id="pytania">
 <div class="srodek uklad">
 <h2>Częste pytania</h2>
 <div><details><summary>Ile kosztuje gra?</summary><p>Nic. Cała gra jest za darmo i nie ma w niej reklam. Kto chce nas wesprzeć, może zdobyć w grze dodatkowe wyglądy premium. Wszystko, co daje siłę, da się zdobyć samym graniem.</p></details><details><summary>W jakich językach jest gra?</summary><p>W siedmiu: po polsku, angielsku, niemiecku, hiszpańsku, portugalsku, rosyjsku i chińsku. Język zmienisz w menu, a w drużynie każdy może grać w swoim.</p></details><details><summary>Czy do grania potrzebuję internetu?</summary><p>Samemu zagrasz bez internetu. Połączenie jest potrzebne tylko do wspólnej gry, listy graczy i aktualizacji.</p></details><details><summary>Gram na telefonie, a kolega na komputerze. Zagramy razem?</summary><p>Tak, to ta sama gra. Jedno z Was wybiera „Graj z kolegami”, zakłada grę i podaje kod, a drugie go wpisuje.</p></details><details><summary>Czy postęp przejdzie z komputera na telefon?</summary><p>Tak. W menu gry wybierz „Chmura”, włącz zapis i wpisz kod na drugim urządzeniu. Bez tego każde urządzenie ma osobny zapis.</p></details><details><summary>Dlaczego Windows ostrzega przed uruchomieniem?</summary><p>Bo gra nie ma płatnego podpisu cyfrowego i system nie zna wydawcy. Pobieraj ją tylko z tej strony albo z naszego GitHuba.</p></details><details><summary>Czy jest wersja na iPhone’a albo Maca?</summary><p>Na razie nie. Gra działa na Windowsie i na Androidzie.</p></details><details><summary>Znalazłem błąd. Gdzie go zgłosić?</summary><p>W menu gry naciśnij „Zgłoś błąd” albo opisz go na <a href="https://github.com/mineczek82/mrokhelm/issues">GitHubie</a>.</p></details></div>

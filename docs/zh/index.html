@@ -17,15 +17,22 @@
 <link as="font" crossorigin="" href="../fonty/grenze-gotisch-latin-900-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="image" href="../img/logo.webp" rel="preload"/>
 <link href="../css/styl.css" rel="stylesheet"/>
+<script>/* otwarta zakładka zależy od końcówki adresu (#drzewko), a bez skryptów strona pokazuje wszystko pod spodem */
+{const M=window.ZAK={"start": "start", "rozgrywka": "rozgrywka", "bohaterowie": "bohaterowie", "drzewko": "drzewko", "krainy": "krainy", "vorrakh": "krainy", "zamek": "zamek", "nagrody": "zamek", "lup": "lup", "wyglad": "lup", "zwierzaki": "lup", "razem": "razem", "dom": "razem", "nowosci": "nowosci", "pytania": "pytania", "pobierz": "pobierz"},A=window.ZAKA={moc:"drzewko",gora:"start"};window.zakCel=()=>{let q="";try{q=decodeURIComponent(location.hash.slice(1))}catch(e){}const p=q.split("-");return M[q]?[q]:A[q]?[A[q]]:M[p[0]]?p:["start"]};const c=zakCel(),s=document.createElement("style"),h=document.documentElement;s.id="widok";s.textContent=".zak:not(#"+c[0]+"){display:none!important}";document.head.append(s);h.dataset.zak=c[0];h.classList.add("js")}</script>
 </head>
 <body>
 <header class="gora" id="gora">
+<div class="gora-rzad">
 <a aria-label="MROKHELM，返回顶部" class="znak" href="#start"><img alt="MROKHELM" height="55" src="../img/logo_m.webp" width="440"/></a>
-<nav aria-label="页面导航"><a href="#rozgrywka">玩法</a><a href="#zamek">城堡</a><a href="#bohaterowie">英雄</a><a href="#krainy">疆域</a><a href="#razem">四人联机</a></nav>
 <details class="jez"><summary aria-label="简体中文: 语言"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"></path></svg><span>简体中文</span></summary><ul><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li><li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../es/" hreflang="es" lang="es">Español</a></li><li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li><li><a href="../ru/" hreflang="ru" lang="ru">Русский</a></li><li><a aria-current="true" href="../zh/" hreflang="zh" lang="zh">简体中文</a></li></ul></details><a class="guzik" href="#pobierz">下载</a>
+</div>
+<nav aria-label="网站标签页" class="zakladki" id="zakladki">
+<button aria-controls="lista-zak" aria-expanded="false" class="spis" id="spis" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z" fill="currentColor"></path></svg>菜单</button>
+<ul id="lista-zak"><li><a data-g="start" href="#start">首页</a></li><li><a data-g="rozgrywka" href="#rozgrywka">游戏</a></li><li><a data-g="bohaterowie" href="#bohaterowie">英雄</a></li><li><a data-g="drzewko" href="#drzewko">技能树</a></li><li><a data-g="krainy" href="#krainy">疆域</a></li><li><a data-g="zamek" href="#zamek">城堡</a></li><li><a data-g="lup" href="#lup">战利品与宠物</a></li><li><a data-g="razem" href="#razem">队伍与家园</a></li><li><a data-g="nowosci" href="#nowosci">更新</a></li><li><a data-g="pytania" href="#pytania">常见问题</a></li><li><a data-g="pobierz" href="#pobierz">下载</a></li></ul>
+</nav>
 </header>
 <main>
-<section class="scena" id="start">
+<section class="scena zak" id="start">
 <div class="obraz">
 <img alt="" class="niebo" height="1080" src="../img/niebo.webp" width="1920"/>
 <img alt="熔岩凝成的巨人 Vorrakh 将我们的世界困在肋骨之间" class="vorrakh" fetchpriority="high" height="1631" src="../img/vorrakh.webp" width="1500"/>
@@ -44,10 +51,12 @@
 </div>
 <p class="drobne">完整游戏免费：全部二十九片疆域，单人或与好友同玩。</p>
 </div>
+<nav aria-label="进去看看" class="zajrzyj"><ul><li><a href="#bohaterowie"><img alt="" height="300" loading="lazy" src="../img/t/bohaterowie.webp" width="480"/><span>英雄</span></a></li><li><a href="#drzewko"><img alt="" height="300" loading="lazy" src="../img/t/drzewko.webp" width="480"/><span>技能树</span></a></li><li><a href="#krainy"><img alt="" height="300" loading="lazy" src="../img/t/krainy.webp" width="480"/><span>疆域</span></a></li><li><a href="#zamek"><img alt="" height="300" loading="lazy" src="../img/t/zamek.webp" width="480"/><span>城堡</span></a></li><li><a href="#lup"><img alt="" height="300" loading="lazy" src="../img/t/lup.webp" width="480"/><span>战利品与宠物</span></a></li><li><a href="#razem"><img alt="" height="300" loading="lazy" src="../img/t/dom.webp" width="480"/><span>队伍与家园</span></a></li></ul></nav>
 </section>
-<section class="pas gra" id="rozgrywka">
+<section class="pas gra zak" id="rozgrywka">
 <div class="srodek">
 <h2>地牢四十秒</h2>
+<div class="gra-uklad"><div>
 <div class="kino" id="kino">
 <video aria-label="游戏实录" height="720" id="film" playsinline="" poster="../img/rozgrywka.webp" preload="none" width="1280"></video>
 <button aria-label="播放视频" class="wlacz" id="wlacz" type="button">
@@ -57,15 +66,18 @@
 <button aria-pressed="true" data-f="rozgrywka" type="button">游戏实录</button>
 <button aria-pressed="false" data-f="film" type="button">开场动画</button>
 </div>
+</div>
 <div class="zasady">
 <p><strong>每一层都会重新生成</strong> 疆域不变，但房间、陷阱、宝箱和任务每次都不同。</p>
 <p><strong>死亡会后退，但不会清零</strong> 你会回到上两层，失去新得的物品和一半金币，等级和天赋树保留。</p>
 <p><strong>传送门保住战利品</strong> 按一个键即可返回港湾，在那里存放收获、出售多余物品并强化武器。</p>
 </div>
 </div>
+</div>
 </section>
-<section class="zamek" id="zamek">
+<section class="zamek zak" id="zamek">
 <div class="zamek-gora">
+<div class="zamek-pod"><div class="srodek"><nav aria-label="本页分区" class="podzak"><a aria-current="true" href="#zamek">玩法</a><a href="#nagrody">奖励</a></nav></div></div>
 <img alt="桥后燃烧的城堡，怪物正从城门涌出" height="1080" loading="lazy" src="../img/zm/pozar.webp" width="1920"/>
 <div class="zamek-napis"><div class="srodek">
 <h2>一座桥，你能撑过多少波？</h2>
@@ -81,7 +93,12 @@
 <li><div class="kadr karty-mocy"><figure><img alt="" height="272" loading="lazy" src="../img/zm/k_lodz.webp" width="336"/><figcaption>船上弓手</figcaption></figure><figure><img alt="" height="272" loading="lazy" src="../img/zm/k_grom.webp" width="336"/><figcaption>风暴之怒</figcaption></figure><figure><img alt="" height="272" loading="lazy" src="../img/zm/k_szansa.webp" width="336"/><figcaption>第二次机会</figcaption></figure></div>
 <p><strong>每三波一张卡</strong> 三选一，所选卡牌的力量会持续到突袭结束。每次出现的卡都不同。</p></li>
 </ul>
-<h3 class="mur-nagl">走得越远，奖励越好</h3>
+</div>
+</section>
+<section class="pas zamek nagrody zak" id="nagrody">
+<div class="srodek">
+<nav aria-label="本页分区" class="podzak"><a href="#zamek">玩法</a><a aria-current="true" href="#nagrody">奖励</a></nav>
+<h2>走得越远，奖励越好</h2>
 <ol class="mur">
 <li style="--i:0"><img alt="" height="220" loading="lazy" src="../img/zm/n5.webp" width="191"/><div><p class="ile"><b>5</b> 波</p><p>金币、碎片和一枚符文</p></div></li>
 <li style="--i:1"><img alt="" height="200" loading="lazy" src="../img/zm/n10.webp" width="200"/><div><p class="ile"><b>10</b> 波</p><p>守桥者套装部件</p></div></li>
@@ -93,7 +110,7 @@
 <p class="tresc mur-dol">最强者会登上守桥者排行榜，单人与组队分开计算。</p>
 </div>
 </section>
-<section class="pas bohaterowie" id="bohaterowie" style="--pole:#ffc933;--ink:#1b0f22">
+<section class="pas bohaterowie zak" id="bohaterowie" style="--pole:#ffc933;--ink:#1b0f22">
 <div class="srodek">
 <h2>选择谁先下去</h2>
 <p class="podpis tresc">每位英雄战斗方式不同，并有自己的天赋树。点击角色即可查看攻击动作。</p>
@@ -106,6 +123,7 @@
 <dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/berserker_a.webp" width="58"/><dt>斧击</dt><dd>大范围挥砍，同时命中多个敌人</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/berserker_s.webp" width="58"/><dt>钢铁旋风</dt><dd>挥斧旋转，伤害周围所有敌人</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>狂怒</dt><dd>生命低于 40% 时伤害提高 35%</dd></div></dl>
 <ul class="paski"><li>生命<i style="--w:95%"></i></li><li>速度<i style="--w:55%"></i></li><li>伤害<i style="--w:95%"></i></li><li>坚韧<i style="--w:60%"></i></li></ul>
 <p class="odblok">开局即可使用。</p>
+<a class="do-drzewka" href="#drzewko-berserker">查看该英雄的天赋树</a>
 </div>
 <button aria-label="狂战士：查看攻击" class="postac" data-k="berserker" data-n="5" style="--prop:1056/869;--wys:0.869" type="button"><img alt="狂战士" height="869" loading="lazy" src="../img/b/berserker_0.webp" width="1056"/></button>
 </article>
@@ -117,6 +135,7 @@
 <dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/alchemik_a.webp" width="58"/><dt>药瓶</dt><dd>命中即爆炸</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/alchemik_s.webp" width="58"/><dt>酸液大锅</dt><dd>酸液池在 4 秒内伤害其中所有敌人</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>毒药</dt><dd>被击中者在 3 秒内持续掉血</dd></div></dl>
 <ul class="paski"><li>生命<i style="--w:60%"></i></li><li>速度<i style="--w:55%"></i></li><li>伤害<i style="--w:72%"></i></li><li>坚韧<i style="--w:35%"></i></li></ul>
 <p class="odblok">开局即可使用。</p>
+<a class="do-drzewka" href="#drzewko-alchemik">查看该英雄的天赋树</a>
 </div>
 <button aria-label="炼金术士：查看攻击" class="postac" data-k="alchemik" data-n="5" style="--prop:677/754;--wys:0.754" type="button"><img alt="炼金术士" height="754" loading="lazy" src="../img/b/alchemik_0.webp" width="677"/></button>
 </article>
@@ -128,6 +147,7 @@
 <dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/cien_a.webp" width="58"/><dt>刺击</dt><dd>全游戏最快的攻击</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/cien_s.webp" width="58"/><dt>暗影步</dt><dd>瞬移穿过敌人并造成伤害，下一击必定暴击</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>杀手</dt><dd>20% 几率暴击，造成双倍伤害</dd></div></dl>
 <ul class="paski"><li>生命<i style="--w:55%"></i></li><li>速度<i style="--w:100%"></i></li><li>伤害<i style="--w:80%"></i></li><li>坚韧<i style="--w:30%"></i></li></ul>
 <p class="odblok">开局即可使用。</p>
+<a class="do-drzewka" href="#drzewko-cien">查看该英雄的天赋树</a>
 </div>
 <button aria-label="暗影：查看攻击" class="postac" data-k="cien" data-n="5" style="--prop:558/822;--wys:0.822" type="button"><img alt="暗影" height="822" loading="lazy" src="../img/b/cien_0.webp" width="558"/></button>
 </article>
@@ -139,6 +159,7 @@
 <dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/lowczyni_a.webp" width="58"/><dt>箭矢</dt><dd>飞得远，直接贯穿</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/lowczyni_s.webp" width="58"/><dt>箭雨</dt><dd>十二支箭从天而降，落在指定位置</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>鹰眼</dt><dd>远距离伤害提高 30%</dd></div></dl>
 <ul class="paski"><li>生命<i style="--w:58%"></i></li><li>速度<i style="--w:80%"></i></li><li>伤害<i style="--w:76%"></i></li><li>坚韧<i style="--w:30%"></i></li></ul>
 <p class="odblok">击败 60 只怪物后解锁。</p>
+<a class="do-drzewka" href="#drzewko-lowczyni">查看该英雄的天赋树</a>
 </div>
 <button aria-label="女猎手：查看攻击" class="postac" data-k="lowczyni" data-n="5" style="--prop:635/791;--wys:0.791" type="button"><img alt="女猎手" height="791" loading="lazy" src="../img/b/lowczyni_0.webp" width="635"/></button>
 </article>
@@ -150,6 +171,7 @@
 <dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/paladyn_a.webp" width="58"/><dt>剑斩</dt><dd>每第三次攻击释放一道光波</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/paladyn_s.webp" width="58"/><dt>天堂审判</dt><dd>光柱伤害并击晕敌人，圣地治疗全队</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>护盾</dt><dd>受到的伤害减少 20%</dd></div></dl>
 <ul class="paski"><li>生命<i style="--w:100%"></i></li><li>速度<i style="--w:40%"></i></li><li>伤害<i style="--w:72%"></i></li><li>坚韧<i style="--w:100%"></i></li></ul>
 <p class="odblok">击败史莱姆王后解锁。</p>
+<a class="do-drzewka" href="#drzewko-paladyn">查看该英雄的天赋树</a>
 </div>
 <button aria-label="圣骑士：查看攻击" class="postac" data-k="paladyn" data-n="5" style="--prop:1099/881;--wys:0.881" type="button"><img alt="圣骑士" height="881" src="../img/b/paladyn_0.webp" width="1099"/></button>
 </article>
@@ -161,6 +183,7 @@
 <dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/nekromanta_a.webp" width="58"/><dt>灵魂弹</dt><dd>自动追踪敌人</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/nekromanta_s.webp" width="58"/><dt>骸骨军团</dt><dd>三具骷髅与他并肩作战 14 秒</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>收割</dt><dd>被击败的敌人有时会复活为他的仆从</dd></div></dl>
 <ul class="paski"><li>生命<i style="--w:60%"></i></li><li>速度<i style="--w:50%"></i></li><li>伤害<i style="--w:70%"></i></li><li>坚韧<i style="--w:45%"></i></li></ul>
 <p class="odblok">到达第五层后解锁。</p>
+<a class="do-drzewka" href="#drzewko-nekromanta">查看该英雄的天赋树</a>
 </div>
 <button aria-label="死灵法师：查看攻击" class="postac" data-k="nekromanta" data-n="5" style="--prop:893/1000;--wys:1.000" type="button"><img alt="死灵法师" height="1000" loading="lazy" src="../img/b/nekromanta_0.webp" width="893"/></button>
 </article>
@@ -172,18 +195,20 @@
 <dl class="moce"><div><img alt="" height="58" loading="lazy" src="../img/m/kaplanka_a.webp" width="58"/><dt>生命火花</dt><dd>伤害敌人并治疗附近队友</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/kaplanka_s.webp" width="58"/><dt>治疗法阵</dt><dd>6 秒内治疗范围内队友并伤害敌人</dd></div><div><img alt="" height="58" loading="lazy" src="../img/m/pasyw.webp" width="58"/><dt>光环</dt><dd>附近全队伤害提高 8%，受到的伤害减少 6%</dd></div></dl>
 <ul class="paski"><li>生命<i style="--w:62%"></i></li><li>速度<i style="--w:55%"></i></li><li>伤害<i style="--w:60%"></i></li><li>坚韧<i style="--w:55%"></i></li></ul>
 <p class="odblok">开局即可使用。</p>
+<a class="do-drzewka" href="#drzewko-kaplanka">查看该英雄的天赋树</a>
 </div>
 <button aria-label="女祭司：查看攻击" class="postac" data-k="kaplanka" data-n="5" style="--prop:835/1000;--wys:1.000" type="button"><img alt="女祭司" height="1000" loading="lazy" src="../img/b/kaplanka_0.webp" width="835"/></button>
 </article>
 </div>
 </section>
-<section class="pas krainy" id="krainy">
+<section class="pas krainy zak" id="krainy">
 <div class="wprowadz"><div class="srodek">
+<nav aria-label="本页分区" class="podzak"><a aria-current="true" href="#krainy">第1–100层</a><a href="#krainy-101">第101–200层</a><a href="#krainy-201">第201层以下</a><a href="#vorrakh">沃拉克</a></nav>
 <h2>二十九片疆域，层层相叠</h2>
 <p class="tresc">这是地牢的剖面图。每一层疆域包含十层楼，有各自的地形、头目、怪物和故事，尽头还有首领在等你。点击即可一探究竟。</p>
 </div></div>
-<ol class="szyb">
-<li class="warstwa otwarta" style="--g:#53383a;--j:#f3c9b0">
+<ol class="szyb" id="szyb">
+<li class="warstwa otwarta" data-gr="0" style="--g:#53383a;--j:#f3c9b0">
 <h3 style="margin:0;font:inherit"><button aria-controls="w00" aria-expanded="true" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/00s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>1–10</span><span class="nazwa">地穴</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/00.webp" width="232"/>
@@ -194,7 +219,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#234a49;--j:#a9e8d9">
+<li class="warstwa" data-gr="0" style="--g:#234a49;--j:#a9e8d9">
 <h3 style="margin:0;font:inherit"><button aria-controls="w01" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/01s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>11–20</span><span class="nazwa">沉没隧道</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/01.webp" width="144"/>
@@ -205,7 +230,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#34441a;--j:#d5e88a">
+<li class="warstwa" data-gr="0" style="--g:#34441a;--j:#d5e88a">
 <h3 style="margin:0;font:inherit"><button aria-controls="w02" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/02s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>21–30</span><span class="nazwa">诅咒荒林</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/02.webp" width="148"/>
@@ -216,7 +241,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#1b4256;--j:#a8dcf0">
+<li class="warstwa" data-gr="0" style="--g:#1b4256;--j:#a8dcf0">
 <h3 style="margin:0;font:inherit"><button aria-controls="w03" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/03s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>31–40</span><span class="nazwa">沉船海湾</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/03.webp" width="231"/>
@@ -227,7 +252,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#64210f;--j:#ffb98a">
+<li class="warstwa" data-gr="0" style="--g:#64210f;--j:#ffb98a">
 <h3 style="margin:0;font:inherit"><button aria-controls="w04" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/04s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>41–50</span><span class="nazwa">烈焰深渊</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/04.webp" width="125"/>
@@ -238,7 +263,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#664012;--j:#ffd489">
+<li class="warstwa" data-gr="0" style="--g:#664012;--j:#ffd489">
 <h3 style="margin:0;font:inherit"><button aria-controls="w05" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/05s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>51–60</span><span class="nazwa">黄铜熔炉</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/05.webp" width="181"/>
@@ -249,7 +274,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#184d2c;--j:#a5efb4">
+<li class="warstwa" data-gr="0" style="--g:#184d2c;--j:#a5efb4">
 <h3 style="margin:0;font:inherit"><button aria-controls="w06" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/06s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>61–70</span><span class="nazwa">巨蛇丛林</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/06.webp" width="275"/>
@@ -260,7 +285,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#204d7a;--j:#c3e6ff">
+<li class="warstwa" data-gr="0" style="--g:#204d7a;--j:#c3e6ff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w07" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/07s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>71–80</span><span class="nazwa">冰窟</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/07.webp" width="144"/>
@@ -271,7 +296,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#4d2b6c;--j:#eebcff">
+<li class="warstwa" data-gr="0" style="--g:#4d2b6c;--j:#eebcff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w08" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/08s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>81–90</span><span class="nazwa">水晶矿坑</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/08.webp" width="205"/>
@@ -282,7 +307,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#74480a;--j:#ffdf8f">
+<li class="warstwa" data-gr="0" style="--g:#74480a;--j:#ffdf8f">
 <h3 style="margin:0;font:inherit"><button aria-controls="w09" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/09s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>91–100</span><span class="nazwa">蜂巢</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/09.webp" width="229"/>
@@ -293,7 +318,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#2c3f58;--j:#a9f3dc">
+<li class="warstwa" data-gr="1" style="--g:#2c3f58;--j:#a9f3dc">
 <h3 style="margin:0;font:inherit"><button aria-controls="w10" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/10s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>101–110</span><span class="nazwa">蘑菇洞窟</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/10.webp" width="232"/>
@@ -304,7 +329,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#5f0f20;--j:#ffb0b0">
+<li class="warstwa" data-gr="1" style="--g:#5f0f20;--j:#ffb0b0">
 <h3 style="margin:0;font:inherit"><button aria-controls="w11" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/11s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>111–120</span><span class="nazwa">猩红大教堂</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/11.webp" width="155"/>
@@ -315,7 +340,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#701b4f;--j:#ffbfe0">
+<li class="warstwa" data-gr="1" style="--g:#701b4f;--j:#ffbfe0">
 <h3 style="margin:0;font:inherit"><button aria-controls="w12" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/12s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>121–130</span><span class="nazwa">噩梦马戏团</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/12.webp" width="115"/>
@@ -326,7 +351,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#7a541c;--j:#ffe3a6">
+<li class="warstwa" data-gr="1" style="--g:#7a541c;--j:#ffe3a6">
 <h3 style="margin:0;font:inherit"><button aria-controls="w13" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/13s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>131–140</span><span class="nazwa">沙之神殿</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/13.webp" width="144"/>
@@ -337,7 +362,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#345a8c;--j:#d3e9ff">
+<li class="warstwa" data-gr="1" style="--g:#345a8c;--j:#d3e9ff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w14" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/14s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>141–150</span><span class="nazwa">天空遗迹</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/14.webp" width="157"/>
@@ -348,7 +373,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#442a18;--j:#f0d2a4">
+<li class="warstwa" data-gr="1" style="--g:#442a18;--j:#f0d2a4">
 <h3 style="margin:0;font:inherit"><button aria-controls="w15" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/15s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>151–160</span><span class="nazwa">禁忌图书馆</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/15.webp" width="148"/>
@@ -359,7 +384,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#4a1a22;--j:#ffb79c">
+<li class="warstwa" data-gr="1" style="--g:#4a1a22;--j:#ffb79c">
 <h3 style="margin:0;font:inherit"><button aria-controls="w16" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/16s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>161–170</span><span class="nazwa">巨龙要塞</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/16.webp" width="227"/>
@@ -370,7 +395,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#7a2a58;--j:#ffc4e2">
+<li class="warstwa" data-gr="1" style="--g:#7a2a58;--j:#ffc4e2">
 <h3 style="margin:0;font:inherit"><button aria-controls="w17" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/17s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>171–180</span><span class="nazwa">糖果王国</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/17.webp" width="159"/>
@@ -381,7 +406,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#3e4c1c;--j:#dcec9a">
+<li class="warstwa" data-gr="1" style="--g:#3e4c1c;--j:#dcec9a">
 <h3 style="margin:0;font:inherit"><button aria-controls="w18" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/18s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>181–190</span><span class="nazwa">恐龙谷</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/18.webp" width="146"/>
@@ -392,7 +417,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#6a3c1c;--j:#ffd8a2">
+<li class="warstwa" data-gr="1" style="--g:#6a3c1c;--j:#ffd8a2">
 <h3 style="margin:0;font:inherit"><button aria-controls="w19" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/19s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>191–200</span><span class="nazwa">鬼镇</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/19.webp" width="134"/>
@@ -403,7 +428,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#1c4a86;--j:#bfe0ff">
+<li class="warstwa" data-gr="2" style="--g:#1c4a86;--j:#bfe0ff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w20" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/20s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>201–210</span><span class="nazwa">玩具乐园</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/20.webp" width="175"/>
@@ -414,7 +439,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#6a1f34;--j:#ffccd8">
+<li class="warstwa" data-gr="2" style="--g:#6a1f34;--j:#ffccd8">
 <h3 style="margin:0;font:inherit"><button aria-controls="w21" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/21s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>211–220</span><span class="nazwa">樱花园</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/21.webp" width="153"/>
@@ -425,7 +450,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#4a2a5c;--j:#ffcf9a">
+<li class="warstwa" data-gr="2" style="--g:#4a2a5c;--j:#ffcf9a">
 <h3 style="margin:0;font:inherit"><button aria-controls="w22" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/22s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>221–230</span><span class="nazwa">南瓜小镇</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/22.webp" width="141"/>
@@ -436,7 +461,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#25503a;--j:#c8ffa8">
+<li class="warstwa" data-gr="2" style="--g:#25503a;--j:#c8ffa8">
 <h3 style="margin:0;font:inherit"><button aria-controls="w23" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/23s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>231–240</span><span class="nazwa">疯子实验室</span><img alt="" class="boss" height="261" loading="lazy" src="../img/boss/23.webp" width="176"/>
@@ -447,7 +472,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#1c2464;--j:#a8f4ff">
+<li class="warstwa" data-gr="2" style="--g:#1c2464;--j:#a8f4ff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w24" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/24s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L12.0 10.2 L17.6 21.1 L9.2 38.6 L23.4 50.2 L7.5 67.4 L21.8 87.0 L6.1 102.9 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>241–250</span><span class="nazwa">霓虹都市</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/24.webp" width="180"/>
@@ -458,7 +483,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 10.7 L111 8.0 L168 7.5 L231 14.2 L296 15.0 L321 15.3 L380 16.0 L449 11.6 L515 8.9 L588 13.4 L652 12.2 L704 9.3 L768 12.0 L801 14.2 L854 11.1 L917 11.0 L975 12.2 L1016 10.4 L1068 8.7 L1099 10.0 L1158 8.8 L1220 10.1 L1291 8.0 L1358 14.8 L1423 13.0 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#4a368e;--j:#e4d2ff">
+<li class="warstwa" data-gr="2" style="--g:#4a368e;--j:#e4d2ff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w25" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/25s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L8.4 11.4 L18.4 24.7 L9.5 40.1 L20.2 55.3 L11.2 67.7 L19.3 85.7 L7.5 103.5 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>251–260</span><span class="nazwa">梦境之地</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/25.webp" width="161"/>
@@ -469,7 +494,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 13.5 L87 11.5 L151 8.7 L195 9.6 L238 13.7 L267 10.2 L333 9.9 L362 16.4 L412 7.2 L464 8.4 L494 14.0 L550 11.1 L599 12.3 L645 8.0 L706 14.3 L750 10.8 L804 11.5 L848 15.3 L917 8.4 L948 14.5 L1020 13.9 L1057 7.6 L1122 15.8 L1183 14.0 L1256 12.0 L1326 9.5 L1352 15.0 L1411 14.6 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#2c3c6c;--j:#d6e8ff">
+<li class="warstwa" data-gr="2" style="--g:#2c3c6c;--j:#d6e8ff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w26" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/26s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L6.4 20.3 L18.7 32.3 L9.0 50.9 L21.7 62.5 L7.1 82.8 L19.1 94.6 L6.2 103.7 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>261–270</span><span class="nazwa">月球遗迹</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/26.webp" width="139"/>
@@ -480,7 +505,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L19 9.9 L71 7.6 L110 12.7 L181 13.8 L224 10.9 L272 14.0 L346 7.1 L416 14.6 L441 9.4 L477 9.0 L507 8.3 L564 11.2 L592 15.0 L657 9.5 L723 14.4 L772 7.8 L831 15.3 L899 16.0 L930 16.3 L956 10.5 L1007 13.1 L1056 15.6 L1118 15.2 L1176 11.3 L1199 13.1 L1269 8.8 L1343 7.2 L1386 14.1 L1445 12.5 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#0f4a5c;--j:#b8fff4">
+<li class="warstwa" data-gr="2" style="--g:#0f4a5c;--j:#b8fff4">
 <h3 style="margin:0;font:inherit"><button aria-controls="w27" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/27s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L7.9 11.9 L21.2 27.9 L7.2 43.7 L19.1 60.5 L9.7 71.0 L18.0 92.0 L8.6 104.0 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>271–280</span><span class="nazwa">沉没的亚特兰蒂斯</span><img alt="" class="boss" height="260" loading="lazy" src="../img/boss/27.webp" width="290"/>
@@ -491,7 +516,7 @@
 </div></div></div>
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L27 9.3 L56 13.1 L79 8.2 L138 11.2 L161 11.0 L231 11.9 L267 8.3 L315 9.3 L351 7.6 L405 14.5 L453 12.8 L490 16.4 L527 15.7 L550 13.3 L617 12.4 L651 8.6 L724 16.4 L758 10.9 L823 15.2 L847 12.2 L882 7.8 L940 11.6 L973 14.2 L1011 9.5 L1049 8.9 L1115 10.1 L1185 13.5 L1235 15.5 L1277 7.3 L1333 7.6 L1403 16.2 L1445 7.9 L1412 -8 Z"></path></svg>
 </li>
-<li class="warstwa" style="--g:#2a1156;--j:#d8bcff">
+<li class="warstwa" data-gr="2" style="--g:#2a1156;--j:#d8bcff">
 <h3 style="margin:0;font:inherit"><button aria-controls="w28" aria-expanded="false" class="lico" type="button">
 <span class="fryz"><img alt="" height="158" loading="lazy" src="../img/k/28s.webp" width="1920"/></span><svg aria-hidden="true" class="brzeg" preserveaspectratio="none" viewbox="0 0 30 100"><path d="M-8 -4 L12 -4 L11.6 11.1 L20.1 29.0 L9.6 43.3 L21.9 53.6 L9.3 70.3 L22.7 83.7 L9.2 103.4 L-8 104 Z"></path></svg>
 <span class="pietra"><span class="ukryte">楼层 </span>281+</span><span class="nazwa">无尽深渊</span><img alt="" class="boss" height="259" loading="lazy" src="../img/boss/28.webp" width="143"/>
@@ -503,6 +528,9 @@
 <svg aria-hidden="true" class="spod" preserveaspectratio="none" viewbox="0 0 1400 20"><path d="M-10 -8 L-10 9 L62 9.5 L134 11.5 L202 15.3 L232 10.2 L276 8.9 L347 9.0 L381 8.7 L411 14.7 L443 12.6 L472 14.7 L535 16.0 L560 13.4 L619 10.2 L677 10.1 L730 15.1 L795 10.2 L830 16.0 L864 11.5 L908 10.5 L958 8.1 L1004 13.4 L1070 11.7 L1104 9.7 L1136 8.4 L1174 10.6 L1245 14.2 L1315 11.7 L1347 12.4 L1405 16.4 L1439 14.2 L1412 -8 Z"></path></svg>
 </li>
 </ol>
+</section>
+<section class="krainy vorr zak" id="vorrakh">
+<div class="srodek"><nav aria-label="本页分区" class="podzak"><a href="#krainy">第1–100层</a><a href="#krainy-101">第101–200层</a><a href="#krainy-201">第201层以下</a><a aria-current="true" href="#vorrakh">沃拉克</a></nav></div>
 <div class="dno">
 <img alt="Vorrakh 从深渊中升起，俯视圆形竞技场" height="1080" loading="lazy" src="../img/vorrakh_arena.webp" width="1920"/>
 <div class="podpis-dna"><div class="srodek">
@@ -511,16 +539,28 @@
 </div></div>
 </div>
 </section>
-<section class="pas moc" id="moc">
+<section class="pas moc drz zak" id="drzewko">
 <div class="srodek">
-<div class="uklad">
-<div>
 <h2>令人流连的天赋树</h2>
+<div class="drz-okno" id="drz">
+<div aria-label="选择英雄" class="drz-kto" role="group"><button aria-pressed="false" data-k="berserker" style="--k:#ffb26b" title="狂战士" type="button"><img alt="狂战士" height="160" loading="lazy" src="../img/p/berserker.webp" width="160"/></button><button aria-pressed="false" data-k="alchemik" style="--k:#5fcf76" title="炼金术士" type="button"><img alt="炼金术士" height="160" loading="lazy" src="../img/p/alchemik.webp" width="160"/></button><button aria-pressed="false" data-k="cien" style="--k:#b9a0ff" title="暗影" type="button"><img alt="暗影" height="160" loading="lazy" src="../img/p/cien.webp" width="160"/></button><button aria-pressed="false" data-k="lowczyni" style="--k:#174f3a" title="女猎手" type="button"><img alt="女猎手" height="160" loading="lazy" src="../img/p/lowczyni.webp" width="160"/></button><button aria-pressed="false" data-k="paladyn" style="--k:#ffc933" title="圣骑士" type="button"><img alt="圣骑士" height="160" loading="lazy" src="../img/p/paladyn.webp" width="160"/></button><button aria-pressed="false" data-k="nekromanta" style="--k:#62e3b0" title="死灵法师" type="button"><img alt="死灵法师" height="160" loading="lazy" src="../img/p/nekromanta.webp" width="160"/></button><button aria-pressed="false" data-k="kaplanka" style="--k:#58d8cf" title="女祭司" type="button"><img alt="女祭司" height="160" loading="lazy" src="../img/p/kaplanka.webp" width="160"/></button></div>
+<div class="drz-mapa" id="drz-mapa">
+<canvas aria-label="技能树" id="drz-plotno" role="img"></canvas>
+<noscript><img alt="天赋树中央：一圈圈彩色节点，向外延伸出条条路径" height="1180" loading="lazy" src="../img/drzewko.webp" width="1180"/></noscript>
+<div class="drz-dymek" hidden="" id="drz-dymek"></div>
+<div class="drz-lupa"><button aria-label="放大" data-z="1" type="button">+</button><button aria-label="缩小" data-z="-1" type="button">−</button></div>
+</div>
+<div class="drz-opis" id="drz-opis"></div>
+</div>
+<div class="drz-wstep">
 <p class="tresc">每升一级就能点亮一个节点。公共天赋树有 378 个节点，每个职业还有 129 个专属节点。你可以专攻力量、敏捷或魔法，也可以样样都来一点。</p>
 <p class="tresc">改变主意了？怪物有时会掉落遗忘之石，可收回一点天赋。</p>
 </div>
-<div class="drzewko"><img alt="天赋树中央：一圈圈彩色节点，向外延伸出条条路径" height="1180" loading="lazy" src="../img/drzewko.webp" width="1180"/></div>
 </div>
+</section>
+<section class="pas moc zak" id="lup">
+<div class="srodek">
+<nav aria-label="本页分区" class="podzak"><a aria-current="true" href="#lup">传奇装备</a><a href="#wyglad">服装与边框</a><a href="#zwierzaki">宠物</a></nav>
 <div class="lup">
 <div class="lup-gora">
 <div>
@@ -531,16 +571,31 @@
 </div>
 <ul class="rzeczy"><li><img alt="" height="144" loading="lazy" src="../img/i/w_swiat.webp" width="144"/><b>被囚的世界</b><span>三颗小行星绕你旋转，碾压敌人</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/mlot_cyr.webp" width="144"/><b>最后一幕</b><span>暴击会抛出三个爆炸球</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/mleczko.webp" width="144"/><b>蜂王浆</b><span>三只黄蜂保护你并蜇刺敌人</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/w_piesci.webp" width="144"/><b>沃拉克之手</b><span>每 9 秒一只巨拳砸向最近的敌人</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/dukat.webp" width="144"/><b>诅咒金币</b><span>船炮听你号令开火</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/trybik.webp" width="144"/><b>钟表匠之戒</b><span>三个齿轮绕你旋转，切割敌人</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/feniks.webp" width="144"/><b>凤凰之心</b><span>每层一次，以30%生命复活</span></li><li><img alt="" height="144" loading="lazy" src="../img/i/kiel_smoka.webp" width="144"/><b>红龙之牙</b><span>每第八次命中喷出龙焰</span></li></ul>
 </div>
+</div>
+</section>
+<section class="pas moc zak" id="wyglad">
+<div class="srodek">
+<nav aria-label="本页分区" class="podzak"><a href="#lup">传奇装备</a><a aria-current="true" href="#wyglad">服装与边框</a><a href="#zwierzaki">宠物</a></nav>
 <div class="wyglad">
 <h2>一看外观就知道谁说了算</h2>
 <p class="tresc">完成最难的成就可获得带王冠、披风和翅膀的服装，奔跑时翅膀会扇动。共有九套，适合所有角色。</p>
-<ul aria-label="服装" class="zwierzaki stroje"><li><img alt="鲜血之主" height="238" loading="lazy" src="../img/z/st_karmazyn.webp" width="195"/></li><li><img alt="冰之王" height="238" loading="lazy" src="../img/z/st_lod.webp" width="180"/></li><li><img alt="荒林之灵" height="260" loading="lazy" src="../img/z/st_szmaragd.webp" width="233"/></li><li><img alt="太阳王" height="267" loading="lazy" src="../img/z/st_zloty.webp" width="147"/></li><li><img alt="深渊之主" height="250" loading="lazy" src="../img/z/st_otchlan.webp" width="201"/></li><li><img alt="极光天使" height="245" loading="lazy" src="../img/z/st_tecza.webp" width="281"/></li><li><img alt="暗影之主" height="245" loading="lazy" src="../img/z/st_cien.webp" width="185"/></li><li><img alt="怨灵" height="236" loading="lazy" src="../img/z/st_duch.webp" width="177"/></li><li><img alt="群山守护者" height="252" loading="lazy" src="../img/z/st_kamien.webp" width="175"/></li></ul>
+<ul aria-label="服装" class="stroje"><li><img alt="" height="238" loading="lazy" src="../img/z/st_karmazyn.webp" width="195"/><span>鲜血之主</span></li><li><img alt="" height="238" loading="lazy" src="../img/z/st_lod.webp" width="180"/><span>冰之王</span></li><li><img alt="" height="260" loading="lazy" src="../img/z/st_szmaragd.webp" width="233"/><span>荒林之灵</span></li><li><img alt="" height="267" loading="lazy" src="../img/z/st_zloty.webp" width="147"/><span>太阳王</span></li><li><img alt="" height="250" loading="lazy" src="../img/z/st_otchlan.webp" width="201"/><span>深渊之主</span></li><li><img alt="" height="245" loading="lazy" src="../img/z/st_tecza.webp" width="281"/><span>极光天使</span></li><li><img alt="" height="245" loading="lazy" src="../img/z/st_cien.webp" width="185"/><span>暗影之主</span></li><li><img alt="" height="236" loading="lazy" src="../img/z/st_duch.webp" width="177"/><span>怨灵</span></li><li><img alt="" height="252" loading="lazy" src="../img/z/st_kamien.webp" width="175"/><span>群山守护者</span></li></ul>
 <p class="tresc">每 30 级英雄头像框也会变化。到九十级时，会有一条喷火的龙缠绕其上。</p>
-<ul aria-label="头像框" class="ramki"><li><img alt="白银符文, 等级 30" height="328" loading="lazy" src="../img/z/ra_1.webp" width="291"/></li><li><img alt="黄金之翼, 等级 60" height="334" loading="lazy" src="../img/z/ra_2.webp" width="398"/></li><li><img alt="龙焰, 等级 90" height="347" loading="lazy" src="../img/z/ra_3.webp" width="371"/></li><li><img alt="风暴水晶, 等级 120" height="345" loading="lazy" src="../img/z/ra_4.webp" width="310"/></li><li><img alt="深渊之眼, 等级 150" height="320" loading="lazy" src="../img/z/ra_5.webp" width="282"/></li></ul>
+<ul aria-label="头像框" class="ramki"><li><img alt="" height="328" loading="lazy" src="../img/z/ra_1.webp" width="291"/><span>白银符文, 等级 30</span></li><li><img alt="" height="334" loading="lazy" src="../img/z/ra_2.webp" width="398"/><span>黄金之翼, 等级 60</span></li><li><img alt="" height="347" loading="lazy" src="../img/z/ra_3.webp" width="371"/><span>龙焰, 等级 90</span></li><li><img alt="" height="345" loading="lazy" src="../img/z/ra_4.webp" width="310"/><span>风暴水晶, 等级 120</span></li><li><img alt="" height="320" loading="lazy" src="../img/z/ra_5.webp" width="282"/><span>深渊之眼, 等级 150</span></li></ul>
 </div>
 </div>
 </section>
-<section class="pas razem" id="razem">
+<section class="pas zwierz zak" id="zwierzaki">
+<div class="srodek">
+<nav aria-label="本页分区" class="podzak"><a href="#lup">传奇装备</a><a href="#wyglad">服装与边框</a><a aria-current="true" href="#zwierzaki">宠物</a></nav>
+<h2>与你一同成长的宠物</h2>
+<p class="tresc">三十二只宠物跟随你穿越地牢并拾取战利品。每只都会进化三次：变大、给你加成，从第二次进化起与你并肩作战。</p>
+<p class="tresc">这里展示其中十只：幼体与最终进化形态。</p>
+<ul aria-label="宠物" class="menazeria"><li><img alt="" height="246" loading="lazy" src="../img/z/e_lis.webp" width="281"/><span>火狐 &amp; 九尾</span></li><li><img alt="" height="213" loading="lazy" src="../img/z/e_zolw.webp" width="229"/><span>符文乌龟 &amp; 世界龟</span></li><li><img alt="" height="209" loading="lazy" src="../img/z/e_feniks.webp" width="368"/><span>凤凰 &amp; 太阳凤凰</span></li><li><img alt="" height="235" loading="lazy" src="../img/z/e_kot.webp" width="218"/><span>黑猫 &amp; 月之守护者</span></li><li><img alt="" height="246" loading="lazy" src="../img/z/e_smok.webp" width="340"/><span>幼龙 &amp; 远古巨龙</span></li><li><img alt="" height="240" loading="lazy" src="../img/z/e_kraken.webp" width="254"/><span>克拉肯 &amp; 深海之主</span></li><li><img alt="" height="222" loading="lazy" src="../img/z/e_golem.webp" width="260"/><span>小石子 &amp; 泰坦</span></li><li><img alt="" height="210" loading="lazy" src="../img/z/e_jednorozec.webp" width="298"/><span>独角兽 &amp; 极光独角兽</span></li><li><img alt="" height="246" loading="lazy" src="../img/z/e_hydra.webp" width="263"/><span>九头蛇 &amp; 七头女王</span></li><li><img alt="" height="184" loading="lazy" src="../img/z/e_sowa.webp" width="347"/><span>贤者猫头鹰 &amp; 星辰猫头鹰</span></li></ul>
+</div>
+</section>
+<section class="pas razem zak" id="razem">
+<div class="srodek"><nav aria-label="本页分区" class="podzak"><a aria-current="true" href="#razem">一起玩</a><a href="#dom">你在港湾的家</a></nav></div>
 <div class="srodek uklad">
 <div>
 <h2>电脑与手机同队作战</h2>
@@ -554,21 +609,20 @@
 </div>
 </div>
 </section>
-<section class="pas dom" id="dom">
+<section class="pas dom zak" id="dom">
 <div class="srodek">
+<nav aria-label="本页分区" class="podzak"><a href="#razem">一起玩</a><a aria-current="true" href="#dom">你在港湾的家</a></nav>
 <div class="uklad">
 <div class="pokoj"><img alt="港湾中玩家房屋的内部：家具、战利品和壁炉" height="933" loading="lazy" src="../img/dom.webp" width="1400"/></div>
 <div>
 <h2>然后回到自己的家</h2>
 <p>在港湾搭起小屋，一路扩建成拥有六个房间的城堡。有六百多件家具和装饰，被击败的首领还会留下战利品。</p>
 <p>好友可以来做客，并在留言簿上签名。</p>
-<p>三十二只宠物跟随你穿越地牢并拾取战利品。每只都会进化三次：变大、给你加成，从第二次进化起与你并肩作战。</p>
 </div>
 </div>
-<ul aria-label="宠物" class="zwierzaki"><li><img alt="火狐 &amp; 九尾" height="246" loading="lazy" src="../img/z/e_lis.webp" width="281"/></li><li><img alt="符文乌龟 &amp; 世界龟" height="213" loading="lazy" src="../img/z/e_zolw.webp" width="229"/></li><li><img alt="凤凰 &amp; 太阳凤凰" height="209" loading="lazy" src="../img/z/e_feniks.webp" width="368"/></li><li><img alt="黑猫 &amp; 月之守护者" height="235" loading="lazy" src="../img/z/e_kot.webp" width="218"/></li><li><img alt="幼龙 &amp; 远古巨龙" height="246" loading="lazy" src="../img/z/e_smok.webp" width="340"/></li><li><img alt="克拉肯 &amp; 深海之主" height="240" loading="lazy" src="../img/z/e_kraken.webp" width="254"/></li><li><img alt="小石子 &amp; 泰坦" height="222" loading="lazy" src="../img/z/e_golem.webp" width="260"/></li><li><img alt="独角兽 &amp; 极光独角兽" height="210" loading="lazy" src="../img/z/e_jednorozec.webp" width="298"/></li><li><img alt="九头蛇 &amp; 七头女王" height="246" loading="lazy" src="../img/z/e_hydra.webp" width="263"/></li><li><img alt="贤者猫头鹰 &amp; 星辰猫头鹰" height="184" loading="lazy" src="../img/z/e_sowa.webp" width="347"/></li></ul>
 </div>
 </section>
-<section class="pas pobierz" id="pobierz">
+<section class="pas pobierz zak" id="pobierz">
 <img alt="" class="paszcza" height="1080" loading="lazy" src="../img/paszcza.webp" width="1920"/>
 <div class="srodek">
 <h2>下载完整游戏</h2>
@@ -576,14 +630,14 @@
 <div class="paczki">
 <article class="paczka">
 <h3><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="17" rx="2.5" width="26" x="3" y="5"></rect><path d="M12 28h8M16 22v6"></path></svg>电脑版</h3>
-<p class="dane">版本 <b id="v-pc">96</b>，ZIP 文件 302 MB，解压后 559 MB。需要 64 位 Windows 10 或 11。支持七种语言，包括中文。</p>
+<p class="dane">版本 <b id="v-pc">97</b>，ZIP 文件 302 MB，解压后 559 MB。需要 64 位 Windows 10 或 11。支持七种语言，包括中文。</p>
 <a class="guzik" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Windows.zip">下载 Windows 版</a>
 <ol class="kroki"><li>解压下载的文件，例如解压到桌面。</li><li>打开文件夹并运行 MROKHELM.exe。</li><li>如果 Windows 提示未知发布者，请选择“更多信息”，再选择“仍要运行”。</li></ol>
 <p class="uwaga">出现警告是因为游戏没有付费的数字签名。</p>
 </article>
 <article class="paczka">
 <h3><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 32 32"><rect height="27" rx="3.5" width="15" x="8.5" y="2.5"></rect><path d="M14.5 25h3"></path></svg>手机版</h3>
-<p class="dane">版本 <b id="v-tel">96</b>，APK 文件 201 MB。需要 Android 8 或更高版本。支持七种语言，包括中文。</p>
+<p class="dane">版本 <b id="v-tel">97</b>，APK 文件 201 MB。需要 Android 8 或更高版本。支持七种语言，包括中文。</p>
 <a class="guzik" href="https://github.com/mineczek82/mrokhelm/releases/latest/download/MROKHELM-Android.apk">下载安卓版</a>
 <ol class="kroki"><li>在手机上下载文件，并从下载列表中打开。</li><li>手机询问时，请允许浏览器安装应用。</li><li>点击“安装”，然后启动游戏。</li></ol>
 <p class="uwaga">画质自动调整，操作专为拇指设计。</p>
@@ -593,13 +647,13 @@
 <p class="takze">你也可以在 <a href="https://mineczek82.itch.io/mrokhelm">itch.io</a> 和 <a href="https://www.indiedb.com/games/mrokhelm">IndieDB</a> 上找到本游戏。</p>
 </div>
 </section>
-<section class="pas nowosci" id="nowosci">
+<section class="pas nowosci zak" id="nowosci">
 <div class="srodek uklad">
 <h2>更新内容</h2>
-<div class="nowosci-miejsce"><ol class="nowosci-lista" data-gotowe="1"><li><p class="wer"><b>版本 96</b> 2027年1月1日</p><h3 lang="en">The Castle Raid is easier to find</h3><ul lang="en"><li>The hero screen has a new Castle Raid button. It takes you straight to the boat</li><li>In the Haven a golden arrow shows the way to the boat until you sail for the first time</li><li>The boat is now marked on the Haven map</li></ul></li><li><p class="wer"><b>版本 95</b> 2027年1月1日</p><h3 lang="en">Castle Raid: one bridge, waves of monsters and better and better rewards</h3><ul lang="en"><li>A new mode. A boat waits at the quay in the Haven and takes you to the bridge before the castle. Sail solo or with your team</li><li>Every wave is stronger, and one of six commanders leads every fifth one. Monsters also climb out of the moat and fly over the water</li><li>Watch out for shield-bearers: their blow knocks you into the moat. Fireballs and tar come down from the walls</li><li>After every third wave you pick one of three power cards for this raid</li><li>From wave ten a storm rages over the bridge, and from wave twenty the castle is on fire</li><li>The further you get, the better the reward: pieces of the Bridge Guard set, the Ram weapon, a torch aura, the Gargoyle pet and the Lord of the Castle outfit</li><li>A ranking of bridge defenders, solo and in a team</li></ul></li><li><p class="wer"><b>版本 94</b> 2026年12月31日</p><h3 lang="en">Every floor boss now has its own ending</h3><ul lang="en"><li>Nineteen new boss endings. Together with the first six, every floor boss now has one</li><li>The Mad Archmage turns himself into a frog, the Lich's book comes to life, and a baby dragon hatches from the Red Dragon's egg</li><li>A rabbit jumps out of the Ringmaster's box, and a cactus in the Sheriff's hat challenges you to a duel with flowers</li><li>Walk up to a keepsake and it will respond: the Storm Lord's little cloud rains on your head, and the Hive Queen's bee flies around you</li><li>Keepsakes now land next to the loot, so they don't cover it</li></ul></li><li><p class="wer"><b>版本 93</b> 2026年12月31日</p><h3 lang="en">Six bosses now say goodbye in their own way</h3><ul lang="en"><li>The Oni Shogun falls into cherry petals, and they fold into a paper lantern. This was Cheng's idea on IndieDB, thank you!</li><li>The Ripped Teddy leaves a small plush bear behind. It waves, yawns and falls asleep</li><li>The Cake Colossus leaves a cupcake that blows out its own candle, and a laughing pumpkin grows where the Pumpkin King fell</li><li>The Tyrant Rex turns into a museum skeleton, and somebody is hiding under Captain Kraken's hat</li><li>The little keepsakes stay on the floor until you leave it</li></ul></li><li><p class="wer"><b>版本 92</b> 2026年12月31日</p><h3 lang="en">Invite friends, earn rewards</h3><ul lang="en"><li>Everyone has their own invitation code. You will find it in the menu, under "Invite friends"</li><li>When a friend beats their first boss, you get a reward: the Pathfinder title for one friend, the Lantern Circle aura for three, the Messenger Pigeon for five and the Royal Herald outfit for ten</li><li>Your friend gets something too: the Campfire aura after their first boss</li><li>The rewards only change how you look, they make nobody stronger</li><li>On phones, the Achievements button no longer shows a strange number to new players</li></ul></li><li><p class="wer"><b>版本 91</b> 2026年12月31日</p><h3 lang="en">Boss finishers and twice the weather</h3><ul lang="en"><li>Beating a boss is now a show: time slows down, the camera moves in, and the boss cracks from the inside and bursts in the colours of its land. The Cake Colossus falls apart into candy</li><li>Every land now has two or three kinds of weather that take turns. Watch for the dragon's shadow over the Dragon Stronghold, the rainbow in the Sky Ruins and the fireworks in Neon City</li><li>You can now turn the weather off on your phone too, in Options</li><li>The labels next to the stairs stay readable even in the heaviest snowstorm</li><li>Lightning in the Sky Ruins no longer hurts your eyes</li></ul></li></ol></div>
+<div class="nowosci-miejsce"><ol class="nowosci-lista" data-gotowe="1"><li><details open=""><summary><p class="wer"><b>版本 97</b> 2027年1月1日</p><h3 lang="en">A new Haven: everything is close by</h3></summary><ul lang="en"><li>The Haven has been rebuilt. The boat to the castle, the houses and the waterside square are right outside the hall</li><li>When you return from the dungeon, you step out of your own portal on the square. Everyone in the Haven can see it with the look you chose</li><li>New house board: see the houses of players who are in the Haven and visit any with an open door</li><li>Only four houses stand by the square: yours and your party's</li></ul></details></li><li><details><summary><p class="wer"><b>版本 96</b> 2027年1月1日</p><h3 lang="en">The Castle Raid is easier to find</h3></summary><ul lang="en"><li>The hero screen has a new Castle Raid button. It takes you straight to the boat</li><li>In the Haven a golden arrow shows the way to the boat until you sail for the first time</li><li>The boat is now marked on the Haven map</li></ul></details></li><li><details><summary><p class="wer"><b>版本 95</b> 2027年1月1日</p><h3 lang="en">Castle Raid: one bridge, waves of monsters and better and better rewards</h3></summary><ul lang="en"><li>A new mode. A boat waits at the quay in the Haven and takes you to the bridge before the castle. Sail solo or with your team</li><li>Every wave is stronger, and one of six commanders leads every fifth one. Monsters also climb out of the moat and fly over the water</li><li>Watch out for shield-bearers: their blow knocks you into the moat. Fireballs and tar come down from the walls</li><li>After every third wave you pick one of three power cards for this raid</li><li>From wave ten a storm rages over the bridge, and from wave twenty the castle is on fire</li><li>The further you get, the better the reward: pieces of the Bridge Guard set, the Ram weapon, a torch aura, the Gargoyle pet and the Lord of the Castle outfit</li><li>A ranking of bridge defenders, solo and in a team</li></ul></details></li><li><details><summary><p class="wer"><b>版本 94</b> 2026年12月31日</p><h3 lang="en">Every floor boss now has its own ending</h3></summary><ul lang="en"><li>Nineteen new boss endings. Together with the first six, every floor boss now has one</li><li>The Mad Archmage turns himself into a frog, the Lich's book comes to life, and a baby dragon hatches from the Red Dragon's egg</li><li>A rabbit jumps out of the Ringmaster's box, and a cactus in the Sheriff's hat challenges you to a duel with flowers</li><li>Walk up to a keepsake and it will respond: the Storm Lord's little cloud rains on your head, and the Hive Queen's bee flies around you</li><li>Keepsakes now land next to the loot, so they don't cover it</li></ul></details></li><li><details><summary><p class="wer"><b>版本 93</b> 2026年12月31日</p><h3 lang="en">Six bosses now say goodbye in their own way</h3></summary><ul lang="en"><li>The Oni Shogun falls into cherry petals, and they fold into a paper lantern. This was Cheng's idea on IndieDB, thank you!</li><li>The Ripped Teddy leaves a small plush bear behind. It waves, yawns and falls asleep</li><li>The Cake Colossus leaves a cupcake that blows out its own candle, and a laughing pumpkin grows where the Pumpkin King fell</li><li>The Tyrant Rex turns into a museum skeleton, and somebody is hiding under Captain Kraken's hat</li><li>The little keepsakes stay on the floor until you leave it</li></ul></details></li><li><details><summary><p class="wer"><b>版本 92</b> 2026年12月31日</p><h3 lang="en">Invite friends, earn rewards</h3></summary><ul lang="en"><li>Everyone has their own invitation code. You will find it in the menu, under "Invite friends"</li><li>When a friend beats their first boss, you get a reward: the Pathfinder title for one friend, the Lantern Circle aura for three, the Messenger Pigeon for five and the Royal Herald outfit for ten</li><li>Your friend gets something too: the Campfire aura after their first boss</li><li>The rewards only change how you look, they make nobody stronger</li><li>On phones, the Achievements button no longer shows a strange number to new players</li></ul></details></li></ol></div>
 </div>
 </section>
-<section class="pas pytania" id="pytania">
+<section class="pas pytania zak" id="pytania">
 <div class="srodek uklad">
 <h2>常见问题</h2>
 <div><details><summary>游戏多少钱？</summary><p>完全免费。整个游戏免费且没有广告。想支持我们的玩家可以获得额外的高级外观。所有能提升实力的东西都可以通过游玩获得。</p></details><details><summary>游戏支持哪些语言？</summary><p>七种：英语、波兰语、德语、西班牙语、葡萄牙语、俄语和中文。可在菜单中切换，组队时每个人都能使用自己的语言。</p></details><details><summary>玩游戏需要联网吗？</summary><p>单人可离线游玩。只有联机、玩家列表和更新需要网络。</p></details><details><summary>我用手机，朋友用电脑，能一起玩吗？</summary><p>可以，是同一款游戏。一人选择“和朋友一起玩”，创建游戏并分享代码，另一人输入即可。</p></details><details><summary>进度能从电脑转移到手机吗？</summary><p>可以。在游戏菜单中选择“云存档”，开启保存，并在另一台设备上输入代码。否则每台设备各有独立存档。</p></details><details><summary>为什么 Windows 会弹出警告？</summary><p>因为游戏没有付费的数字签名，系统无法识别发布者。请只从本页面或我们的 GitHub 下载。</p></details><details><summary>有 iPhone 或 Mac 版本吗？</summary><p>暂时没有。游戏支持 Windows 和安卓。</p></details><details><summary>我发现了错误，在哪里报告？</summary><p>在游戏菜单中点击“报告错误”，或在 <a href="https://github.com/mineczek82/mrokhelm/issues">GitHub</a> 上描述。</p></details></div>
@@ -613,6 +667,6 @@
 <small>本页所有图片和视频均来自游戏及其模型。本页不使用 Cookie，也不跟踪任何人。</small>
 </div>
 </footer>
-<script>window.TXT={"Znajomy zaprasza cię do gry": "好友邀请你来玩", "Kod od znajomego": "好友的邀请码", "Pobierz grę i wpisz ten kod przy pierwszym uruchomieniu. Gdy pokonasz pierwszego bossa, oboje dostaniecie nagrodę.": "下载游戏，并在第一次启动时输入这个邀请码。你击败第一个首领后，你们俩都会获得奖励。", "Skopiuj kod": "复制邀请码", "Kod skopiowany": "邀请码已复制", "Na iPhone’a gry jeszcze nie ma.": "目前还没有 iPhone 版本。", " Zagrasz na komputerze z Windowsem albo na telefonie z Androidem. Skopiuj adres i wyślij go sobie na komputer.": "你可以在 Windows 电脑或安卓手机上游玩。请复制网址并发送到你的电脑。", "Skopiuj adres": "复制网址", "Skopiowano": "已复制", "Otwórz w Chrome": "在 Chrome 中打开", "Jesteś w przeglądarce TikToka": "你正在使用 TikTok 内置浏览器", "Jesteś w przeglądarce Instagrama": "你正在使用 Instagram 内置浏览器", "Jesteś w przeglądarce Facebooka": "你正在使用 Facebook 内置浏览器", "Jesteś w przeglądarce Snapchata": "你正在使用 Snapchat 内置浏览器", ", a ona często blokuje pobieranie. Otwórz stronę w Chrome i dopiero tam pobierz grę.": "，它经常会阻止下载。请在 Chrome 中打开本页，再下载游戏。", "Nie działa? Kliknij trzy kropki w rogu ekranu i wybierz „Otwórz w przeglądarce”.": "没有反应？点击屏幕角落的三个点，选择“在浏览器中打开”。", "Nagranie z gry": "游戏实录", "Film otwierający": "开场动画"};window.JEZ={"pl": "Ta strona jest też po polsku", "en": "This page is also in English", "de": "Diese Seite gibt es auch auf Deutsch", "es": "Esta página también está en español", "pt": "Esta página também está em português", "ru": "Эта страница есть и на русском", "zh": "本页面也有中文版"};</script><script src="../js/strona.js"></script>
+<script>window.TXT={"Znajomy zaprasza cię do gry": "好友邀请你来玩", "Kod od znajomego": "好友的邀请码", "Pobierz grę i wpisz ten kod przy pierwszym uruchomieniu. Gdy pokonasz pierwszego bossa, oboje dostaniecie nagrodę.": "下载游戏，并在第一次启动时输入这个邀请码。你击败第一个首领后，你们俩都会获得奖励。", "Skopiuj kod": "复制邀请码", "Kod skopiowany": "邀请码已复制", "Na iPhone’a gry jeszcze nie ma.": "目前还没有 iPhone 版本。", " Zagrasz na komputerze z Windowsem albo na telefonie z Androidem. Skopiuj adres i wyślij go sobie na komputer.": "你可以在 Windows 电脑或安卓手机上游玩。请复制网址并发送到你的电脑。", "Skopiuj adres": "复制网址", "Skopiowano": "已复制", "Otwórz w Chrome": "在 Chrome 中打开", "Jesteś w przeglądarce TikToka": "你正在使用 TikTok 内置浏览器", "Jesteś w przeglądarce Instagrama": "你正在使用 Instagram 内置浏览器", "Jesteś w przeglądarce Facebooka": "你正在使用 Facebook 内置浏览器", "Jesteś w przeglądarce Snapchata": "你正在使用 Snapchat 内置浏览器", ", a ona często blokuje pobieranie. Otwórz stronę w Chrome i dopiero tam pobierz grę.": "，它经常会阻止下载。请在 Chrome 中打开本页，再下载游戏。", "Nie działa? Kliknij trzy kropki w rogu ekranu i wybierz „Otwórz w przeglądarce”.": "没有反应？点击屏幕角落的三个点，选择“在浏览器中打开”。", "Nagranie z gry": "游戏实录", "Film otwierający": "开场动画", "Drzewko klasy": "职业树", "Wspólne drzewko": "通用天赋树", "Całe drzewko": "完整天赋树", "Ścieżka klasy": "职业路径", "kamień węgielny": "核心天赋", "Wybierz ścieżkę": "选择一条路线", "Węzły do zdobycia": "可解锁的节点", "Kliknij ścieżkę albo węzeł na mapie, a zobaczysz dokładny opis.": "点选一条路线或图上的节点，即可查看详细说明。"};window.JEZ={"pl": "Ta strona jest też po polsku", "en": "This page is also in English", "de": "Diese Seite gibt es auch auf Deutsch", "es": "Esta página también está en español", "pt": "Esta página também está em português", "ru": "Эта страница есть и на русском", "zh": "本页面也有中文版"};</script><script src="../js/strona.js"></script>
 </body>
 </html>
