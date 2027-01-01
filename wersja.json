@@ -1,7 +1,7 @@
 {
-"v": 95,
+"v": 96,
 "shell": 2,
-"opis": "Najazd na zamek: jeden most, fale potworów i coraz lepsze nagrody • Nowy tryb. Na nabrzeżu w Przystani czeka łódź, która zawiezie Cię na most przed zamkiem. Możesz płynąć w pojedynkę albo z drużyną¦Castle Raid: one bridge, waves of monsters and better and better rewards",
+"opis": "Łatwiej trafisz na Najazd na zamek • Przy wyborze bohatera jest nowy przycisk Najazd na zamek. Prowadzi prosto do łodzi¦The Castle Raid is easier to find • The hero screen has a new Castle Raid button. It takes you straight to the boat",
 "files": {
 "fonts/alegreya-sc-cyrillic-700-normal.woff2": [
 "95dc6c1b95dfb560dedede7a3232bf5f67259b7c71d4829b1261d49c9d4742af",
@@ -40,8 +40,8 @@
 337008
 ],
 "index.html": [
-"43178229adc673b63f3a82c1906816fc8853173c5f2af9bab6c5e55e91ee3bbe",
-14606
+"a1616b3a5f8f850a90e1735ce480033d53f2ab01a910910073c8ecf5144f2ef7",
+14649
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -552,28 +552,28 @@
 17829
 ],
 "src/lang_de.js": [
-"fcd5f909355024c627c2fa64bf090a0c1583a9d6ba9d5c5803ca73022d63db12",
-298859
+"fddde22083d71b870bd74b067303d74007c6bcc382b0b85c24f42188eec503e4",
+299002
 ],
 "src/lang_en.js": [
-"2ac7161727c9d9c2a0887ed6a8f5e0b63ca3d02c3223ffc251905a206cac1251",
-284267
+"6c100263379251e063e05c6292591deaba454bc0ac584c31d99d01a522feedc4",
+284421
 ],
 "src/lang_es.js": [
-"27c69f91be2c98538bd2f13be2cd27d378cd0a779c810e282f580a5a5f4f9142",
-298384
+"b68cf1cb9a93bfb9a29614e6cf60531630874e5c61b4ed9f25017bbd966b6972",
+298535
 ],
 "src/lang_pt.js": [
-"8fda97efae47f8b1139555acd06f4ecfaad1a31fdf7d9fdc32f9560835f53e08",
-294656
+"69977047218d2198e34875eb3e330cb98b025c1e366d6125c037a621e65caed5",
+294802
 ],
 "src/lang_ru.js": [
-"407374525d7b900c625120484e8ce6a58eb118b2e99f79c7f64b3ed24e827758",
-378868
+"912b198e8d9b71e218f7c6d01bea512cc44ca6d262e1c6cd8fe9750f1a1abd19",
+379064
 ],
 "src/lang_zh.js": [
-"867d3937169f7ffa9be575ff52afc7367c86d4f05324ae68c54debd1ace618a2",
-272944
+"1d3c7f5930fff7732c212e8ac58d7e9835328be3a524e6d7f1afc76430a313a6",
+273092
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -628,8 +628,8 @@
 36675
 ],
 "src/menu2.js": [
-"6c1c272b59b43b26708c3edfea13c6dfd5d1c849eadee0cb0dec1c12a9f15e94",
-25733
+"dddfca2811a610eb62ad6e1b7627dbb8f9d547373a9e9a92ba248e1cbb23b2ab",
+26110
 ],
 "src/menu_art.js": [
 "ed782d000d32e03ac1cb1b03895427a23fc239046f4a545c0e1bd1d0506d161c",
@@ -668,8 +668,8 @@
 28917
 ],
 "src/mobui.js": [
-"a43d3682e5bd7efb6527b39309e90dd20a6396195af5f8b12f0b77bafb10990e",
-61795
+"c163c394aa34a5b7c09c490e3018d91669a0aeb6b6d1fa6db2dcd88285ced250",
+62000
 ],
 "src/monsters.js": [
 "2d112df1ab99b44af4002cb353c85bb470d80b2cc3a243129678d71dd3907602",
@@ -1040,7 +1040,7 @@
 5294
 ],
 "src/report.js": [
-"d421582ec6a3c12fb270a26c2fecb225c2bb94d50cf03c115a06ffebcc89de0e",
+"5e76b4eed6f3732fb2b8dd292812e2891f6ccc4d81aacaafbfacb9b943fd57d8",
 12850
 ],
 "src/runsave.js": [
@@ -1290,6 +1290,10 @@
 "src/zamek_art.js": [
 "01ee73eaad65a7782b328fdcd1e70d9c6ba78707d54f1bf406dad53f807d407e",
 428612
+],
+"src/zamek_droga.js": [
+"a66e481e303eda95582ea0e603ddb16b606fa9e3770ba163091882d7bd71e07d",
+5535
 ],
 "src/zamek_karty_art.js": [
 "420f4bcec6e4430bb7fd4a4821ec34ad12044d55bc7c723dd837788a416e594b",

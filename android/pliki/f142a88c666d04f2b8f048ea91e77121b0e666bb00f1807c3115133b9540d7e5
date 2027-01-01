@@ -304,6 +304,7 @@
 <script src="src/zamek.js"></script>
 <script src="src/zamek_noc.js"></script>
 <script src="src/zamek_rank.js"></script>
+<script src="src/zamek_droga.js"></script>
 <script src="src/pad.js"></script>
 <script src="src/main.js"></script>
 </body>
