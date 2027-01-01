@@ -1,7 +1,7 @@
 {
-"v": 9600,
+"v": 9700,
 "shell": 1,
-"opis": "Łatwiej trafisz na Najazd na zamek • Przy wyborze bohatera jest nowy przycisk Najazd na zamek. Prowadzi prosto do łodzi¦The Castle Raid is easier to find • The hero screen has a new Castle Raid button. It takes you straight to the boat",
+"opis": "Nowa Przystań: wszystko jest blisko • Przystań jest zbudowana od nowa. Łódź na zamek, domy i plac nad wodą są zaraz za wyjściem z sali¦A new Haven: everything is close by • The Haven has been rebuilt. The boat to the castle, the houses and the waterside square are right outside the hall",
 "url": "https://github.com/mineczek82/mrokhelm/releases/latest",
 "files": {
 "a/006e7b153ed640b9.webp": [
@@ -2977,12 +2977,12 @@
 8056
 ],
 "fonts/noto-serif-sc-mrok-900-normal.woff2": [
-"40bd1d411e9da0effb91e02b2f996ea74d14b61b4f1b4a67d6f724fd196ec4b9",
-337008
+"db4eacbbe614461780ba888add9e6fed614dd523a3d33caf11132cba1f7ae230",
+337324
 ],
 "index.html": [
-"f142a88c666d04f2b8f048ea91e77121b0e666bb00f1807c3115133b9540d7e5",
-14688
+"13468593ace86da27bf01c2848ee0ed55b23b2614bb2ea49c7103d7f6e03e0f9",
+14780
 ],
 "lib/peerjs.min.js": [
 "ad5d8870d1e389914f9cba8d35be313c4327c69ee0a221e482e9bf7621136fe5",
@@ -3125,8 +3125,8 @@
 22491
 ],
 "src/brama.js": [
-"10529517faef3ce61be2ccf3b38e65dd2269649986f6d978a56381e201e7191d",
-9248
+"a8bc4d47ca64891e6e3383246550f38237792eee1094681ca343fc40dbba0ca5",
+9260
 ],
 "src/brama_art.js": [
 "e723817130a0854ba7fddecb11349ade0daac9cbd257c1fa8390cc6732e8943f",
@@ -3181,8 +3181,8 @@
 64162
 ],
 "src/coop.js": [
-"f5452e37689db4b76f0cfdc0f024cf8259d828311bbe4dd8de56537ff300e89c",
-48834
+"dbb51d50eed3c54c482ad111646b3e800140f2ed959e1a25ab6f08765ce96202",
+48870
 ],
 "src/coop_ui.js": [
 "3b997227b3c1359534fbcc39bc9b2a4af58fc7b3b2fabee9d37cb48df67ddd61",
@@ -3217,8 +3217,8 @@
 39454
 ],
 "src/dom2.js": [
-"90ee88a0cedb9f141277942d3cdd7dbd36ce759aeccf66003845d812641f4ddd",
-27039
+"9113f2469e36fb2bc43aa59f12885e88d43457dd271abf69f82f64592dcd693a",
+27014
 ],
 "src/dom3.js": [
 "1d8d73c5227ee72a726dd8facdb184af23a15407e33ec027cbfa59ca7b4309a6",
@@ -3240,6 +3240,10 @@
 "a43f84908d091cbb71de3cee247c538f7ebd696c13818bd638404b2c17fd6b6f",
 31780
 ],
+"src/domy_tablica.js": [
+"4de8d8aa2b22d74c2e85995255862f867a6be3fa25073339afd524d2bb9197a7",
+4150
+],
 "src/dropit.js": [
 "ba497e83c35b7cf6ed462e11680189524efa66683cdd6b26cd34d2e40aa57d9f",
 4554
@@ -3249,8 +3253,8 @@
 2963
 ],
 "src/duel.js": [
-"f5ce59e9a847aee1f59c2501506d29ec24d570313089a5b731f0300b1d860a40",
-30839
+"b7f73cf7ad3b9cd6d73098c4f6b031ed2554cab7772d9b3af00574c03f26a1ac",
+31001
 ],
 "src/dungeon.js": [
 "d01912185e5fb2e28957b41276dbee3724ff09f9ca46027263a4117613da6d1f",
@@ -3493,28 +3497,28 @@
 17829
 ],
 "src/lang_de.js": [
-"fddde22083d71b870bd74b067303d74007c6bcc382b0b85c24f42188eec503e4",
-299002
+"72e0740c6cd64becf178f87f864d94a6c269c110f1f1f556f39697175dbcf7d5",
+299997
 ],
 "src/lang_en.js": [
-"6c100263379251e063e05c6292591deaba454bc0ac584c31d99d01a522feedc4",
-284421
+"e5d2ca4ebb2f9b2709e7529ffae16e4b7402494e2de15045b2ae75bd6276832b",
+285395
 ],
 "src/lang_es.js": [
-"b68cf1cb9a93bfb9a29614e6cf60531630874e5c61b4ed9f25017bbd966b6972",
-298535
+"f5000821412847b255d95611aa0ac4abb722cdf8f4be3871a3c6bb50ad6189b8",
+299502
 ],
 "src/lang_pt.js": [
-"69977047218d2198e34875eb3e330cb98b025c1e366d6125c037a621e65caed5",
-294802
+"14b6a30e513f2f4a0597609e9f30243efb6a32e338095212fa9396928c9a98aa",
+295782
 ],
 "src/lang_ru.js": [
-"912b198e8d9b71e218f7c6d01bea512cc44ca6d262e1c6cd8fe9750f1a1abd19",
-379064
+"902b14ca5eb004b985ef51cfa4c50536995e22f1039ed7004fd49116b9baac37",
+380311
 ],
 "src/lang_zh.js": [
-"1d3c7f5930fff7732c212e8ac58d7e9835328be3a524e6d7f1afc76430a313a6",
-273092
+"465d6f18b47a710bb013d5e7aa9bf92369f77d0b08ade636d01baa43b2712a17",
+274033
 ],
 "src/leg_style.js": [
 "8d66e0e7f19fff6611108ea86013623be7e5a7f5d03d61d3746c7fbac11b2bf2",
@@ -3629,8 +3633,8 @@
 704912
 ],
 "src/nabrzeze.js": [
-"e0b10048a316a1c9e557fa39d6fdc7893528de3132fb23fedc4de2ff52a632cc",
-23533
+"eb2b8308edef6debe42597eeaa3119fd406a6dc002b7437786303883d0591135",
+20632
 ],
 "src/nabrzeze_art.js": [
 "f75a1346974752d7a377a61929da2d83ff302af38163f4f43d3dcfebf839f3fb",
@@ -3641,7 +3645,7 @@
 5449
 ],
 "src/net.js": [
-"9d0adb333ef4dee8f909033aadd85fbedae504991b26986d525f90a6d8809e3f",
+"f5616d72d8681b4a9c628aa129b8d467dbca49e0529e32fda6e029bc838da3c6",
 10458
 ],
 "src/nowystart.js": [
@@ -3709,8 +3713,8 @@
 4927
 ],
 "src/patron.js": [
-"4413e9b41e053e517c87ed77b3cf230d2ee339024041771f9f63f496221043ee",
-13052
+"48cc439f141aec4864f33924bd5ed275b325b5d03e282372f13e88db06ad23a6",
+13061
 ],
 "src/perf.js": [
 "82a2b9ea3fca76852583c0c0605168b50143096ab6b0f79c595d0b7d6720ff82",
@@ -3797,8 +3801,8 @@
 13568
 ],
 "src/przebudzenie.js": [
-"ab034b12ce931369f14ea8125f5d425555f57488599ec3ea661f44191c533409",
-41167
+"cc9c141bc665f31c632c28653a4c54130e76d3b414f205b2710af8f73e61237b",
+41176
 ],
 "src/przebudzenie_art.js": [
 "21badc68c677410b583cee2e0fa9bdfad38f6626d118fde47abfdcfc0502f8e5",
@@ -3809,8 +3813,12 @@
 563
 ],
 "src/przystan.js": [
-"a5e5bea752502ee8648986752a35ae1187a71d3ffb6a700e6da57614dd2b6623",
+"f9f46607fd505f99b90eb8037c1e987d36c5658391f65cae1cd24cb38effa67b",
 32745
+],
+"src/przystan_portale.js": [
+"754520a077c1855ec870143a5a60569e35429847e11d5a2071caf1db27621d45",
+6551
 ],
 "src/quest_art.js": [
 "5fb169c014a964d5c8640f3be6f3809b165bdc3a8f78374a2663f0a69d28916c",
@@ -3841,7 +3849,7 @@
 5294
 ],
 "src/report.js": [
-"5e76b4eed6f3732fb2b8dd292812e2891f6ccc4d81aacaafbfacb9b943fd57d8",
+"d65bc695757c689efa6b9978cfdb559c54b4b375ec2ed3a51a62754eb36ef2dd",
 12850
 ],
 "src/runsave.js": [
@@ -3897,8 +3905,8 @@
 538
 ],
 "src/slawa.js": [
-"1ed91e51b72aeeb87cbc29301f833f4c4b71c99f1969792561a3001b734f83ed",
-10944
+"070131ec2d4c4135c5a208ec22fc7f896b5d521064050e635cb17733cfd437f7",
+10962
 ],
 "src/smuga.js": [
 "c0b6aff5df27a1865984cb37d1f0dcd67bdd0f0d0246a2fb9e92a998eea11322",
@@ -3933,8 +3941,8 @@
 143555
 ],
 "src/swieta.js": [
-"d49cbd65d12d6872ac41295b194c663303b0a34d7811ab6449cff3fabd5d27d6",
-7804
+"ada44e786e1b8dd8f9739089096f93c223e05adc5c794ed57008de7602837bec",
+7589
 ],
 "src/swieta_art.js": [
 "fcfccbb48d3caacd8d32b8d463646b59a4a4bebf0e4ee8c25280ab6e984ac8eb",
@@ -3965,8 +3973,8 @@
 968
 ],
 "src/town.js": [
-"3d16eef470536729e3edb3d2fd38ca60e2d271a4bf8e5f7db312e1aa9e4685a0",
-15519
+"41250cf4aa2f64130ce34442b991b26363c3926b9c0a6a7b0af8f9a4294c0afe",
+16351
 ],
 "src/trap_art.js": [
 "7c1466d87c6e28d7510a7982228db238f21a68b96cfa3dea8d08c0ce3ec3fc84",
@@ -4009,16 +4017,16 @@
 60633
 ],
 "src/ulica.js": [
-"847f739fb5744f5daebe1d7e1d6fbf94740be657de89845258dab5eabe8024dc",
-23080
+"c13da98693c8a8cc316f2f4e2c66273eedac1667e910e6916a6f6a97a2458f43",
+19853
 ],
 "src/ulica_art.js": [
 "2ad68dd1aceeec4e40ac3bd89dfb4bc4f09de8d544e947bc738e1a261cfcf1a1",
 8914
 ],
 "src/ulica_gr.js": [
-"88cf48745669ea980146b9e0f86c674258ed4b8a62432a1f65ad60984f1cbaeb",
-8027
+"0d7d2179d51e7e68eb9f5ee0933305fcdd6e0c724df16b45601870b4b7ba58c7",
+5222
 ],
 "src/ulica_gr_art.js": [
 "cfee199a0d53c23c5752a6f65d168089bb56602a20522445e88850f548b1b6d8",
@@ -4065,8 +4073,8 @@
 15468
 ],
 "src/wrozka.js": [
-"96af4ddc642fe6e51c8765042ffa217b4d56462764c0b4ebcab60507b13eb983",
-7804
+"59ddbc84325eb1493b8046a54ff2ad40b3290fba451d0ecac4f4f5e8b05eaa9f",
+7813
 ],
 "src/wrozka_art.js": [
 "ba7cc3369520fd07cf0add330e205a725a40b6ff6de561b667723fa1438be519",
@@ -4085,16 +4093,16 @@
 9114
 ],
 "src/zamek.js": [
-"1477685a7512294d1bd1f8cebc35308bd4aa4d53332e1ee6422dc6c3069e18e3",
-40156
+"382616eb70eab79d97972d4e35608a4c5c4213c1b572223ab2711d6945d2baf4",
+40123
 ],
 "src/zamek_art.js": [
 "599acf63b0bbdaae8f94ba389b4bd2d76482f039fde418138fbf881a0420cc70",
 17484
 ],
 "src/zamek_droga.js": [
-"a66e481e303eda95582ea0e603ddb16b606fa9e3770ba163091882d7bd71e07d",
-5535
+"605daab428dbe0e710678b455d6ad197d10044f3fc70cfa8dca0f9039bf475ef",
+5516
 ],
 "src/zamek_karty_art.js": [
 "420f4bcec6e4430bb7fd4a4821ec34ad12044d55bc7c723dd837788a416e594b",
