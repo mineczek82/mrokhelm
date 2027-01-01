@@ -109,6 +109,40 @@ button{font:inherit;color:inherit}
 .zasady strong{display:block;font:900 27px/1.05 Grenze,Georgia,serif;margin-bottom:8px}
 @media(max-width:820px){.zasady{grid-template-columns:1fr}}
 
+/* ---------- najazd na zamek: pożar na całą szerokość, pod nim mur z nagrodami, coraz wyższy ---------- */
+.zamek{position:relative;background:#2b1222;padding-bottom:clamp(64px,8vw,120px)}
+.zamek>.srodek{width:min(var(--szer),100% - 2*var(--rama))}
+.zamek-gora{position:relative;isolation:isolate;overflow:hidden}
+.zamek-gora>img{width:100%;min-height:600px;max-height:940px;object-fit:cover;object-position:50% 12%}
+.zamek-gora::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#2b1222 3%,#2b1222d9 24%,transparent 54%)}
+.zamek-napis{position:absolute;z-index:1;inset:auto 0 0;padding:0 var(--rama) 26px}
+.zamek-napis p{margin-top:14px;font-size:19px}
+.oblezenie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;margin-top:38px}
+.kadr{border:4px solid var(--tusz);border-radius:16px;overflow:hidden;aspect-ratio:11/8;background:#150a18;box-shadow:0 8px 0 var(--tusz)}
+.kadr>img{width:100%;height:100%;object-fit:cover}
+.oblezenie p{margin-top:26px}
+.oblezenie strong{display:block;font:900 27px/1.05 Grenze,Georgia,serif;margin-bottom:8px;color:#ffc65a}
+.karty-mocy{display:flex;align-items:center;justify-content:center;gap:2.5%;background:#3a1a30}
+.karty-mocy figure{flex:0 0 28.5%;margin:0;border:3px solid #e9a93a;border-radius:11px;overflow:hidden;background:#1d1026;box-shadow:0 0 0 3px var(--tusz),0 7px 0 3px var(--tusz)}
+.karty-mocy figure:nth-child(1){transform:rotate(-5deg) translateY(4%)}
+.karty-mocy figure:nth-child(2){z-index:1;transform:translateY(-4%)}
+.karty-mocy figure:nth-child(3){transform:rotate(5deg) translateY(4%)}
+.karty-mocy img{width:100%}
+.karty-mocy figcaption{display:grid;place-items:center;min-height:62px;padding:6px 4px;text-align:center;font:900 17px/1.05 Grenze,Georgia,serif}
+.mur-nagl{margin-top:clamp(52px,6vw,84px)}
+.mur{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;margin-top:30px}
+.mur li{display:flex;flex-direction:column;align-items:center}
+.mur img{width:auto;height:112px;margin-bottom:20px;filter:drop-shadow(0 4px 0 #0007)}
+.mur div{position:relative;width:100%;min-height:calc(138px + var(--i)*30px);padding:16px 12px 18px;text-align:center;background:#5d4a68;border-bottom:7px solid var(--tusz);box-shadow:inset -3px 0 0 #473651}
+.mur div::before{content:"";position:absolute;inset:-15px 0 auto;height:15px;background:repeating-linear-gradient(90deg,#5d4a68 0 20%,transparent 20% 40%)}
+.mur .ile{font-size:17px;line-height:1.1}
+.mur .ile b{font:900 46px/.9 Grenze,Georgia,serif;color:#ffc65a}
+.mur div p+p{margin-top:10px;font-size:16px;line-height:1.35}
+.mur-dol{margin-top:26px}
+@media(max-width:900px){.oblezenie{grid-template-columns:1fr;max-width:560px}.mur{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}.mur div{min-height:168px}}
+@media(max-width:760px){.zamek-gora>img{min-height:0;height:84vw}.zamek-napis{position:relative;margin-top:-64px}.zamek-gora::after{background:linear-gradient(0deg,#2b1222 46%,transparent 74%)}}
+@media(max-width:480px){.mur{grid-template-columns:repeat(2,minmax(0,1fr))}.mur div{min-height:150px}.karty-mocy figcaption{font-size:15px;min-height:46px}}
+
 /* ---------- bohaterowie: całe pole w kolorze postaci ---------- */
 .bohaterowie{background:var(--pole);color:var(--ink);transition:background-color .35s;padding-top:clamp(52px,5.4vw,84px);padding-bottom:0;overflow:hidden}
 .bohaterowie h2{max-width:14em}
